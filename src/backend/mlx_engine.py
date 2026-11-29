@@ -23,6 +23,7 @@ class MLXBaseEngine(BaseEngine):
         self.model, self.tok = load(str(model_dir))
         self.hf = Tokenizer.from_file(str(Path(model_dir) / "tokenizer.json"))
         self.model_dir = str(model_dir)
+        self.E = self.model.language_model.model.embed_tokens.weight  # the tied embedding (also the output matrix); v2: same attribute on the torch engine
 
     # ---- prompts -------------------------------------------------------------------------
     def prompt_ids(self, messages: list[dict]) -> list[int]:

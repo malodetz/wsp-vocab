@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from src.backend import current_backend
+
 BF16 = "bf16"
 
 
@@ -26,12 +28,12 @@ def save_arrays(path: Path | str, arrays: dict[str, "object"], dtypes: dict[str,
         out = {}
         for k, a in arrays.items():
             t = torch.from_numpy(a) if hasattr(a, "__array__") and not isinstance(a, torch.Tensor) else a
-            out[k] = t.to(torch.bfloat16 if dtypes.get(k) == BF16 else torch.float32).contiguous()
+            out[k] = t.to(torch.int32 if dtypes.get(k) == "i32" else torch.bfloat16 if dtypes.get(k) == BF16 else torch.float32).contiguous()
         save_file(out, str(path), metadata={"format": "pt"})
     else:
         import mlx.core as mx
 
-        out = {k: mx.array(a).astype(mx.bfloat16 if dtypes.get(k) == BF16 else mx.float32) for k, a in arrays.items()}
+        out = {k: mx.array(a).astype(mx.int32 if dtypes.get(k) == "i32" else mx.bfloat16 if dtypes.get(k) == BF16 else mx.float32) for k, a in arrays.items()}
         mx.save_safetensors(str(path), out)
     return path
 
@@ -49,7 +51,8 @@ def load_arrays(path: Path | str) -> dict[str, "object"]:
         out = {}
         with safe_open(path, framework="pt", device="cpu") as f:
             for k in f.keys():
-                out[k] = f.get_tensor(k).float().numpy()
+                t = f.get_tensor(k)
+                out[k] = t.numpy() if not t.is_floating_point() else t.float().numpy()  # int32 indices stay exact
         return out
     import mlx.core as mx
 

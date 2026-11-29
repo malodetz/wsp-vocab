@@ -1,0 +1,22 @@
+{
+ "model": "lfm2",
+ "load_s": 3.57,
+ "after_load": {
+  "allocated_gb": 5.02,
+  "reserved_gb": 5.07
+ },
+ "decode_ms_per_step_before": 18.47,
+ "to_cpu_s": 1.07,
+ "after_to_cpu": {
+  "allocated_gb": 0.01,
+  "reserved_gb": 0.02
+ },
+ "to_cuda_s": 0.53,
+ "after_to_cuda": {
+  "allocated_gb": 5.03,
+  "reserved_gb": 5.09
+ },
+ "decode_ms_per_step_after": 16.84,
+ "round_trip_s": 1.6,
+ "note": "parameters only (5.6 GB) over the WDDM/WSL path; the SGLang server for a mini-check needs ~11 GB (5.60 + 0.65 weights + KV + graphs, 1.22 GB free at 0.80), so the kernel model must leave the GPU entirely during a mini-check"
+}

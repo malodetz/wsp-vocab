@@ -1,0 +1,94 @@
+{
+ "note": "TS-std-8 strings (v1 set) re-tokenized with the LFM2 tokenizer for the T3 kernel smoke only; NOT a selected set (P3 selects on the T3 corpus)",
+ "tokens": [
+  {
+   "new_id": 128000,
+   "text": " = int(next",
+   "seq_lfm2": [
+    550,
+    1006,
+    95709
+   ],
+   "k_qwen": 3,
+   "k_lfm2": 3
+  },
+  {
+   "new_id": 128001,
+   "text": " in range(",
+   "seq_lfm2": [
+    296,
+    3294,
+    16
+   ],
+   "k_qwen": 3,
+   "k_lfm2": 3
+  },
+  {
+   "new_id": 128002,
+   "text": " = int(input",
+   "seq_lfm2": [
+    550,
+    1006,
+    40881
+   ],
+   "k_qwen": 3,
+   "k_lfm2": 3
+  },
+  {
+   "new_id": 128003,
+   "text": " = set()\n",
+   "seq_lfm2": [
+    550,
+    1520,
+    3994
+   ],
+   "k_qwen": 4,
+   "k_lfm2": 3
+  },
+  {
+   "new_id": 128004,
+   "text": " = iter(input",
+   "seq_lfm2": [
+    550,
+    13942,
+    40881
+   ],
+   "k_qwen": 3,
+   "k_lfm2": 3
+  },
+  {
+   "new_id": 128005,
+   "text": " max(0,",
+   "seq_lfm2": [
+    4131,
+    16,
+    24,
+    20
+   ],
+   "k_qwen": 4,
+   "k_lfm2": 4
+  },
+  {
+   "new_id": 128006,
+   "text": "        print(\"",
+   "seq_lfm2": [
+    463,
+    4468,
+    1827
+   ],
+   "k_qwen": 3,
+   "k_lfm2": 3
+  },
+  {
+   "new_id": 128007,
+   "text": " = max(max",
+   "seq_lfm2": [
+    550,
+    4131,
+    65307
+   ],
+   "k_qwen": 3,
+   "k_lfm2": 3
+  }
+ ]
+}

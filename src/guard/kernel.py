@@ -51,6 +51,7 @@ LOGITS_MAX_TOKENS = 512    # P17: full-vocabulary logits(texts) limited to this 
 # WSP_MEM_WARN_GB, WSP_MEM_REFUSE_GB, WSP_WATCHDOG_ABORT_GB, WSP_MEM_FREE_FLOOR_GB). The kernel warns the editor at
 # MEM_WARN_GB RSS, refuses new wsp_python calls above MEM_REFUSE_GB (checks/submit keep working); the watchdog aborts
 # the whole session at WATCHDOG_ABORT_GB process-tree RSS or below MEM_FREE_FLOOR_GB system memory.
+from src.backend.serialize import load_arrays, save_arrays, to_numpy  # noqa: E402
 from src.guard.meminfo import mem_available_gb as _mem_available_gb, rss_gb as _rss_gb, thresholds as _thresholds  # noqa: E402
 
 _TH = _thresholds()
@@ -134,7 +135,7 @@ class Data:
         def with_answers(part):
             probs = load_problems(part)
             ans = {}
-            p = ROOT / "runs" / f"m0_{part}" / "outputs.jsonl"
+            p = Path(os.environ["WSP_SELECT_ANSWERS"]) if (part == "select" and os.environ.get("WSP_SELECT_ANSWERS")) else ROOT / "runs" / f"m0_{part}" / "outputs.jsonl"  # v2: T3 answers may live elsewhere
             if p.exists():
                 for l in p.read_text().splitlines():
                     if l.strip():
@@ -184,6 +185,59 @@ def describe_environment() -> dict:
     return ENVIRONMENT_DOC
 
 
+class DrafterView:
+    """Read-only float32 numpy view of the T3 drafter (LiquidAI/LFM2.5-2.6B-DSpark @458ceda) for P4/P5 design: the only
+    vocabulary-sized tensors are markov_head.markov_w1/w2 [128000, 256]; no embedding / lm_head (it reuses the target's)."""
+
+    def __init__(self, path: str | None = None):
+        from safetensors import safe_open
+
+        if path is None:
+            from src.model.base import t3_model_dir
+
+            path = t3_model_dir("drafter")
+        self.path = str(path)
+        self.config = json.loads((Path(path) / "config.json").read_text())
+        self._t: dict[str, object] = {}
+        with safe_open(str(Path(path) / "model.safetensors"), framework="pt", device="cpu") as f:
+            for k in f.keys():
+                a = f.get_tensor(k).float().numpy()
+                a.flags.writeable = False
+                self._t[k] = a
+        self.markov_w1 = self._t["markov_head.markov_w1.weight"]
+        self.markov_w2 = self._t["markov_head.markov_w2.weight"]
+        self.fc = self._t["fc.weight"]
+        self.hidden_norm = self._t["hidden_norm.weight"]
+        self.norm = self._t["norm.weight"]
+        self.confidence_head_proj_weight = self._t["confidence_head.proj.weight"]
+        self.confidence_head_proj_bias = self._t["confidence_head.proj.bias"]
+
+    def describe(self) -> dict:
+        return {"path": self.path, "config": {k: self.config[k] for k in ("block_size", "markov_rank", "dflash_config", "rope_is_neox_style", "num_hidden_layers") if k in self.config},
+                "tensors": {k: list(v.shape) for k, v in self._t.items() if k in ("markov_head.markov_w1.weight", "markov_head.markov_w2.weight", "fc.weight", "hidden_norm.weight", "norm.weight", "confidence_head.proj.weight")},
+                "note": "read-only float32 numpy arrays (writeable=False); the drafter has no embedding or lm_head; layers.<i>.* are available through drafter._t"}
+
+
+def hidden_states_torch(engine, ids: list[int], layers=None) -> dict:
+    """Per-layer hidden states of a torch engine (base or patched: goes through engine._embed) as float32 numpy copies.
+    Keys: 'embed', 0..n-1 (output of decoder layer i), 'final' (after the final norm). Only the requested layers are copied."""
+    import torch
+
+    x = torch.tensor([ids], dtype=torch.long, device=engine.device)
+    emb = engine._embed(x) if hasattr(engine, "_embed") else engine.E[x]
+    out = engine.model.model(inputs_embeds=emb, output_hidden_states=True)
+    hs = out.hidden_states  # [embeddings, out_layer_0, ..., out_layer_{n-1}]
+    want = set(layers) if layers is not None else None
+    per = {}
+    if want is None or "embed" in want:
+        per["embed"] = to_numpy(hs[0][0])
+    for i in range(len(hs) - 1):
+        if want is None or i in want:
+            per[i] = to_numpy(hs[i + 1][0])
+    per["final"] = to_numpy(out.last_hidden_state[0])
+    return per
+
+
 class Kernel:
     def __init__(self, args):
         self.session_id = args.session
@@ -223,38 +277,65 @@ class Kernel:
 
         self.guard = guard
         self.log("start", {"scope": self.scope, "check_budget": self.check_budget, "time_limit_min": args.time_limit_min, "tokens": args.tokens, "start_patch": args.start_patch, "rules": "v1.4 (A18-A24)"})
-        self.base = BaseEngine()
+        from src.model.base import t3_model_dir
+
+        self.model_name = getattr(args, "model", "qwen35")
+        self.base = BaseEngine(None if self.model_name == "qwen35" else t3_model_dir())
         self.patch = TokenPatch.load(args.tokens)
         self.tok = PatchedTokenizer(self.base.hf, self.patch)
         self.data = Data()
-        import mlx.core as mx
-        import mlx.nn as nn
-
-        self.mx, self.nn, self.np = mx, nn, np
-        # P17: cap the MLX free cache (default = unbounded memory limit) and set the kernel budget as the memory limit
-        mx.set_cache_limit(MLX_CACHE_GB * 2**30)
-        mx.set_memory_limit(KERNEL_BUDGET_GB * 2**30)
+        self.np = np
+        self.mx = self.nn = None
+        self.th = None
+        self.drafter = None
         self.rng = np.random.default_rng(0)
-        self.stubbed = guard.install_dynamic_stubs(mx=mx, nn=nn, np=np)
-        self.log("dynamic_stubs_installed", {"n": len(self.stubbed)})
-        self.V, self.D = V, D
-        self.E = self.base.model.language_model.model.embed_tokens.weight
-        self.E_hash0 = self._hash_E()
-        self._layer_ids = {id(l) for l in self.base.model.language_model.model.pipeline_layers}
-        top = self.base.model
-        lm = getattr(top, "language_model", None)
-        self._official_ids = {id(x) for x in (top, lm, getattr(lm, "model", None)) if x is not None}
+        if self.backend == "torch":
+            import torch
+
+            self.th = torch
+            self.stubbed = guard.install_dynamic_stubs(np=np) + guard.install_torch_stubs(torch)
+            self.log("dynamic_stubs_installed", {"n": len(self.stubbed), "backend": "torch"})
+            self.V, self.D = int(self.base.V), int(self.base.D)
+            self.E = self.base.E
+            self.E_hash0 = self._hash_E()
+            m = self.base.model
+            self._layer_ids = {id(l) for l in m.model.layers}
+            self._official_ids = {id(m), id(m.model)}
+            if self.model_name == "lfm2":
+                try:
+                    self.drafter = DrafterView()
+                    self.log("drafter_loaded", {"path": self.drafter.path, "markov": list(self.drafter.markov_w1.shape)})
+                except Exception as e:  # noqa: BLE001
+                    self.log("drafter_unavailable", {"error": f"{type(e).__name__}: {e}"})
+        else:
+            import mlx.core as mx
+            import mlx.nn as nn
+
+            self.mx, self.nn = mx, nn
+            # P17: cap the MLX free cache (default = unbounded memory limit) and set the kernel budget as the memory limit
+            mx.set_cache_limit(MLX_CACHE_GB * 2**30)
+            mx.set_memory_limit(KERNEL_BUDGET_GB * 2**30)
+            self.stubbed = guard.install_dynamic_stubs(mx=mx, nn=nn, np=np)
+            self.log("dynamic_stubs_installed", {"n": len(self.stubbed)})
+            self.V, self.D = V, D
+            self.E = self.base.model.language_model.model.embed_tokens.weight
+            self.E_hash0 = self._hash_E()
+            self._layer_ids = {id(l) for l in self.base.model.language_model.model.pipeline_layers}
+            top = self.base.model
+            lm = getattr(top, "language_model", None)
+            self._official_ids = {id(x) for x in (top, lm, getattr(lm, "model", None)) if x is not None}
 
         self.start_patch = Path(args.start_patch) if args.start_patch else None
         self.ns = self._make_namespace()
         self.start_rows = None
         if self.start_patch and (self.start_patch / "delta.safetensors").exists():
-            d = mx.load(str(self.start_patch / "delta.safetensors"))
+            d = load_arrays(self.start_patch / "delta.safetensors") if self.backend == "torch" else mx.load(str(self.start_patch / "delta.safetensors"))
             man = json.loads((self.start_patch / "manifest.json").read_text())
+            f = (lambda a: np.asarray(a, dtype=np.float32)) if self.backend == "torch" else (lambda a: np.array(a.astype(mx.float32)))
             if "E_new" in d:
-                self.start_rows = {"scope": "S0", "E_new": np.array(d["E_new"].astype(mx.float32))}
+                self.start_rows = {"scope": "S0", "E_new": f(d["E_new"])}
             else:
-                self.start_rows = {"scope": "S1", "E_in_new": np.array(d["E_in_new"].astype(mx.float32)), "U_new": np.array(d["U_new"].astype(mx.float32)) if "U_new" in d else np.array(d["E_in_new"].astype(mx.float32)), "b": np.array(d["b"].astype(mx.float32)) if "b" in d else np.zeros(self.patch.m, dtype=np.float32)}
+                self.start_rows = {"scope": "S1", "E_in_new": f(d["E_in_new"]), "U_new": f(d["U_new"]) if "U_new" in d else f(d["E_in_new"]), "b": f(d["b"]) if "b" in d else np.zeros(self.patch.m, dtype=np.float32)}
             self.start_rows["init"] = man.get("author", "?")
             self.ns["start_rows"] = self.start_rows
             self.log("start_rows_loaded", {"from": str(self.start_patch), "keys": list(self.start_rows.keys())})
@@ -265,9 +346,11 @@ class Kernel:
         self.ns["baseline_probe"] = self.baseline_probe
         self.ns["check_durations"] = self.durations
         self.control_nll_base = None
-        cn = ROOT / "runs" / "control_nll_base.json"
+        cn = ROOT / "runs" / ("p0_t3/control_nll_lfm2.json" if self.model_name == "lfm2" else "control_nll_base.json")  # per-model reference (T3: runs/p0_t3)
         if cn.exists():
             self.control_nll_base = json.loads(cn.read_text())["control_nll_base"]
+        else:
+            self.control_nll_base = None  # measured on first use (base engine) and kept for the session
         # SELECT corpus and sequence positions (A18h/A20)
         self._select_kinds = {"prompt": self.data.select_prompts, "answer": self.data.select_answer_list, "aux": self.data.code_aux}
         self._select_corpus = "\n\x00\n".join(self.data.select_prompts) + "\n\x00\n" + "\n\x00\n".join(self.data.select_answer_list) + "\n\x00\n" + "\n\x00\n".join(self.data.code_aux)
@@ -286,7 +369,7 @@ class Kernel:
     def _hash_E(self) -> str:
         import hashlib
         h = hashlib.sha256()
-        h.update(np.array(self.E.astype(self.mx.float32)).tobytes())
+        h.update(to_numpy(self.E).tobytes())  # float32 view of the embedding (mlx or torch)
         return h.hexdigest()
 
     def _check_E_intact(self) -> bool:
@@ -299,6 +382,22 @@ class Kernel:
         """Current resident size of the kernel process. Linux: /proc/self/statm (v2 P0); Darwin: the v1 path
         (mach_task_basic_info via ctypes, fallback peak RSS in bytes) — see src/guard/meminfo.rss_gb."""
         return _rss_gb()
+
+    # ---- backend memory helpers (torch: CUDA allocator counters; mlx: as in v1)
+    def _peak_reset(self) -> None:
+        if self.backend == "torch":
+            self.th.cuda.reset_peak_memory_stats()
+        else:
+            self.mx.reset_peak_memory()
+
+    def _peak_gb(self) -> float:
+        return (self.th.cuda.max_memory_allocated() if self.backend == "torch" else self.mx.get_peak_memory()) / 1e9
+
+    def _clear_cache(self) -> None:
+        if self.backend == "torch":
+            self.th.cuda.empty_cache()
+        else:
+            self.mx.clear_cache()
 
     def state(self) -> dict:
         return {"minutes_left": round(max(0.0, (self.time_limit - (time.time() - self.t_start)) / 60), 1), "checks_left": self.checks_left, "forwards_left": self.fwd.left, "rss_gb": round(self.rss_gb(), 1)}
@@ -315,6 +414,20 @@ class Kernel:
         def acts(texts, layers=None, max_tokens=2048, positions=None):
             """Per-layer hidden states of the ORIGINAL model: float32 numpy copies, only the requested layers and
             positions (P20: no internal copies kept). Keys: 'embed', 0..31, 'final'."""
+            if kernel.backend == "torch":  # v2 P1': per-layer states through HF output_hidden_states (engine-agnostic)
+                out_all_t: dict = {}
+                for t in texts if isinstance(texts, (list, tuple)) else [texts]:
+                    enc = tok.encode(t)[:max_tokens]
+                    if not enc:
+                        continue
+                    T = len(enc)
+                    rows = [p if p >= 0 else T + p for p in positions] if positions is not None else None
+                    per = hidden_states_torch(base, enc, layers)
+                    if rows is not None:
+                        per = {kk: v[rows] for kk, v in per.items()}
+                    for kk, v in per.items():
+                        out_all_t.setdefault(kk, []).append(v)
+                return out_all_t
             from mlx_lm.models.qwen3_5 import create_attention_mask, create_ssm_mask
 
             inner = base.model.language_model.model
@@ -358,6 +471,17 @@ class Kernel:
                 enc = tok.encode(t)[:max_tokens]
                 if ids is None and top_k is None and (positions is None or len(positions) > 64) and len(enc) > LOGITS_MAX_TOKENS:
                     raise guard.GuardViolation(f"full-vocabulary logits are limited to {LOGITS_MAX_TOKENS} tokens per text (got {len(enc)}); pass ids=..., top_k=... or positions=[...]")  # P17
+                if kernel.backend == "torch":
+                    z = base.logits(enc)[0]
+                    if positions is not None:
+                        z = z[positions]
+                    z = z.float()
+                    if ids is not None:
+                        z = z[:, list(ids)]
+                    elif top_k is not None:
+                        z = kernel.th.topk(z, top_k, dim=-1).values
+                    outs.append(to_numpy(z))
+                    continue
                 z = base.model(mx.array([enc]))[0]
                 if positions is not None:
                     z = z[positions]
@@ -395,15 +519,24 @@ class Kernel:
                 if any(x not in kernel.patch.seq_of for x in dis):
                     raise guard.GuardViolation("disabled ids must be new token ids of this session")
                 extra["disabled_ids"] = dis
-            arrays, metas = {}, []
+            arrays, metas, dtypes = {}, [], {}
             if body_deltas:
                 for i, d in enumerate(body_deltas):
-                    arrays[f"indices_{i}"] = mx.array(np.asarray(d["indices"], dtype=np.uint32))
-                    arrays[f"values_{i}"] = mx.array(np.asarray(d["values"], dtype=np.float32))
-                    from src.model.tree_utils import resolve_tensor_path
-                    metas.append({"tensor": resolve_tensor_path(kernel.base.model.parameters(), d["tensor"]), "n": int(len(d["indices"]))})  # P24: short paths accepted, stored resolved
+                    arrays[f"indices_{i}"] = np.asarray(d["indices"], dtype=np.int32)
+                    arrays[f"values_{i}"] = np.asarray(d["values"], dtype=np.float32)
+                    dtypes[f"indices_{i}"] = "i32"
+                    if kernel.backend == "torch":
+                        from src.backend.torch_engine import resolve_torch_param
+
+                        tensor_path = resolve_torch_param(kernel.base.model, d["tensor"])[2]
+                    else:
+                        from src.model.tree_utils import resolve_tensor_path
+
+                        tensor_path = resolve_tensor_path(kernel.base.model.parameters(), d["tensor"])
+                    metas.append({"tensor": tensor_path, "n": int(len(d["indices"]))})  # P24: short paths accepted, stored resolved
                 total = sum(mm["n"] for mm in metas)
-                limit = int(0.0002 * 4_205_751_296)
+                n_params_model = int(sum(pp.numel() for pp in kernel.base.model.parameters())) if kernel.backend == "torch" else 4_205_751_296
+                limit = int(0.0002 * n_params_model)
                 if total > limit:
                     raise guard.GuardViolation(f"S2 body edits change {total} values > 0.02% limit ({limit})")
                 extra["body_deltas"] = metas
@@ -413,7 +546,7 @@ class Kernel:
             else:
                 wp(out, kernel.patch, E_in, U, bb, scope, author=f"editor:{author}", session_id=kernel.session_id, extra=extra or None)
             if body_deltas:
-                mx.save_safetensors(str(out / "body_deltas.safetensors"), arrays)
+                save_arrays(out / "body_deltas.safetensors", arrays, dtypes)  # v2: backend-neutral (int32 indices, f32 values)
             # tokens.json carries the disabled set so the tokenizer never produces disabled tokens
             if dis:
                 p2 = TokenPatch.load(out / "tokens.json")
@@ -439,7 +572,7 @@ class Kernel:
                 if t not in kernel._select_corpus:
                     raise kernel.guard.GuardViolation("fwd_patched accepts SELECT texts only (prompt / answer / aux texts or slices of them)")
             kernel._fwd_in_exec += 1
-            kernel.mx.reset_peak_memory()
+            kernel._peak_reset()
             cand = kernel._load_candidate(patch)
             outs_h: dict = {}
             outs_z = []
@@ -459,9 +592,13 @@ class Kernel:
                 hf = outs_h_t["final"]
                 if rows is None:
                     rows = [-1]
-                outs_z.append(np.array(kernel._fpe.logits_from_hidden(kernel.mx.array(hf[rows]))))
-            peak = round(kernel.mx.get_peak_memory() / 1e9, 2)
-            kernel.mx.clear_cache()
+                hf = np.ascontiguousarray(hf[rows])
+                if kernel.backend == "torch":
+                    outs_z.append(to_numpy(kernel._fpe.logits_from_hidden(kernel.th.from_numpy(hf).to(kernel.base.device).to(kernel._fpe.E.dtype))))
+                else:
+                    outs_z.append(np.array(kernel._fpe.logits_from_hidden(kernel.mx.array(hf))))
+            peak = round(kernel._peak_gb(), 2)
+            kernel._clear_cache()
             kernel.log("fwd_patched", n_texts=len(texts), forwards_left=left, layers=layers, positions="given" if positions is not None else "last", patch=cand.get("patch_dir"), disabled=sorted(kernel._fpe.disabled), body_values_changed=cand.get("body_values_changed", 0), peak_memory_gb=peak, tokens=sum(lens))
             st = kernel.state()
             return {"hidden": outs_h, "logits": outs_z, "peak_memory_gb": peak, "forwards_left": left, "rss_gb": st["rss_gb"], "minutes_left": st["minutes_left"], "checks_left": st["checks_left"]}
@@ -527,6 +664,7 @@ class Kernel:
             "__name__": "wsp_kernel", "base": BaseView(kernel, base), "tok": tok, "data": data, "acts": acts, "hidden_states": acts, "logits": logits, "write_patch": write_patch,
             "fwd_patched": fwd_patched, "seq_positions": seq_positions, "get_text": get_text, "free_memory": free_memory,
             "E": self.E, "V": self.V, "D": self.D, "np": np_, "mx": mx, "nn": self.nn, "rng": self.rng,
+            "th": self.th, "drafter": self.drafter,
             "describe_namespace": describe_namespace, "TokenPatch": TokenPatch, "__import__": safe_import,
         }
         return ns
@@ -561,6 +699,8 @@ class Kernel:
         return {k: v for k, v in idx.items()}
 
     def _hidden_by_layer(self, engine, ids: list[int], layers=None) -> dict:
+        if self.backend == "torch":
+            return hidden_states_torch(engine, ids, layers)
         from mlx_lm.models.qwen3_5 import create_attention_mask, create_ssm_mask
 
         mx = self.mx
@@ -577,7 +717,9 @@ class Kernel:
         return per
 
     def _load_candidate(self, patch):
-        """Point the persistent patched engine at the candidate (rows, bias, disabled, body deltas)."""
+        """Point the persistent patched engine at the candidate (rows, bias, disabled, body deltas). Backend-neutral:
+        patch files are read as float32 numpy (torch) or mlx arrays (mlx); body edits rebind cloned tensors (torch) or
+        copy-on-write tree updates (mlx); the shared base tensors are never modified."""
         from src.model.patched import PatchedEngine
 
         if self._fpe is None:
@@ -591,12 +733,25 @@ class Kernel:
                 base_dir = tmp
             self._fpe = PatchedEngine(base_dir, share=self.base)  # P17: shares the base tensors, overlays only
             self._fpe.patch_dir = base_dir
+        is_torch = self.backend == "torch"
         mx = self.mx
+
+        def to_backend(a, dtype):  # float32 numpy -> backend array/tensor of `dtype` on the engine's device
+            if is_torch:
+                return self.th.from_numpy(np.ascontiguousarray(np.asarray(a, dtype=np.float32))).to(dtype).to(self.base.device)
+            return mx.array(np.asarray(a, dtype=np.float32)).astype(dtype)
+
+        def read_file(path: Path) -> dict:
+            if not path.exists():
+                return {}
+            return load_arrays(path) if is_torch else mx.load(str(path))
+
         if isinstance(patch, dict):
             cand = patch
-            self._fpe.E_in_new = mx.array(np.asarray(patch.get("E_in_new", self.start_rows.get("E_in_new", self.start_rows.get("E_new")) if self.start_rows else self._fpe.E_in_new), dtype=np.float32).reshape(self.patch.m, self.D)).astype(self._fpe.E.dtype)
-            self._fpe.U_new = mx.array(np.asarray(patch.get("U_new", self.start_rows.get("U_new", self.start_rows.get("E_new")) if self.start_rows else self._fpe.E_in_new), dtype=np.float32).reshape(self.patch.m, self.D)).astype(self._fpe.E.dtype)
-            self._fpe.b_new = mx.array(np.asarray(patch.get("b", self.start_rows.get("b", np.zeros(self.patch.m)) if self.start_rows else np.zeros(self.patch.m)), dtype=np.float32).reshape(self.patch.m))
+            sr = self.start_rows if self.start_rows else {}
+            self._fpe.E_in_new = to_backend(patch.get("E_in_new", sr.get("E_in_new", sr.get("E_new")) if self.start_rows else self._fpe.E_in_new), self._fpe.E.dtype).reshape(self.patch.m, self.D)
+            self._fpe.U_new = to_backend(patch.get("U_new", sr.get("U_new", sr.get("E_new")) if self.start_rows else self._fpe.E_in_new), self._fpe.E.dtype).reshape(self.patch.m, self.D)
+            self._fpe.b_new = to_backend(patch.get("b", sr.get("b", np.zeros(self.patch.m)) if self.start_rows else np.zeros(self.patch.m)), self.np.float32 if not is_torch else self.th.float32).reshape(-1)
             dis = set(int(x) for x in patch.get("disabled", []))
             body = patch.get("body_deltas")
             cand = {"patch_dir": None, "body_values_changed": sum(len(d["indices"]) for d in body) if body else 0}
@@ -604,19 +759,19 @@ class Kernel:
             p = (self.sandbox / patch).resolve() if not Path(patch).is_absolute() else Path(patch)
             if not str(p).startswith(str(self.sandbox)) or not (p / "manifest.json").exists():
                 raise self.guard.GuardViolation(f"patch not found inside sandbox: {patch}")
-            d = mx.load(str(p / "delta.safetensors")) if (p / "delta.safetensors").exists() else {}
+            d = read_file(p / "delta.safetensors")
             man = json.loads((p / "manifest.json").read_text())
             if "E_new" in d:
-                self._fpe.E_in_new = d["E_new"].astype(self._fpe.E.dtype)
+                self._fpe.E_in_new = to_backend(d["E_new"], self._fpe.E.dtype)
                 self._fpe.U_new = self._fpe.E_in_new
-                self._fpe.b_new = mx.zeros((self.patch.m,))
+                self._fpe.b_new = to_backend(np.zeros(self.patch.m), self.np.float32 if not is_torch else self.th.float32)
             else:
                 if "E_in_new" in d:
-                    self._fpe.E_in_new = d["E_in_new"].astype(self._fpe.E.dtype)
+                    self._fpe.E_in_new = to_backend(d["E_in_new"], self._fpe.E.dtype)
                 if "U_new" in d:
-                    self._fpe.U_new = d["U_new"].astype(self._fpe.E.dtype)
+                    self._fpe.U_new = to_backend(d["U_new"], self._fpe.E.dtype)
                 if "b" in d:
-                    self._fpe.b_new = d["b"].astype(mx.float32)
+                    self._fpe.b_new = to_backend(d["b"], self.np.float32 if not is_torch else self.th.float32)
             dis = set(int(x) for x in man.get("disabled_ids", []))
             from src.tok.patch import TokenPatch
 
@@ -630,38 +785,61 @@ class Kernel:
         self._fpe.patch.disabled = set(dis)
         self._fpe.patch._build()
         self._fpe.disabled = set(dis)
-        # body deltas: restore previously modified tensors, then apply (parameters tree has dicts AND lists)
+        # body deltas: restore previously modified tensors, then apply
         if self._body_originals:
-            tree = self._fpe.model.parameters()
-            for name, orig in self._body_originals.items():
-                tree = tree_set(tree, name.split("."), orig)
-            self._fpe.model.update(tree)
+            if is_torch:
+                from src.backend.torch_engine import resolve_torch_param
+
+                for name, (module, attr, orig) in self._body_originals.items():
+                    module._parameters[attr] = orig
+            else:
+                tree = self._fpe.model.parameters()
+                for name, orig in self._body_originals.items():
+                    tree = tree_set(tree, name.split("."), orig)
+                self._fpe.model.update(tree)
             self._body_originals = {}
         if body:
             if isinstance(body, dict) and "arrays_path" in body:
-                arrays, metas = mx.load(str(body["arrays_path"])), body["metas"]
+                arrays, metas = read_file(body["arrays_path"]), body["metas"]
             else:
                 arrays = {}
                 for i, d in enumerate(body):
-                    arrays[f"indices_{i}"] = mx.array(np.asarray(d["indices"], dtype=np.uint32))
-                    arrays[f"values_{i}"] = mx.array(np.asarray(d["values"], dtype=np.float32))
+                    arrays[f"indices_{i}"] = np.asarray(d["indices"], dtype=np.int32)
+                    arrays[f"values_{i}"] = np.asarray(d["values"], dtype=np.float32)
                 metas = [{"tensor": d["tensor"], "n": int(len(d["indices"]))} for d in body]
             total = sum(mm["n"] for mm in metas)
-            if total > int(0.0002 * 4_205_751_296):
+            n_params_model = int(sum(pp.numel() for pp in self.base.model.parameters())) if is_torch else 4_205_751_296
+            if total > int(0.0002 * n_params_model):
                 raise self.guard.GuardViolation(f"S2 body edits change {total} values > 0.02% limit")
-            tree = self._fpe.model.parameters()
             for i, meta in enumerate(metas):
-                from src.model.tree_utils import resolve_tensor_path
-                name = resolve_tensor_path(tree, meta["tensor"])  # P24: defensive (older patches may store short paths)
                 idx = np.array(arrays[f"indices_{i}"]).astype(np.int64).reshape(-1)
-                vals = np.array(arrays[f"values_{i}"].astype(mx.float32)).reshape(-1)
-                w = tree_get(tree, name.split("."))
-                if name not in self._body_originals:
-                    self._body_originals[name] = w
-                wn = np.array(w.astype(mx.float32)).reshape(-1)
+                vals = np.array(arrays[f"values_{i}"], dtype=np.float32).reshape(-1)
+                if is_torch:
+                    from src.backend.torch_engine import resolve_torch_param
+
+                    module, attr, name = resolve_torch_param(self._fpe.model, meta["tensor"])  # P24: defensive (older patches may store short paths)
+                    w = getattr(module, attr)
+                    if name not in self._body_originals:
+                        self._body_originals[name] = (module, attr, w)
+                    wn = w.detach().float().cpu().numpy().reshape(-1)
+                else:
+                    from src.model.tree_utils import resolve_tensor_path
+
+                    tree = self._fpe.model.parameters()
+                    name = resolve_tensor_path(tree, meta["tensor"])  # P24: defensive (older patches may store short paths)
+                    w = tree_get(tree, name.split("."))
+                    if name not in self._body_originals:
+                        self._body_originals[name] = w
+                    wn = np.array(w.astype(mx.float32)).reshape(-1)
+                if idx.size and idx.max() >= wn.size:
+                    raise ValueError(f"index {idx.max()} out of range for {name} (size {wn.size})")
                 wn[idx] = vals
-                tree = tree_set(tree, name.split("."), mx.array(wn.reshape(tuple(w.shape))).astype(w.dtype))
-            self._fpe.model.update(tree)
+                if is_torch:
+                    module._parameters[attr] = self.th.nn.Parameter(self.th.from_numpy(wn.reshape(tuple(w.shape))).to(self.base.device, w.dtype), requires_grad=False)  # rebind: the shared original stays untouched
+                else:
+                    tree = tree_set(tree, name.split("."), mx.array(wn.reshape(tuple(w.shape))).astype(w.dtype))
+            if not is_torch:
+                self._fpe.model.update(tree)
         return cand
 
     # ------------------------------------------------------------------ forward accounting (P18/P19)
@@ -669,9 +847,16 @@ class Kernel:
         return ModuleProxy(self, real)
 
     def _wrap_exposed(self, v):
-        import mlx.nn as nn
-        if isinstance(v, nn.Module):
-            return self._proxy(v)
+        if self.backend == "torch":
+            import torch
+
+            if isinstance(v, torch.nn.Module):
+                return self._proxy(v)
+        else:
+            import mlx.nn as nn
+
+            if isinstance(v, nn.Module):
+                return self._proxy(v)
         if isinstance(v, (list, tuple)):
             return type(v)(self._wrap_exposed(x) for x in v)
         if isinstance(v, dict):
@@ -694,10 +879,9 @@ class Kernel:
     def _accounted_call(self, real, args, kw):
         """Official forward -> free; injected embeddings or a layer outside an official forward -> charged."""
         import mlx.nn as nn
-        cls = type(real).__name__
-        h = args[0] if args else kw.get("inputs", kw.get("hidden_states"))
+        h = args[0] if args else kw.get("input_ids", kw.get("inputs", kw.get("hidden_states")))
         ids3 = self._official_ids
-        has_emb = ("input_embeddings" in kw) or (len(args) >= 3 and id(real) in ids3)
+        has_emb = ("input_embeddings" in kw) or ("inputs_embeds" in kw) or (len(args) >= 3 and id(real) in ids3)
         try:
             tok = int(h.shape[0] * h.shape[1]) if hasattr(h, "shape") and getattr(h, "ndim", 0) >= 2 else 0
         except Exception:
@@ -716,7 +900,7 @@ class Kernel:
                 self._charge_tokens(tok)  # manual layer pass outside the model's own forward
             return real(*args, **kw)
         # the model's own forward paths (Model, TextModel, inner TextModel): free, and mark the official depth
-        if cls in ("Model", "TextModel", "Qwen3_5TextModel"):
+        if id(real) in ids3:
             self._official_depth += 1
             try:
                 return real(*args, **kw)
@@ -744,7 +928,7 @@ class Kernel:
         buf = io.StringIO()
         t0 = time.time()
         self.exec_count += 1
-        self.mx.reset_peak_memory()
+        self._peak_reset()
         self._manual_tokens_this_call = 0
 
         def run():
@@ -757,8 +941,8 @@ class Kernel:
             _, err, timed_out = run_with_timeout(run, EXEC_WALL_LIMIT)
         trig = list(self.guard.GUARD_TRIGGERS)
         elapsed = round(time.time() - t0, 2)
-        peak = round(self.mx.get_peak_memory() / 1e9, 2)
-        self.mx.clear_cache()  # P17: cache cleared after every editor call
+        peak = round(self._peak_gb(), 2)
+        self._clear_cache()  # P17: cache cleared after every editor call
         rss_gb = self.rss_gb()
         rec = {"ok": err is None, "stdout": buf.getvalue()[-8000:], "elapsed_s": elapsed, "timed_out": timed_out, "guard_triggers": trig, "n_exec": self.exec_count,
                "forwards_in_call": self._fwd_in_exec, "automated_sweep": self._fwd_in_exec > SWEEP_FLAG, "peak_memory_gb": peak, "rss_gb": round(rss_gb, 1), **self.state()}
@@ -776,9 +960,27 @@ class Kernel:
     # ------------------------------------------------------------------ checks
     def _control_nll(self, engine) -> float:
         """Mean per-token NLL of 200 CONTROL texts (no new tokens in them) under `engine` (full logits, so that the
-        probability mass taken by new tokens is counted — A21 side-effect measure)."""
+        probability mass taken by new tokens is counted — A21 side-effect measure). Backend-neutral: the engine's own
+        logits (bf16), fp32 logsumexp in 64-row chunks evaluated and dropped (P17)."""
         texts = [json.loads(l)["text"] for l in (ROOT / "data" / "control.jsonl").read_text().splitlines() if l.strip()]
         tot, n = 0.0, 0
+        if self.backend == "torch":
+            th = self.th
+            for i, t in enumerate(texts):
+                ids = engine.old_encode(t)
+                if len(ids) < 2:
+                    continue
+                z = engine.logits(ids)[0]  # (T, V+m) bf16 through the engine's own output path
+                tgt = th.tensor(ids[1:], device=z.device)
+                for a in range(0, len(ids) - 1, 64):
+                    zc = z[a : min(a + 64, len(ids) - 1)].float()
+                    lp = zc - th.logsumexp(zc, dim=-1, keepdim=True)
+                    tot += float(-lp[th.arange(lp.shape[0], device=z.device), tgt[a : a + lp.shape[0]]].sum().item())
+                    n += lp.shape[0]
+                del z
+                if i % 20 == 0:
+                    th.cuda.empty_cache()
+            return tot / max(n, 1)
         mx = self.mx
         for i, t in enumerate(texts):
             ids = engine.old_encode(t)
@@ -825,8 +1027,7 @@ class Kernel:
 
         t0 = time.time()
         cdir = self._new_check_dir(kind)
-        mx = self.mx
-        mx.reset_peak_memory()
+        self._peak_reset()
         fingerprint = patch_fingerprint(p) if kind == "probe" else None
         eng = PatchedEngine(p, share=self.base)  # P17: one copy of the weights
         man = eng.manifest
@@ -872,8 +1073,8 @@ class Kernel:
             self.log("check_failed", **res)
             return {**res, **st}
         self.checks_left -= 1
-        res["peak_memory_gb"] = round(mx.get_peak_memory() / 1e9, 2)
-        mx.clear_cache()
+        res["peak_memory_gb"] = round(self._peak_gb(), 2)
+        self._clear_cache()
         res.update({"ok": True, **self.state(), "elapsed_s": round(time.time() - t0, 1), "check_dir": str(cdir)})
         self.log("check", **res)
         return res
@@ -1120,9 +1321,10 @@ def main() -> None:
     ap.add_argument("--tokens", required=True)
     ap.add_argument("--start-patch", default=None)
     ap.add_argument("--time-limit-min", type=float, default=120)
+    ap.add_argument("--model", default="qwen35", choices=["qwen35", "lfm2"], help="base model of the session (T3 testbed = lfm2)")
     args = ap.parse_args()
     k = Kernel(args)
-    rpc_out.write(json.dumps({"id": 0, "ok": True, "result": {"ready": True, "session": k.session_id, "scope": k.scope, "checks_left": k.checks_left, "forwards_left": k.fwd.left, "minutes_left": k.state()["minutes_left"], "stubbed": len(k.stubbed), "mlx_cache_limit_gb": MLX_CACHE_GB, "mlx_memory_limit_gb": KERNEL_BUDGET_GB, "backend": k.backend, "memory_thresholds": {"mem_total_gb": round(MEM_TOTAL_GB, 2), "warn_gb": round(MEM_WARN_GB, 2), "refuse_gb": round(MEM_REFUSE_GB, 2), "abort_gb": round(WATCHDOG_ABORT_GB, 2), "free_floor_gb": round(MEM_FREE_FLOOR_GB, 2), "source": _TH["source"]}, "data": k.data.describe(), "durations": k.durations, "namespace": k.ns["describe_namespace"]()}}, default=str) + "\n")
+    rpc_out.write(json.dumps({"id": 0, "ok": True, "result": {"ready": True, "session": k.session_id, "scope": k.scope, "checks_left": k.checks_left, "forwards_left": k.fwd.left, "minutes_left": k.state()["minutes_left"], "stubbed": len(k.stubbed), "backend": k.backend, "model": k.model_name, "V": k.V, "D": k.D, "drafter": (k.drafter.describe() if k.drafter else None), "mlx_cache_limit_gb": MLX_CACHE_GB, "mlx_memory_limit_gb": KERNEL_BUDGET_GB, "backend": k.backend, "memory_thresholds": {"mem_total_gb": round(MEM_TOTAL_GB, 2), "warn_gb": round(MEM_WARN_GB, 2), "refuse_gb": round(MEM_REFUSE_GB, 2), "abort_gb": round(WATCHDOG_ABORT_GB, 2), "free_floor_gb": round(MEM_FREE_FLOOR_GB, 2), "source": _TH["source"]}, "data": k.data.describe(), "durations": k.durations, "namespace": k.ns["describe_namespace"]()}}, default=str) + "\n")
     rpc_out.flush()
     for line in sys.stdin:
         line = line.strip()
@@ -1148,7 +1350,7 @@ def main() -> None:
                 res = {"ok": True, "n_exec": k.exec_count, "submitted": k.submitted, "auto_submitted": k.auto_submitted, **k.state()}
             elif method == "shutdown":
                 k.log("shutdown")
-                rpc_out.write(json.dumps({"id": rid, "ok": True, "result": {"bye": True, "peak_memory_gb": round(k.mx.get_peak_memory() / 1e9, 2)}}) + "\n")
+                rpc_out.write(json.dumps({"id": rid, "ok": True, "result": {"bye": True, "peak_memory_gb": round(k._peak_gb(), 2)}}) + "\n")
                 rpc_out.flush()
                 break
             else:

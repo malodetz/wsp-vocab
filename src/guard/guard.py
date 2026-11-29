@@ -170,6 +170,32 @@ def _raiser(name):
     return _f
 
 
+TORCH_STUBBED = ["torch.autograd", "torch.optim", "torch.func", "torch.grad", "torch.backward", "torch.enable_grad", "torch.set_grad_enabled",
+                 "torch.linalg.lstsq", "torch.linalg.pinv", "torch.linalg.solve", "torch.linalg.tensorsolve", "torch.linalg.tensorinv", "torch.linalg.inv"]
+
+
+def install_torch_stubs(torch) -> list[str]:
+    """v2 P1' (SPEC §9): block autograd / optimizers / func (grad, jacobian, ...) and the torch.linalg solvers on the real module
+    (the kernel exposes it to the editor as `th`); the static guard also denies the names. inference_mode / no_grad remain
+    usable by the kernel itself (it calls them before the editor's code runs)."""
+    mods = {"torch": torch, "torch.linalg": torch.linalg}
+    # note: set_grad_enabled / enable_grad are NOT stubbed dynamically: torch.inference_mode() itself calls
+    # torch.set_grad_enabled, and the engine's forwards run under inference_mode; the static guard denies editor code
+    dynamic_only = {"set_grad_enabled", "enable_grad"}
+    for modpath, names in DENYLIST["denied_attributes"].items():
+        mod = mods.get(modpath)
+        if mod is None:
+            continue
+        for n in names:
+            if n in dynamic_only:
+                continue
+            try:
+                setattr(mod, n, _BlockedNamespace(f"{modpath}.{n}") if n in ("autograd", "optim", "func") else _raiser(f"{modpath}.{n}"))
+            except Exception:  # noqa: BLE001  (read-only attributes are still caught statically)
+                pass
+    return list(TORCH_STUBBED)
+
+
 def install_dynamic_stubs(mx=None, nn=None, np=None) -> list[str]:
     """Replace denied callables on the real module objects. Returns the list of stubbed names."""
     stubbed = []

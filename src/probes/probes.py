@@ -27,8 +27,15 @@ import sys
 import time
 from pathlib import Path
 
-import mlx.core as mx
 import numpy as np
+
+from src.backend.ops import current_ops  # noqa: E402  (v2 P1': probes run on mlx or torch through the ops shim)
+
+mx = None  # set in run_probes() for the active backend; module-level helpers use _ops()
+
+
+def _ops():
+    return current_ops()
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -41,12 +48,14 @@ CTX = 512       # D23: context tokens kept before a probe for BOTH models (equal
 AFTER = 12      # positions compared after the sequence (first + next 8 needed; margin)
 
 
-def log_softmax(x: mx.array) -> mx.array:
-    x = x.astype(mx.float32)
+def log_softmax(x) -> object:
+    mx = _ops()
+    x = mx.f32(x)
     return x - mx.logsumexp(x, axis=-1, keepdims=True)
 
 
-def kl(p_log: mx.array, q_log: mx.array) -> float:
+def kl(p_log, q_log) -> float:
+    mx = _ops()
     """KL(P || Q) over the support of P (P_0 has zero mass on new tokens; Q may have V+m columns -> truncated, not renormalised)."""
     p = mx.exp(p_log)
     q_log = q_log[: p_log.shape[0]]
@@ -54,7 +63,8 @@ def kl(p_log: mx.array, q_log: mx.array) -> float:
     return float(mx.sum(mx.where(mask, p * (p_log - q_log), mx.zeros_like(p))).item())
 
 
-def docs_for(part: str, tok) -> list[dict]:
+def docs_for(part: str, engine) -> list[dict]:
+    """Prompt ids and answers of a part through the ORIGINAL engine (unpatched prompt_ids / old_encode; both backends — v1 used the mlx-lm tokenizer wrapper)."""
     probs = load_problems(part)
     ans_path = ROOT / "runs" / f"m0_{part}" / "outputs.jsonl"
     answers = {}
@@ -65,10 +75,10 @@ def docs_for(part: str, tok) -> list[dict]:
                 answers[r["question_id"]] = r["text"]
     docs = []
     for q in probs:
-        prompt = list(tok.apply_chat_template(lcb_messages(q), add_generation_prompt=True, enable_thinking=False))
+        prompt = list(engine.prompt_ids(lcb_messages(q)))
         docs.append({"qid": q["question_id"], "side": "input", "ids": prompt})
         if q["question_id"] in answers:
-            a = tok.encode(answers[q["question_id"]])
+            a = engine.old_encode(answers[q["question_id"]])
             docs.append({"qid": q["question_id"], "side": "output", "ids": prompt + list(a), "prompt_len": len(prompt)})
     return docs
 
@@ -112,32 +122,31 @@ def run_probes(eng, base, part: str, out: Path, limit_docs: int = 0, max_probes:
       per-position max of the old logits (chunked), with the greedy continuation check on the original argmax."""
     t0 = time.time()
     out.mkdir(parents=True, exist_ok=True)
+    global mx
+    mx = current_ops()
     patch: TokenPatch = getattr(eng, "patch", TokenPatch())
     m = patch.m
-    docs = docs_for(part, eng.tok)
+    docs = docs_for(part, base)
     if limit_docs:
         docs = limit_docs and docs[:limit_docs]
     res = {"engine": engine_name or type(eng).__name__, "part": part, "m": m, "n_docs": len(docs), "ctx": CTX, "after": AFTER, "max_probes": max_probes}
-    E = eng.model.language_model.model.embed_tokens.weight  # shared bf16 array, no fp32 copy (P17)
-    inner = base.model.language_model.model
+    E = eng.E  # the engine's tied embedding (mlx array / torch tensor), no fp32 copy (P17)
     V0 = E.shape[0]
 
     def normed_hidden(engine, ids):
         # must go through the engine's OWN forward path: PatchedEngine.hidden applies the patched embedding for ids >= V
-        if hasattr(engine, "hidden"):
-            return engine.hidden(mx.array([ids]))[0]  # (T, d) after final norm, model dtype (bf16)
-        return engine.model.language_model.model(mx.array([ids]))[0]
+        return engine.hidden(ids)[0]  # (T, d) after final norm, model dtype (bf16); PatchedEngine applies the patched embedding
 
     def logits_rows(h, rows):
         # the model's own output path is bf16 end to end (as_linear on bf16 states); keep it, cast only the small result
-        return (h[rows] @ E.T).astype(mx.float32)  # (n_rows, V0) original-vocab logits for the ORIGINAL model's h
+        return mx.f32(h[rows] @ E.T)  # (n_rows, V0) original-vocab logits for the ORIGINAL model's h
 
     disabled_mask = getattr(eng, "disabled", None) or getattr(patch, "disabled", set())
 
     def new_logits_rows(h, rows):
         if m == 0:
             return logits_rows(h, rows)
-        new = (h[rows] @ eng.U_new.T + eng.b_new.astype(eng.U_new.dtype)).astype(mx.float32)
+        new = mx.f32(h[rows] @ eng.U_new.T + mx.cast(eng.b_new, eng.U_new.dtype))
         if getattr(eng, "mask_output", False):
             new = mx.full(new.shape, -1e4, dtype=new.dtype)
         elif disabled_mask:
@@ -214,14 +223,14 @@ def run_probes(eng, base, part: str, out: Path, limit_docs: int = 0, max_probes:
         lpo = zo - lse_rows(zo)[:, None]
         lpn = zn - mx.logsumexp(zn, axis=-1)[:, None]
         mx.eval(lpo, lpn)
-        lpo_np, lpn_np = np.array(lpo), np.array(lpn[:, :V0])
+        lpo_np, lpn_np = mx.np(lpo), mx.np(lpn[:, :V0])
         kls, top1 = [], []
         for j in range(len(cont)):
             pk = lpo_np[j]
             qk = lpn_np[j]
             mask = pk > -20
             kls.append(float(np.sum(np.exp(pk[mask]) * (pk[mask] - qk[mask]))))
-            top1.append(int(np.argmax(pk)) == int(np.argmax(np.array(zn[j]))))
+            top1.append(int(np.argmax(pk)) == int(np.argmax(mx.np(zn[j]))))
         rec["KL_in_first"] = kls[0] if kls else None
         rec["KL_in_next8"] = float(np.mean(kls[1:9])) if len(kls) > 1 else None
         rec["top1_in_first"] = top1[0] if top1 else None
@@ -242,23 +251,22 @@ def run_probes(eng, base, part: str, out: Path, limit_docs: int = 0, max_probes:
         ids = d["ids"]
         if len(ids) < 8:
             continue
-        h0 = inner(mx.array([ids]))[0]  # bf16
+        h0 = base.hidden(ids)[0]  # bf16, the ORIGINAL model's normed states
         mx.eval(h0)
         if d["side"] == "output":
             n_code_positions += max(0, len(ids) - d["prompt_len"])
         if m and d["side"] == "output" and di < fp_docs * 2:
-            h1 = eng.hidden(mx.array([ids]))[0]  # bf16, the model's own path
+            h1 = eng.hidden(ids)[0]  # bf16, the model's own path
             mx.eval(h1)
-            new_logits = h1 @ eng.U_new.T + eng.b_new.astype(eng.U_new.dtype)  # (T, m) bf16 like the model
+            new_logits = h1 @ eng.U_new.T + mx.cast(eng.b_new, eng.U_new.dtype)  # (T, m) bf16 like the model
             if getattr(eng, "disabled", None):
                 new_logits = new_logits + mx.array([(-1e4 if nid in eng.disabled else 0.0) for nid in sorted(patch.seq_of)], dtype=new_logits.dtype)
             mx.eval(new_logits)
-            bn, bv = np.array(mx.argmax(new_logits, axis=-1)), np.array(mx.max(new_logits, axis=-1).astype(mx.float32))
+            bn, bv = mx.np(mx.argmax(new_logits, axis=-1)).astype(np.int64), mx.np(mx.f32(mx.max(new_logits, axis=-1)))
             del new_logits
             # per-position max and argmax of the old logits: vocabulary-sized chunks evaluated and dropped one by one
             # (P17: a lazily held concatenation of all chunks once peaked at +9 GB); bf16 matches the model's own output path
-            E_bf = E.astype(mx.bfloat16) if E.dtype != mx.bfloat16 else E
-            h0_bf = h0 if h0.dtype == mx.bfloat16 else h0.astype(mx.bfloat16)
+            E_bf, h0_bf = mx.bf16(E), mx.bf16(h0)
             CH = 256
             om = np.empty(len(ids), dtype=np.float32)
             am = np.empty(len(ids), dtype=np.int64)
@@ -266,7 +274,7 @@ def run_probes(eng, base, part: str, out: Path, limit_docs: int = 0, max_probes:
                 zc = h0_bf[a : a + CH] @ E_bf.T
                 cm, ca = mx.max(zc, axis=-1), mx.argmax(zc, axis=-1)
                 mx.eval(cm, ca)
-                om[a : a + CH] = np.array(cm.astype(mx.float32)); am[a : a + CH] = np.array(ca)
+                om[a : a + CH] = mx.np(mx.f32(cm)); am[a : a + CH] = mx.np(ca).astype(np.int64)
                 del zc, cm, ca
                 if a % (CH * 8) == 0:
                     mx.clear_cache()
@@ -289,16 +297,16 @@ def run_probes(eng, base, part: str, out: Path, limit_docs: int = 0, max_probes:
             L = min(len(ids), 1024)
             ts = list(range(0, L - 1, max(1, L // 5)))[:5]
             # only the sampled rows ever get vocabulary-sized logits (P17), one row at a time
-            h1 = eng.hidden(mx.array([ids[:L]]))[0]
+            h1 = eng.hidden(ids[:L])[0]
             mx.eval(h1)
             for t in ts:
-                zo = (h0[t : t + 1] @ E.T).astype(mx.float32)
-                zn = eng.logits_from_hidden(h1[t : t + 1]).astype(mx.float32)
+                zo = mx.f32(h0[t : t + 1] @ E.T)
+                zn = mx.f32(eng.logits_from_hidden(h1[t : t + 1]))
                 mx.eval(zo, zn)
                 lpo = zo - mx.logsumexp(zo, axis=-1)[:, None]
                 lpn = zn - mx.logsumexp(zn, axis=-1)[:, None]
                 mx.eval(lpo, lpn)
-                pk, qk = np.array(lpo[0]), np.array(lpn[0, :V0])
+                pk, qk = mx.np(lpo[0]), mx.np(lpn[0, :V0])
                 del zo, zn, lpo, lpn
                 mask = pk > -20
                 drift.append(float(np.sum(np.exp(pk[mask]) * (pk[mask] - qk[mask]))))
