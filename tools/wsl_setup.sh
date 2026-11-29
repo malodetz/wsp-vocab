@@ -15,21 +15,35 @@ for arg in "$@"; do
 done
 export PATH="$HOME/.local/bin:$PATH"
 say() { printf '\n== %s\n' "$*"; }
+FAIL=0
+fail() { echo "FAIL: $*" >&2; FAIL=1; }
 
 say "0. System packages (bubblewrap = sandbox, git, build tools)"
 need=(); for b in bwrap git curl gcc; do command -v "$b" >/dev/null || need+=("$b"); done
 if ((${#need[@]})); then
-  echo "missing: ${need[*]} -> run: sudo apt-get update && sudo apt-get install -y bubblewrap git curl build-essential"; exit 1
+  fail "missing: ${need[*]} -> run: sudo apt-get update && sudo apt-get install -y bubblewrap git curl build-essential"
+  ((CHECK_ONLY)) || exit 1
+elif ! bwrap --ro-bind / / --unshare-net --unshare-pid --die-with-parent --new-session true; then
+  fail "bubblewrap check failed ($(bwrap --version)). Resolve the host's user-namespace policy before running the harness; do not bypass the sandbox (Ubuntu 24.04 restricts unprivileged user namespaces via AppArmor: kernel.apparmor_restrict_unprivileged_userns)"
+  ((CHECK_ONLY)) || exit 1
+else
+  echo "bwrap ok ($(bwrap --version))"
 fi
-if ! bwrap --ro-bind / / --unshare-net --unshare-pid --die-with-parent --new-session true; then
-  echo "bubblewrap check failed. Resolve the host's user-namespace policy before running the harness; do not bypass the sandbox." >&2
-  exit 1
-fi
-echo "bwrap ok"
 
 say "1. GPU visible from WSL (driver is installed on the Windows side; do NOT install a Linux NVIDIA driver)"
-nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader || { echo "nvidia-smi failed"; exit 1; }
+nvidia-smi --query-gpu=name,memory.total,memory.used,memory.free,driver_version --format=csv,noheader || { fail "nvidia-smi failed (no NVIDIA driver visible to WSL; the driver is installed on the Windows side)"; ((CHECK_ONLY)) || exit 1; }
 [ ! -e /dev/dxg ] || echo "/dev/dxg present (WSL GPU paravirtualisation)"
+
+say "1b. RAM and disk (SPEC v2 §7 budgets 32 GB RAM; the kernel watchdog thresholds assume it)"
+mem_gib=$(( $(awk '/MemTotal/{print $2}' /proc/meminfo) / 1048576 ))
+mem_avail_gib=$(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 1048576 ))
+echo "RAM visible to WSL: MemTotal ${mem_gib} GiB, MemAvailable ${mem_avail_gib} GiB"
+if ((mem_gib < 24)); then
+  fail "only ${mem_gib} GiB RAM visible to WSL (expected >= 32). WSL2 gives the VM 50% of the host RAM by default: set [wsl2] memory=32GB in %UserProfile%\\.wslconfig, then 'wsl --shutdown' (Windows side; needs the user)"
+fi
+case "$PWD" in /mnt/*) fail "checkout is under $PWD (Windows filesystem): move it to the WSL Linux filesystem (~/), /mnt/c is slow and does not support the file semantics the harness needs" ;; esac
+echo "repo filesystem: $(df --output=fstype,size,avail -BG "$PWD" | tail -1 | xargs) (free space inside the VHDX)"
+if [ -d /mnt/c ]; then echo "backing store /mnt/c: $(df --output=size,avail -BG /mnt/c | tail -1 | xargs) free (the VHDX grows into this; the real download budget)"; fi
 
 say "2. Node and pi prerequisites"
 if ! command -v node >/dev/null || ! node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major > 20 || major === 20 && minor >= 6 ? 0 : 1)'; then
@@ -42,6 +56,9 @@ if ! command -v pi >/dev/null && ! command -v npm >/dev/null; then
 fi
 node --version
 if ((CHECK_ONLY)); then
+  if ((FAIL)); then
+    echo; echo "Host checks FAILED: see the FAIL lines above. No packages or models installed."; exit 1
+  fi
   echo "Host checks passed. No packages or models installed."
   exit 0
 fi
