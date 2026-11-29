@@ -1,0 +1,31 @@
+{
+  "base_sha256": "61d953cd6e4ceed9120664e743ffa91ae76c77aa405d07b5c318b3548febbba2",
+  "tokenizer_patch_sha256": "7cca2b5747f81dfa378b2780c1a34cfc8ddbdd2a576713fa8c23c1e9a7d92a05",
+  "scope": "S1",
+  "tensors": [
+    "language_model.model.embed_tokens.weight (new rows only)",
+    "E_in_new",
+    "U_new",
+    "b"
+  ],
+  "indices": {
+    "new_ids": [
+      248320,
+      248321,
+      248322,
+      248323,
+      248324,
+      248325,
+      248326,
+      248327
+    ]
+  },
+  "n_changed": 40968,
+  "author": "editor:editor",
+  "session_id": "ed-glm-shakedown-1",
+  "delta_sha256": "e1d503ee45b538f9581bc162a030389ced5035c54057949bfd07d3b74c9a9a87",
+  "created_utc": "2026-11-27T05:55:56Z",
+  "m": 8,
+  "d": 2560,
+  "V": 248320
+}

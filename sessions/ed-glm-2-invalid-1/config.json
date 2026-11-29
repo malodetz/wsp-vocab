@@ -1,0 +1,15 @@
+{
+  "session_id": "ed-glm-2",
+  "editor_model": "zai/glm-5.4",
+  "scope": "S2",
+  "check_budget": 10,
+  "usd_cap": 10,
+  "tokens": "runs/e1_select/TS-std-8/tokens.json",
+  "start_patch": "patches/statv2_std8",
+  "thinking": "model-default",
+  "time_limit_min": 120,
+  "stub": false,
+  "cumulative_usd_before": 0,
+  "started_utc": "2026-11-28T19:42:35.426Z",
+  "kickoff": "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "
+}

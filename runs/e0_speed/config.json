@@ -1,0 +1,16 @@
+{
+  "run_id": "e0_speed",
+  "engine": "base",
+  "part": "select",
+  "n_problems": 8,
+  "max_old_tokens": 2048,
+  "decoding": "greedy (temperature 0)",
+  "reasoning": "off (enable_thinking=False)",
+  "seed": 0,
+  "base_sha256": "61d953cd6e4ceed9120664e743ffa91ae76c77aa405d07b5c318b3548febbba2",
+  "patch_sha256": null,
+  "code_version": "45dc3a1cab2ab2c68284d7f557873e655009a114+dirty",
+  "started_utc": "2026-11-27T02:03:19Z",
+  "model_dir": "$WSP_ROOT/models/qwen35-4b-bf16",
+  "prompt": "stock LCB (system=SYSTEM_MESSAGE_GENERIC, user=get_generic_question_template_answer)"
+}

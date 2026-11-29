@@ -1,0 +1,4 @@
+{"out": "patches/mean_gain32", "init": "mean", "scope": "S0", "m": 32, "n_changed": 81920, "delta_sha256": "6000fe43ff8fca7158441cc31929406593ebd33dfa37fa4f444826b94ee301b6"}
+{"out": "patches/mean_gain32_s1", "init": "mean", "scope": "S1", "m": 32, "n_changed": 163872, "delta_sha256": "a7440f566a57b721c394fe7b9bcfae960d620ac5aa53b3802899d810c24870ad"}
+{"out": "patches/exp_gain32", "init": "exp", "scope": "S1", "m": 32, "n_changed": 163872, "delta_sha256": "4f090f6fae5f2b3708fffbd8bb87fc9df0a7e0943c8af35ef8fe13d4fdc592f4"}
+{"out": "patches/lastfirst_gain32", "init": "last-first", "scope": "S1", "m": 32, "n_changed": 163872, "delta_sha256": "af1d946e3b6ecc6bc8bc4e6aee991fc053218e9dedd4e2b8744328ce8dbe7285"}

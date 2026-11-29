@@ -1,0 +1,66 @@
+[56s] docs 25/352 positions 56916 occurrences 1460
+[106s] docs 50/352 positions 109078 occurrences 2771
+[149s] docs 75/352 positions 160353 occurrences 3810
+[204s] docs 100/352 positions 218930 occurrences 5306
+[262s] docs 125/352 positions 275510 occurrences 6935
+[329s] docs 150/352 positions 339402 occurrences 8688
+[388s] docs 175/352 positions 400113 occurrences 10180
+[440s] docs 200/352 positions 461972 occurrences 11445
+[499s] docs 225/352 positions 528669 occurrences 12947
+[564s] docs 250/352 positions 599477 occurrences 14604
+[620s] docs 275/352 positions 653714 occurrences 16126
+[725s] docs 300/352 positions 718306 occurrences 18883
+[782s] docs 325/352 positions 785805 occurrences 20006
+[836s] docs 350/352 positions 847430 occurrences 21252
+{"tokens_sha256": "9e095c7e69e168bc6b53da78ada47702f84b2392c689ec94bfe7d99f5bb334c0", "m": 32, "n_docs": 352, "n_positions": 855475, "n_occurrences": 21451, "n_answer_positions": 636683, "elapsed_s": 885.2, "h_dtype": "float32", "note": "h = final normalised hidden state; lse = logsumexp of original logits; region 1 = answer; argmax = greedy next token at each position; logit_t1 = (T, m) logit of each token's t1"}
+{"control": null, "delta_note": "fallback e_a = E0[t_k] (--no-delta)", "patch": "$WSP_ROOT/runs/gain_safe/rows_TS-gain-32", "m": 32, "elapsed_s": 3.9, "n_changed": 163872}
+{'new_id': 248320, 'text': '0000', 'k': 4, 'n_pos': 1193, 'n_neg': 17527, 'mean_logp_t1_pos': -0.0153, 'mean_logp_seq_pos': -0.0472, 'n_occ_answer': 1090, 'n_occ_prompt': 232, 'alpha': 0.0001, 'proj_mean_pos': 8203.9983, 'norm_diff': 77.0533, 'alpha_degenerate': False}
+{'new_id': 248321, 'text': ':\n', 'k': 2, 'n_pos': 4407, 'n_neg': 13598, 'mean_logp_t1_pos': -0.0949, 'mean_logp_seq_pos': -0.1499, 'n_occ_answer': 3894, 'n_occ_prompt': 959, 'alpha': 0.0002, 'proj_mean_pos': 4299.4254, 'norm_diff': 82.2733, 'alpha_degenerate': False}
+{'new_id': 248322, 'text': '    #', 'k': 2, 'n_pos': 1837, 'n_neg': 5195, 'mean_logp_t1_pos': -0.0197, 'mean_logp_seq_pos': -0.0883, 'n_occ_answer': 1849, 'n_occ_prompt': 0, 'alpha': 0.0002, 'proj_mean_pos': 6043.6028, 'norm_diff': 108.6708, 'alpha_degenerate': False}
+{'new_id': 248323, 'text': ')\n', 'k': 2, 'n_pos': 1589, 'n_neg': 7935, 'mean_logp_t1_pos': -0.047, 'mean_logp_seq_pos': -0.0938, 'n_occ_answer': 1570, 'n_occ_prompt': 46, 'alpha': 0.0002, 'proj_mean_pos': 5888.1657, 'norm_diff': 94.8634, 'alpha_degenerate': False}
+{'new_id': 248324, 'text': ' + 1', 'k': 3, 'n_pos': 792, 'n_neg': 2751, 'mean_logp_t1_pos': -0.0457, 'mean_logp_seq_pos': -0.0616, 'n_occ_answer': 754, 'n_occ_prompt': 70, 'alpha': 0.0001, 'proj_mean_pos': 7213.3688, 'norm_diff': 107.9126, 'alpha_degenerate': False}
+{'new_id': 248325, 'text': '        #', 'k': 2, 'n_pos': 1197, 'n_neg': 4985, 'mean_logp_t1_pos': -0.0102, 'mean_logp_seq_pos': -0.1034, 'n_occ_answer': 1205, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 6875.4008, 'norm_diff': 117.9017, 'alpha_degenerate': False}
+{'new_id': 248326, 'text': ' = 0', 'k': 3, 'n_pos': 559, 'n_neg': 8180, 'mean_logp_t1_pos': -0.0528, 'mean_logp_seq_pos': -0.1099, 'n_occ_answer': 524, 'n_occ_prompt': 74, 'alpha': 0.0001, 'proj_mean_pos': 8798.1648, 'norm_diff': 115.3168, 'alpha_degenerate': False}
+{'new_id': 248327, 'text': '00', 'k': 2, 'n_pos': 905, 'n_neg': 17815, 'mean_logp_t1_pos': -0.0586, 'mean_logp_seq_pos': -0.1255, 'n_occ_answer': 507, 'n_occ_prompt': 618, 'alpha': 0.0008, 'proj_mean_pos': 1327.3278, 'norm_diff': 43.3665, 'alpha_degenerate': False}
+{'new_id': 248328, 'text': ' 1\n', 'k': 3, 'n_pos': 406, 'n_neg': 30482, 'mean_logp_t1_pos': -0.0119, 'mean_logp_seq_pos': -0.1279, 'n_occ_answer': 367, 'n_occ_prompt': 106, 'alpha': 0.0001, 'proj_mean_pos': 6677.4367, 'norm_diff': 99.1469, 'alpha_degenerate': False}
+{'new_id': 248329, 'text': '):\n', 'k': 2, 'n_pos': 766, 'n_neg': 862, 'mean_logp_t1_pos': -0.0268, 'mean_logp_seq_pos': -0.0348, 'n_occ_answer': 767, 'n_occ_prompt': 0, 'alpha': 0.0002, 'proj_mean_pos': 6244.8521, 'norm_diff': 111.8569, 'alpha_degenerate': False}
+{'new_id': 248330, 'text': ' from 0 to', 'k': 4, 'n_pos': 247, 'n_neg': 3150, 'mean_logp_t1_pos': -0.1001, 'mean_logp_seq_pos': -0.155, 'n_occ_answer': 244, 'n_occ_prompt': 13, 'alpha': 0.0001, 'proj_mean_pos': 8747.2495, 'norm_diff': 105.0701, 'alpha_degenerate': False}
+{'new_id': 248331, 'text': ' for i in range', 'k': 4, 'n_pos': 237, 'n_neg': 4500, 'mean_logp_t1_pos': -0.1319, 'mean_logp_seq_pos': -0.2251, 'n_occ_answer': 239, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 12209.7064, 'norm_diff': 120.7332, 'alpha_degenerate': False}
+{'new_id': 248332, 'text': ']\n', 'k': 2, 'n_pos': 721, 'n_neg': 5847, 'mean_logp_t1_pos': -0.0393, 'mean_logp_seq_pos': -0.1082, 'n_occ_answer': 628, 'n_occ_prompt': 208, 'alpha': 0.0002, 'proj_mean_pos': 5874.5587, 'norm_diff': 107.5391, 'alpha_degenerate': False}
+{'new_id': 248333, 'text': '```python\n', 'k': 3, 'n_pos': 556, 'n_neg': 1749, 'mean_logp_t1_pos': -0.1882, 'mean_logp_seq_pos': -0.1955, 'n_occ_answer': 334, 'n_occ_prompt': 352, 'alpha': 0.0001, 'proj_mean_pos': 10431.258, 'norm_diff': 126.2193, 'alpha_degenerate': False}
+{'new_id': 248334, 'text': '(next(iterator))\n', 'k': 4, 'n_pos': 210, 'n_neg': 260, 'mean_logp_t1_pos': -0.0014, 'mean_logp_seq_pos': -0.0054, 'n_occ_answer': 210, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 6858.4398, 'norm_diff': 109.5829, 'alpha_degenerate': False}
+{'new_id': 248335, 'text': '2749', 'k': 4, 'n_pos': 196, 'n_neg': 13766, 'mean_logp_t1_pos': -0.0035, 'mean_logp_seq_pos': -0.0357, 'n_occ_answer': 196, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 12036.8934, 'norm_diff': 116.0874, 'alpha_degenerate': False}
+{'new_id': 248336, 'text': '                #', 'k': 2, 'n_pos': 479, 'n_neg': 1768, 'mean_logp_t1_pos': -0.0168, 'mean_logp_seq_pos': -0.1087, 'n_occ_answer': 482, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 7804.8319, 'norm_diff': 126.9928, 'alpha_degenerate': False}
+{'new_id': 248337, 'text': ' = sys.stdin.read', 'k': 4, 'n_pos': 152, 'n_neg': 8180, 'mean_logp_t1_pos': -0.0355, 'mean_logp_seq_pos': -0.0652, 'n_occ_answer': 153, 'n_occ_prompt': 0, 'alpha': 0.0, 'proj_mean_pos': 20033.0394, 'norm_diff': 161.0423, 'alpha_degenerate': False}
+{'new_id': 248338, 'text': '-1,', 'k': 3, 'n_pos': 234, 'n_neg': 4759, 'mean_logp_t1_pos': -0.0201, 'mean_logp_seq_pos': -0.0504, 'n_occ_answer': 223, 'n_occ_prompt': 15, 'alpha': 0.0001, 'proj_mean_pos': 7661.5628, 'norm_diff': 101.7156, 'alpha_degenerate': False}
+{'new_id': 248339, 'text': ' for _ in range', 'k': 4, 'n_pos': 148, 'n_neg': 4500, 'mean_logp_t1_pos': -0.0491, 'mean_logp_seq_pos': -0.0778, 'n_occ_answer': 148, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 14639.7947, 'norm_diff': 132.8096, 'alpha_degenerate': False}
+{'new_id': 248340, 'text': '            #', 'k': 2, 'n_pos': 434, 'n_neg': 2459, 'mean_logp_t1_pos': -0.0126, 'mean_logp_seq_pos': -0.2097, 'n_occ_answer': 441, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 6973.8923, 'norm_diff': 121.4698, 'alpha_degenerate': False}
+{'new_id': 248341, 'text': ' __name__ ==', 'k': 4, 'n_pos': 144, 'n_neg': 146, 'mean_logp_t1_pos': -0.0, 'mean_logp_seq_pos': -0.0004, 'n_occ_answer': 144, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 16914.7803, 'norm_diff': 180.0733, 'alpha_degenerate': False}
+{'new_id': 248342, 'text': ', the problem is', 'k': 4, 'n_pos': 138, 'n_neg': 27700, 'mean_logp_t1_pos': -0.0044, 'mean_logp_seq_pos': -0.2815, 'n_occ_answer': 142, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 11486.0749, 'norm_diff': 116.0601, 'alpha_degenerate': False}
+{'new_id': 248343, 'text': ' == 0', 'k': 3, 'n_pos': 218, 'n_neg': 1090, 'mean_logp_t1_pos': -0.0834, 'mean_logp_seq_pos': -0.1089, 'n_occ_answer': 209, 'n_occ_prompt': 15, 'alpha': 0.0001, 'proj_mean_pos': 8285.1385, 'norm_diff': 118.6898, 'alpha_degenerate': False}
+{'new_id': 248344, 'text': '()\n', 'k': 2, 'n_pos': 425, 'n_neg': 500, 'mean_logp_t1_pos': -0.004, 'mean_logp_seq_pos': -0.0114, 'n_occ_answer': 425, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 6761.9248, 'norm_diff': 118.5619, 'alpha_degenerate': False}
+{'new_id': 248345, 'text': ' = []\n', 'k': 3, 'n_pos': 208, 'n_neg': 8180, 'mean_logp_t1_pos': -0.0307, 'mean_logp_seq_pos': -0.1361, 'n_occ_answer': 208, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 12387.3853, 'norm_diff': 131.1027, 'alpha_degenerate': False}
+{'new_id': 248346, 'text': ' -1', 'k': 2, 'n_pos': 433, 'n_neg': 5899, 'mean_logp_t1_pos': -0.0834, 'mean_logp_seq_pos': -0.0998, 'n_occ_answer': 371, 'n_occ_prompt': 104, 'alpha': 0.0001, 'proj_mean_pos': 7487.6835, 'norm_diff': 107.5807, 'alpha_degenerate': False}
+{'new_id': 248347, 'text': '        return', 'k': 2, 'n_pos': 394, 'n_neg': 4985, 'mean_logp_t1_pos': -0.0093, 'mean_logp_seq_pos': -0.0355, 'n_occ_answer': 394, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 12616.6451, 'norm_diff': 139.6946, 'alpha_degenerate': False}
+{'new_id': 248348, 'text': ' = int', 'k': 2, 'n_pos': 363, 'n_neg': 8180, 'mean_logp_t1_pos': -0.0259, 'mean_logp_seq_pos': -0.0304, 'n_occ_answer': 365, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 14648.4245, 'norm_diff': 141.0742, 'alpha_degenerate': False}
+{'new_id': 248349, 'text': 'def solve():\n', 'k': 4, 'n_pos': 118, 'n_neg': 253, 'mean_logp_t1_pos': -0.0379, 'mean_logp_seq_pos': -0.2422, 'n_occ_answer': 119, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 17325.1424, 'norm_diff': 170.0172, 'alpha_degenerate': False}
+{'new_id': 248350, 'text': 'main__":\n', 'k': 4, 'n_pos': 110, 'n_neg': 146, 'mean_logp_t1_pos': -0.0, 'mean_logp_seq_pos': -0.0001, 'n_occ_answer': 110, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 16012.8747, 'norm_diff': 180.6787, 'alpha_degenerate': False}
+{'new_id': 248351, 'text': '            if', 'k': 2, 'n_pos': 322, 'n_neg': 2459, 'mean_logp_t1_pos': -0.0094, 'mean_logp_seq_pos': -0.1387, 'n_occ_answer': 327, 'n_occ_prompt': 0, 'alpha': 0.0001, 'proj_mean_pos': 9287.1489, 'norm_diff': 128.5326, 'alpha_degenerate': False}
+[90s] probes 250/640
+[181s] probes 500/640
+[273s] docs 50/704 fp 289 tp 62
+[314s] docs 100/704 fp 534 tp 179
+[342s] docs 150/704 fp 580 tp 191
+[365s] docs 200/704 fp 580 tp 191
+[388s] docs 250/704 fp 580 tp 191
+[413s] docs 300/704 fp 580 tp 191
+[437s] docs 350/704 fp 580 tp 191
+[462s] docs 400/704 fp 580 tp 191
+[488s] docs 450/704 fp 580 tp 191
+[516s] docs 500/704 fp 580 tp 191
+[537s] docs 550/704 fp 580 tp 191
+[563s] docs 600/704 fp 580 tp 191
+[589s] docs 650/704 fp 580 tp 191
+[614s] docs 700/704 fp 580 tp 191
+{"engine": "patch:$WSP_ROOT/runs/gain_safe/rows_TS-gain-32", "part": "select", "m": 32, "n_docs": 704, "ctx": 512, "after": 12, "max_probes": 2000, "n_probe_candidates": 23842, "n_probes_sampled": 640, "n_probes": 640, "n_probes_greedy0": 562, "n_probes_input_side": 39, "n_probes_output_side": 601, "calib_out_mean": 1.05656, "calib_out_median": 1.0113, "calib_out_mean_greedy0": 1.03595, "emit_recall": 0.14947, "emit_argmax_new_is_a_all_probes": 0.14062, "KL_in_first_mean": 2.99896, "KL_in_next8_mean": 0.49781, "top1_in_first": 0.40156, "top1_in_next8": 0.84805, "emit_fp_positions": 580, "emit_tp_positions_extra": 191, "n_code_positions": 636683, "emit_fp": 0.00091, "drift_old_KL_mean": null, "drift_old_KL_max": null, "n_drift": 0, "elapsed_s": 616.8}
+{"n_kept": 2, "n_candidates": 32, "potential_saving_survivors_on_M0_SELECT": 0.0013193378808606937, "elapsed_s": 1511, "elapsed_probes_s": 616.8}

@@ -1,0 +1,11 @@
+{
+  "tokens_sha256": "eb475a0a08476732a4b592bb448f17d01a0668b9188ca4f86c188c96d7540b8a",
+  "m": 8,
+  "n_docs": 352,
+  "n_positions": 855475,
+  "n_occurrences": 617,
+  "n_answer_positions": 636683,
+  "elapsed_s": 397.3,
+  "h_dtype": "float32",
+  "note": "h = final normalised hidden state; lse = logsumexp of original logits; region 1 = answer; argmax = greedy next token at each position; logit_t1 = (T, m) logit of each token's t1"
+}

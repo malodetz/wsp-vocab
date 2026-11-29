@@ -1,0 +1,15 @@
+{
+  "session_id": "ed-astra-2",
+  "editor_model": "openrouter/openai/gpt-6-astra",
+  "scope": "S2",
+  "check_budget": 25,
+  "usd_cap": 15,
+  "tokens": "runs/e1_select/TS-std-8/tokens.json",
+  "start_patch": "patches/statv2_std8",
+  "thinking": "model-default",
+  "time_limit_min": 150,
+  "stub": false,
+  "cumulative_usd_before": 6.8254790000000005,
+  "started_utc": "2026-11-28T23:30:01.095Z",
+  "kickoff": "Begin. You have 150 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; then look at where the sequences occur (seq_positions / get_text / data.select_answer_list) and at the start rows; write your first own patch and run a probe check within 20 minutes; iterate with fwd_patched on SELECT texts; confirm with probe checks; use mini at most twice; watch rss_gb and call free_memory() after large arrays; submit explicitly with wsp_submit before the time runs out."
+}

@@ -1,0 +1,72 @@
+[2026-11-27 05:29:47] start {"engine": "base", "part": "dev_val", "n_problems": 151, "max_old_tokens": 2048, "code_version": "ee5e794190cec2cfe16f66c1fb7887a87e299f55+dirty"}; already done: 0
+[2026-11-27 05:33:49] 10/151 done; last: out=2048 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 05:41:56] 20/151 done; last: out=1360 tok, 18.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 05:51:45] 30/151 done; last: out=769 tok, 26.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 05:59:48] 40/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 06:05:28] 50/151 done; last: out=684 tok, 30.6 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 06:13:03] 60/151 done; last: out=2048 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 06:19:55] 70/151 done; last: out=734 tok, 30.6 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 06:27:49] 80/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 06:35:21] 90/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 06:42:07] 100/151 done; last: out=860 tok, 30.5 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 06:49:27] 110/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 06:57:28] 120/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 07:05:57] 130/151 done; last: out=2048 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 07:12:31] 140/151 done; last: out=585 tok, 30.6 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 07:21:58] 150/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 07:23:06] 151/151 done; last: out=2048 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 07:23:06] done: {"n": 151, "out_tokens_mean": 1275.497, "out_tokens_median": 1375, "out_tokens_max": 2048, "out_tokens_total": 192600, "out_tokens_T0_total": 192600, "in_tokens_total": 87902, "truncated_share": 0.45, "finish_eos_share": 0.55, "syntax_ok_share": 0.987, "empty_code_share": 0.397, "tok_per_s_decode_mean": 29.16, "tok_per_s_decode_median": 30.462, "prefill_s_mean": 0.437, "prefill_s_first": 0.183, "wall_s_total": 6797.0, "wall_s_mean": 45.013, "n_padding_ids_emitted_total": 0, "n_gen_ids_ge_used_total": 0, "elapsed_s": 6798.4}
+[2026-11-27 07:23:13] start {"engine": "base", "part": "dev_val", "n_problems": 151, "max_old_tokens": 4096, "code_version": "e9c30b36313fb1df59087969e684ef8fea7f70f2+dirty"}; already done: 83
+[2026-11-27 07:27:35] 85/151 done; last: out=4096 tok, 27.2 tok/s, finish=length, syntax_ok=True
+[2026-11-27 07:48:27] 95/151 done; last: out=4096 tok, 30.0 tok/s, finish=length, syntax_ok=True
+[2026-11-27 08:11:58] 104/151 done; last: out=2517 tok, 27.7 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 08:42:43] 113/151 done; last: out=4096 tok, 16.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 08:59:38] 118/151 done; last: out=4096 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 09:20:15] 126/151 done; last: out=4096 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 09:31:35] 132/151 done; last: out=4096 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 09:47:22] 139/151 done; last: out=4096 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 10:11:50] 150/151 done; last: out=4096 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 10:14:06] 151/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 10:14:06] done: {"n": 151, "out_tokens_mean": 2091.848, "out_tokens_median": 1375, "out_tokens_max": 4096, "out_tokens_total": 315869, "out_tokens_T0_total": 315869, "in_tokens_total": 87902, "truncated_share": 0.358, "finish_eos_share": 0.642, "syntax_ok_share": 0.98, "empty_code_share": 0.291, "tok_per_s_decode_mean": 28.041, "tok_per_s_decode_median": 30.362, "prefill_s_mean": 0.582, "prefill_s_first": 0.183, "wall_s_total": 12227.5, "wall_s_mean": 80.977, "n_padding_ids_emitted_total": 0, "n_gen_ids_ge_used_total": 0, "elapsed_s": 10252.2}
+2026-11-27T07:14:25Z m0_dev_val finished
+[2026-11-27 10:14:27] start {"engine": "base", "part": "select", "n_problems": 352, "max_old_tokens": 4096, "code_version": "0a14bd70e3c98e5a235cddd096f1f31c77b9654b+dirty"}; already done: 0
+[2026-11-27 10:23:30] 10/352 done; last: out=4096 tok, 30.2 tok/s, finish=length, syntax_ok=True
+[2026-11-27 10:36:16] 20/352 done; last: out=4096 tok, 27.2 tok/s, finish=length, syntax_ok=True
+[2026-11-27 10:41:57] 30/352 done; last: out=387 tok, 16.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 11:02:04] 40/352 done; last: out=2891 tok, 16.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 11:16:23] 50/352 done; last: out=772 tok, 16.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 11:28:47] 60/352 done; last: out=989 tok, 16.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 11:48:15] 70/352 done; last: out=4096 tok, 16.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 12:12:09] 80/352 done; last: out=4096 tok, 16.2 tok/s, finish=length, syntax_ok=True
+[2026-11-27 12:21:59] 90/352 done; last: out=2454 tok, 30.1 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 12:29:58] 100/352 done; last: out=4096 tok, 30.1 tok/s, finish=length, syntax_ok=True
+[2026-11-27 12:36:02] 110/352 done; last: out=155 tok, 30.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 12:44:00] 120/352 done; last: out=1478 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 12:59:23] 130/352 done; last: out=135 tok, 30.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 13:08:24] 140/352 done; last: out=1253 tok, 30.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 13:19:11] 150/352 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 13:29:02] 160/352 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 13:40:54] 170/352 done; last: out=1954 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 13:51:36] 180/352 done; last: out=817 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 13:59:05] 190/352 done; last: out=824 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 14:09:56] 200/352 done; last: out=584 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 14:21:06] 210/352 done; last: out=170 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 14:32:56] 220/352 done; last: out=218 tok, 30.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 14:44:52] 230/352 done; last: out=1332 tok, 30.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 14:59:10] 240/352 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 15:08:22] 250/352 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 15:17:22] 260/352 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 15:25:34] 270/352 done; last: out=705 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 15:35:48] 280/352 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 16:19:29] 290/352 done; last: out=736 tok, 30.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 16:28:27] 300/352 done; last: out=836 tok, 30.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 16:35:53] 310/352 done; last: out=108 tok, 30.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 16:47:16] 320/352 done; last: out=3745 tok, 30.1 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 17:04:23] 330/352 done; last: out=890 tok, 30.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 17:12:52] 340/352 done; last: out=962 tok, 30.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 17:22:47] 350/352 done; last: out=689 tok, 30.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 17:26:09] 352/352 done; last: out=1964 tok, 30.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 17:26:09] done: {"n": 352, "out_tokens_mean": 1808.761, "out_tokens_median": 989.5, "out_tokens_max": 4096, "out_tokens_total": 636684, "out_tokens_T0_total": 636683, "in_tokens_total": 218792, "truncated_share": 0.29, "finish_eos_share": 0.71, "syntax_ok_share": 0.974, "empty_code_share": 0.236, "tok_per_s_decode_mean": 27.62, "tok_per_s_decode_median": 30.247, "prefill_s_mean": 0.446, "prefill_s_first": 0.278, "wall_s_total": 24049.7, "wall_s_mean": 68.323, "n_padding_ids_emitted_total": 0, "n_gen_ids_ge_used_total": 0, "elapsed_s": 24053.1}
+2026-11-27T14:26:24Z m0_select finished
+[2026-11-27 17:26:26] start {"engine": "base", "part": "test", "n_problems": 402, "max_old_tokens": 4096, "code_version": "082f2a89653540864d32c71270ec15b09125aa0a+dirty"}; already done: 0
+[2026-11-27 17:39:42] 10/402 done; last: out=533 tok, 30.3 tok/s, finish=eos, syntax_ok=True

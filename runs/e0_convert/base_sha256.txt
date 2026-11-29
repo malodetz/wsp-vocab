@@ -1,0 +1,19 @@
+# base weights sha256 (canonical): sha256 over the two weight shards' sha256 lines
+base_sha256=61d953cd6e4ceed9120664e743ffa91ae76c77aa405d07b5c318b3548febbba2
+manifest_sha256_all_files=ac8d035fd57b7413b872d9e89da7cb9852d5bef777fff3333aa27d539518819c
+hf_revision=851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+hf_id=Qwen/Qwen3.5-4B
+converted_utc=2026-11-27T01:47:58Z
+mlx_lm=0.32.2 mlx=0.32.5 dtype=bfloat16 quantise=no
+
+a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715  chat_template.jinja
+77025ed0b68732aea52fd24d5e537e3838838cac8fe4e920735266c6f7c4e454  config.json
+a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d  merges.txt
+52d1508bcce219cef3ca5f51bfd24b09ad31aba1b2c171fa0fc3973e25a15d7c  model-00001-of-00002.safetensors
+62e711c19b6300f9bebba8bb7ddc456fb84cfa3c869adaee52564f8653059735  model-00002-of-00002.safetensors
+13589e2cad40b6c2bd20b698334b435c384f8a06f45394fc6aa5c7f9c1319854  model.safetensors.index.json
+571a844e0b456493c9dac119cb3ed9056fb66ee3fd36a372adcc5b5974461229  README.md
+4d2fc7899270dc76b57a7aa1d5ec3234e6a25934c6e2aea6166f989f1d453892  tokenizer_config.json
+5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42  tokenizer.json
+ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003  vocab.json
+Qwen/Qwen3.5-4B @ 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a (converted 2026-11-27 by mlx_lm.convert 0.32.2, no -q)

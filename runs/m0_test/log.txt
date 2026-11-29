@@ -1,0 +1,2 @@
+[2026-11-27 17:26:26] start {"engine": "base", "part": "test", "n_problems": 402, "max_old_tokens": 4096, "code_version": "082f2a89653540864d32c71270ec15b09125aa0a+dirty"}; already done: 0
+[2026-11-27 17:39:42] 10/402 done; last: out=533 tok, 30.3 tok/s, finish=eos, syntax_ok=True

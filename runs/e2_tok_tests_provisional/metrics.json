@@ -1,0 +1,82 @@
+{
+  "TS-std-8": {
+    "set": "runs/e1_std_provisional/TS-std-8",
+    "m": 8,
+    "sha256": "7cca2b5747f81dfa378b2780c1a34cfc8ddbdd2a576713fa8c23c1e9a7d92a05",
+    "m0_identity_byte_identical": true,
+    "roundtrip_ok": true,
+    "length_never_increases": true,
+    "tokens_old": 1580657,
+    "tokens_saved": 9,
+    "saving_share_all_corpora": 5.693834905358974e-06,
+    "saving_by_corpus": {
+      "synthetic": {
+        "old": 319,
+        "new": 319,
+        "saving": 0.0
+      },
+      "control": {
+        "old": 11395,
+        "new": 11395,
+        "saving": 0.0
+      },
+      "select_prompts": {
+        "old": 213160,
+        "new": 213160,
+        "saving": 0.0
+      },
+      "code_aux": {
+        "old": 1355783,
+        "new": 1355774,
+        "saving": 6.638230454325544e-06
+      }
+    },
+    "save_load_stable": true,
+    "select_greedy_tokens": 213160,
+    "select_optimal_tokens": 213160,
+    "select_lost_saving_tokens": 0,
+    "select_lost_saving_share_of_potential": 0.0,
+    "seconds": 0.8,
+    "passed": true
+  },
+  "TS-std-32": {
+    "set": "runs/e1_std_provisional/TS-std-32",
+    "m": 32,
+    "sha256": "3c3c3ab79dfeb623da19ab5491ee30e9b8d77b76c9a037dba2cdc2b723411771",
+    "m0_identity_byte_identical": true,
+    "roundtrip_ok": true,
+    "length_never_increases": true,
+    "tokens_old": 1580657,
+    "tokens_saved": 52,
+    "saving_share_all_corpora": 3.2897712786518516e-05,
+    "saving_by_corpus": {
+      "synthetic": {
+        "old": 319,
+        "new": 319,
+        "saving": 0.0
+      },
+      "control": {
+        "old": 11395,
+        "new": 11395,
+        "saving": 0.0
+      },
+      "select_prompts": {
+        "old": 213160,
+        "new": 213160,
+        "saving": 0.0
+      },
+      "code_aux": {
+        "old": 1355783,
+        "new": 1355731,
+        "saving": 3.835422040254777e-05
+      }
+    },
+    "save_load_stable": true,
+    "select_greedy_tokens": 213160,
+    "select_optimal_tokens": 213160,
+    "select_lost_saving_tokens": 0,
+    "select_lost_saving_share_of_potential": 0.0,
+    "seconds": 0.8,
+    "passed": true
+  }
+}

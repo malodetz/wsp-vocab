@@ -1,0 +1,33 @@
+# large / regenerable artefacts
+models/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/lcb_raw/
+.cache/
+# never commit secrets (the key lives only in the environment)
+.env
+.env.*
+data/*/problems.jsonl
+*.pid
+sessions/*/sandbox/
+sessions/*/checks/
+sessions_*.log
+runs/e4_collect*/*.npz
+runs/**/probes_rows.jsonl
+sessions/*/checks/*/run/outputs.jsonl
+runs/kernel_smoke.log
+runs/queue.pause
+runs/gain_safe/collect_*/
+runs/gain_safe/rows_*/delta.safetensors
+# v2
+.venv_vllm/
+.venv_lcb/
+runs/handoff_x1/raw/
+data/corpus_v2/
+sessions/selftest_*/
+runs/e5_selftest/mock_requests.jsonl
+models_v2/
+*.bin
+.pytest_cache/

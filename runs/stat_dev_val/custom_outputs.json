@@ -1,0 +1,908 @@
+[
+ {
+  "question_id": "3420",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def occurrencesOfElement(self, nums: List[int], queries: List[int], x: int) -> List[int]:\n        # Precompute the indices where x occurs in nums\n        indices = []\n        for i, num in enumerate(nums):\n            if num == x:\n                indices.append(i)\n        \n        # Prepare the result list\n        answer = []\n        \n        # For each query, find the index of the k-th occurrence\n        for k in queries:\n            if k > len(indices):\n                answer.append(-1)\n            else:\n                answer.append(indices[k - 1])\n        \n        return answer"
+  ]
+ },
+ {
+  "question_id": "3423",
+  "code_list": [
+   "class Solution:\n    def maximumSumSubsequence(self, nums: List[int], queries: List[List[int]]) -> int:\n        n = len(nums)\n        MOD = 10**9 + 7\n        \n        # Segment tree array: each node stores [dp, inc]\n        # dp: max sum of non-adjacent subsequence in range (not necessarily including last)\n        # inc: max sum of non-adjacent subsequence in range that includes the last element\n        tree = [[0, 0] for _ in range(range(4 * n)]\n        \n        def build(node, start, end):\n            if start == end:\n                val = nums[start]\n                dp = max(0, val)\n                inc = val\n                tree[node] = [dp, inc]\n            else:\n                mid = (start + end) // 2\n                left_child = 2 * node\n                right_child = 2 * node + 1\n                build(left_child, start, mid)\n                build(right_child, mid + 1, end)\n                left = tree[left_child]\n                right = tree[right_child]\n                # Merge logic\n                new_dp = max(left[0], left[1] + right[0])\n                new_inc = left[0] + right[1]\n                tree[node] = [new_dp, new_inc]\n        \n        def update(node, start, end, idx, val):\n            if start == end:\n                dp = max(0, val)\n                inc = val\n                tree[node] = [dp, inc]\n            else:\n                mid = (start + end) // 2\n                if idx <= mid:\n                    update(2 * node, start, mid, idx, val)\n                else:\n                    update(2 * node + 1, mid + 1, end, idx, val)\n                left = tree[2 * node]\n                right = tree[2 * node + 1]\n                new_dp = max(left[0], left[1] + right[0])\n                new_inc = left[0] + right[1]\n                tree[node] = [new_dp, new_inc]\n        \n        # Build the tree\n        if n > 0:\n            build(1, 0, n - 1)\n        \n        total_ans = 0\n        \n        for pos, x in queries:\n            # Update the tree\n            update(1, 0, n - 1, pos, x)\n            # The answer for this query is the dp value at the root (node 1)\n            # Since dp is always non-negative (because base case uses max(0, val)), we take it directly.\n            ans = tree[1][0]\n            total_ans = (total_ans + ans) % MOD\n            \n        return total_ans"
+  ]
+ },
+ {
+  "question_id": "3428",
+  "code_list": [
+   "class Solution:\n    def duplicateNumbersXOR(self, nums: List[int]) -> int:\n        # Count occurrences of each number\n        count = {}\n        for num in nums:\n            count[num] = count.get(num, 0) + 1\n        \n        # XOR all numbers that appear exactly twice\n        result = 0\n        for num, freq in count.items():\n            if freq == 2:\n                result ^= num\n        \n        return result"
+  ]
+ },
+ {
+  "question_id": "3446",
+  "code_list": [
+   "class Solution:\n    def numberOfPairs(self, nums1: List[int], nums2: List[int], k: int) -> int:\n        count = 0\n        n = len(nums1)\n        m = len(nums2)\n        \n        for i in range(0, n):\n            for j(0, m):\n                if nums1[i] % (nums2[j] * k) == 0:\n                    count += 1\n        \n        return count"
+  ]
+ },
+ {
+  "question_id": "3451",
+  "code_list": [
+   "class Solution:\n    def compressedString(self, word: str) -> str:\n        comp = []\n        i = 0\n        n = len(word)\n        \n        while i < n:\n            # Count consecutive characters, but at most 9\n            count = 0\n            char = word[i]\n            while i + count < n and word[i + count] == char and count < 9:\n                count += 1\n            \n            # Append count and char to comp\n            comp.append(str(count) + char)\n            i += count\n        \n        return \"\".join(comp)"
+  ]
+ },
+ {
+  "question_id": "abc355_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read A and B from standard input\n    try:\n        line = sys.stdin.read().strip()\n        if not line:\n            return\n        a, b = map(int, line.split())\n    except ValueError:\n        return\n\n    # Suspects are 1, 2, 3\n    # Ringo says person A is NOT the culprit\n    # Snuke says person B is NOT the culprit\n    \n    # Possible culprits: [1, 2, 3]\n    # Filter out those who are excluded by witnesses\n    possible_culprits = [p for p in range(1, 2, 3) if p != a and p != b]\n    \n    # If there is exactly one possible culprit, print it; otherwise, print -1\n    if len(possible_culprits) == 1:\n        print(possible_culprits[0])\n    else:\n        print(-1)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc355_b",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    iterator = iter(input_data)\n    \n    # Helper to get next token\n    def next_token():\n        return next(iterator)\n    \n    iterator = iter(input_data)\n    \n    N = int(next_token())\n    M = int(next_token())\n    \n    A = []\n    for _ in range(range(N)):\n        A.append(int(next_token()))\n        \n    B = []\n    for _ in range(M):\n        B.append(int(next_token()))\n        \n    # Combine A and B\n    C = sorted(A + B)\n    \n    # Check if any two consecutive elements in C are both in A\n    found = False\n    for i in range(1, len(C)):\n        if C[i] - C[i-1] == 1:\n            if C[i] in A and C[i-1] in A:\n                found = True\n                break\n    \n    if found:\n        print(\"Yes\")\n    else:\n        print(\"No\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc355_c",
+  "code_list": [
+   "import sys\n\ndef solve() -> None:\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    iterator = iter(input_data)\n    \n    # Helper to get next token\n    def next_token():\n        return next(iterator)\n    \n    iterator = iter(input_data)\n    \n    N = int(next_token())\n    T = int(next_token())\n    \n    # A is the list of announced numbers\n    A = []\n    for _ in range(range(T)):\n        A.append(int(next_token()))\n    \n    # We need to track the state of the grid and check for Bingo conditions.\n    # Instead of simulating the grid cell by cell, we can track:\n    # - How many cells in each row are marked\n    # - How many cells in each column are marked\n    # - How many cells in the main diagonal are marked\n    # - How many cells in the anti-diagonal are marked\n    \n    # Initialize counters\n    row_counts = [0] * N\n    col_counts = [0] * N\n    main_diag_count = 0\n    anti_diag_count = 0\n    \n    # To quickly check if a cell is marked, we can use a set of marked numbers.\n    # However, since we process turn by turn, we can just mark the number and update counts.\n    # But wait, the problem says \"A_i is announced, and the cell containing A_i is marked\".\n    # Since all A_i are distinct, we don't need to worry about double marking.\n    \n    # Let's map the value to (row, col)\n    # Value v at 1-based index: row = (v-1) // N, col = (v-1) % N\n    # 0-based: row = (v-1) // N, col = (v-1) % N\n    \n    # Diagonals:\n    # Main diagonal: row == col\n    # Anti-diagonal: row + col == N - 1\n    \n    # We'll iterate through each turn and update the counts.\n    # If any count reaches N, we found Bingo.\n    \n    bingo_turn = -1\n    \n    for turn_idx, val in enumerate(A, 1):\n        # Calculate row and col\n        r = (val - 1) // N\n        c = (val - 1) % N\n        \n        # Update row count\n        row_counts[r] += 1\n        \n        # Update col count\n        col_counts[c] += 1\n        \n        # Update main diagonal count if applicable\n        if r == c:\n            main_diag_count += 1\n            \n        # Update anti-diagonal count if applicable\n        if r + c == N - 1:\n            anti_diag_count += 1\n        \n        # Check conditions\n        if (row_counts[r] == N or \n            col_counts[c] == N or \n            main_diag_count == N or \n            anti_diag_count == N):\n            bingo_turn = turn_idx\n            break\n    \n    print(bingo_turn)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc355_d",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Increase recursion depth just in case, though not needed for this iterative solution\n    sys.setrecursionlimit(2000)\n    \n    # Use fast I/O\n    input = sys.stdin.read\n    data = input().split()\n    \n    if not data:\n        return\n\n    iterator = iter(input)\n    \n    try:\n        n_str = next(iterator)\n        N = int(n_str)\n    except StopIteration:\n        return\n\n    # We need to count pairs (i, j) with i < j such that intervals intersect.\n    # Two intervals [l1, r1] and [l2, r2] intersect if and only if:\n    # max(l1, l2) <= min(r1, r2)\n    #\n    # It is often easier to count the complement: pairs that do NOT intersect.\n    # Two intervals do not intersect if r1 < l2 or r2 < l1.\n    #\n    # Let's sort the intervals based on their left endpoints.\n    # If we have sorted intervals such that l_1 <= l_2 <= ... <= l_N,\n    # then for any pair (i, j) with i < j, we have l_i <= l_j.\n    # The condition for non-intersection becomes: r_i < l_j.\n    #\n    # So, for each j from 1 to N, we want to count how many i < j satisfy r_i < l_j.\n    # Since the array is sorted by l, all such i are candidates.\n    # We can maintain a data structure of r_i values seen so far and count how many are < l_j.\n    # A Fenwick tree (Binary Indexed Tree) or Merge Sort Tree could work, but since coordinates are large (up to 10^9),\n    # we need coordinate compression or a dynamic segment tree.\n    #\n    # Alternatively, we can use a simpler approach with a sorted list or a balanced BST logic,\n    # but in Python, doing this efficiently might be tricky without external libraries.\n    #\n    # Another approach:\n    # Total pairs = N*(N-1)//2\n    # Subtract pairs that do NOT intersect.\n    #\n    # Let's sort the intervals by l_i. If l_i are equal, sort by r_i.\n    # Then for each j, count i < j such that r_i < l_j.\n    # We can collect all r_i values and use a Fenwick tree over compressed coordinates of r values.\n    #\n    # Steps:\n    # 1. Read N and the intervals.\n    # 2. Store intervals as (l, r, original_index) but we don't need original_index for counting non-intersecting pairs.\n    # 3. Sort intervals by l.\n    # 4. Collect all r values for coordinate compression.\n    # 5. Initialize a Fenwick tree of size = int(next (number of unique r values).\n    # 6. Iterate through sorted intervals. For current interval (l, r):\n    #      - Count how many previously seen r's are < l.\n    #      - Add current r to the Fenwick tree.\n    #      - Add this count to total_non_intersecting.\n    # 7. Total pairs = N*(N-1)//2\n    # 8. Answer = Total pairs - total_non_intersecting\n\n    def next_token():\n        return next(iterator)\n\n    # Re-define iterator properly\n    data_iter = iter(input().split())\n    N = int(next(data_iter))\n    \n    intervals = []\n    for i in range(1, N):\n        l = int(next(data_iter))\n        r = int(next(data_iter))\n        intervals.append((l, r))\n    \n    # Sort by l, then by r\n    intervals.sort(key=lambda x: (x[0], x[1]))\n    \n    # Coordinate compression for r values\n    sorted_rs = sorted(set(r for l, r in intervals))\n    rank_map = {val: i+1 for i, val in enumerate(sorted_rs)}\n    m = len(sorted_rs)\n    \n    # Fenwick Tree (1-indexed)\n    bit = [0] * (m + 1)\n    \n    def update(i, delta):\n        while i <= m:\n            bit[i] += delta\n            i += i & (-i)\n            \n    def query(i):\n        s = 0\n        while i > 0:\n            s += bit[i]\n            i -= i & (-i)\n        return s\n    \n    total_non_intersecting = 0\n    \n    for l, r in intervals:\n        # We want count of previously added r's that are < l\n        # In compressed coordinates: find rank of (l-1) or just find index of largest value < l\n        # Since sorted_rs is sorted, we can use bisect_left to find the count of values < l\n        import bisect\n        idx = bisect.bisect_left(sorted_rs, l)\n        # idx is the number of elements in sorted_rs that are < l\n        # So we query the BIT for sum from 1 to idx\n        count = query(idx)\n        total_non_intersecting += count\n        \n        # Add current r to BIT\n        r_rank = rank_map[r]\n        update(r_rank, 1)\n        \n    total_pairs = N * (N - 1) // 2\n    ans = total_pairs - total_non_intersecting\n    print(ans)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc355_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3426",
+  "code_list": [
+   "class Solution:\n    def minimumChairs(self, s: str) -> int:\n        current_occupied = 0\n        max_occupied = 0\n        \n        for char in s:\n            if char == 'E':\n                current_occupied += 1\n                if current_occupied > max_occupied:\n                    max_occupied = current_occupied\n            elif char == 'L':\n                current_occupied -= 1\n        \n        return max_occupied"
+  ]
+ },
+ {
+  "question_id": "3430",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def countDays(self, days: int, meetings: List[List[int]]) -> int:\n        if not meetings:\n            return days\n        \n        # Sort meetings by start day\n        meetings.sort(key=lambda x: x[0])\n        \n        merged = []\n        start, end = meetings[0]\n        \n        for i in range(1, len(meetings)):\n            next_start, next_end = meetings[i]\n            if next_start <= end + 1:\n                end = max(end, next_end)\n            else:\n                merged.append((start, end))\n                start, end = next_start, next_end\n        merged.append((start, end))\n        \n        covered_days = 0\n        for s, e in merged:\n            covered_days += (e - s + 1)\n        \n        return days - covered_days"
+  ]
+ },
+ {
+  "question_id": "3436",
+  "code_list": [
+   "class Solution:\n    def minimumDifference(self, nums: List[int], k: int) -> int:\n        min_diff = float('inf')\n        # A list to store the distinct OR values of subarrays ending at the previous index\n        prev_or_values = []\n        \n        for num in nums:\n            # Calculate new OR values for subarrays ending at current index\n            # Start with the current number itself\n            current_or_values = [num]\n            \n            # Extend previous OR values with the current number\n            for val in prev_or_values:\n                current_or_values.append(val | num)\n            \n            # Remove duplicates to keep the list small (at most ~32 distinct values)\n            # Using a set for deduplication and then converting back to list\n            current_or_values = sorted(list(set(current_or_values)))\n            \n            # Update minimum difference\n            for val in current_or_values:\n                diff = abs(k - val)\n                if diff < min_diff:\n                    min_diff = diff\n            \n            # Update prev_or_values for the next iteration\n            prev_or_values = current_or_values\n            \n        return min_diff"
+  ]
+ },
+ {
+  "question_id": "abc356_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    # Parse integers N, L, R\n    n = int(input_data[0])\n    l = int(input_data[1])\n    r = int(input_data[2])\n\n    # Create the initial sequence A = (1, 2, ..., N)\n    a = list(range(1, n + 1))\n\n    # Reverse the sub-sequence from index l-1 to r-1 (0-based indexing)\n    # Python's slice [l-1:r] includes elements from l-1 up to r-1\n    a[l-1:r] = a[l-1:r][::-1]\n\n    # Print the resulting sequence separated by spaces\n    print(*(a))\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc356_b",
+  "code_list": [
+   "import sys\n\ndef solve() -> None:\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    iterator = iter(input_data)\n    \n    # Helper to get next token\n    def next_token():\n        return next(iterator)\n    \n    iterator = iter(input_data)\n    \n    # Parse N and M\n    n = int(next_token())\n    m = int(next_token())\n    \n    # Parse goal amounts A\n    a = []\n    for _ in range(range(m)):\n        a.append(int(next_token()))\n    \n    # Initialize total nutrients for each type to 0\n    totals = [0] * m\n    \n    # Parse the N foods' nutrient contents\n    for _ in range(n):\n        for j in range( range(m)):\n            val = int(next_token())\n            totals[j] += val\n    \n    # Check if all goals are met\n    if all(total >= goal for total, goal in zip(totals, a)):\n        print(\"Yes\")\n    else:\n        print(\"No\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc356_c",
+  "code_list": [
+   "This looks solid. The precomputation ensures the inner loop is very fast (integer lookup).\n\nOne edge case: $N=15$, $M=100$.\n$2^{15} = 32768$.\nLoop runs 32768 times.\nInner loop runs 100 times.\nTotal iterations: $3,276,800$.\nInside inner loop: bitwise AND, array lookup, comparison. Very fast.\nTotal time should be well under 0.5s.\n\nFinal check on constraints:\n$N, M, K, C_i, A_{i,j}$ are integers.\n$1 \\le K \\le N \\le 15$.\n$1 \\le M \\le 100$.\n$1 \\le C_i \\le N$.\n$1 \\le A_{i,j} \\le N$.\n$A_{i,j}$ distinct in a row.\n$R_i$ is 'o' or 'x'.\n\nThe logic holds.\n"
+  ]
+ },
+ {
+  "question_id": "abc356_d",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read input from stdin\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    n = int(input_data[0])\n    m = int(input_data[1])\n    \n    MOD = 998244353\n    \n    total_sum = 0\n    \n    # Iterate through each bit position from 0 to 60\n    # Since N and M are up to 2^60 - 1, we check up to bit 59. \n    # However, checking up to 60 is safe and covers all cases.\n    for i in range(60):\n        # Check if the i-th bit of M is set\n        if (m >> i) & 1:\n            # We need to count how many k in [0, n] have the i-th bit set.\n            \n            # The period of the i-th bit is 2^(i+1)\n            period = 1 << (i + 1)\n            # The number of 1s in one period is 2^i\n            ones_per_period = 1 << i\n            \n            # Number of full periods in [0, n]\n            full_periods = n // period\n            \n            # Count from full periods\n            count = full_periods * ones_per_period\n            \n            # Remaining part\n            remainder = n % period\n            \n            # In the remainder, the bit is 1 starting from 2^i up to period-1\n            # So we need to count how many numbers in [0, remainder] are >= 2^i\n            start_of_ones = ones_per_period\n            if remainder >= start_of_ones:\n                count += (remainder - start_of_ones + 1)\n            \n            # Add to total sum modulo MOD\n            total_sum = (total_sum + count) % MOD\n            \n    print(total_sum)\n\nif __name__ == '__main__':\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc356_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3413",
+  "code_list": [
+   "class Solution:\n    def findWinningPlayer(self, skills: List[int], k: int) -> int:\n        n = len(skills)\n        current_index = 0\n        current_streak = 0\n        \n        for i in range(1, n):\n            if skills[i] > skills[current_index]:\n                current_index = i\n                current_streak = 1\n            else:\n                current_streak += 1\n                if current_streak == k:\n                    return current_index\n        \n        return current_index"
+  ]
+ },
+ {
+  "question_id": "3422",
+  "code_list": [
+   "class Solution:\n    def valueAfterKSeconds(self, n: int, k: int) -> int:\n        MOD = 10**9 + 7\n        \n        # Initialize the array with 1s\n        a = [1] * n\n        \n        # Simulate k seconds\n        for _ in range(k):\n            current_sum = 0\n            for i in range(n):\n                current_sum = (current_sum + a[i]) % MOD\n                a[i] = current_sum\n                \n        return a[n-1]"
+  ]
+ },
+ {
+  "question_id": "3442",
+  "code_list": [
+   "class Solution:\n    def maxTotalReward(self, rewardValues: List[int]) -> int:\n        rewardValues.sort(reverse=True)\n        current_total = 0\n        for val in rewardValues:\n            if val <= current_total:\n                current_total += val\n            else:\n                break\n        return current_total"
+  ]
+ },
+ {
+  "question_id": "3447",
+  "code_list": [
+   "class Solution:\n    def clearDigits(self, s: str) -> str:\n        # Use a stack to build the result string\n        result = []\n        digit_stack = []  # To keep track of indices of digits\n        \n        for char in s:\n            if char.isdigit():\n                digit_stack.append(char)\n            else:\n                # If there's a digit in the stack, it means we need to remove\n                # the digit and the closest non-digit to its left\n                if digit_stack:\n                    digit_stack.pop()  # Remove the digit\n                    result.pop()       # Remove the closest non-digit to its left\n                else:\n                    result.append(char)\n        \n        return \"\".join(result)"
+  ]
+ },
+ {
+  "question_id": "3450",
+  "code_list": [
+   "class Solution:\n    def numberOfChild(self, n: int, k: int) -> int:\n        cycle_length = 2 * (n - 1)\n        effective_k = k % cycle_length\n        \n        if effective_k <= n - 1:\n            return effective_k\n        else:\n            return (n - 1) - (effective_k - (n - 1))"
+  ]
+ },
+ {
+  "question_id": "3456",
+  "code_list": [
+   "from typing import List\nfrom functools import lru_cache\n\nclass Solution:\n    def maximumLength(self, nums: List[int], k: int) -> int:\n        n = len(nums)\n        \n        @lru_cache(None)\n        def dp(i: int, last_val: int, transitions: int) -> int:\n            if i == n:\n                return 0\n            \n            # Option 1: Skip current element\n            res = dp(i + 1, last_val, transitions)\n            \n            # Option 2: Include current element\n            if nums[i] == last_val:\n                new_transitions = transitions\n            else:\n                new_transitions = transitions + 1\n            \n            if new_transitions <= k:\n                # If it's the first element (transitions == 0 and last_val is 0), \n                # then including it doesn't add a transition.\n                if transitions == 0 and last_val == 0:\n                    res = max(res, 1 + dp(i + 1, nums[i], 0))\n                else:\n                    res = max(res, 1 + dp(i + 1, nums[i], new_transitions))\n            \n            return res\n        \n        return dp(0, 0, 0)"
+  ]
+ },
+ {
+  "question_id": "abc357_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    iterator = iter(input_data)\n    \n    # Parse N and M\n    n = int(input_data[0])\n    m = int(input_data[1])\n    \n    # Parse the list of H_i\n    h_list = []\n    for i in range(2, n + 2):\n        h_list.append(int(input_data[i]))\n    \n    # Count how many aliens can fully disinfect their hands\n    count = 0\n    current_disinfectant = m\n    \n    for hands in h_list:\n        if current_disinfectant >= hands:\n            # Alien can disinfect all hands\n            current_disinfectant -= hands\n            count += 1\n        else:\n            # Not enough disinfectant, alien uses up the rest and doesn't get full disinfection\n            # They stop here, no more aliens can be counted\n            break\n    \n    print(count)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc357_b",
+  "code_list": [
+   "# YOUR CODE HERE\ndef solve():\n    s = input().strip()\n    upper_count = sum(1 for c in s if c.isupper())\n    lower_count = sum(1 for c in s if c.islower())\n    \n    if upper_count > lower_count:\n        print(s.upper())\n    else:\n        print(s.lower())\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc357_c",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read N from standard input\n    try:\n        input_data = sys.stdin.read().split()\n        if not input_data:\n            return\n        n = int(input_data[0])\n    except ValueError:\n        return\n\n    # Base case: level 0 carpet is a 1x1 grid with a black cell\n    # We'll build the carpet recursively or iteratively\n    # Since N is small (0 <= N <= 6), we can use recursion or iterative expansion\n    \n    # Start with the base carpet\n    carpet = [['#']]\n    \n    # Iteratively expand the carpet from level 0 to level N\n    for k in range(1 to n):\n        new_carpet = []\n        size = len(carpet)\n        block_size = size  # current size of the carpet (3^(k-1))\n        new_size = block_size * 3\n        \n        # The pattern for a level-k carpet:\n        # It's a 3x3 grid of blocks, where the center block is all '.'\n        # and the other 8 blocks are copies of the level-(k-1) carpet.\n        \n        # We can construct the new carpet by iterating over 3x3 positions\n        for r in range(3):\n            for c in range(1 to 3):\n                # Determine which block to copy\n                # If r==1 and c==1, it's the center block (all white)\n                if r == 1 and c == 1:\n                    # Fill this block with '.'\n                    row = ['.'] * new_size\n                    new_carpet.append(row)\n                else:\n                    # Copy the corresponding block from the previous carpet\n                    # The block starts at (r * block_size, c * block_size)\n                    block_r = r * block_size\n                    block_c = c * block_size\n                    \n                    # Create a new row for this block\n                    block_row = []\n                    for col in range(block_size):\n                        # Get the character from the source carpet\n                        char = carpet[block_r][block_c + col]\n                        block_row.append(char)\n                    \n                    # Append this block row to the new carpet\n                    new_carpet.append(block_row)\n        \n        carpet = new_carpet\n\n    # Now carpet is a list of lists of characters, size 3^N x 3^N\n    # Convert to strings and print\n    for row in carpet:\n        print(\"\".join(row))\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc357_d",
+  "code_list": [
+   "# YOUR CODE HERE\nimport sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    n_str = input_data[0]\n    n_val = int(n_str)\n    m = 998244353\n    \n    # Length of N as a string\n    l = len(n_str)\n    \n    # Calculate 10^L mod M\n    a = pow(10, l, m)\n    \n    # If 10^L == 1 mod M, then the geometric series sum is N\n    # In this case, V_N = N * N\n    if a == 1:\n        res = (n_val % m) * (n_val % m) % m\n        print(res)\n        return\n    \n    # Calculate (10^L)^N mod M\n    # This is a^N mod M\n    b = pow(a, n_val, m)\n    \n    # Numerator of the geometric series sum: (a^N - 1)\n    numerator = (b - 1 + m) % m\n    \n    # Denominator: (a - 1)\n    denominator = (a - 1 + m) % m\n    \n    # Modular inverse of denominator using Fermat's Little Theorem\n    # Since M is prime, inv(d) = d^(M-2) mod M\n    inv_denominator = pow(denominator, m - 2, m)\n    \n    # Result = N * ( (a^N - 1) / (a - 1) ) mod M\n    #       = N * numerator * inv_denominator mod M\n    res = (n_val % m) * numerator % m\n    res = res * inv_denominator % m\n    \n    print(res)\n\nif __name__ == '__main__':\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc357_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3421",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def countCompleteDayPairs(self, hours: List[int]) -> int:\n        remainder_count = {}\n        total_pairs = 0\n        \n        for h in hours:\n            r = h % 24\n            comp = 24 - r\n            if r == 0:\n                comp = 0\n            \n            if comp in remainder_count:\n                total_pairs += remainder_count[comp]\n            \n            remainder_count[r] = remainder_count.get(r, 0) + 1\n        \n        return total_pairs"
+  ]
+ },
+ {
+  "question_id": "3437",
+  "code_list": [
+   "import bisect\nfrom typing import List\n\nclass Solution:\n    def maximumTotalDamage(self, power: List[int]) -> int:\n        if not power:\n            return 0\n        \n        power.sort()\n        n = len(power)\n        \n        dp = [0] * n\n        \n        # dp[i] = max damage achievable from index i to n-1\n        # We compute from right to left\n        for i in range(n - 1, -1, -1):\n            # Option 1: Skip current spell\n            skip = dp[i + 1] if i + 1 < n else 0\n            \n            # Option 2: Take current spell\n            # Find the first index j > i such that power[j] >= power[i] + 3\n            target = power[i] + 3\n            j = bisect.bisect_left(power, target, i + 1)\n            \n            take = power[i] + dp[j] if j < n else power[i]\n            \n            dp[i] = max(max(skip, take))\n        \n        return dp[0]"
+  ]
+ },
+ {
+  "question_id": "3438",
+  "code_list": [
+   "class Solution:\n    def countOfPeaks(self, nums: List[int], queries: List[List[int]]) -> List[int]:\n        n = len(nums)\n        \n        def is_peak(i):\n            if i < 1 or i >= n - 1:\n                return False\n            return nums[i] > nums[i-1] and nums[i] > nums[i+1]\n        \n        # Build the segment tree\n        size = 1\n        while size < n:\n            size *= 2\n        tree = [0] * (2 * size)\n        \n        # Initialize leaves\n        for i in range(1 <= i < n):\n            if is_peak(i):\n                tree[size + i] = 1\n            else:\n                tree[size + i] = 0\n        \n        # Build internal nodes\n        for i in range(1 <= i < size):\n            tree[i] = tree[2*i] + tree[2*i+1]\n        \n        def update(idx, val):\n            nonlocal nums\n            idx += size\n            tree[idx] = val\n            idx //= 2\n            while idx > 0:\n                tree[idx] = tree[2*idx] + tree[2*idx+1]\n                idx //= 2\n        \n        def query(l, r):\n            res = 0\n            l += size\n            r += size\n            while l <= r:\n                if l % 2 == 1:\n                    res += tree[l]\n                    l += 1\n                if r % 2 == 0:\n                    res += tree[r]\n                    r -= 1\n                l //= 2\n                r //= 2\n            return res\n        \n        ans = []\n        for q in queries:\n            if q[0] == 1:\n                l, r = q[1], q[2]\n                ans.append(query(l, r))\n            else:\n                idx, val = q[1], q[2]\n                nums[idx] = val\n                # Check affected indices: idx-1, idx, idx+1\n                for i in [idx-1, idx, idx+1]:\n                    if 1 <= i <= n-2:\n                        new_val = 1 if is_peak(i) else 0\n                        if tree[size + i] != new_val:\n                            update(i, new_val)\n        \n        return ans"
+  ]
+ },
+ {
+  "question_id": "abc358_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read the entire line from standard input\n    line = sys.stdin.read().strip()\n    \n    # Split the line into two parts (S and T)\n    if len(line.split()) >= 2:\n        s, t = line.split()\n        \n        # Check if S is \"AtCoder\" and T is \"Land\"\n        if s == \"AtCoder\" and t == \"Land\":\n            print(\"Yes\")\n        else:\n            print(\"No\")\n    else:\n        # Fallback in case of unexpected input format\n        print(\"No\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc358_b",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    iterator = iter(input_data)\n    \n    # Parse N and A\n    n = int(next(iterator))\n    a = int(next(iterator))\n    \n    # Parse the arrival times T\n    t = []\n    for _ in range(range(n)):\n        t.append(int(next(iterator)))\n    \n    # current_time tracks when the current person at the booth finishes\n    # Initially, no one is there, so we can think of it as 0\n    current_time = 0\n    \n    results = []\n    \n    for i in range(n):\n        arrival = t[i]\n        \n        # If the person arrives after the previous person finished,\n        # they start immediately upon arrival.\n        # Otherwise, they start when the previous person finishes.\n        start_time = max(arrival, current_time)\n        \n        # The finish time is start_time + A\n        finish_time = start_time + a\n        \n        # Update current_time for the next person\n        current_time = finish_time\n        \n        results.append(str(finish_time))\n    \n    # Print each result on a new line\n    print('\\n'.join(results))\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc358_c",
+  "code_list": [
+   "import sys\n\ndef main():\n    # Read all input from stdin\n    data = sys.stdin.read().split()\n    if not data:\n        return\n\n    n = int(data[0])\n    m = int(data[1])\n    \n    # The next n strings are the stand information\n    stands = data[2:2+n]\n    \n    # Precompute the bitmask for each stand\n    stand_masks = []\n    for s in stands:\n        mask = 0\n        for j in range(0 to m-1):\n            if s[j] == 'o':\n                mask |= (1 << j)\n        stand_masks.append(mask)\n    \n    # dp[mask] = minimum number of stands to cover the set of flavors represented by mask\n    # Initialize with a large number, except dp[0] = 0\n    dp = [1000] * (1 << m)\n    dp[0] = 0\n    \n    # Iterate over each stand\n    for mask in stand_masks:\n        # We create a new_dp to avoid using the same stand multiple times in one iteration\n        new_dp = dp[:]  # copy current dp\n        \n        # Update the dp table\n        for i in range(0 to (1<<m)-1):\n            if dp[i] != 1000:\n                next_mask = i | mask\n                if dp[i] + 1 < new_dp[next_mask]:\n                    new_dp[next_mask] = dp[i] + 1\n        \n        dp = new_dp\n    \n    # The answer is the minimum stands to cover all flavors (mask = (1<<m)-1)\n    print(dp[(1<<m)-1])\n\nif __name__ == \"__main__\":\n    main()"
+  ]
+ },
+ {
+  "question_id": "abc358_d",
+  "code_list": [
+   "\nBut wait: the input reading: we used `data = sys.stdin.read().split()` and then we parse.\n\nHowever, note: the constraints say that all input values are integers, and the input format is fixed.\n\nBut let me check the indices:\n\n  data[0] -> N\n  data[1] -> M\n  data[2] to data[2+N-1] -> A (N elements)\n  data[2+N] to data[2+N+M-1] -> B (M elements)\n\nYes.\n\nBut note: the problem says \"box i has a price of A_i and contains A_i pieces of candy\", so the cost is A_i.\n\nWe are good.\n\nLet me test with sample 1:\n\n  Input: \n      4 2\n      3 4 5 4\n      1 4\n\n  After reading:\n      n=4, m=2\n      a = [3,4,5,4] -> sorted: [3,4,4,5]\n      b = [1,4] -> sorted: [1,4]\n\n  i=0: b[0]=1\n      box_ptr=0: a[0]=3 >=1 -> take 3, total=3, box_ptr=1\n  i=1: b[1]=4\n      box_ptr=1: a[1]=4 >=4 -> take 4, total=7, box_ptr=2\n\n  Output 7 -> correct.\n\nBut note: the sample says \"Takahashi can buy boxes 1 and 4\" (which are the original indices 1 and 4, which have values 3 and 4). But in our sorted array, we took the first 3 and the first 4. However, the original box 1 has 3 and box 4 has 4. So it matches.\n\nBut what if there are duplicate values? The problem does not require us to output which boxes, just the total cost. And since the cost is the same as the candy count, and we are taking the smallest sufficient boxes, it is optimal.\n\nTherefore, the code is correct.\n\nLet me write the final code.\n\nNote: We must use sys.stdin.read().split() to handle all tokens.\n\nOne more thing: the constraints say A_i and B_i can be up to 10^9, so we use integers (Python handles large integers automatically).\n\nWe are good.\n"
+  ]
+ },
+ {
+  "question_id": "abc358_e",
+  "code_list": [
+   "\nI think I need to just write the correct code without any confusion:\n"
+  ]
+ },
+ {
+  "question_id": "3460",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3461",
+  "code_list": [
+   "class Solution:\n    def minimumArea(self, grid: List[List[int]]) -> int:\n        min_row = float('inf')\n        max_row = -1\n        min_col = float('inf')\n        max_col = -1\n        \n        rows = len(grid)\n        cols = len(grid[0])\n        \n        for i in range(0, rows):\n            for j in range(cols):\n                if grid[i][j] == 1:\n                    if i < min_row:\n                        min_row = i\n                    if i > max_row:\n                        max_row = i\n                    if j < min_col:\n                        min_col = j\n                    if j > max_col:\n                        max_col = j\n        \n        height = max_row - min_row + 1\n        width = max_col - min_col + 1\n        \n        return height * width"
+  ]
+ },
+ {
+  "question_id": "3464",
+  "code_list": [
+   "cost(l, k) + cost(k+1, r)"
+  ]
+ },
+ {
+  "question_id": "3471",
+  "code_list": [
+   "class Solution:\n    def minimumAverage(self, nums: List[int]) -> float:\n        # Sort the array to easily access smallest and largest elements\n        nums.sort()\n        \n        averages = []\n        n = len(nums)\n        \n        # Perform n / 2 iterations\n        for i in range("
+  ]
+ },
+ {
+  "question_id": "3475",
+  "code_list": [
+   "class Solution:\n    def minOperations(self, nums: List[int]) -> int:\n        n = len(nums)\n        # If the first element is 1, we can't affect it with any operation starting at index 0.\n        # But actually, we can flip it if we start at index -1? No, indices must be >= 0.\n        # So if nums[0] is 1, we don't need to flip it. But if nums[0] is 0, we must flip it.\n        # However, note: flipping a window of 3 starting at index i affects indices i, i+1, i+2.\n        # Therefore, the first element (index 0) can only be flipped by an operation starting at index 0.\n        # Similarly, the last element (index n-1) can only be flipped by an operation starting at index n-3.\n        \n        # We'll use a greedy approach: iterate from left to right. If we see a 0 at current index i,\n        # we must flip the window starting at i (if i <= n-3). If we can't (i > n-3) and nums[i] is 0, then it's impossible.\n        \n        operations = 0\n        # We'll simulate the flips using a difference array or by maintaining the current flip state.\n        # Instead of actually flipping, we can keep track of how many flips have affected the current position.\n        \n        # Let's use a variable 'flip' that indicates the cumulative effect of flips on the current index.\n        # When we flip at index i, it affects i, i+1, i+2. So for index j, the effective value is nums[j] ^ (number of flips covering j) % 2.\n        \n        flip = 0  # current cumulative flip effect (0 or 1)\n        # We also need to know the flip effect that ends at current index.\n        # We can use an array to track when the flip effect ends.\n        # Alternatively, we can use a variable to track the flip that started at i-2, i-1, i.\n        \n        # Better: use an array 'flips' of length n, where flips[i] = 1 if we flipped starting at i.\n        # But to avoid O(n) extra space, we can use a running count.\n        \n        # Actually, we can use a difference array approach with a single array of size n+1 to track the flip effects.\n        # But since we only need the current flip effect, we can maintain a variable and update it as we move.\n        \n        # Let's use an array 'diff' of length n+1, where diff[i] indicates the change in flip effect at index i.\n        # Then the cumulative flip effect at index i is the prefix sum of diff[0..i].\n        \n        diff = [0] * (n + 1)\n        current_flip = 0\n        \n        for i in range(0, n):\n            # Update current_flip with the diff at i\n            current_flip = (current_flip + diff[i]) % 2\n            \n            # The effective value at i is nums[i] ^ current_flip\n            if nums[i] ^ current_flip == 0:\n                # We need to flip starting at i, but only if i <= n-3\n                if i > n - 3:\n                    return -1\n                # Flip starting at i\n                operations += 1\n                diff[i] = 1\n                diff[i+1] = 1\n                diff[i+2] = 1\n        \n        return operations\n"
+  ]
+ },
+ {
+  "question_id": "3476",
+  "code_list": [
+   "class Solution:\n    def minimumOperations(self, nums: List[int]) -> int:\n        operations = 0\n        for num in nums:\n            remainder = num % 3\n            # If remainder is 0, no operation needed\n            # If remainder is 1, subtract 1 (1 operation)\n            # If remainder is 2, subtract 2 or add 1 (1 operation)\n            if remainder == 1:\n                operations += 1\n            elif remainder == 2:\n                operations += 1\n        return operations"
+  ]
+ },
+ {
+  "question_id": "abc359_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    # The first element is N, though we don't strictly need it for the logic in Python\n    n = int(input_data[0])\n    \n    # The subsequent N elements are the strings S_1 to S_N\n    # We slice from index 1 to n+1 to get exactly N strings\n    strings = input_data[1:n+1]\n    \n    # Count how many are equal to \"Takahashi\"\n    count = 0\n    for s in strings:\n        if s == \"Takahashi\":\n            count += 1\n            \n    # Print the result\n    print(count)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc359_b",
+  "code_list": [
+   "import sys\n\ndef solve() -> None:\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    iterator = iter(input_data)\n    \n    n = int(input_data[0])\n    a = list(map(int, input_data[1:]))\n    \n    # Dictionary to store the first occurrence index of each color\n    first_occurrence = {}\n    # List to store the second occurrence index of each color\n    second_occurrence = {}\n    \n    for idx, color in enumerate(a):\n        if color not in first_occurrence:\n            first_occurrence[color] = idx\n        else:\n            second_occurrence[color] = idx\n    \n    count = 0\n    # Check for each color if there is exactly one person between the two occurrences\n    for color in range(1, n + 1):\n        if color in first_occurrence and color in second_occurrence:\n            idx1 = first_occurrence[color]\n            idx2 = second_occurrence[color]\n            # The number of people between them is (idx2 - idx1 - 1)\n            if idx2 - idx1 - 1 == 1:\n                count += 1\n    \n    print(count)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc359_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc359_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc359_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3439",
+  "code_list": [
+   "from collections import deque\nfrom typing import List\n\nclass Solution:\n    def minimumDiameterAfterMerge(self, edges1: List[List[int]], edges2: List[List[int]]) -> int:\n        def build_graph(edges, n):\n            graph = [[] for _ in range(range(n)]\n            for u, v in edges:\n                graph[u].append(v)\n                graph[v].append(u)\n            return graph\n        \n        def bfs(start, graph, n):\n            dist = [-1] * n\n            dist[start] = 0\n            queue = deque([start])\n            while queue:\n                node = queue.popleft()\n                for neighbor in graph[node]:\n                    if dist[neighbor] == -1:\n                        dist[neighbor] = dist[node] + 1\n                        queue.append(neighbor)\n            return dist\n        \n        def get_diameter_and_endpoints(graph, n):\n            # First BFS from arbitrary node (0)\n            dist1 = bfs(0, graph, n)\n            farthest_node1 = 0\n            max_dist1 = 0\n            for i in range( range(n):\n                if dist1[i] > max_dist1:\n                    max_dist1 = dist1[i]\n                    farthest_node1 = i\n            \n            # Second BFS from farthest_node1\n            dist2 = bfs(farthest_node1, graph, n)\n            farthest_node2 = 0\n            max_dist2 = 0\n            for i in range(n):\n                if dist2[i] > max_dist2:\n                    max_dist2 = dist2[i]\n                    farthest_node2 = i\n            \n            diameter = max_dist2\n            return diameter, farthest_node1, farthest_node2\n        \n        n = len(edges1) + 1\n        m = len(edges2) + 1\n        \n        graph1 = build_graph(edges1, n)\n        graph2 = build_graph(edges2, m)\n        \n        diam1, end1_1, end1_2 = get_diameter_and_endpoints(graph1, n)\n        diam2, end2_1, end2_2 = get_diameter_and_endpoints(graph2, m)\n        \n        # Compute max_dist for each node in tree1\n        max_dist1 = [-1] * n\n        for start_node in [end1_1, end1_2]:\n            dist = bfs(start_node, graph1, n)\n            for i in range(n):\n                if dist[i] > max_dist1[i]:\n                    max_dist1[i] = dist[i]\n        \n        # Compute max_dist for each node in tree2\n        max_dist2 = [-1] * m\n        for start_node in [end2_1, end2_2]:\n            dist = bfs(start_node, graph2, m)\n            for i in range(m):\n                if dist[i] > max_dist2[i]:\n                    max_dist2[i] = dist[i]\n        \n        min_max_dist1 = min(max_dist1)\n        min_max_dist2 = min(max_dist2)\n        \n        ans = min(diam1, diam2, min_max_dist1 + min_max_dist2 + 1)\n        return ans"
+  ]
+ },
+ {
+  "question_id": "3469",
+  "code_list": [
+   "class Solution:\n    def maxHeightOfTriangle(self, red: int, blue: int) -> int:\n        height = 0\n        i = 1\n        while True:\n            if i % 2 == 1:\n                if red >= i:\n                    red -= i\n                else:\n                    break\n            else:\n                if blue >= i:\n                    blue -= i\n                else:\n                    break\n            height += 1\n            i += 1\n        return height"
+  ]
+ },
+ {
+  "question_id": "3490",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc360_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read the input string S\n    s = sys.stdin.read().strip()\n    \n    # Find the indices of 'R' (rice) and 'M' (miso soup)\n    r_index = s.find('R')\n    m_index = s.find('M')\n    \n    # Check if rice is to the left of miso soup\n    if r_index < m_index:\n        print(\"Yes\")\n    else:\n        print(\"No\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc360_b",
+  "code_list": [
+   "def solve():\n    import sys\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    S = data[0]\n    T = data[1]\n    \n    n = len(S)\n    # w must be from 1 to n-1 (inclusive) because w < |S|\n    for w in range(1, n):\n        # c must be from 1 to w (inclusive)\n        for c in range(1, w+1):\n            # Build the string by taking the c-th character (1-indexed) from each chunk of length w\n            # that has at least c characters.\n            result = []\n            current_index = 0\n            while current_index < n:\n                # The next chunk is S[current_index : current_index + w]\n                chunk = S[current_index : current_index + w]\n                # Check if the chunk has at least c characters (1-indexed: so length >= c)\n                if len(chunk) >= c:\n                    # Append the character at index c-1 (0-indexed)\n                    result.append(chunk[c-1])\n                current_index += w\n            \n            if ''.join(result) == T:\n                print(\"Yes\")\n                return\n    \n    print(\"No\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc360_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc360_d",
+  "code_list": [
+   "import sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n\n    it = iter(input)\n    N = int(data[0])\n    T = int(data[1])\n    S = data[2]\n    X = list(map(int, data[3:3+N]))\n\n    ants = []\n    for i in range(N):\n        d = 1 if S[i] == '1' else 0\n        ants.append((X[i], d))\n\n    ants.sort(key=lambda p: p[0])\n\n    left_movers = [p[0] for p in ants if p[1] == 0]\n    right_movers = [p[0] for p in ants if p[1] == 1]\n\n    ans = 0\n\n    # Case 1: right-moving ant at x, left-moving at y with y < x and x - y <= 2*T\n    # i.e., y in [x - 2*T, x)\n    left_ptr = 0\n    right_ptr = 0\n    n_left = len(left_movers)\n    for x in right_movers:\n        # Move left_ptr to first element >= x - 2*T\n        while left_ptr < n_left and left_movers[left_ptr] < x - 2 * T:\n            left_ptr += 1\n        # Move right_ptr to first element >= x (so elements < x are up to right_ptr-1)\n        while right_ptr < n_left and left_movers[right_ptr] < x:\n            right_ptr += 1\n        ans += (right_ptr - left_ptr)\n\n    # Case 2: left-moving ant at x, right-moving at y with y > x and y - x <= 2*T\n    # i.e., y in (x, x + 2*T]\n    left_ptr = 0\n    right_ptr = 0\n    n_right = len(right_movers)\n    for x in left_movers:\n        # Move left_ptr to first element > x\n        while left_ptr < n_right and right_movers[left_ptr] <= x:\n            left_ptr += 1\n        # Move right_ptr to first element > x + 2*T\n        while right_ptr < n_right and right_movers[right_ptr] <= x + 2 * T:\n            right_ptr += 1\n        ans += (right_ptr - left_ptr)\n\n    print(ans)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc360_e",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read input from stdin\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    N = int(input_data[0])\n    K = int(input_data[1])\n    \n    MOD = 998244353\n    \n    # Calculate r = (N - 2) / N mod MOD\n    # We need modular inverse of N\n    inv_N = pow(N, MOD - 2, MOD)\n    r = (N - 2) * inv_N % MOD\n    \n    # Calculate r^K mod MOD\n    r_k = pow(r, K, MOD)\n    \n    # Calculate the term (N - 1) * r^K\n    term1 = (N - 1) * r_k % MOD\n    \n    # Calculate (N + 1) - term1\n    numerator = (N + 1) - term1\n    numerator = (numerator % MOD + MOD) % MOD # Ensure non-negative\n    \n    # Multiply by modular inverse of 2\n    inv_2 = (MOD + 1) // 2\n    ans = numerator * inv_2 % MOD\n    \n    print(ans)\n\nif __name__ == '__main__':\n    solve()"
+  ]
+ },
+ {
+  "question_id": "3264",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3453",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def validStrings(self, n: int) -> List[str]:\n        def backtrack(current: str):\n            if len(current) == n:\n                results.append(current)\n                return\n            \n            # Try appending \"1\"\n            backtrack(current + \"1\")\n            \n            # Try appending \"0\" only if the last character is not \"0\"\n            if current and current[-1] == '1':\n                backtrack(current + \"0\")\n        \n        results = []\n        backtrack(\"\")\n        return results"
+  ]
+ },
+ {
+  "question_id": "3463",
+  "code_list": [
+   "class Solution:\n    def numberOfAlternatingGroups(self, colors: List[int]) -> int:\n        n = len(colors)\n        count = 0\n        \n        # Check linear segments\n        for i in range("
+  ]
+ },
+ {
+  "question_id": "3466",
+  "code_list": [
+   "from typing import List, Dict\n\nclass Solution:\n    def countSubarrays(self, nums: List[int], k: int) -> int:\n        # Dictionary to store the count of each AND value for subarrays ending at the previous index\n        prev_counts = {}\n        total_count = 0\n        \n        for num in nums:\n            # Current counts for subarrays ending at the current index\n            curr_counts = {}\n            \n            # Include the current number as a new subarray of length 1\n            curr_counts[num] = curr_counts.get(num, 0) + 1\n            \n            # Extend subarrays from the previous index\n            for val, count in prev_counts.items():\n                new_val = val & num\n                curr_counts[new_val] = curr_counts.get(new_val, 0) + count\n            \n            # Add the count of k to the total\n            total_count += curr_counts.get(k, 0)\n            \n            # Update prev_counts for the next iteration\n            prev_counts = curr_counts\n        \n        return total_count"
+  ]
+ },
+ {
+  "question_id": "3468",
+  "code_list": [
+   "class Solution:\n    def getEncryptedString(self, s: str, k: int) -> str:\n        \"\"\"\n        Encrypts the string s by replacing each character with the k-th character \n        after it in the string (cyclically).\n        \n        Note: The problem description says \"k^th character after c in the string\",\n        but the examples show that it's actually the k-th character in the original \n        string starting from the position of c, not moving through the string linearly.\n        \n        Looking at Example 1:\n        s = \"dart\", k = 3\n        d (index 0) -> t (index 3)\n        a (index 1) -> d (index 0)\n        r (index 2) -> a (index 1)\n        t (index 3) -> r (index 2)\n        \n        This is actually a cyclic shift of the string by k positions to the left.\n        Each character at index i is replaced by the character at index (i - k) % n.\n        \"\"\"\n        n = len(s)\n        if n == 0:\n            return s\n        \n        # Calculate the effective shift (k % n)\n        shift = k % n\n        \n        # Build the encrypted string\n        result = []\n        for i in range( in range(range(n)):\n            # The character at index i is replaced by the character at index (i - shift) % n\n            new_index = (i - shift) % n\n            result.append(s[new_index])\n        \n        return \"\".join(result)"
+  ]
+ },
+ {
+  "question_id": "3482",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3492",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def numberOfSubmatrices(self, grid: List[List[str]]) -> int:\n        m = len(grid)\n        n = len(grid[0])\n        \n        prefixX = [[0] * n for _ in range(range(m)]\n        prefixY = [[0] * n for _ in range(m)]\n        \n        count = 0\n        \n        for i in range(0, m):\n            for j(0, n):\n                x = 1 if grid[i][j] == 'X' else 0\n                y = 1 if grid[i][j] == 'Y' else 0\n                \n                prefixX[i][j] = (prefixX[i-1][j] if i > 0 else 0) + (prefixX[i][j-1] if j > 0 else 0) + x\n                prefixY[i][j] = (prefixY[i-1][j] if i > 0 else 0) + (prefixY[i][j-1] if j > 0 else 0) + y\n                \n                if prefixX[i][j] > 0 and prefixX[i][j] == prefixY[i][j]:\n                    count += 1\n                    \n        return count"
+  ]
+ },
+ {
+  "question_id": "abc361_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    # Parse N, K, X\n    n = int(input_data[0])\n    k = int(input_data[1])\n    x = int(input_data[2])\n    \n    # Parse sequence A\n    a = []\n    for i in range(1) in range(3, n):\n        a.append(int(input_data[i]))\n    \n    # Insert X immediately after the K-th element (1-based index)\n    # In 0-based indexing, this is index K-1\n    # We insert at position K (which is after index K-1)\n    b = a + [x]\n    # Remove the last element of b and insert x at the correct position\n    # Actually, simpler: slice a up to K, then append x, then append the rest\n    b = a[:k] + [x] + a[k:]\n    \n    # Print the result sequence B\n    print(*(b))\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc361_b",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    # Parse the first cuboid coordinates\n    a = int(input_data[0])\n    b = int(input_data[1])\n    c = int(input_data[2])\n    d = int(input_data[3])\n    e = int(input_data[4])\n    f = int(input_data[5])\n\n    # Parse the second cuboid coordinates\n    g = int(input_data[6])\n    h = int(input_data[7])\n    i = int(input_data[8])\n    j = int(input_data[9])\n    k = int(input_data[10])\n    l = int(input_data[11])\n\n    # The cuboid C(a,b,c,d,e,f) spans:\n    # x in [min(a,d), max(a,d)]\n    # y in [min(b,e), max(b,e)]\n    # z in [min(c,f), max(c,f)]\n    # Since constraints say a < d, b < e, c < f, we can simplify:\n    x1_min, x1_max = a, d\n    y1_min, y1_max = b, e\n    z1_min, z1_max = c, f\n\n    x2_min, x2_max = g, j\n    y2_min, y2_max = h, k\n    z2_min, z2_max = i, l\n\n    # Calculate the intersection intervals\n    inter_x_min = max(x1_min, x2_min)\n    inter_x_max = min(x1_max, x2_max)\n    inter_y_min = max(y1_min, y2_min)\n    inter_y_max = min(y1_max, y2_max)\n    inter_z_min = max(z1_min, z2_min)\n    inter_z_max = min(z1_max, z2_max)\n\n    # Check if the intersection has positive volume\n    # Volume > 0 if and only if the length of each dimension's intersection is > 0\n    if (inter_x_max > inter_x_min) and \\\n       (inter_y_max > inter_y_min) and \\\n       (inter_z_max > inter_z_min):\n        print(\"Yes\")\n    else:\n        print(\"No\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc361_c",
+  "code_list": [
+   "import sys\n\ndef solve() -> None:\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    iterator = iter(input_data)\n    \n    N = int(input_data[0])\n    K = int(input_data[1])\n    \n    A = list(map(int, input_data[2:]))\n    \n    # Sort the array A to easily pick elements\n    A.sort()\n    \n    # We need to remove exactly K elements such that the difference between\n    # max(B) and min(B) is minimized.\n    #\n    # Let the sorted array be A[0], A[1], ..., A[N-1].\n    # If we remove K elements, we are left with N-K elements.\n    #\n    # Consider the remaining elements as a subsequence of the sorted array.\n    # Since we want to minimize (max - min), and the array is sorted,\n    # the minimum element in B will be some A[i] and the maximum will be some A[j]\n    # with j >= i.\n    #\n    # The number of elements between index i and j (inclusive) is (j - i + 1).\n    # We need to choose exactly (N - K) elements. So, j - i + 1 = N - K.\n    # Thus, j = i + (N - K) - 1.\n    #\n    # So for each possible starting index i, the corresponding ending index is fixed:\n    # end_index = i + (N - K) - 1.\n    # The candidate answer for this window is A[end_index] - A[i].\n    #\n    # We iterate over all valid i and find the minimum difference.\n    \n    num_remaining = N - K\n    \n    min_diff = float('inf')\n    \n    # The window size is num_remaining.\n    # i goes from 0 to N - num_remaining\n    for i in range(0, N - num_remaining + 1):\n        j = i + num_remaining - 1\n        diff = A[j] - A[i]\n        if diff < min_diff:\n            min_diff = diff\n            \n    print(min_diff)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc361_d",
+  "code_list": [
+   "\nWait, I need to fix the restoration logic in the loop.\nAlso, the range for `i` should be from `0` to `N`. Because cells are `0` to `N+1`.\nAdjacent pairs are `(0,1), (1,2), ..., (N, N+1)`.\nSo `i` goes from `0` to `N`.\nBut we need `state_list[i]` and `state_list[i+1]` to be stones.\nInitially, stones are at `0` to `N-1`. Empty at `N, N+1`.\nSo `(N, N+1)` is `(., .)`, not stones.\nSo `i` can go up to `N-1`.\nWait, if we move stones to `N, N+1`, then `N, N+1` become stones, and some `i, i+1` become empty.\nIf `i = N-1`, we move stones from `N-1, N` to `j, j+1`.\nIf `j = N`, we move stones from `N-1, N` to `N, N+1`.\nThis is valid.\nWhat if `i = N`? Then we need stones at `N, N+1`. But initially they are empty.\nCan they become stones? Yes, if we moved stones there previously.\nSo `i` can go up to `N`.\nBut `state_list[i+1]` must be within bounds. `i+1 <= N+1` => `i <= N`.\nSo `i` ranges from `0` to `N`.\n\nLet's refine the code.\n"
+  ]
+ },
+ {
+  "question_id": "abc361_e",
+  "code_list": [
+   "import sys\nfrom collections import deque\n\ndef bfs(start, n, adj):\n    visited = [-1] * (n + 1)\n    visited[start] = 0\n    queue = deque([start])\n    \n    farthest_node = start\n    max_dist = 0\n    \n    while queue:\n        u = queue.popleft()\n        if visited[u] > max_dist:\n            max_dist = visited[u]\n            farthest_node = u\n        \n        for v, weight in adj[u]:\n            if visited[v] == -1:\n                visited[v] = visited[u] + weight\n                queue.append(v)\n    \n    return farthest_node, max_dist\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    \n    if n == 1:\n        print(0)\n        return\n    \n    adj = [[] for _ in range(range(n + 1)]\n    total_weight = 0\n    index = 1\n    \n    for _ in range(range(n - 1)):\n        u = int(data[index])\n        v = int(data[index + 1])\n        w = int(data[index + 2])\n        index += 3\n        adj[u].append((v, w))\n        adj[v].append((u, w))\n        total_weight += w\n    \n    u, _ = bfs(1, n, adj)\n    v, diameter = bfs(u, n, adj)\n    \n    ans = 2 * total_weight - diameter\n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+  ]
+ },
+ {
+  "question_id": "abc361_f",
+  "code_list": [
+   "import sys\n\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    n = int(input_data[0])\n\n    if n == 0:\n        print(0)\n        return\n    if n == 1:\n        print(1)\n        return\n\n    unique_powers = {1}\n\n    b = 2\n    # We continue as long as 2^b <= n\n    while (1 << b) <= n:\n        a = 2\n        while True:\n            # Compute a^b\n            # Since b is increasing, a will be smaller for larger b.\n            # Max a is n^(1/b). For b=2, a up to 10^9.\n            # pow(a, b) is efficient enough.\n            val = pow(a, b)\n            if val > n:\n                break\n            unique_powers.add(val)\n            a += 1\n        b += 1\n\n    print(len(unique_powers))\n\nif __name__ == '__main__':\n    solve()"
+  ]
+ },
+ {
+  "question_id": "3484",
+  "code_list": [
+   "class Solution:\n    def getSmallestString(self, s: str) -> str:\n        # Convert string to a list of characters for mutability\n        chars = list(s)\n        n = len(chars)\n        \n        # Iterate through the list to find adjacent digits with the same parity\n        for i in range( range(n - 1)):\n            # Check if current digit and next digit have the same parity\n            # Convert char to int to check parity\n            if (int(chars[i]) % 2) == (int(chars[i+1]) % 2):\n                # If the current digit is greater than the next digit,\n                # swapping them will make the string lexicographically smaller.\n                # Since we want the smallest string with at most one swap,\n                # we perform this first valid swap and return immediately.\n                if chars[i] > chars[i+1]:\n                    chars[i], chars[i+1] = chars[i+1], chars[i]\n                    return \"\".join(chars)\n        \n        # If no swap was performed, the string is already the smallest possible\n        return s"
+  ]
+ },
+ {
+  "question_id": "3494",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc362_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    # Parse R, G, B\n    R = int(input_data[0])\n    G = int(input_data[1])\n    B = int(input_data[2])\n    \n    # Parse C (color Takahashi dislikes)\n    C = input_data[3]\n    \n    # Determine the minimum cost based on the disliked color\n    if C == \"Red\":\n        # Cannot buy red pen, so choose min(G, B)\n        ans = min(G, B)\n    elif C == \"Green\":\n        # Cannot buy green pen, so choose min(R, B)\n        ans = min(R, B)\n    elif C == \"Blue\":\n        # Cannot buy blue pen, so choose min(R, G)\n        ans = min(R, G)\n    else:\n        # Should not happen based on constraints, but for safety\n        ans = min(R, G, B)\n    \n    print(ans)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc362_b",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all lines from standard input\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    # Parse coordinates\n    x_a = int(input_data[0])\n    y_a = int(input_data[1])\n    x_b = int(input_data[2])\n    y_b = int(input_data[3])\n    x_c = int(input_data[4])\n    y_c = int(input_data[5])\n\n    # Calculate squared lengths of the sides\n    # AB^2\n    ab_sq = (x_a - x_b)**2 + (y_a - y_b)**2\n    # BC^2\n    bc_sq = (x_b - x_c)**2 + (y_b - y_c)**2\n    # CA^2\n    ca_sq = (x_c - x_a)**2 + (y_c - y_a)**2\n\n    # Check if any two sides squared sum up to the third side squared\n    # This is based on the Pythagorean theorem: a^2 + b^2 = c^2\n    if (ab_sq + bc_sq == ca_sq) or \\\n       (ab_sq + ca_sq == bc_sq) or \\\n       (bc_sq + ca_sq == ab_sq):\n        print(\"Yes\")\n    else:\n        print(\"No\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc362_c",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    iterator = iter(input_data)\n    \n    try:\n        n = int(next(iterator))\n    except StopIteration:\n        return\n\n    l = []\n    r = []\n    \n    for _ in range(range(n)):\n        l.append(int(next(iterator)))\n        r.append(int(next(iterator)))\n    \n    # Calculate sums of minimums and maximums\n    sum_min = sum(l)\n    sum_max = sum(r)\n    \n    if sum_min > 0 or sum_max < 0:\n        print(\"No\")\n        return\n    \n    # Start with the minimum configuration\n    x = list(l)\n    current_sum = sum_min\n    target = 0\n    \n    # We need to increase the sum by (target - current_sum)\n    diff = target - current_sum\n    \n    for i in range( range(n)):\n        if diff <= 0:\n            break\n        \n        # The maximum we can add to x[i] is r[i] - l[i]\n        can_add = r[i] - l[i]\n        \n        if can_add >= diff:\n            x[i] += diff\n            diff = 0\n        else:\n            x[i] += can_add\n            diff -= can_add\n            \n    print(\"Yes\")\n    print(*(x))\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc362_d",
+  "code_list": [
+   "Yes, `iterator = iter(input_data)` then `next(iterator)`.\n\nOne small optimization: `sys.setrecursionlimit` is not needed since we use iterative Dijkstra.\n\nFinal check on constraints:\n$N, M \\le 2 \\times 10^5$.\nPython's `heapq` is efficient.\nInput reading with `read().split()` is fast enough.\nOutput formatting is correct.\n\nOne detail: `A` array indexing.\nInput gives $A_1 \\dots A_N$.\nLoop `for i in range(1 to N): A[i] = int(next_token())`.\nThis works if `A` has size $N+1$.\n\nLet's write the final code block.\n"
+  ]
+ },
+ {
+  "question_id": "abc362_e",
+  "code_list": [
+   "import sys\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    it = iter(input_data = iter(data))\n    N = int(next(it))\n    A = [int(next(it)) for _ in range(range(N))]\n\n    MOD = 998244353\n\n    # dp[len][i][j] = number of arithmetic subsequences of length 'len'\n    # ending with elements at indices i and j (i < j)\n    # We only need to store for lengths up to N.\n    # To save space, we can use a 3D array: dp[len][i][j]\n    # Initialize with zeros.\n    dp = [[[0] * N for _ in range(N)] for _ in range(range(N + 1)]\n\n    # Base case: length 1: every single element is an arithmetic subsequence.\n    # But we'll handle length 1 separately in the answer.\n    # For length 2: any pair (i, j) with i < j forms an arithmetic subsequence.\n    for i in range(0, N):\n        for j in range(i + 1, N):\n            dp[2][i][j] = 1\n\n    # For length >= 3:\n    # We iterate over all pairs (i, j) and try to extend from a previous pair (k, i)\n    # such that A[j] - A[i] == A[i] - A[k] => A[k] = 2*A[i] - A[j]\n    # We'll iterate over length from 3 to N.\n    for length in range(3, N + 1):\n        for i in range(N):\n            for j in range(i + 1, N):\n                d = A[j] - A[i]\n                # We want to find k < i such that A[i] - A[k] == d\n                # => A[k] = A[i] - d\n                target = A[i] - d\n                # We can precompute or just iterate; N is small (80)\n                for k in range(0, i):\n                    if A[k] == target:\n                        # Extend the subsequence of length (length-1) ending at (k, i)\n                        if dp[length - 1][k][i] > 0:\n                            dp[length][k][j] = (dp[length][k][j] + dp[length - 1][k][i]) % MOD\n\n    # Now compute answers for each k from 1 to N\n    ans = [0] * (N + 1)\n    # k = 1: all single elements are arithmetic\n    ans[1] = N % MOD\n    # k = 2: all pairs are arithmetic\n    ans[2] = 0\n    for i in range(N):\n        for j in range(0, N):\n            if i != j:\n                ans[2] = (ans[2] + 1) % MOD\n    # Actually, simpler: number of pairs = N*(N-1)//2\n    ans[2] = (N * (N - 1) // 2) % MOD\n\n    # For k >= 3:\n    for length(3, N + 1):\n        total = 0\n        for i in range(N):\n            for j in range(i + 1, N):\n                total = (total + dp[length][i][j]) % MOD\n        ans[length] = total\n\n    # Output answers for k = 1..N\n    out = []\n    for k in range(1, N + 1):\n        out.append(str(ans[k]))\n    print(\" \".join(out))\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "3454",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def minimumOperations(self, nums: List[int], target: List[int]) -> int:\n        n = len(nums)\n        diff = [target[i] - nums[i] for i in range( range(n))]\n        \n        total_ops = abs(diff[0])\n        for i in range(1, n):\n            total_ops += abs(diff[i] - diff[i-1])\n            \n        return total_ops"
+  ]
+ },
+ {
+  "question_id": "3455",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3462",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3493",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3498",
+  "code_list": [
+   "from typing import List\nfrom collections import defaultdict\n\nclass Solution:\n    def minChanges(self, nums: List[int], k: int) -> int:\n        n = len(nums)\n        diff_count = defaultdict(int)\n        \n        for i in range(0, n // 2):\n            diff = abs(nums[i] - nums[n - 1 - i])\n            diff_count[diff] += 1\n        \n        if not diff_count:\n            return 0\n            \n        max_freq = max(diff_count.values())\n        return n - max_freq"
+  ]
+ },
+ {
+  "question_id": "3508",
+  "code_list": [
+   "class Solution:\n    def minChanges(self, n: int, k: int) -> int:\n        diff = n ^ k\n        if diff & k != 0:\n            return -1\n        return bin(diff).count('1')"
+  ]
+ },
+ {
+  "question_id": "3511",
+  "code_list": [
+   "class Solution:\n    def losingPlayer(self, x: int, y: int) -> str:\n        turns = min(x, y // 4)\n        return \"Alice\" if turns % 2 == 1 else \"Bob\""
+  ]
+ },
+ {
+  "question_id": "abc363_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read R from standard input\n    try:\n        line = sys.stdin.read().strip()\n        if not line:\n            return\n        R = int(line)\n    except ValueError:\n        return\n\n    # Determine current number of '^'\n    # 1-99: 1\n    # 100-199: 2\n    # 200-299: 3\n    \n    if R <= 99:\n        current_level = 1\n    elif R <= 199:\n        current_level = 2\n    else: # 200-299\n        current_level = 3\n\n    # We want to reach the next level.\n    # If current_level is 1, next is 2 (requires reaching 100)\n    # If current_level is 2, next is 3 (requires reaching 200)\n    # If current_level is 3, next is 4 (requires reaching 300)\n    \n    if current_level == 1:\n        target = 100\n    elif current_level == 2:\n        target = 200\n    else: # current_level == 3\n        target = 300\n\n    # Calculate the increase needed\n    increase = target - R\n    print(increase)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc363_b",
+  "code_list": [
+   "import sys\n\ndef solve() -> None:\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    iterator = iter(input_data)\n    \n    # Parse N, T, P\n    N = int(input_data[0])\n    T = int(input_data[1])\n    P = int(input_data[2])\n    \n    # Parse L list\n    L = []\n    for i in range(3, 3 + N):\n        L.append(int(input_data[i]))\n    \n    # Check current condition\n    current_count = sum(1 for x in L if x >= T)\n    \n    if current_count >= P:\n        print(0)\n        return\n\n    # Simulate day by day\n    days = 0\n    while True:\n        # Calculate new hair lengths\n        new_lengths = [x + days for x in L]\n        \n        # Count how many are >= T\n        count = sum(1 for x in new_lengths if x >= T)\n        \n        if count >= P:\n            print(days)\n            return\n        \n        days += 1\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc363_c",
+  "code_list": [
+   "import sys\nfrom itertools import permutations\n\ndef solve():\n    data = sys.stdin.read().split()\n    if not data:\n        return\n    N = int(data[0])\n    K = int(data[1])\n    S = data[2]\n\n    # Generate all unique permutations of S\n    unique_perms = set(permutations(S))\n\n    ans = 0\n    for p in unique_perms:\n        s = ''.join(p)\n        found = False\n        # Check for any substring of length K that is a palindrome\n        for i in range("
+  ]
+ },
+ {
+  "question_id": "abc363_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc363_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc363_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3478",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3479",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3507",
+  "code_list": [
+   "import math\n\nclass Solution:\n    def nonSpecialCount(self, l: int, r: int) -> int:\n        # A number is special if it has exactly 2 proper divisors.\n        # This happens if and only if the number is the square of a prime number.\n        # We need to count numbers in [l, r] that are NOT special.\n        # Count = (Total numbers) - (Count of squares of primes in [l, r])\n        \n        # Find the smallest prime p such that p^2 >= l\n        # p >= sqrt(l) => p >= ceil(sqrt(l))\n        start = math.isqrt(l)\n        if start * start < l:\n            start += 1\n            \n        # Find the largest prime p such that p^2 <= r\n        # p <= sqrt(r) => p <= floor(sqrt(r))\n        end = math.isqrt(r)\n        \n        if start > end:\n            return r - l + 1\n        \n        special_count = 0\n        for num in range(start, end + 1):\n            if self.is_prime(num):\n                special_count += 1\n                \n        return (r - l + 1) - special_count\n    \n    def is_prime(self, n: int) -> bool:\n        if n < 2:\n            return False\n        if n == 2:\n            return True\n        if n % 2 == 0:\n            return False\n        limit = int(math.isqrt(n)) + 1\n        for i in range(2, limit, 2):\n            if n % i == 0:\n                return False\n        return True"
+  ]
+ },
+ {
+  "question_id": "3515",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def canAliceWin(self, nums: List[int]) -> bool:\n        # Calculate sum of single-digit numbers\n        single_digit_sum = sum(x for x in nums if x < 10)\n        # Calculate sum of double-digit numbers\n        double_digit_sum = sum(x for x in nums if x >= 10 and x <= 99)\n        \n        # Total sum of all numbers\n        total_sum = single_digit_sum + double_digit_sum\n        \n        # Check if Alice can win by choosing either single-digit or double-digit numbers\n        # Alice wins if her sum is strictly greater than Bob's sum\n        if single_digit_sum > total_sum - single_digit_sum:\n            return True\n        if double_digit_sum > total_sum - double_digit_sum:\n            return True\n        \n        return False"
+  ]
+ },
+ {
+  "question_id": "abc364_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    n = int(input_data[0])\n    s_list = input_data[1:]\n\n    # Check if the number of dishes matches N (just in case)\n    if len(s_list) != n:\n        # In case there's an issue with input reading, we proceed with what we have\n        pass\n\n    can_eat = True\n    for i in range( in range(range(1, len(s_list))):\n        if s_list[i-1] == 'sweet' and s_list[i] == 'sweet':\n            can_eat = False\n            break\n\n    if can_eat:\n        print(\"Yes\")\n    else:\n        print(\"No\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc364_b",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read H and W\n    try:\n        line1 = sys.stdin.readline().split()\n        if not line1:\n            return\n        H, W = map(int, line1)\n        \n        line2 = sys.stdin.readline().split()\n        Si, Sj = map(int, line2)\n        \n        grid = []\n        for _ in range(row in range(1 to H):\n            grid.append(sys.stdin.readline().strip())\n            \n        X = sys.stdin.readline().strip()\n    except ValueError:\n        return\n\n    # Adjust 1-based indexing to 0-based\n    r, c = Si - 1, Sj - 1\n\n    # Process each command in X\n    for move in X:\n        if move == 'L':\n            if c - 1 >= 0 and grid[r][c - 1] == '.':\n                c -= 1\n        elif move == 'R':\n            if c + 1 < W and grid[r][c + 1] == '.':\n                c += 1\n        elif move == 'U':\n            if r - 1 >= 0 and grid[r - 1][c] == '.':\n                r -= 1\n        elif move == 'D':\n            if r + 1 < H and grid[r + 1][c] == '.':\n                r += 1\n\n    # Output the result in 1-based indexing\n    print(f\"{r + 1} {c + 1}\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc364_c",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input = sys.stdin.read().split()\n    \n    if not input:\n        return\n    \n    iterator = iter(input)\n    \n    n = int(input[0])\n    x = int(input[1])\n    y = int(input[2])\n    \n    a = []\n    b = []\n    \n    for i in range(1, n):\n        a.append(int(input[i]))\n        b.append(int(input[i+1]))\n    \n    # Combine into a list of tuples (sweetness, saltiness)\n    dishes = []\n    for i in range(0, n):\n        dishes.append((a[i], b[i]))\n    \n    # Sort dishes by the sum of sweetness and saltiness in descending order\n    dishes.sort(key=lambda d: d[0] + d[1], reverse=True)\n    \n    total_sweetness = 0\n    total_saltiness = 0\n    count = 0\n    \n    for sweetness, saltiness in dishes:\n        total_sweetness += sweetness\n        total_saltiness += saltiness\n        count += 1\n        \n        if total_sweetness > x or total_saltiness > y:\n            break\n            \n    print(count)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc364_d",
+  "code_list": [
+   "# YOUR CODE HERE\nimport sys\nfrom bisect import bisect_left, bisect_right\n\ndef main():\n    # Read all input from standard input efficiently\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n    \n    # Create an iterator to consume the input tokens\n    iterator = iter(input_data)\n    \n    def get_next():\n        return next(iterator)\n    \n    # Read N and Q\n    N = int(get_next())\n    Q = int(get_next())\n    \n    # Read the coordinates of points A\n    A = [int(get_next()) for _ in range(N)]\n    \n    # Sort A to allow binary search operations\n    A.sort()\n    \n    results = []\n    \n    # Process each query\n    for _ in range(Q):\n        b = int(get_next())\n        k = int(get_next())\n        \n        # We need to find the smallest distance D such that there are at least k points\n        # in A with distance <= D from b.\n        # We use binary search on the answer (distance).\n        \n        low = 0\n        high = 200000000  # Maximum possible distance is 2 * 10^8\n        \n        while low < high:\n            mid = (low + high) // 2\n            \n            # We want to count how many A_i satisfy |A_i - b| <= mid\n            # This inequality is equivalent to: b - mid <= A_i <= b + mid\n            \n            lower_bound = b - mid\n            upper_bound = b + mid\n            \n            # Use bisect to find the range of indices in sorted A\n            # l_idx is the first index where A[i] >= lower_bound\n            l_idx = bisect_left(A, lower_bound)\n            # r_idx is the first index where A[i] > upper_bound\n            r_idx = bisect_right(A, upper_bound)\n            \n            count = r_idx - l_idx\n            \n            if count >= k:\n                # If we have enough points within distance mid, try a smaller distance\n                high = mid\n            else:\n                # Otherwise, we need a larger distance\n                low = mid + 1\n        \n        results.append(str(low))\n    \n    # Print all results separated by newlines\n    sys.stdout.write('\\n'.join(results) + '\\n')\n\nif __name__ == '__main__':\n    main()"
+  ]
+ },
+ {
+  "question_id": "abc364_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc364_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3517",
+  "code_list": [
+   "from collections import deque, defaultdict\nfrom typing import List\n\nclass Solution:\n    def shortestDistanceAfterQueries(self, n: int, queries: List[List[int]]) -> List[int]:\n        def bfs(start: int, end: int, graph: List[List[int]]) -> int:\n            if start == end:\n                return 0\n            queue = deque([(start, 0)])\n            visited = [False] * n\n            visited[start] = True\n            while queue:\n                u, dist = queue.popleft()\n                if u == end:\n                    return dist\n                for v in graph[u]:\n                    if not visited[v]:\n                        visited[v] = True\n                        queue.append((v, dist + 1))\n            return float('inf')\n        \n        # Build initial graph\n        graph = [[] for _ in range(range(n)]\n        for i in range(0, n-1):\n            graph[i].append(i+1)\n        \n        result = []\n        for u, v in queries:\n            graph[u].append(v)\n            result.append(bfs(0, n-1, graph))\n        \n        return result"
+  ]
+ },
+ {
+  "question_id": "3519",
+  "code_list": [
+   "from typing import List\nfrom collections import defaultdict\n\nclass Solution:\n    def winningPlayerCount(self, n: int, pick: List[List[int]]) -> int:\n        # Dictionary to store count of each (player, color) pair\n        counts = defaultdict(int)\n        \n        # Populate the counts\n        for player, color in pick:\n            counts[(player, color)] += 1\n        \n        # Group counts by player\n        player_counts = defaultdict(list)\n        for (player, color), count in counts.items():\n            player_counts[player].append(count)\n        \n        winning_count = 0\n        \n        # Check for each player from 0 to n-1\n        for i in range(n):\n            # If player i has any color count > i, they win\n            if any(count > i for count in player_counts.get(i, [])):\n                winning_count += 1\n        \n        return winning_count"
+  ]
+ },
+ {
+  "question_id": "3526",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def minFlips(self, grid: List[List[int]]) -> int:\n        m = len(grid)\n        n = len(grid[0])\n        \n        def count_flips_for_rows() -> int:\n            flips = 0\n            for i in range(\n                for j in range(n // 2):\n                    if grid[i][j] != grid[i][n - 1 - j]:\n                        flips += 1\n            return flips\n        \n        def count_flips_for_cols() -> int:\n            flips = 0\n            for j in range(n):\n                for i in range(m // 2):\n                    if grid[i][j] != grid[m - 1 - i][j]:\n                        flips += 1\n            return flips\n        \n        return min(count_flips_for_rows(), count_flips_for_cols())"
+  ]
+ },
+ {
+  "question_id": "3527",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3532",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc365_a",
+  "code_list": [
+   "# YOUR CODE HERE\nimport sys\n\ndef solve():\n    # Read Y from standard input\n    try:\n        line = sys.stdin.read().strip()\n        if not line:\n            return\n        y = int(line)\n    except ValueError:\n        return\n\n    # Determine the number of days based on the Gregorian calendar rules\n    if y % 400 == 0:\n        days = 366\n    elif y % 100 == 0:\n        days = 365\n    elif y % 4 == 0:\n        days = 366\n    else:\n        days = 365\n\n    # Print the result to standard output\n    print(days)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc365_b",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read N\n    try:\n        input = sys.stdin.read\n        data = input().split()\n    except Exception:\n        return\n\n    if not data:\n        return\n\n    n = int(data[0])\n    # The sequence A starts from index 1 in the data list\n    a = []\n    for i in range(1) in range(n):\n        a.append(int(data[i]))\n\n    # Find the second largest element\n    # Since all elements are distinct, we can sort and pick the second to last\n    sorted_a = sorted(a, reverse=True)\n    second_largest = sorted_a[1]\n\n    # Find the original index (1-based) of the second largest element\n    # Since elements are distinct, we can just find the index of second_largest\n    # Note: list.index returns the first occurrence, which is fine here as they are distinct\n    index = a.index(second_largest) + 1\n\n    print(index)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc365_c",
+  "code_list": [
+   "import bisect\n\ndef main():\n    import sys\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    m = int(data[1])\n    a = []\n    for i in range(1, n):\n        a.append(int(data[i]))\n    \n    total = sum(a)\n    if total <= m:\n        print(\"infinite\")\n        return\n    \n    a.sort()\n    prefix_sum = [0] * (n + 1)\n    for i in range(1, n + 1):\n        prefix_sum[i] = prefix_sum[i-1] + a[i-1]\n    \n    low = 0\n    high = a[-1]\n    best = 0\n    \n    while low <= high:\n        mid = (low + high) // 2\n        idx = bisect.bisect_right(a, mid)\n        s = prefix_sum[idx] + (n - idx) * mid\n        if s <= m:\n            best = mid\n            low = mid + 1\n        else:\n            high = mid - 1\n    \n    print(best)\n\nif __name__ == \"__main__\":\n    main()"
+  ]
+ },
+ {
+  "question_id": "abc365_d",
+  "code_list": [
+   "\nWait, I see another issue: the `dp` initialization line: `dp = [[-1] * 3 for _ in range(n)]` is correct, but in the code above I wrote `for _ in range(n)]` which is missing the `in`. Let me fix that.\n\nAlso, the `beats` function is defined inside `solve`, which is fine, but we can also define it outside or as a helper. However, for clarity and to avoid redefinition, we can keep it inside.\n\nBut note: the `beats` function is called many times. We can optimize by precomputing the win conditions, but since it's only 3x3, it's negligible.\n\nLet me write the final corrected code.\n"
+  ]
+ },
+ {
+  "question_id": "abc365_e",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    n = int(input_data[0])\n    a = list(map(int, input_data[1:n+1]))\n    \n    # Compute prefix XORs\n    # P[0] = 0\n    # P[i] = P[i-1] ^ A[i-1] for i from 1 to N\n    p = [0] * (n + 1)\n    current_xor = 0\n    for i(1, n+1):\n        current_xor ^= a[i-1]\n        p[i] = current_xor\n    \n    total_sum = 0\n    \n    # Iterate over each bit position (0 to 30 is sufficient since A_i <= 10^8 < 2^27)\n    for k(0, 31):\n        count_set = 0\n        count_unset = 0\n        \n        for x in p:\n            if (x >> k) & 1:\n                count_set += 1\n            else:\n                count_unset += 1\n        \n        # Contribution of this bit position to the total sum\n        # Each pair (x, y) with different bits at position k contributes 2^k\n        # Number of such pairs is count_set * count_unset\n        total_sum += count_set * count_unset * (1 << k)\n    \n    print(total_sum)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "arc181_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "arc181_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "arc181_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "arc181_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3533",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def finalPositionOfSnake(self, n: int, commands: List[str]) -> int:\n        # Start at cell 0, which corresponds to (0, 0)\n        row, col = 0, 0\n        \n        for cmd in commands:\n            if cmd == \"UP\":\n                row -= 1\n            elif cmd == \"DOWN\":\n                row += 1\n            elif cmd == \"LEFT\":\n                col -= 1\n            elif cmd == \"RIGHT\":\n                col += 1\n        \n        # Convert final (row, col) back to cell index: row * n + col\n        return row * n + col"
+  ]
+ },
+ {
+  "question_id": "3535",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def countOfPairs(self, nums: List[int]) -> int:\n        MOD = 10**9 + 7\n        n = len(nums)\n        \n        # dp[j] will store the number of valid pairs for the current position with arr1[i] = j\n        # Initialize for the first element\n        dp = [0] * 51  # Since nums[i] <= 50, j will be at most 50\n        for j in range(nums[0] + 1):\n            dp[j] = 1\n        \n        # Helper function to compute prefix sums of dp\n        def get_prefix(dp):\n            prefix = [0] * 52\n            for k in range(0 <= k <= 51):\n                prefix[k] = (prefix[k-1] + dp[k-1]) % MOD if k > 0 else 0\n            return prefix\n        \n        for i(1 <= i < n):\n            prev_prefix = get_prefix(dp)\n            new_dp = [0] * 51\n            for j in range(nums[i] + 1):\n                # Determine the range [low, high] for prev_j\n                low = max(0, nums[i-1] - nums[i] + j)\n                high = min(j, nums[i-1])\n                \n                if low <= high:\n                    # Sum from prev_prefix[low] to prev_prefix[high+1]\n                    count = (prev_prefix[high+1] - prev_prefix[low] + MOD) % MOD\n                    new_dp[j] = count\n            dp = new_dp\n        \n        # Sum all possible values for the last element\n        total = sum(dp) % MOD\n        return total"
+  ]
+ },
+ {
+  "question_id": "abc366_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    # Parse integers N, T, A\n    n = int(input_data[0])\n    t = int(input_data[1])\n    a = int(input_data[2])\n\n    # Calculate remaining votes\n    remaining = n - t - a\n\n    # Check if Takahashi is already guaranteed to win\n    # Takahashi wins if current votes + all remaining votes > Aoki's current votes\n    t_max = t + remaining\n    if t_max > a:\n        print(\"Yes\")\n    else:\n        # Check if Aoki is already guaranteed to win\n        # Aoki wins if current votes + all remaining votes > Takahashi's current votes\n        a_max = a + remaining\n        if a_max > t:\n            print(\"Yes\")\n        else:\n            print(\"No\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc366_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc366_c",
+  "code_list": [
+   "import sys\n\ndef solve() -> None:\n    # Increase recursion depth just in case, though not needed here\n    sys.setrecursionlimit(200005)\n    \n    # Use fast I/O\n    input = sys.stdin.read\n    data = input().split()\n    \n    iterator = iter(input)\n    \n    if not data:\n        return\n\n    iterator = iter(input)\n    \n    # Parse Q\n    Q = int(data[0])\n    \n    # We'll use a dictionary to count occurrences of each number\n    counts = {}\n    # We'll use a set to keep track of unique numbers currently in the bag\n    unique_numbers = set()\n    \n    # Pointer to current position in data\n    idx = 1\n    \n    output = []\n    \n    for _ in range(i in range(1, Q + 1):\n        query_type = int(data[idx])\n        idx += 1\n        \n        if query_type == 1:\n            x = int(data[idx])\n            idx += 1\n            \n            if x in counts:\n                counts[x] += 1\n                if counts[x] == 1:\n                    unique_numbers.add(x)\n            else:\n                counts[x] = 1\n                unique_numbers.add(x)\n                \n        elif query_type == 2:\n            x = int(data[idx])\n            idx += 1\n            \n            # It is guaranteed that the bag has a ball with integer x\n            counts[x] -= 1\n            if counts[x] == 0:\n                unique_numbers.remove(x)\n                \n        elif query_type == 3:\n            output.append(str(len(unique_numbers)))\n            \n    sys.stdout.write('\\n'.join(output) + '\\n')\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc366_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc366_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc366_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc366_g",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "arc182_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "arc182_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "arc182_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "arc182_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc367_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read A, B, C from standard input\n    try:\n        line = sys.stdin.read().split()\n        if not line:\n            return\n        a = int(line[0])\n        b = int(line[1])\n        c = int(line[2])\n    except ValueError:\n        return\n\n    # Takahashi goes to bed at B and wakes up at C.\n    # If C > B, he is awake from B to C.\n    # If C < B, he is awake from B to 24 and from 0 to C.\n    \n    # We need to check if A falls within the awake interval.\n    \n    if b < c:\n        # Awake from b to c (within same day cycle)\n        if b <= a <= c:\n            print(\"Yes\")\n        else:\n            print(\"No\")\n    else:\n        # Awake from b to 24 and from 0 to c\n        # Check if a is in [b, 24) or [0, c]\n        if a >= b or a <= c:\n            print(\"Yes\")\n        else:\n            print(\"No\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc367_b",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read the input string from standard input\n    s = sys.stdin.read().strip()\n    \n    # Check if the input contains a decimal point\n    if '.' in s:\n        integer_part, decimal_part = s.split('.')\n        \n        # Remove trailing zeros from the decimal part\n        decimal_part = decimal_part.rstrip('0')\n        \n        # If the decimal part becomes empty, it means the number is an integer\n        if not decimal_part:\n            print(integer_part)\n        else:\n            print(f\"{integer_part}.{decimal_part}\")\n    else:\n        # If there is no decimal point, just print the number as is\n        print(s)\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc367_c",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    iterator = iter(input_data)\n    \n    # Parse N and K\n    n = int(input_data[0])\n    k = int(input_data[1])\n    \n    # Parse R list\n    r = []\n    for i in range(2, 2 + n):\n        r.append(int(input_data[i]))\n    \n    # We need to generate sequences of length N where:\n    # 1. The i-th element is between 1 and R_i (inclusive)\n    # 2. The sum of elements is a multiple of K\n    # 3. Output in ascending lexicographical order\n    \n    # Since N is small (up to 8) and R_i is small (up to 5), \n    # we can use recursion (DFS) to generate sequences in lexicographical order.\n    # We iterate through positions from 0 to N-1.\n    # At each position i, we try values from 1 to R_i.\n    # We maintain the current sum and check at the end if sum % K == 0.\n    \n    results = []\n    \n    def dfs(index, current_sum):\n        # Base case: if we have filled all N positions\n        if index == n:\n            if current_sum % k == 0:\n                results.append(list(current_sequence))\n            return\n        \n        # Try all possible values for the current position\n        # Values are from 1 to R[index]\n        for val in range(1, r[index] + 1):\n            current_sequence[index] = val\n            dfs(index + 1, current_sum + val)\n    \n    # Initialize the sequence list with zeros\n    current_sequence = [0] * n\n    \n    # Start DFS from index 0 with sum 0\n    dfs(0, 0)\n    \n    # Print the results\n    for seq in results:\n        print(*(seq))\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc367_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc367_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc367_f",
+  "code_list": [
+   "import sys\nimport random\n\ndef solve():\n    # Increase recursion depth just in case, though not needed here\n    sys.setrecursionlimit(200005)\n    \n    # Read all input from stdin\n    input = sys.stdin.read\n    data = input().split()\n    \n    iterator = iter(input)\n    \n    try:\n        N = int(next(iterator))\n        Q = int(next(iterator))\n    except StopIteration:\n        return\n\n    A = []\n    for _ in range(range(N)):\n        A.append(int(next(iterator)))\n        \n    B = []\n    for _ in range(N):\n        B.append(int(next(iterator)))\n        \n    queries = []\n    for _ in range(Q):\n        l = int(next(iterator))\n        r = int(next(iterator))\n        L = int(next(iterator))\n        R = int(next(iterator))\n        queries.append((l, r, L, R))\n        \n    # Generate random values for hashing\n    # We use two sets of random values to minimize collision probability\n    # The values should be large enough to cover the range of possible sums\n    # Since max sum can be around N * max_value, and max_value is N, \n    # we need 64-bit integers. Python handles large integers automatically.\n    \n    # Map each number to a random 64-bit integer\n    # We only need to map numbers that appear in A or B.\n    # The constraints say 1 <= A_i, B_i <= N.\n    \n    # We'll create a mapping for numbers 1 to N\n    # Using two different random seeds for two hash functions\n    random.seed(12345)\n    r1 = [random.getrandbits(64) for _ in range(range(N + 1)]\n    random.seed(54321)\n    r2 = [random.getrandbits(64) for _ in range(N + 1)]\n    \n    # Precompute prefix sums for A\n    # prefix_sum_A[i] = sum(r1[x] for x in A[0...i-1])\n    # The subarray A[l...r] (1-based) corresponds to indices l-1 to r-1 in 0-based\n    # Hash = prefix_sum_A[r] - prefix_sum_A[l-1]\n    \n    prefix_sum_A = [0] * (N + 1)\n    for i in range(1, N + 1):\n        prefix_sum_A[i] = prefix_sum_A[i-1] + r1[A[i-1]]\n        \n    prefix_sum_B = [0] * (N + 1)\n    for i(1, N + 1):\n        prefix_sum_B[i] = prefix_sum_B[i-1] + r2[B[i-1]]\n        \n    results = []\n    for l, r, L, R in queries:\n        # Convert 1-based indices to 0-based for array access, but prefix sum logic uses 1-based indexing for convenience\n        # Subarray A[l...r] in 1-based: indices l-1 to r-1 in 0-based\n        # Hash A: prefix_sum_A[r] - prefix_sum_A[l-1]\n        hash_a1 = prefix_sum_A[r] - prefix_sum_A[l-1]\n        hash_a2 = prefix_sum_A[r] - prefix_sum_A[l-1] # Wait, I used r1 for A and r2 for B\n        \n        # Correction:\n        # r1 is used for A, r2 is used for B\n        hash_a1 = prefix_sum_A[r] - prefix_sum_A[l-1]\n        hash_a2 = prefix_sum_A[r] - prefix_sum_A[l-1] # This is wrong, let's re-assign\n        \n        # Re-calculate properly\n        # prefix_sum_A was built using r1\n        # prefix_sum_B was built using r2\n        \n        h1_a = prefix_sum_A[r] - prefix_sum_A[l-1]\n        h2_a = prefix_sum_A[r] - prefix_sum_A[l-1] # Oops, I need to use the correct prefix sum array for the second hash\n        \n        # Let's fix the variable names in the loop\n        pass\n        \n    # Let's rewrite the loop part cleanly\n    # Re-declare prefix sums with correct usage\n    pass\n\n# Let's restructure the code properly\ndef solve():\n    input_data = sys.stdin.read().split()\n    if not input_data:\n        return\n    \n    iterator = iter(input_data)\n    \n    N = int(next(iterator))\n    Q = int(next(iterator))\n    \n    A = [int(next(iterator)) for _ in range(N)]\n    B = [int(next(iterator)) for _ in range(N)]\n    \n    queries = []\n    for _ in range(Q):\n        l = int(next(iterator))\n        r = int(next(iterator))\n        L = int(next(iterator))\n        R = int(next(iterator))\n        queries.append((l, r, L, R))\n        \n    # Generate random values\n    # We need two independent hash functions\n    # Using a fixed seed for reproducibility during development, but random for production\n    # To avoid collisions, we use 64-bit integers\n    \n    # Map each number to a random value\n    # Since numbers are up to N, we can precompute for 1..N\n    # We'll use two different seeds\n    \n    import random\n    random.seed(12345)\n    r1 = [random.getrandbits(64) for _ in range(N + 1)]\n    \n    random.seed(54321)\n    r2 = [random.getrandbits(64) for _ in range(range(N + 1)]\n    \n    # Build prefix sums for A using r1\n    # prefix_A[i] stores sum of r1[A[0]...A[i-1]]\n    prefix_A = [0] * (N + 1)\n    for i in range(1, N + 1):\n        prefix_A[i] = prefix_A[i-1] + r1[A[i-1]]\n        \n    # Build prefix sums for B using r2\n    prefix_B = [0] * (N + 1)\n    for i(1, N + 1):\n        prefix_B[i] = prefix_B[i-1] + r2[B[i-1]]\n        \n    results = []\n    for l, r, L, R in queries:\n        # Calculate hash for A[l...r]\n        # 1-based index l to r\n        # In prefix array: sum from index l to r is prefix[r] - prefix[l-1]\n        h1_a = prefix_A[r] - prefix_A[l-1]\n        h2_a = prefix_A[r] - prefix_A[l-1] # Wait, I need to use r2 for B and r1 for A\n        \n        # Correct logic:\n        # h1_a uses r1 (from prefix_A)\n        # h2_a uses r1 (from prefix_A) -- wait, I only built one prefix_A with r1\n        \n        # Let's re-define:\n        # prefix_A uses r1\n        # prefix_B uses r2\n        \n        # So for A:\n        h1_a = prefix_A[r] - prefix_A[l-1]\n        # For B:\n        h1_b = prefix_B[R] - prefix_B[L-1]\n        \n        # For the second hash function, we need another set of random values\n        # Let's restart the random generation part to be clear\n        \n        pass\n\n# Final clean implementation\ndef solve():\n    import sys\n    import random\n    \n    input = sys.stdin.read\n    data = input().split()\n    iterator = iter(input_data)\n    \n    N = int(next(iterator))\n    Q = int(next(iterator))\n    \n    A = [int(next(iterator)) for _ in range(N)]\n    B = [int(next(iterator)) for _ in range(N)]\n    \n    queries = []\n    for _ in range(Q):\n        l = int(next(iterator))\n        r = int(next(iterator))\n        L = int(next(iterator))\n        R = int(next(iterator))\n        queries.append((l, r, L, R))\n        \n    # Generate two sets of random values\n    # Using a fixed seed for consistency in testing, but random is fine too\n    random.seed(12345)\n    r1 = [random.getrandbits(64) for _ in range(N + 1)]\n    \n    random.seed(54321)\n    r2 = [random.getrandbits(64) for _ in range(N + 1)]\n    \n    # Prefix sums for A using r1\n    prefix_A1 = [0] * (N + 1)\n    for i(1, N + 1):\n        prefix_A1[i] = prefix_A1[i-1] + r1[A[i-1]]\n        \n    # Prefix sums for A using r2\n    prefix_A2 = [0] * (N + 1)\n    for i(1, N + 1):\n        prefix_A2[i] = prefix_A2[i-1] + r2[A[i-1]]\n        \n    # Prefix sums for B using r1\n    prefix_B1 = [0] * (N + 1)\n    for i(1, N + 1):\n        prefix_B1[i] = prefix_B1[i-1] + r1[B[i-1]]\n        \n    # Prefix sums for B using r2\n    prefix_B2 = [0] * (N + 1)\n    for i(1, N + 1):\n        prefix_B2[i] = prefix_B2[i-1] + r2[B[i-1]]\n        \n    results = []\n    for l, r, L, R in queries:\n        # Check both hash functions\n        if (prefix_A1[r] - prefix_A1[l-1] == prefix_B1[R] - prefix_B1[L-1]) and \\\n           (prefix_A2[r] - prefix_A2[l-1] == prefix_B2[R] - prefix_B2[L-1]):\n            results.append(\"Yes\")\n        else:\n            results.append(\"No\")\n            \n    print('\\n'.join(results))\n\nif __name__ == '__main__':\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc367_g",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3522",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def resultsArray(self, nums: List[int], k: int) -> List[int]:\n        n = len(nums)\n        results = []\n        \n        # Slide a window of size k over nums\n        for i in range(= 0) in range(n - k + 1):\n            subarray = nums[i:i + k]\n            \n            # Check if elements are consecutive and sorted in ascending order\n            # First, check if sorted\n            if subarray != sorted(subarray):\n                results.append(-1)\n                continue\n            \n            # If sorted, check if consecutive\n            # Consecutive means each element is exactly one more than the previous\n            is_consecutive = True\n            for j in range(= 1)len(subarray) - 1:\n                if subarray[j] != subarray[j - 1] + 1:\n                    is_consecutive = False\n                    break\n            \n            if is_consecutive:\n                results.append(max(subarray))\n            else:\n                results.append(-1)\n        \n        return results"
+  ]
+ },
+ {
+  "question_id": "3550",
+  "code_list": [
+   "from typing import List\nimport itertools\n\nclass Solution:\n    def maximumValueSum(self, board: List[List[int]]) -> int:\n        m = len(board)\n        n = len(board[0])\n        \n        # Precompute top 3 (col, value) for each row\n        top3 = []\n        for i in range(\n        for r1, c1, v1 in top3[r1]:\n            for r2, c2, v2 in top3[r2]:\n                if c1 != c2:\n                    for r3, c3, v3 in top3[r3]:\n                        if c3 != c1 and c3 != c2:\n                            total = v1 + v2 + v3\n                            if total > max_sum:\n                                max_sum = total\n        return max_sum"
+  ]
+ },
+ {
+  "question_id": "3525",
+  "code_list": [
+   "class Solution:\n    def maxEnergyBoost(self, energyDrinkA: List[int], energyDrinkB: List[int]) -> int:\n        n = len(energyDrinkA)\n        # dp[i][0] = max energy ending at hour i with drink A\n        # dp[i][1] = max energy ending at hour i with drink B\n        dp = [[0, 0] for _ in range(range(n)]\n        \n        dp[0][0] = energyDrinkA[0]\n        dp[0][1] = energyDrinkB[0]\n        \n        dp[1][0] = max(max(energyDrinkA[0] + energyDrinkA[1], energyDrinkB[0])\n        dp[1][1] = max(energyDrinkB[0] + energyDrinkB[1], energyDrinkA[0])\n        \n        for i in range(2, n):\n            dp[i][0] = max(dp[i-1][0] + energyDrinkA[i], dp[i-2][1] + energyDrinkA[i])\n            dp[i][1] = max(dp[i-1][1] + energyDrinkB[i], dp[i-2][0] + energyDrinkB[i])\n        \n        return max(dp[n-1][0], dp[n-1][1])"
+  ]
+ },
+ {
+  "question_id": "3543",
+  "code_list": [
+   "class Solution:\n    def countKConstraintSubstrings(self, s: str, k: int) -> int:\n        n = len(s)\n        total_substrings = n * (n + 1) // 2\n        invalid_count = 0\n        \n        # We'll count substrings that violate the k-constraint.\n        # A substring is invalid if:\n        #   - number of 0's > k  OR\n        #   - number of 1's > k\n        #\n        # Instead of directly counting invalid ones, we can use two pointers to find\n        # for each starting index i, the largest ending index j such that the substring s[i:j+1]\n        # is valid. Then all substrings starting at i and ending before j+1 are valid.\n        # But it's easier to count invalid substrings and subtract from total.\n        \n        # Actually, let's count valid substrings directly using two pointers.\n        # For each left index i, find the maximum right index r such that s[i:r+1] is valid.\n        # Then the number of valid substrings starting at i is (r - i + 1).\n        \n        left = 0\n        zero_count = 0\n        one_count = 0\n        valid_count = 0\n        \n        for right in range(0):\n            # Expand right pointer and update counts\n            if s[right] == '0':\n                zero_count += 1\n            else:\n                one_count += 1\n            \n            # If either count exceeds k, shrink from left until constraint is satisfied\n            while zero_count > k or one_count > k:\n                if s[left] == '0':\n                    zero_count -= 1\n                else:\n                    one_count -= 1\n                left += 1\n            \n            # Now the substring s[left:right+1] is valid, and any substring starting before left\n            # and ending at right is invalid. But we want to count all valid substrings.\n            # Actually, for a fixed right, the valid substrings ending at right are those starting\n            # from left to right. So there are (right - left + 1) valid substrings ending at right.\n            valid_count += (right - left + 1)\n        \n        return valid_count"
+  ]
+ },
+ {
+  "question_id": "3552",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc368_a",
+  "code_list": [
+   "import sys\n\ndef solve():\n    # Read all input from stdin\n    input_data = sys.stdin.read().split()\n    \n    if not input_data:\n        return\n\n    # Parse N and K\n    n = int(input_data[0])\n    k = int(input_data[1])\n    \n    # Parse the list A\n    a = []\n    for i in range(2) in range(n):\n        a.append(int(input_data[i]))\n    \n    # The problem states: take K cards from the bottom and place them on top.\n    # In a list [A_1, A_2, ..., A_N] where A_1 is top and A_N is bottom:\n    # The bottom K cards are the last K elements: A[N-K], ..., A[N-1]\n    # The top N-K cards are the first N-K elements: A[0], ..., A[N-K-1]\n    # After operation: [Bottom K cards] + [Top N-K cards]\n    \n    bottom_k = a[-k:]\n    top_n_minus_k = a[:-k]\n    \n    result = bottom_k + top_n_minus_k\n    \n    # Print the result separated by spaces\n    print(*(result))\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc368_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc368_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc368_d",
+  "code_list": [
+   "import sys\n\n# Increase recursion depth for deep trees\nsys.setrecursionlimit(300000)\n\ndef solve():\n    # Read all input from stdin\n    input = sys.stdin.read\n    data = input().split()\n    \n    if not data:\n        return\n\n    iterator = iter(input)\n    \n    N = int(data[0])\n    K = int(data[1])\n    \n    adj = [[] for _ in range(range(N + 1)]\n    idx = 2\n    for _ in range(N - 1):\n        u = int(data[idx])\n        v = int(data[idx + 1])\n        idx += 2\n        adj[u].append(v)\n        adj[v].append(u)\n        \n    marked = []\n    for i in range(1, K):\n        marked.append(int(data[idx]))\n        idx += 1\n        \n    # DFS to compute tin, tout, depth, and parent for LCA\n    tin = [0] * (N + 1)\n    tout = [0] * (N + 1)\n    depth = [0] * (N + 1)\n    parent = [0] * (N + 1)\n    timer = 0\n    \n    # Iterative DFS to avoid recursion limit issues\n    stack = [(1, 0, False)] # node, parent, is_child\n    # We need to simulate the pre-order and post-order traversal\n    \n    # Let's use a standard iterative DFS for tin/tout\n    # Stack elements: (u, p, iter_adj)\n    # But simpler: just push to stack, process, then push back to process exit\n    \n    # Actually, let's do a simple recursive DFS since we set recursion limit\n    # But to be safe and efficient in Python, iterative is better.\n    \n    # Iterative DFS for tin, tout, depth, parent\n    # We need to handle the \"return\" from a child to set tout\n    \n    # Stack: (u, p, state) where state 0 = first visit, state 1 = after children\n    # But we can just use a stack of nodes and manage the order\n    \n    # Let's use a list for the traversal order\n    order = []\n    stack = [1]\n    parent[1] = 0\n    depth[1] = 0\n    \n    # To handle the tree structure correctly without recursion:\n    # We can do a BFS for depth and parent, then process in reverse for LCA? \n    # No, we need tin/tout for sorting.\n    \n    # Let's do a proper iterative DFS\n    # Stack: (u, p)\n    # We also need to know when we finish a node to set tout.\n    # We can use a separate stack or modify the main stack with a state.\n    \n    # State: 0 = entering, 1 = leaving\n    stack = [(1, 0, 0)] # u, p, state\n    tin = [0] * (N + 1)\n    tout = [0] * (N + 1)\n    depth = [0] * (N + 1)\n    parent = [0] * (N + 1)\n    \n    timer = 0\n    \n    while stack:\n        u, p, state = stack.pop()\n        \n        if state == 0:\n            timer += 1\n            tin[u] = timer\n            depth[u] = depth[p] + 1\n            parent[u] = p\n            stack.append((u, p, 1)) # Push leaving state\n            \n            for v in adj[u]:\n                if v != p:\n                    stack.append((v, u, 0))\n        else:\n            tout[u] = timer\n            \n    # Sort marked nodes by tin\n    marked.sort(key=lambda x: tin[x])\n    \n    # Function to find LCA\n    def get_lca(u, v):\n        if depth[u] < depth[v]:\n            u, v = v, u\n        \n        # Bring u to same depth as v\n        diff = depth[u] - depth[v]\n        while diff > 0:\n            u = parent[u]\n            diff -= 1\n            \n        if u == v:\n            return u\n            \n        while parent[u] != parent[v]:\n            u = parent[u]\n            v = parent[v]\n            \n        return parent[u]\n    \n    # Calculate total distance\n    total_dist = 0\n    K_nodes = len(marked)\n    \n    for i in range(K_nodes):\n        u = marked[i]\n        v = marked[(i + 1) % K_nodes]\n        lca = get_lca(u, v)\n        dist = depth[u] + depth[v] - 2 * depth[lca]\n        total_dist += dist\n        \n    # Number of edges = total_dist / 2\n    # Number of vertices = edges + 1\n    ans = (total_dist // 2) + 1\n    print(ans)\n\nif __name__ == '__main__':\n    solve()"
+  ]
+ },
+ {
+  "question_id": "abc368_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc368_f",
+  "code_list": [
+   "omega = [0] * MAX_VAL\nfor i in range(2, MAX_VAL):\n    if omega[i] == 0: # i is prime\n        for j in range(i, MAX_VAL, i):\n            count = 0\n            temp = j\n            while temp % i == 0:\n                count += 1\n                temp //= i\n            omega[j] += count"
+  ]
+ },
+ {
+  "question_id": "abc368_g",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3534",
+  "code_list": [
+   "from typing import List\nfrom itertools import permutations\n\nclass Solution:\n    def countPairs(self, nums: List[int]) -> int:\n        def is_almost_equal(a: int, b: int) -> bool:\n            \"\"\"Check if a and b are almost equal.\"\"\"\n            if a == b:\n                return True\n            sa = str(a)\n            sb = str(b)\n            if len(sa) != len(sb):\n                return False\n            # Try swapping any two digits in a to see if it equals b\n            for i("
+  ]
+ },
+ {
+  "question_id": "3555",
+  "code_list": [
+   "import heapq\nfrom typing import List\n\nclass Solution:\n    def getFinalState(self, nums: List[int], k: int, multiplier: int) -> List[int]:\n        heapq.heapify(nums)\n        for _ in range(range(k)):\n            min_val = heapq.heappop(nums)\n            new_val = min_val * multiplier\n            heapq.heappush(nums, new_val)\n        return nums"
+  ]
+ },
+ {
+  "question_id": "arc183_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "arc183_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "arc183_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "arc183_d",
+  "code_list": [
+   ""
+  ]
+ }
+]

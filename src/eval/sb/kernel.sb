@@ -1,0 +1,21 @@
+;; Seatbelt profile for the EDITOR KERNEL (P18/P19). The kernel tree may NOT fork or exec anything except the
+;; interpreter itself (the initial exec), and has NO network at all. The stock evaluator for mini checks therefore runs
+;; OUTSIDE this sandbox (spawned by the orchestrator-side extension), never by the kernel. Writes are confined to the
+;; session directory and temp locations. The editor's own code additionally cannot import os/subprocess/socket.
+(version 1)
+(allow default)
+(deny network*)
+(deny process-fork)
+(deny process-exec)
+(allow process-exec (literal "__PY__") (subpath "__PYROOT__"))
+(deny file-write*
+  (require-all
+    (require-not (subpath "__RUNDIR__"))
+    (require-not (subpath "/private/tmp"))
+    (require-not (subpath "/tmp"))
+    (require-not (subpath "/private/var/folders"))
+    (require-not (subpath "/private/var/tmp"))
+    (require-not (literal "/dev/null"))
+    (require-not (literal "/dev/stdout"))
+    (require-not (literal "/dev/stderr"))
+    (require-not (regex #"^/dev/tty"))))

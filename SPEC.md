@@ -1,0 +1,371 @@
+# SPEC v2 — Vocabulary editing by weight-space programming, measured in target forwards (NFE)
+
+Version 2.0, 2026-11-29. Replaces SPEC v1.4 (archived in `docs/v1/SPEC_v1.md`, results in `docs/v1/REPORT_v1.md`).
+Audience: the pi orchestrator agent running on WSL2 (RTX 4070 Ti 12 GB VRAM, 32 GB RAM) and any human picking up the repo.
+Language of all artefacts: English.
+
+---
+
+## 0. How to use this document
+
+- Read §1 (constraints) and §2 (what v1 established) before touching anything. §3–§4 explain why v2 changes the objective.
+- Work phase by phase (§8). Every phase has an entry condition, deliverables, an acceptance test and a stop rule. Do not start a phase whose entry condition is not met.
+- Record everything in `REPORT.md` (new file, v2 numbering; v1 report stays frozen in `docs/v1/`). Tag every claim `[measured]`, `[inference]` or `[hypothesis]`. Never delete a report entry; append corrections.
+- Paid editor sessions (OpenRouter) need an explicit user authorisation per session (§10). Everything else in this spec is pre-authorised.
+- The kickoff and resume prompts for pi are in §13.
+
+---
+
+## 1. Goal and hard constraints
+
+Goal: reduce the number of **target-model forward passes** needed to produce the same answers (same or better pass@1 on code generation) by changing the vocabulary — merged tokens for frequent multi-token spans — **without any training**: only direct, hand-designed or formula-derived edits of the weights.
+
+Hard constraints (unchanged from v1 unless marked):
+
+1. **No fine-tuning, no gradients, no optimisers.** Weights are edited directly. The no-train guard (`src/guard/`) blocks autograd, optimisers and solver calls inside editor sessions; `ALLOW_CLOSED_FORM_FOR_EDITOR=false` stays.
+2. Closed-form solvers (lstsq / ridge) exist only as an **orchestrator-run reference arm**, labelled `fitting = closed form`, and never count towards the verdict "works without fine-tuning".
+3. Statistics-based constructions (means, differences of means, norms, mixtures of existing rows) computed by the orchestrator are allowed and are the main no-LLM arms (v1 `stat`, `stat-v2`, `stat-v2-safe`).
+4. The **editor** is an LLM agent (pi subagent through the `ext/wsp-editor` extension) that writes weight values with code it writes itself; it has three tools only (`wsp_python`, `wsp_check`, `wsp_submit`), runs in a sandbox and sees no held-out data.
+5. **New in v2 — fixed vocabulary size by default.** New tokens replace existing rows (§6.2) so that every weight matrix keeps its shape. Adding rows (v1 mode) remains a comparison arm.
+6. **New in v2 — the metric is NFE with speculative decoding on** (§5). Token saving alone is no longer a success criterion.
+7. Held-out discipline: TEST is never seen by any agent (this includes `runs/m0_test/` and every `runs/*_test/`, kept only for the final orchestrator-run comparison); DEV-VAL is seen only by the orchestrator; editors see SELECT and DEV-EDIT only. Nothing is tuned after a DEV-VAL number is seen (freeze lists + sha256 before measuring).
+
+---
+
+## 2. What v1 established (Qwen3.5-4B, MLX on a MacBook, greedy, non-thinking)
+
+All numbers `[measured]` in v1; details and run paths in `docs/v1/REPORT_v1.md` and `report_assets/summary_table.md`.
+
+| Arm | What | pass@1 | Δ vs M0 | realised output saving |
+|---|---|---|---|---|
+| M0 | original model, DEV-VAL (151 problems) | 0.4636 | — | — |
+| M0 | DEV-VAL-fast (97 problems where M0 stops before the 4,096 limit) | 0.691 | — | — |
+| mean / last-first / input-only | trivial rows (TS-std-8) | = M0 | 0 | 0 (never emitted) |
+| stat | formula rows from activations | 0.252 (DEV-VAL) | −21.2 pp | 0.15 % |
+| stat-v2 | output row from activations, input row E₀[t_k] | 0.361 (fast) | −33.0 pp | 0.37 % |
+| **stat-v2-safe** | stat-v2, 3 of 8 tokens kept by a SELECT top-1 rule | **0.629 (fast)** | **−6.2 pp** | 0.1 % |
+| stat-v2, TS-gain-32 | 32 high-gain tokens | 0.124 (fast) | −56.7 pp | 3.5 %; CONTROL ΔNLL +0.154 |
+| ed-glm-2 | GLM-5.4 editor, input rows = sub-token blends | 0.474 (fast) | −21.6 pp | 0.4 % |
+| ed-astra-2 | GPT-6 Astra editor, 9.96 USD | 0.443 (fast) | −24.7 pp | 0.3 % |
+| ed-fable-2 | Claude Fable 5.2, destructive S2 body edit, auto-submitted after budget abort, 18.01 USD | 0.155 (fast) | −53.6 pp | — (not an editor result) |
+| gain-safe (A27) | TS-gain-32 filtered by top-1 rule | stopped at gate: 2/32 kept, potential 0.13 % | — | — |
+
+Lessons that drive v2:
+
+- **L1 — The output role is easy, the input role is not.** A formula output row (difference of mean final hidden states) makes the model emit the merged token at the right places (use_rate 0.6–0.8 in generation). But after reading the merged token the model continues as if it had read only the last sub-token; answers derail immediately. Editors reached a common floor KL_in ≈ 0.48 with input-row-only patches. A clamp experiment (editor-reported, unverified) showed the deviation is re-created at every layer: restoring the residual state at all layers fixes the continuation, any single layer does nothing.
+- **L2 — The potential was small to begin with.** On v1's own outputs the ceiling for code-restricted token sets was 3.65 % (32 tokens) and 5.36 % (128 tokens). The Qwen tokenizer already merges `(` with the next character, so many idioms are single tokens.
+- **L3 — 75 % of M0's output tokens are outside code blocks** (prose, explanations, repeated code; re-measured in the handoff: 75.1 % of 1.24 M output tokens over 653 M0 answers; 130 of 653 answers contain no closed code block). 36 % of DEV-VAL answers are truncated at 4,096 tokens. A prompt asking for code only could save far more forwards than any vocabulary edit — it must be measured first (§8, P1).
+- **L4 — Teacher-forced probes did not predict generation harm.** Patches with similar KL_in had very different pass@1. Spurious emissions caused 14–30 % of the harm. Generation-based checks (mini) are required before any decision.
+- **L5 — Harness issues cost money.** Two paid sessions died on the memory watchdog, one S2 route on a bug, and the auto-submit submitted a patch that its own probe check had flagged for side effects (fixed in v2, §9).
+
+---
+
+## 3. Literature review (what others report)
+
+Weight-space programming (WSP) with LLM editors:
+
+- Hu et al., "Exploring Weight-Space Programming" ([arXiv 2611.09382](https://arxiv.org/html/2611.09382v1)): GPT-6 Astra edits Qwen3.5-0.8B/9B; on 0.8B MATH-500 +29.45 from changing 1,023 BF16 values in one MLP down-projection column of layer 23; 6 of 16 trajectories kept the original; dev gains did not transfer at 9B. Blog: [Weight-space programming](https://rikiyat.github.io/blog/weight-space-programming/).
+- Self-rewriting ([arXiv 2611.21885](https://arxiv.org/html/2611.21885)): Qwen3.5-27B rewrites itself 22.4 → 29.6 %; 2B/4B/9B fail; budget of 20 forwards and 200 code runs; **embedding and head were excluded** from the editable set. Related: Self-WSP on Qwen3.5-0.8B ([arXiv 2611.28833](https://arxiv.org/pdf/2611.28833)), SelfWrite recursive low-rank edits ([arXiv 2611.29513](https://arxiv.org/html/2611.29513v1)).
+- WSP survey ([preprints 202611.2644](https://www.preprints.org/manuscript/202611.2644)): 70 reports; **a simpler non-WSP method matched the WSP result in 34 of 54** cases where one was tried; turning thinking off recovered 94 % of one reported gain. → v2 makes non-weight baselines mandatory (§8, P1).
+
+Vocabulary changes without (or with little) training:
+
+- Token Distillation ([arXiv 2505.20133](https://arxiv.org/html/2505.20133)): new **input** embeddings by matching hidden states of the original tokenization (MSE), ≤ 25 sequences per token, < 10 minutes; does not learn output embeddings; on AdaptiVocab tokens it nearly recovers the original quality. Uses gradients → **not allowed here**, but it is the natural upper bound for the input role and a reference for what "fixing the input role" means.
+- AdaptiVocab ([arXiv 2503.19693](https://arxiv.org/html/2503.19693)): **replaces the lowest-frequency tokens at fixed V** with domain n-grams, exponential initialisation, ~25 % token savings — but needs light fine-tuning of embeddings, head, first and last layers; poor without it.
+- From Tokens to Words ([arXiv 2410.05864](https://arxiv.org/html/2410.05864)): models detokenise multi-token words in early layers ("inner lexicon"); new input embeddings can be read off the earliest layer where the word representation forms (Patchscopes), with a short trained refinement. FragMend / Defragmenting ([arXiv 2604.16656](https://arxiv.org/pdf/2604.16656v2)) uses Qwen3.5-4B and notes the 4B is an exception, attributed to thinking tokens.
+- Training-free transplantation by OMP ([arXiv 2506.06607](https://arxiv.org/html/2506.06607)): works for many tasks, but a number-tokenization mismatch kills GSM8K. zip2zip ([ar5iv 2506.01084](https://ar5iv.labs.arxiv.org/html/2506.01084)): adaptive merged tokens, GSM8K 0.82 → 0.15 without adaptation. Both are warnings that merged tokens break reasoning-heavy outputs.
+- In-place tokenizer expansion ([arXiv 2607.15232](https://arxiv.org/html/2607.15232)): 65K → 128K tokens, decode −7–9 %. Vocabulary customisation ([arXiv 2509.26124](https://arxiv.org/html/2509.26124v1)): appended merges never increase token counts; +30K tokens cost ~+1 % forward time and give 20–30 % throughput, but required full training. Thunder-Tok ([arXiv 2506.15138](https://arxiv.org/html/2506.15138v2)), SuperBPE ([NSF PAR 10631158](https://par.nsf.gov/servlets/purl/10631158)), ZeTT ([arXiv 2405.07883](https://arxiv.org/abs/2405.07883)); a code-specific tokenizer needed > 50 B tokens of fine-tuning to recover ([Dagan et al.](https://arxiv.org/html/2402.01035v1)).
+- Under-trained tokens ("Magikarp", [arXiv 2405.05417](https://arxiv.org/pdf/2405.05417)): thousands of vocabulary entries are effectively never trained (Qwen1.5: > 2,000 confirmed); detection by embedding statistics, verification by a repetition prompt (probability < 1 %). These rows are the natural reservoir for replacement.
+
+Speculative decoding (the competing way to cut NFE):
+
+- vLLM speculative decoding ([docs](https://docs.vllm.ai/en/latest/features/speculative_decoding/)), SGLang ([docs](https://docs.sglang.io/docs/advanced_features/speculative_decoding)); MTP for inference ([arXiv 2502.09419](https://arxiv.org/abs/2502.09419)); DeepSeek-V3 MTP shares embedding and output head with the main model ([arXiv 2412.19437](https://arxiv.org/html/2412.19437)); DeepSeek-V4 uses a 128K vocabulary, MTP depth 1 and evaluates at temperature 1.0 ([arXiv 2606.19348](https://arxiv.org/html/2606.19348)).
+- Model-free drafting: SuffixDecoding ([arXiv 2411.04975](https://arxiv.org/html/2411.04975)) reaches 2.11 accepted tokens per step on Magicoder; REST ([arXiv 2311.08252](https://arxiv.org/html/2311.08252)). A token-set built for vocabulary merging is exactly a draft dictionary for these methods → a mandatory baseline.
+
+What this implies for v2 `[inference]`:
+
+1. Nobody reports a training-free vocabulary change that keeps reasoning/code quality; every successful system trains at least the embeddings. Our v1 result (input role fails) is consistent with the literature, not a harness artefact.
+2. The spans that merge best (frequent, deterministic continuations like `for i in range(`) are the spans a drafter already accepts. With speculative decoding on, the realised NFE saving of merging can be much smaller than the token saving. This must be measured, not assumed.
+3. Replacing under-trained rows (AdaptiVocab-style, fixed V) is the cleanest way to keep the serving stack unchanged; its weak point (needs FT) is the input role, i.e. the same problem as v1.
+
+---
+
+## 4. Handoff measurements (done before v2, no GPU)
+
+Scripts in `tools/handoff/`, results in `runs/handoff_x1/`. All `[measured]` on tokenizers and raw embedding/head matrices fetched by HTTP range requests (`tools/handoff/rangefetch.py`), no model forward.
+
+### 4.1 X1 — the replacement reservoir (`x1_reservoir.json`)
+
+| | Qwen3.5-4B | DeepSeek-V4-Flash-0731 |
+|---|---|---|
+| tokenizer size / matrix rows | 248,070 / 248,320 → **250 padding rows** (never produced by the tokenizer; near-identical rows, norm ≈ 0.4447) | 129,280 / 129,280 → 0 padding rows |
+| embeddings | tied | untied (separate embed and head) |
+| added special tokens | 26 | 1,283, of which **1,217 placeholders** (IDs 128000–129261: 800 `<｜place▁holder▁no▁N｜>`, 415 `<|place_holder_mm_span_N|>`) |
+| code corpus (code_aux + M0 outputs) | 7.16 M tokens, 3.61 bytes/token, 31,372 IDs used, **216,698 never used** | 6.93 M tokens, 3.73 bytes/token, 24,640 IDs used, **104,640 never used** |
+| Magikarp-style candidates (top 2 % by cosine to the padding mean / by input norm / by head cosine) | 4,960 (4,949 never in code; Latin-1 bytes, long Chinese strings, `ForCanBeConverted…`) | 2,559 by input norm (1,018 never in code); 2,559 by head cosine (2,540 never in code; e.g. `ultatua`, `ĠDelaL`, `EDMFunc`) |
+| exclude | — | `dspark_noise_token_id` 128799 is a placeholder → never reuse |
+
+Conclusion: both models have far more never-used-in-domain rows than any sensible token set needs (≤ 2,048). The cheapest reservoir is the padding rows (Qwen, 250) and the placeholders (DeepSeek, 1,217), because no tokenizer string has to be removed.
+
+### 4.2 X2 — output saving potential with prose included (`x2_potential_*.json`)
+
+`tools/saving_potential.py` on the 653 M0 answers (80/20 time split, prose included, held-out numbers):
+
+| tokenizer | m = 32 | m = 128 | m = 512 |
+|---|---|---|---|
+| Qwen3.5-4B | 8.7 % | 14.6 % | 22.5 % |
+| DeepSeek-V4 | 6.7 % | 12.4 % | 20.0 % |
+| Qwen3 | 6.9 % | 12.8 % | 20.5 % |
+
+v1's code-restricted selection gave 3.65 % (m = 32) and 5.36 % (m = 128). Top candidates now include prose (`, we`, ` of the`) and code (` for i in range`, ```` ```python\n ````). Large m only makes sense with fixed-V replacement (§6.2), and a large share of the gain is prose — which a concise prompt may remove anyway (L3).
+
+### 4.3 X3 — drafters attached to the vocabulary
+
+- **DeepSeek-V4-Flash-0731** ships a DSpark speculative module ([model card](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731); vLLM `--speculative-config '{"method":"dspark","num_speculative_tokens":7,"draft_sample_method":"greedy"}'`, SGLang `--speculative-algorithm DSPARK`; the card recommends temperature 1.0, top_p 0.95 for agentic use). Config: `num_nextn_predict_layers 1`, `dspark_block_size 5`, `dspark_target_layer_ids [40,41,42]`, `dspark_markov_rank 256`. Weights `mtp.0`–`mtp.2`; `mtp.2.markov_head.markov_w1/w2` are **vocabulary-sized [129280, 256]**; the draft shares embed and head with the main model. → Replacing one token in DeepSeek touches four vocabulary-sized matrices: embed, head, markov_w1, markov_w2.
+- **Qwen3.5-4B** has a native MTP-1 head (`mtp_num_hidden_layers 1`, `mtp_use_dedicated_embeddings false`, 15 `mtp.*` tensors; vLLM ≥ 0.17 `--speculative-config '{"method":"mtp","num_speculative_tokens":1}'`, [vLLM recipe](https://recipes.vllm.ai/Qwen/Qwen3.5-4B)). Known issues: native MTP can be slower than no MTP ([vllm#47277](https://github.com/vllm-project/vllm/issues/47277)); text-only loading ([QwenLM issue 64](https://github.com/QwenLM/Qwen3.8/issues/64)).
+- **Qwen3-4B + DeepSpec drafters** — the closest small analogue of DeepSeek's setup. [DeepSpec](https://github.com/deepseek-ai/DeepSpec) releases three drafters for the same target `Qwen/Qwen3-4B`: `deepseek-ai/dspark_qwen3_4b_block7` (DSpark, same family as DeepSeek-V4-Flash), `deepseek-ai/eagle3_qwen3_4b_ttt7` (EAGLE-3), `deepseek-ai/dflash_qwen3_4b_block7` (DFlash), plus 8B/14B and gemma-4-12B variants; its evaluation script measures speculative acceptance on benchmarks including livecodebench (default configs assume 8 GPUs; reduce `CUDA_VISIBLE_DEVICES`). Facts read from the DSpark checkpoint config: 1.39 B parameters, `Qwen3DSparkModel`, 5 layers, block size 7, `target_layer_ids [1,9,17,25,33]`, **own** `embed_tokens [151936, 2560]` and own untied `lm_head`, `markov_w1/w2 [151936, 256]`, confidence head [1, 2816], `mask_token_id 151669` = the first padding row → exclude from the reservoir. Qwen3-4B: tied, matrix rows 151,936 vs tokenizer 151,669 → 267 padding rows (266 usable).
+- EAGLE-3 drafters use their own reduced draft vocabulary with a `d2t` mapping (e.g. [AngelSlim/Qwen3-4B_eagle3](https://huggingface.co/AngelSlim/Qwen3-4B_eagle3)); a replaced token must be added to the draft vocabulary mapping or it can never be drafted.
+
+---
+
+## 5. The v2 objective: NFE, not token count
+
+Definitions (per problem, then averaged over problems; paired against the reference arm on the same problems):
+
+- `L_tok` — output tokens of the answer in the arm's vocabulary.
+- `NFE_tgt` — number of **target-model forward passes** during decoding (prefill counted separately). Without speculative decoding `NFE_tgt = L_tok`. With speculative decoding `NFE_tgt = number of verify steps = L_tok / τ`, where τ = mean tokens committed per verify step (accepted draft tokens + 1).
+- `B` — output bytes; `bytes_per_fwd = B / NFE_tgt` (vocabulary-independent).
+- Primary metric: **Δ NFE_tgt per solved problem** relative to the reference arm, measured with the drafter ON, subject to Δ pass@1 ≥ −1 pp (paired bootstrap 95 % CI reported). Secondary: wall-clock decode tokens/s and bytes/s on the 4070 Ti, drafter OFF numbers, use_rate, spurious emission rate, CONTROL ΔNLL.
+
+Why replacement rather than adding rows `[inference]`: for small m the FLOP difference is negligible (128 extra head rows on 248,320 = +0.05 % of head FLOPs). The real benefits of fixed V are (a) no shape change anywhere — serving configs, CUDA graphs, tensor-parallel divisibility, vocabulary-sized drafter matrices (DSpark `markov_w1/w2`, EAGLE `d2t`) all stay valid; (b) m can grow to thousands without growing the head. Be explicit about this in the report: the per-forward cost is unchanged in both modes; the gain must come from fewer forwards.
+
+Composition risk with speculative decoding (must be measured, §8 P5): merged tokens cover exactly the predictable spans; the drafter already accepts those spans, so τ may fall when they are merged (fewer "free" accepted tokens per step), and an unadapted drafter cannot draft the new IDs at all. Report τ for every arm, with and without drafter adaptation.
+
+---
+
+## 6. Design decisions
+
+### 6.1 Idea 1 — a sampled, diverse corpus of the model's own outputs
+
+The production model runs at temperature 0.2 (DeepSeek-V4-Flash-0731 in SGLang); v1 used greedy outputs only. v2 builds the token statistics on sampled outputs:
+
+- Generate with vLLM at **T = 0.2** (production) — and T = 1.0 / top_p 0.95 as a sensitivity arm (the DeepSeek card's recommendation) — **n = 8 samples per problem** on SELECT problems of LCB `codegeneration`, plus the other LCB scenarios (`selfrepair`, `testoutputprediction`, `codeexecution`, [LCB paper](https://arxiv.org/html/2403.07974), [repo](https://github.com/livecodebench/livecodebench)) **restricted to problems whose contest date falls in the SELECT window** (the scenarios reuse the same problems; anything later leaks DEV/TEST), plus external code sets that contain no LCB problems.
+- Uses of the corpus: (a) token selection (frequency, gain), (b) positives/negatives for formula rows (more contexts per token → better calibration of emission, fewer spurious emissions, L4), (c) estimates of the input-role deviation per token.
+- Report: stability of the selected set across sampling seeds (Jaccard at m = 32/128/512), held-out saving on sampled vs greedy outputs, and per-scenario saving.
+- Evaluation becomes stochastic too: pass@1 = mean over n = 4 seeds per problem at T = 0.2 (plus the greedy number for continuity with v1). Paired comparisons are per problem (mean over seeds), CI by bootstrap over problems; seeds cannot be paired token-for-token across different vocabularies.
+
+### 6.2 Idea 2 — fixed-V replacement
+
+A new token a = (t₁…t_k) takes over an existing row r from the **reservoir**, in this order of preference:
+
+1. padding rows beyond the tokenizer (Qwen3.5-4B: 250; Qwen3-4B: 266 after excluding the DSpark mask token);
+2. placeholder added tokens (DeepSeek: 1,217, excluding 128799);
+3. under-trained vocabulary entries: Magikarp candidates verified by a repetition probe (model asked to repeat the token, probability < 1 %), never used in the domain corpus, and **leaf tokens of the BPE merge graph** (r is not an input of any merge) — otherwise removing r changes the tokenization of other strings.
+
+Tokenizer rules:
+
+- Encoding stays ID-level as in v1 (`src/tok/patch.py`): tokenize with the original tokenizer, then merge ID sequences left-to-right, longest match. This guarantees the original segmentation everywhere else.
+- For a reused vocabulary entry (case 3): the original string of r must still be encodable without r (remove r's merge; byte-level fallback guarantees encodability). Acceptance test: re-tokenise CONTROL + code_aux + a general-text sample; the token sequence must be identical to the original wherever r did not occur, and decode(encode(x)) == x for all texts.
+- Serving: vLLM/SGLang need decoding of r to a's string. Options: register a as an added token on ID r (literal matching on encode — measure how often it differs from the ID-level merge; boundary cases such as a matching inside a longer identifier), or pass `prompt_token_ids` from our tokenizer and patch only the detokenizer. Record which one is used per arm.
+- **Tied models** (Qwen3.5-4B, Qwen3-4B): in replacement mode the input and output role share one row r. Options, all to be compared: (i) one shared row (compromise), (ii) **untie** the embedding (copy E into a separate head; same FLOPs, +1.27 GB for Qwen3.5-4B in bf16 — allowed: it is a weight edit, not training), (iii) untied testbed. Untying is scope `S1u`.
+
+Rows to write for each replaced token (scope `S-D`, new): target embedding row, target head row, and the drafter rows that index the vocabulary — DSpark draft `embed_tokens[a]`, draft `lm_head[a]`, `markov_w1[a]`, `markov_w2[a]`; EAGLE-3 `d2t`/draft head. Starting constructions (no LLM): draft embed and head by the same formula as the target rows applied to the drafter's own hidden states; `markov_w1[a] ≈ w1[t_k]` (a is the previous token for the next draft step, it should behave like the last sub-token), `markov_w2[a] ≈ w2[t₁]` (as an output a starts like t₁). These are hypotheses; measure τ.
+
+### 6.3 Input role — directions for v2
+
+v1 showed one embedding row cannot carry the sequence's effect (L1). Directions, from cheapest:
+
+1. Better input rows with more data (Idea 1): weighted blends of sub-token embeddings chosen per token by a teacher-forced scan (the v1 editor's best mechanism), now on sampled contexts.
+2. Early-layer detokenization (From Tokens to Words): the state the model builds at the last sub-token in layers 1–4 is the target; search for an input row whose early-layer state matches it — by hand-designed formulas or by the editor; no gradients.
+3. Token-conditioned per-layer residual corrections (in the spirit of Gemma 3n per-layer embeddings, [Gemma 3n](https://ai.google.dev/gemma/docs/gemma-3n)): a small table indexed by token ID added to the residual stream at chosen layers. This is an architecture change (extra lookup per layer, still O(1) per token, no FLOP change worth counting) — **research arm only**, labelled as such; values must come from formulas (mean residual deviation per token and layer), not from fitting.
+4. Disable tokens whose input role cannot be fixed (stat-v2-safe principle): keep only tokens that pass a generation filter. This is the safe floor.
+5. Upper bound, not allowed for the verdict: Token Distillation (gradient-based input rows). Optional, orchestrator-run, labelled `fitting = gradient`, only to bound what is achievable.
+
+---
+
+## 7. Environment (WSL2)
+
+Hardware: RTX 4070 Ti 12 GB, 32 GB RAM. Run `bash tools/wsl_setup.sh` once; it checks bubblewrap (user namespaces; Ubuntu 24.04 AppArmor note, see [this write-up](https://dev.to/gabrielanhaia/ubuntu-2404-restricts-user-namespaces-thats-why-your-agents-sandbox-wont-start-5abm)), the GPU from WSL ([vLLM GPU install](https://docs.vllm.ai/en/latest/getting_started/installation/gpu/)), creates `.venv` (torch CUDA + HF), `.venv_vllm` (vLLM ≥ 0.17), `.venv_lcb` (LCB evaluator pinned as in v1: LCB @ `28fef95`, `datasets<4`, `anthropic==0.42.0`), installs pi, then runs the sandbox test and the extension self-test.
+
+Rules:
+
+- **One model-holding process on the GPU at a time** (lock file, as v1 `runs/jobwrap.sh`; port the watchdog to VRAM via `nvidia-smi` and RAM via process-tree RSS). Never SIGSTOP a GPU job.
+- vLLM for all generation (M0 corpus, evaluation runs); HF/torch for probes, kernels and patch building. vLLM loads patched weights from a saved checkpoint directory (base files + replaced tensors), never from in-memory objects.
+- Qwen3.5 has 24 Gated-DeltaNet linear-attention layers; HF needs the fast kernels (flash-linear-attention / causal-conv1d) or it falls back to slow torch code — check and record which path runs.
+- Memory budgets: Qwen3.5-4B bf16 ≈ 8.4 GB weights; with vLLM `--gpu-memory-utilization 0.85` and max-model-len 8,192. Qwen3-4B bf16 8 GB + DSpark draft 2.8 GB is tight on 12 GB: try bf16 with small batch first; fall back to `Qwen/Qwen3-4B-FP8` for the target in generation-only runs (record it; probes stay bf16 on the HF side, layer-by-layer offload if needed).
+- Sandboxes: evaluator `src/eval/evaluate.sh` uses Seatbelt on macOS and bubblewrap on Linux (`WSP_EVAL_UNSANDBOXED=1` only for debugging); the editor kernel is wrapped by `ext/wsp-editor/sandbox.mjs` (bwrap with `--dev-bind /dev` so CUDA and `/dev/dxg` work; network off; writes only in the session directory; refuses to run unsandboxed unless `WSP_ALLOW_UNSANDBOXED=1`).
+- pi: upstream `@earendil-works/pi-coding-agent` (tested 0.74.2 in the handoff; the extension detects optional flags such as `--no-mcp`). `.pi/settings.json` disables auto-compaction (a compaction call is an unaccounted extra model call and changes the editor's context).
+
+---
+
+## 8. Phases
+
+Each phase ends with a REPORT entry and a commit `P<n>: <what>`. Times are guidance; if a phase step takes > 2× its estimate, stop it, record why, and re-plan (v1's 40-minute rule).
+
+### P0 — Port MLX → PyTorch/CUDA (entry: setup done)
+
+The v1 code depends on MLX throughout (`src/guard/kernel.py`, `src/probes/probes.py`, `src/model/patched.py`, `src/model/base.py`, `src/baselines/*`, `src/model/facts.py`, tests). Introduce a backend layer (`src/backend/`: `mlx` and `torch`), select with `WSP_BACKEND=torch|mlx`, keep MLX working (the Mac remains a valid host), port module by module. Generation moves to vLLM (`src/eval/runner.py` gets a vLLM path with `prompt_token_ids` and the patched checkpoint).
+
+First regenerate the problem files (they are not in the repo): `tools/dump_lcb_meta.py` in `.venv_lcb`, then `python src/eval/make_splits.py`; the question ids must equal the committed `data/*/ids.txt` (frozen v1 splits: SELECT 352 / DEV-EDIT 150 / DEV-VAL 151 / TEST 402); `tests/test_splits.py` green. Regenerate the corpora only if `data/code_aux*.jsonl` / `data/control.jsonl` are missing (they are committed).
+
+Acceptance tests (all must pass before P1):
+
+1. Identity: zero patch → patched forward equals base forward exactly (bf16, max abs logit diff 0) on 50 SELECT prefixes of 128 tokens (port of `src/model/identity_test.py`).
+2. CONTROL NLL of the base model within 0.01 of `runs/control_nll_base.json` (MLX value).
+3. Greedy M0 on DEV-VAL with vLLM: pass@1 within ±3 pp of 0.4636; report the median first-divergence position vs the stored v1 outputs (bit-exact agreement across MLX and CUDA is not expected).
+4. Tokenizer patch tests (`src/tok/tok_tests.py`) and the default pytest suite green; `tests/test_sandbox.sh`, `node ext/wsp-editor/selftest.mjs` green.
+5. Kernel smoke: `tests/kernel_smoke.py` with the torch backend, kernel ≤ 10 GB VRAM peak.
+6. Speed record: tokens/s for M0 generation (vLLM, batch) and for one probe check; update `runs/check_durations.json` (the brief and the editor use it).
+
+### P1 — Non-weight baselines (entry: P0)
+
+Measured on DEV-VAL (orchestrator only) for Qwen3.5-4B, greedy and T = 0.2:
+
+- A0: stock LCB prompt (= M0).
+- A1: concise prompt ("Return only the final Python code in one code block, no explanation"); report pass@1, L_tok, prose share, truncation rate.
+- A2: native MTP-1 on (vLLM), τ and NFE_tgt, wall-clock.
+- A3: n-gram / suffix drafting (vLLM `ngram` method, prompt-lookup), and the v2 token set used as a draft dictionary if the engine supports it (otherwise a simple offline simulation: count verify steps when drafting from the dictionary) — reported as NFE_tgt.
+
+Stop rule for the project direction: if A1 alone reduces NFE_tgt by more than 3× the best X2 potential at the chosen m with Δpass@1 ≥ −1 pp, all subsequent vocabulary arms are measured **on top of A1** (the prompt is a free baseline, not a competitor to beat).
+
+### P2 — Sampled corpus (Idea 1; entry: P0)
+
+Generate the corpus of §6.1 with vLLM (budget guidance: ≤ 6 GPU-hours total). Deliverables: `data/corpus_v2/*.jsonl` (gitignored), a manifest with counts per scenario/temperature, the stability report.
+
+### P3 — Token sets and reservoir (entry: P2)
+
+- Selection by `src/tok/select.py` (gain-based, overlap-aware) on the P2 corpus, sets TS2-32/128/512/2048, with and without prose candidates, and on top of A1 outputs if the P1 stop rule fired.
+- Reservoir per model (§6.2): padding → placeholders → verified under-trained leaf tokens; repetition probe for every reused vocabulary entry; tokenizer acceptance tests; freeze `runs/p3/reservoir_<model>.json` (+ sha256).
+- Gate: held-out saving of TS2-128 on sampled outputs ≥ 5 % (drafter off). If not, stop and report.
+
+### P4 — No-LLM constructions at fixed V (entry: P3)
+
+Arms on Qwen3.5-4B (drafter off first, then on): `stat-v2` rows written into reservoir rows (shared row and untied `S1u`), `stat-v2-safe` filtering (generation filter on DEV-EDIT: disable tokens with ≥ 1 spurious emission or ≥ 1 attributed broken answer; freeze before DEV-VAL), early-layer-matched input rows (§6.3-2, formula only), and the add-rows mode as a comparison. One DEV-VAL run per frozen arm. The decision table gets the NFE columns of §5.
+
+### P5 — Drafter composition (entry: P4 has an arm with Δpass@1 ≥ −1 pp)
+
+- T1: Qwen3.5-4B + native MTP: MTP rows for replaced tokens (the MTP head shares the target embedding — `mtp_use_dedicated_embeddings false` — so only verify the head path), τ with and without merged tokens.
+- T2: Qwen3-4B + DSpark (`dspark_qwen3_4b_block7`) and EAGLE-3 (`eagle3_qwen3_4b_ttt7`): repeat P1-A0/A1 and the best P4 construction on Qwen3-4B; write `S-D` drafter rows (§6.2); measure τ with DeepSpec's evaluation and NFE_tgt on DEV-VAL. This is the rehearsal for DeepSeek (DSpark, four vocabulary-sized matrices).
+- Deliverable: a table of NFE_tgt for {drafter off, drafter on unadapted, drafter on with S-D rows} × {M0, best arm}.
+
+### P6 — Editor sessions (entry: P4 frozen; paid sessions need user authorisation)
+
+The editor's job in v2: improve the input role of replaced tokens and write the drafter rows (scopes S1 / S1u / S2 / S-D), starting from the best P4 arm. Start with one free GLM-5.4 shakedown on the torch backend; then at most one session per paid editor (GPT-6 Astra cap 15 USD, Claude Fable 5.2 cap 30 USD) unless the user authorises more. Every session is compared with the P4 arm it started from; an editor result counts only if it beats that arm on DEV-VAL NFE at Δpass@1 ≥ −1 pp.
+
+### P7 — Decision and transfer note (entry: P5 or a stop rule)
+
+Write the decision: does fixed-V vocabulary editing reduce NFE_tgt with speculative decoding on, without training? Include the transfer plan for DeepSeek-V4-Flash-0731 (placeholder reservoir, four matrices, SGLang serving at T = 0.2, the production logs needed to select tokens) — no production change is made by the agent.
+
+Global stop rules: any phase gate fails → stop, report, wait for the user. Δpass@1 < −10 pp on two consecutive frozen arms → stop constructions and report. Budget limits in §10.
+
+---
+
+## 9. Editor harness v2 (`ext/wsp-editor/`, `src/guard/kernel.py`)
+
+Changes already made in the handoff:
+
+- Auto-submit never submits a patch whose probe check flagged side effects (CONTROL ΔNLL > 0.05); the skipped candidate is recorded in `AUTO_SUBMIT.json` (`skipped_side_effect_candidate`). Test: `tests/test_kernel_rules.py::test_auto_submit_skips_side_effect_patch`.
+- Predictive USD stop: a session is stopped when its spend plus 1.15 × the last turn would exceed `usd_cap` or the global cap (v1 checked only after the fact; ed-fable-2 spent 18.01 on a 15 cap). Global cap per ledger via `WSP_GLOBAL_USD_CAP` (default 90); new ledger `LEDGER.csv` for v2, v1 ledger archived (`docs/v1/LEDGER_v1.csv`, 34.80 USD).
+- Kickoff text derived from `time_limit_min` and the measured check durations (v1 said "90 minutes, probe 3–5, mini 30–45" regardless of settings).
+- The brief no longer mentions DEV-VAL scoring; it states that the orchestrator scores on hidden held-out problems with the same metrics as `wsp_check`, thresholds as CLI options (`--min-use-rate`, `--max-drop-pp`).
+- v1 findings and the input-role failure description are inputs (`--findings @file|none`, `--focus @file|none`, defaults `briefs/findings_v1.md`, `briefs/focus_input_role.md`); the start-state claim is `--start-note` (no longer hard-coded "the start state already emits").
+- Kernel wrapped by bwrap on Linux (`sandbox.mjs`); evaluator portable (`evaluate.sh`); pi ≥ 0.74 compatibility (tool error flag inside `result`, optional `--no-mcp`); auto-compaction disabled in `.pi/settings.json`.
+
+To do in P0/P6:
+
+- Port the kernel namespace to the torch backend (`E`, `fwd`, `fwd_patched`, `write_patch`), keep the forward accounting (F_BUDGET 300 units, F_MAX_TEXTS 64, per-call wall limit 300 s, automated-sweep detection) and the guard (torch autograd/optimizers/`torch.linalg.lstsq`/`solve`/`pinv` must be blocked like their MLX/numpy counterparts — extend `src/guard/denylist.json` and its tests).
+- Add the NFE metrics (τ via the drafter, NFE_tgt) to the mini check, replacement-mode patches (reservoir IDs instead of new IDs), and scope `S-D` (drafter rows) to `write_patch` and the brief.
+- Mini check on GPU: the kernel must release the model (or vLLM must run with a small memory share) — 12 GB holds one 4B model plus KV cache, not two copies.
+
+---
+
+## 10. Budget, authorisation, ledger
+
+- OpenRouter: v2 ledger cap 90 USD (`WSP_GLOBAL_USD_CAP`); per-session caps GLM-5.4 10 USD (free tier when available), GPT-6 Astra 15 USD, Claude Fable 5.2 30 USD. Each paid session needs the user's explicit "go" for that session; run `ext/wsp-editor/preflight.sh` first.
+- GPU time is free but exclusive; long jobs go through the queue (append-only `runs/queue.txt`, pause file), never edit a line the driver may have read.
+- Never print or store the API key; `.env*` is gitignored.
+
+---
+
+## 11. Reporting
+
+`REPORT.md` (v2) sections: status; main decision table (arm, vocabulary mode add/replace, scope, fitting yes/no, drafter, pass@1 with split label and CI, L_tok, τ, NFE_tgt, bytes/fwd, use_rate, spurious rate, CONTROL ΔNLL, run path); hypotheses (H2.x, below); phase log; problems (P-numbers continue from v1's P25); deviations from this spec (D-numbers).
+
+Hypotheses to test:
+
+- H2.1 A concise prompt (A1) reduces NFE_tgt more than any vocabulary arm. 
+- H2.2 With the drafter on, the realised NFE saving of merging is less than half of its token saving.
+- H2.3 Sampled corpora give more stable token sets and fewer spurious emissions than greedy corpora.
+- H2.4 Fixed-V replacement in reservoir rows performs like the add-rows mode (no penalty from reuse) when the reservoir is padding/placeholder rows.
+- H2.5 Without drafter adaptation, merged tokens reduce τ; with S-D rows, τ recovers.
+- H2.6 No training-free construction or editor fixes the input role well enough to beat the safe filter (the v1 floor) — the null hypothesis.
+
+---
+
+## 12. Risks
+
+- Numerical drift MLX → CUDA changes greedy outputs; compare distributions, not strings (P0-3).
+- Sampling makes paired tests noisier; use n = 4 seeds and report CIs; keep the greedy column.
+- Tokenizer surgery on reused vocabulary entries can silently change other tokenizations — the P3 acceptance test is mandatory.
+- vLLM support for Qwen3.5 GDN layers, native MTP and DSpark on a single consumer GPU may be incomplete; fall back to DeepSpec/HF evaluation for τ and record it.
+- 12 GB VRAM: Qwen3-4B + DSpark may not fit in bf16 with useful batch sizes; FP8 target changes numerics (label it).
+- Editor sessions are expensive and so far never beat the safe filter; P6 is gated on P4 for that reason.
+
+---
+
+## 13. Prompts for pi
+
+### 13.1 Kickoff (first run on WSL)
+
+```
+You are the orchestrator of the wsp-vocab project (v2). Read SPEC.md completely, then docs/v1/HANDOFF_v1.md and the
+status/conclusions of docs/v1/REPORT_v1.md (sections 1, 2, 6b). Do not read the full v1 report into context at once.
+
+Hard constraints: no training, no gradients, no optimisers; closed-form solvers only as the orchestrator's reference arm;
+editors see no DEV-VAL/TEST data; nothing is tuned after a DEV-VAL number is seen; one GPU job at a time; paid editor sessions
+only with the user's explicit authorisation for that session.
+
+Start with: bash tools/wsl_setup.sh. Fix only environment problems (record each as a P-number in REPORT.md). Then create
+REPORT.md (v2) with the structure of SPEC §11 and begin Phase P0 (MLX -> PyTorch/CUDA port with the acceptance tests of
+SPEC §8 P0). Work in small steps: one goal per iteration, each ending with a REPORT entry and a commit "P0: <what>".
+Commit with the local git identity of this machine; never commit secrets, model weights or generated outputs (.gitignore).
+
+When a phase gate passes, continue with the next phase without asking. When a gate fails, a stop rule fires, or a paid
+session is the next step, stop and write a short summary for the user: what was measured, what you propose, what it costs.
+Tag every claim [measured], [inference] or [hypothesis].
+```
+
+### 13.2 Resume (after any interruption)
+
+```
+Resume wsp-vocab v2. Read SPEC.md §0, §8 and §10, then REPORT.md sections Status and the last three log entries, then
+`git log --oneline -15` and `runs/queue.txt` / `runs/queue.pause`. Check for running GPU jobs (nvidia-smi, the lock file) and
+leftover processes before starting anything. Continue the current phase from the last committed step. Do not repeat
+measurements that already have FINISHED markers. Same constraints as in the kickoff.
+```
+
+### 13.3 Editor session (brief generated by `ext/wsp-editor/cli.mjs`)
+
+The editor brief is generated, not hand-written: `node ext/wsp-editor/cli.mjs --editor-model <model> --tokens <tokens.json> --init <arm> --scope <S1|S1u|S2|S-D> --check-budget <n> --usd-cap <usd> [--start-patch <dir>] [--start-note <text>] [--findings @file] [--focus @file] [--hint @file]`. Review the generated `sessions/<id>/task_brief.md` before a paid session; it must state the scope, the reservoir mode, the time limit and the check durations, and must not mention held-out data.
+
+---
+
+## Appendix A — Repository map
+
+| Path | What |
+|---|---|
+| `SPEC.md` | this spec (v2) |
+| `docs/v1/` | v1 spec, report, handoff, state, ledger (frozen) |
+| `src/tok/` | token selection (`select.py`), ID-level tokenizer patch (`patch.py`), tests |
+| `src/model/` | base engine, patched model, patch building, model facts (MLX today; P0 ports) |
+| `src/baselines/` | `stat`, `stat-v2`, `stat-v2-safe`, `gain_safe`, ridge reference |
+| `src/probes/` | teacher-forced probes (calib_out, emit_recall, KL_in, drift, CONTROL NLL) |
+| `src/eval/` | runner, LCB evaluator wrapper (sandboxed), metrics, summaries, splits |
+| `src/guard/` | no-train guard and the editor kernel |
+| `ext/wsp-editor/` | pi extension (tools, sandbox, session runner, CLI, self-test, mock provider, briefs) |
+| `tools/` | `saving_potential.py` (log-based potential), `handoff/` (X1 reservoir, range fetch), `wsl_setup.sh`, `dump_lcb_meta.py` |
+| `data/` | splits (`splits.json`, ids), corpora (`code_aux*.jsonl`, `control.jsonl`); problems are regenerated from LCB |
+| `runs/` | v1 run artefacts (configs, metrics, probes; generated outputs removed), `handoff_x1/` |
+| `sessions/` | v1 editor sessions (briefs, kernel logs, notes, patches; transcripts gzipped) |
+| `patches/` | v1 patches (manifest, tokens, deltas) |
+| `report_assets/` | v1 plots and decision table |

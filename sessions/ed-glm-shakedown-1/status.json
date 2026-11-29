@@ -1,0 +1,16 @@
+{
+  "session_id": "ed-glm-shakedown-1",
+  "state": "completed",
+  "usd": 0,
+  "turns": 72,
+  "input_tokens": 88789,
+  "cached_tokens": 2066944,
+  "output_tokens": 46319,
+  "checks": 1,
+  "submitted": true,
+  "aborted_reason": null,
+  "started_utc": "2026-11-27T04:56:03.835Z",
+  "exit_code": 0,
+  "exit_signal": null,
+  "ended_utc": "2026-11-27T05:56:26.929Z"
+}

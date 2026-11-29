@@ -1,0 +1,5 @@
+WARNING: $WSP_ROOT/runs/m0_select/outputs.jsonl not found -> f_out = 0 (dry run only, not a valid selection)
+docs: prompts 352 (218792 tok), answers 0 (0 tok), aux 556 (2798547 tok)  [6s]
+candidates: 62960 (711 std)  [8s]
+valid after exclusions: 55184  [8s]
+positions indexed: 3572882 entries  [11s]

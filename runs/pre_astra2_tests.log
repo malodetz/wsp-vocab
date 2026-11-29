@@ -1,0 +1,24 @@
+mini e2e: 70s, metrics {'n': 2, 'pass@1': 0.5, 'm0_pass@1_mini': 0.8666666666666667, 'use_rate': 0.2, 'saving_vs_M0': 0.9645341931104701}, peak None
+..F
+=================================== FAILURES ===================================
+_________________ test_editor_12gb_allocation_warns_not_aborts _________________
+
+    @pytest.mark.heavy
+    def test_editor_12gb_allocation_warns_not_aborts():
+        # thresholds lowered for the test only: warn at 16 GB (kernel idle ~9-10 GB + 12 GB = ~21 GB), refuse at 18 GB
+        p, call, sdir = _kernel({"WSP_MEM_WARN_GB": "16", "WSP_MEM_REFUSE_GB": "18"})
+        try:
+            r0 = call(1, "exec", {"code": "x = 1\nprint('rss field present')"})
+            assert r0["ok"] and "rss_gb" in r0, r0
+            base_gb = r0["rss_gb"]
+            r1 = call(2, "exec", {"code": "import numpy as np\nx = np.ones(12 * 2**30 // 8, dtype=np.float64)\nprint('allocated 12 GB')"})
+>           assert r1["ok"] and r1["rss_gb"] > base_gb + 10, r1  # the allocation ran and is visible
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: {'id': 2, 'ok': True, 'stdout': 'allocated 12 GB
+E             ', 'elapsed_s': 0.65, ...}
+E           assert (True and 25.0 > (15.4 + 10))
+
+tests/test_kernel_memory.py:37: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_kernel_memory.py::test_editor_12gb_allocation_warns_not_aborts
+1 failed, 2 passed in 81.68s (0:01:21)

@@ -1,0 +1,19 @@
+{
+  "run_id": "exp_dev_val",
+  "arm": "exp",
+  "engine": "patch:patches/exp_std8",
+  "part": "dev_val",
+  "n_problems": 151,
+  "max_old_tokens": 4096,
+  "decoding": "greedy (temperature 0)",
+  "reasoning": "off (enable_thinking=False)",
+  "seed": 0,
+  "base_sha256": "61d953cd6e4ceed9120664e743ffa91ae76c77aa405d07b5c318b3548febbba2",
+  "patch_sha256": "a3e05ee54088d5e9e6474da04b8de59d20b225c4d041d57bd9f10789b29f8464",
+  "code_version": "d29ccf1917a3d996f849e13f7432a7623f23b0c5+dirty",
+  "started_utc": "2026-11-28T09:25:41Z",
+  "model_dir": "$WSP_ROOT/models/qwen35-4b-bf16",
+  "prompt": "stock LCB (system=SYSTEM_MESSAGE_GENERIC, user=get_generic_question_template_answer)",
+  "status": "stopped_by_user",
+  "stopped_reason": "A9 (amendment v1.3)"
+}

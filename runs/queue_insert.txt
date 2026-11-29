@@ -1,0 +1,1 @@
+bash runs/qpause.sh && . .venv/bin/activate && python src/probes/probes.py --engine patch:patches/statv2safe_std8 --part dev_val --out runs/statv2safe_dev_val/probes > runs/statv2safe_dev_val/probes_rerun.log 2>&1 && python src/eval/metrics.py statv2safe_dev_val m0_dev_val

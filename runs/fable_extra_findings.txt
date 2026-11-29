@@ -1,0 +1,1 @@
+The start state also emits merged tokens in places where the original model would not write the sequence (free-running false emissions). The teacher-forced emit_fp of the probe check does not see this. The output rows and biases are therefore also in scope.

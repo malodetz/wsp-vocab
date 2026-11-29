@@ -1,0 +1,60 @@
+{
+ "engine": "patch:patches/statv2_std8",
+ "tokens_sha256": "eb475a0a08476732a4b592bb448f17d01a0668b9188ca4f86c188c96d7540b8a",
+ "control_nll_base": 2.1867645187003104,
+ "embed_rows_untouched": true,
+ "control_nll_patched_no_new_tokens_in_input": 2.191248969639876,
+ "control_nll_delta": 0.004484450939565399,
+ "n_changed": 40968,
+ "body_paths": [],
+ "scope": "S1",
+ "masked_noinput_vs_m0": {
+  "n_prompts": 100,
+  "max_abs_logit_diff_masked_noinput": 0.0,
+  "identical_prefixes": 10,
+  "n_prefix_checks": 10,
+  "prefix_tokens": 64
+ },
+ "use": {
+  "n_answers": 97,
+  "sequence_occurrences": 410,
+  "new_tokens_emitted": 260,
+  "use_rate": 0.6341463414634146,
+  "syntax_error_share": 0.32989690721649484,
+  "per_token": {
+   "248320": {
+    "text": " = int(next",
+    "occurrences": 56
+   },
+   "248321": {
+    "text": " in range(",
+    "occurrences": 168
+   },
+   "248322": {
+    "text": " = int(input",
+    "occurrences": 77
+   },
+   "248323": {
+    "text": " = set()\n",
+    "occurrences": 20
+   },
+   "248324": {
+    "text": " = iter(input",
+    "occurrences": 55
+   },
+   "248325": {
+    "text": " max(0,",
+    "occurrences": 12
+   },
+   "248326": {
+    "text": "        print(\"",
+    "occurrences": 16
+   },
+   "248327": {
+    "text": " = max(max",
+    "occurrences": 6
+   }
+  }
+ },
+ "elapsed_s": 123.9
+}

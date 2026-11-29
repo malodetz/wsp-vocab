@@ -1,0 +1,13 @@
+{
+  "session_id": "ed-astra-1",
+  "state": "aborted_watchdog",
+  "usd": 2.027656,
+  "turns": 30,
+  "input_tokens": 90,
+  "cached_tokens": 591456,
+  "output_tokens": 19167,
+  "checks": 1,
+  "submitted": false,
+  "aborted_reason": "watchdog: process tree RSS 30.1GB > 30GB at 2026-11-28T23:03:53Z (harness-caused; MLX peak 19.46GB); session killed 13 min in, 2.03 USD, 1 probe check, no submit",
+  "started_utc": "2026-11-28T22:50:43.418Z"
+}

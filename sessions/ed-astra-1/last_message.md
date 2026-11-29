@@ -1,0 +1,1 @@
+The first DEV-EDIT check improved first-token KL from **0.711 to 0.594** and top-1 agreement from **82.9% to 85.6%**, with no CONTROL side-effect flag. The residual-state measurements also show substantial errors accumulating across layers. I’ll now test whether a small, token-selective body edit can address those repeated errors.

@@ -1,0 +1,15 @@
+[92s] probes 250/2000
+[185s] probes 500/2000
+[274s] probes 750/2000
+[367s] probes 1000/2000
+[456s] probes 1250/2000
+[550s] probes 1500/2000
+[645s] probes 1750/2000
+[738s] probes 2000/2000
+[776s] docs 50/302 fp 8 tp 0
+[831s] docs 100/302 fp 9 tp 0
+[870s] docs 150/302 fp 13 tp 0
+[896s] docs 200/302 fp 13 tp 0
+[928s] docs 250/302 fp 13 tp 0
+[956s] docs 300/302 fp 13 tp 0
+{"engine": "patch:patches/mean_gain32", "part": "dev_val", "m": 32, "n_docs": 302, "ctx": 512, "after": 12, "max_probes": 2000, "n_probe_candidates": 11498, "n_probes_sampled": 2000, "n_probes": 2000, "n_probes_greedy0": 1709, "n_probes_input_side": 225, "n_probes_output_side": 1775, "calib_out_mean": 6.96082, "calib_out_median": 7.37012, "calib_out_mean_greedy0": 7.45807, "emit_recall": 0.00468, "emit_argmax_new_is_a_all_probes": 0.0045, "KL_in_first_mean": 7.07595, "KL_in_next8_mean": 0.51756, "top1_in_first": 0.0645, "top1_in_next8": 0.82494, "emit_fp_positions": 13, "emit_tp_positions_extra": 0, "n_code_positions": 315869, "emit_fp": 4e-05, "drift_old_KL_mean": null, "drift_old_KL_max": null, "n_drift": 0, "elapsed_s": 957.6}

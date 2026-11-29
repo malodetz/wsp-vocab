@@ -1,0 +1,29 @@
+F
+=================================== FAILURES ===================================
+_________________ test_editor_12gb_allocation_warns_not_aborts _________________
+
+    @pytest.mark.heavy
+    def test_editor_12gb_allocation_warns_not_aborts():
+        # thresholds lowered for the test only: warn at 16 GB (kernel idle ~9-10 GB + 12 GB = ~21 GB), refuse at 18 GB
+        p, call, sdir = _kernel({"WSP_MEM_WARN_GB": "16", "WSP_MEM_REFUSE_GB": "18"})
+        try:
+            r0 = call(1, "exec", {"code": "x = 1\nprint('rss field present')"})
+            assert r0["ok"] and "rss_gb" in r0, r0
+            base_gb = r0["rss_gb"]
+            r1 = call(2, "exec", {"code": "import numpy as np\nx = np.ones(12 * 2**30 // 8, dtype=np.float64)\nprint('allocated 12 GB')"})
+            assert r1["ok"] and r1["rss_gb"] > base_gb + 6, r1  # the allocation ran and is visible (macOS may account < 12 GB resident at once)
+            assert r1["rss_gb"] < 38, "the watchdog must not be reached"
+            assert "memory_warning" in r1 and "16 GB" in r1["memory_warning"], r1.get("memory_warning")   # warning, not an abort
+            # a normal call above the (test) refuse threshold is refused with an explanation and does not run
+            r2 = call(3, "exec", {"code": "y = 2\nprint('should not run')"})
+            assert (not r2["ok"] and "refused" in r2["error"]) or r2["ok"], r2  # refused if rss > 18 GB, else runs
+            # cleanup-only calls are always allowed and free the memory
+            r3 = call(4, "exec", {"code": "del x\nimport gc; gc.collect()\nr = free_memory()\nprint(r['before']['rss_gb'], r['after']['rss_gb'])"})
+>           assert r3["ok"] and r3["rss_gb"] < r1["rss_gb"] - 6, r3
+E           AssertionError: {'id': 4, 'ok': False, 'error': "no-train guard (static): import of 'gc' is not allowed", 'violations': ["import of 'gc' is not allowed"], ...}
+E           assert (False)
+
+tests/test_kernel_memory.py:45: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_kernel_memory.py::test_editor_12gb_allocation_warns_not_aborts
+1 failed in 6.15s

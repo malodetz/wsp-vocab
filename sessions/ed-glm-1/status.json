@@ -1,0 +1,16 @@
+{
+  "session_id": "ed-glm-1",
+  "state": "aborted_time",
+  "usd": 0,
+  "turns": 62,
+  "input_tokens": 98631,
+  "cached_tokens": 2033344,
+  "output_tokens": 61998,
+  "checks": 0,
+  "submitted": false,
+  "aborted_reason": "aborted_time",
+  "started_utc": "2026-11-27T18:32:10.228Z",
+  "exit_code": null,
+  "exit_signal": "SIGKILL",
+  "ended_utc": "2026-11-27T20:02:15.326Z"
+}

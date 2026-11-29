@@ -1,0 +1,17 @@
+{
+  "run_id": "lastfirst_dev_val",
+  "arm": "lastfirst",
+  "engine": "patch:patches/lastfirst_std8",
+  "part": "dev_val",
+  "n_problems": 151,
+  "max_old_tokens": 4096,
+  "decoding": "greedy (temperature 0)",
+  "reasoning": "off (enable_thinking=False)",
+  "seed": 0,
+  "base_sha256": "61d953cd6e4ceed9120664e743ffa91ae76c77aa405d07b5c318b3548febbba2",
+  "patch_sha256": "f4a92cf053cb15b606284dd50e96f7429e4cad4142d8d3a18edd905eccfa547f",
+  "code_version": "d4e0ad02d0452802cce75a74693f1c5a199f5a5e+dirty",
+  "started_utc": "2026-11-28T03:08:12Z",
+  "model_dir": "$WSP_ROOT/models/qwen35-4b-bf16",
+  "prompt": "stock LCB (system=SYSTEM_MESSAGE_GENERIC, user=get_generic_question_template_answer)"
+}

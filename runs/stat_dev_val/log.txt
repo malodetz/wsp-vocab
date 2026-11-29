@@ -1,0 +1,58 @@
+[2026-11-27T20:05:53Z] run_arm stat_dev_val engine=patch:patches/stat_std8 limit=4096 a0=no
+[90s] docs 20/302 probes 23 fp 13 tp 3
+[279s] docs 40/302 probes 56 fp 32 tp 13
+[352s] docs 60/302 probes 64 fp 48 tp 19
+[398s] docs 80/302 probes 70 fp 48 tp 19
+[425s] docs 100/302 probes 76 fp 48 tp 19
+[499s] docs 120/302 probes 92 fp 48 tp 19
+[564s] docs 140/302 probes 118 fp 48 tp 19
+[672s] docs 160/302 probes 158 fp 48 tp 19
+[695s] docs 180/302 probes 163 fp 48 tp 19
+[760s] docs 200/302 probes 185 fp 48 tp 19
+[822s] docs 220/302 probes 195 fp 48 tp 19
+[901s] docs 240/302 probes 222 fp 48 tp 19
+[989s] docs 260/302 probes 237 fp 48 tp 19
+[1039s] docs 280/302 probes 252 fp 48 tp 19
+[1141s] docs 300/302 probes 276 fp 48 tp 19
+{"engine": "patch:patches/stat_std8", "part": "dev_val", "m": 8, "n_docs": 302, "n_probes": 276, "n_probes_greedy0": 276, "n_probes_input_side": 0, "n_probes_output_side": 276, "calib_out_mean": 1.31208, "calib_out_median": 1.57887, "calib_out_mean_greedy0": 1.31208, "emit_recall": 0.28261, "emit_argmax_new_is_a_all_probes": 0.28261, "KL_in_first_mean": 6.21489, "KL_in_next8_mean": 0.5363, "top1_in_first": 0.42029, "top1_in_next8": 0.86594, "emit_fp_positions": 48, "emit_tp_positions_extra": 19, "n_code_positions": 315869, "emit_fp": 0.00015, "drift_old_KL_mean": 0.0, "drift_old_KL_max": 0.0, "n_drift": 204, "elapsed_s": 1145.5}
+[2026-11-27 23:25:06] start {"engine": "patch:patches/stat_std8", "part": "dev_val", "n_problems": 151, "max_old_tokens": 4096, "code_version": "dac32b3f46e95be39469173fe3aaac8f5e712559+dirty"}; already done: 0
+[2026-11-27 23:25:06] start {"engine": "patch:patches/stat_std8", "part": "dev_val", "n_problems": 151, "max_old_tokens": 4096, "code_version": "dac32b3f46e95be39469173fe3aaac8f5e712559+dirty"}; already done: 0
+[2026-11-27 23:33:28] 10/151 done; last: out=4096 tok, 20.0 tok/s, finish=length, syntax_ok=True
+[2026-11-27 23:33:28] 10/151 done; last: out=4096 tok, 20.0 tok/s, finish=length, syntax_ok=True
+[2026-11-27 23:46:08] 20/151 done; last: out=2148 tok, 20.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 23:46:08] 20/151 done; last: out=2148 tok, 20.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 23:57:45] 30/151 done; last: out=769 tok, 20.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 23:57:45] 30/151 done; last: out=769 tok, 20.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-28 00:11:04] 40/151 done; last: out=4096 tok, 30.2 tok/s, finish=length, syntax_ok=True
+[2026-11-28 00:11:04] 40/151 done; last: out=4096 tok, 30.2 tok/s, finish=length, syntax_ok=True
+[2026-11-28 00:20:03] 50/151 done; last: out=684 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-28 00:20:03] 50/151 done; last: out=684 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-28 00:33:28] 60/151 done; last: out=2517 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-28 00:33:28] 60/151 done; last: out=2517 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-28 00:43:16] 70/151 done; last: out=734 tok, 30.5 tok/s, finish=eos, syntax_ok=True
+[2026-11-28 00:43:16] 70/151 done; last: out=734 tok, 30.5 tok/s, finish=eos, syntax_ok=True
+[2026-11-28 00:56:37] 80/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 00:56:37] 80/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 01:09:37] 90/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 01:09:37] 90/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 01:21:23] 100/151 done; last: out=820 tok, 30.4 tok/s, finish=eos, syntax_ok=False
+[2026-11-28 01:21:23] 100/151 done; last: out=820 tok, 30.4 tok/s, finish=eos, syntax_ok=False
+[2026-11-28 01:36:27] 110/151 done; last: out=4096 tok, 30.2 tok/s, finish=length, syntax_ok=True
+[2026-11-28 01:36:27] 110/151 done; last: out=4096 tok, 30.2 tok/s, finish=length, syntax_ok=True
+[2026-11-28 01:52:42] 120/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 01:52:42] 120/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 02:09:01] 130/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 02:09:01] 130/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 02:21:22] 140/151 done; last: out=4092 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 02:21:22] 140/151 done; last: out=4092 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 02:42:52] 150/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 02:42:52] 150/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-28 02:45:08] 151/151 done; last: out=4096 tok, 30.2 tok/s, finish=length, syntax_ok=True
+[2026-11-28 02:45:08] 151/151 done; last: out=4096 tok, 30.2 tok/s, finish=length, syntax_ok=True
+[2026-11-28 02:45:08] done: {"n": 151, "out_tokens_mean": 2260.298, "out_tokens_median": 2114, "out_tokens_max": 4096, "out_tokens_total": 341305, "out_tokens_T0_total": 341832, "in_tokens_total": 87902, "truncated_share": 0.444, "finish_eos_share": 0.556, "syntax_ok_share": 0.795, "empty_code_share": 0.325, "tok_per_s_decode_mean": 28.235, "tok_per_s_decode_median": 30.276, "prefill_s_mean": 0.285, "prefill_s_first": 0.189, "wall_s_total": 12001.1, "wall_s_mean": 79.478, "n_padding_ids_emitted_total": 0, "n_gen_ids_ge_used_total": 291, "elapsed_s": 12002.3, "n_new_ids_emitted_total": 291}
+[2026-11-28 02:45:08] done: {"n": 151, "out_tokens_mean": 2260.298, "out_tokens_median": 2114, "out_tokens_max": 4096, "out_tokens_total": 341305, "out_tokens_T0_total": 341832, "in_tokens_total": 87902, "truncated_share": 0.444, "finish_eos_share": 0.556, "syntax_ok_share": 0.795, "empty_code_share": 0.325, "tok_per_s_decode_mean": 28.235, "tok_per_s_decode_median": 30.276, "prefill_s_mean": 0.285, "prefill_s_first": 0.189, "wall_s_total": 12001.1, "wall_s_mean": 79.478, "n_padding_ids_emitted_total": 0, "n_gen_ids_ge_used_total": 291, "elapsed_s": 12002.3, "n_new_ids_emitted_total": 291}
+[2026-11-27T23:45:09Z] evaluating stat_dev_val part=dev_val [2024-05-25 .. 2024-08-25] nproc=12 timeout=6 under sandbox-exec
+[2026-11-27T23:46:16Z] done; outputs: custom_outputs_codegeneration_output_eval_all.json custom_outputs_codegeneration_output_eval.json custom_outputs_codegeneration_output.json 
+{"run": "stat_dev_val", "baseline": "m0_dev_val", "n": 151, "pass@1": 0.2517, "pass@1_baseline": 0.4636, "delta_pass@1": -0.2119, "ci95_lo": -0.2781, "ci95_hi": -0.1457, "fixed": 0, "broken": 32, "mcnemar_p": 0.0, "saving_out": 0.0015, "saving_vs_M0": -0.0805, "saving_in": 0.0, "verdict_delta": "harms"}
+{"engine": "patch:patches/stat_std8", "tokens_sha256": "eb475a0a08476732a4b592bb448f17d01a0668b9188ca4f86c188c96d7540b8a", "control_nll_base": 2.186765, "embed_rows_untouched": true, "control_nll_patched_no_new_tokens_in_input": 2.191249, "control_nll_delta": 0.004484, "n_changed": 40968, "body_paths": [], "scope": "S1", "masked_noinput_vs_m0": {"n_prompts": 100, "max_abs_logit_diff_masked_noinput": 0.0, "identical_prefixes": 10, "n_prefix_checks": 10, "prefix_tokens": 64}, "elapsed_s": 126.3}
+[2026-11-27T23:48:23Z] done stat_dev_val

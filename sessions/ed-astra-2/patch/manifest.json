@@ -1,0 +1,35 @@
+{
+  "base_sha256": "61d953cd6e4ceed9120664e743ffa91ae76c77aa405d07b5c318b3548febbba2",
+  "tokenizer_patch_sha256": "6c3732b30651ed11edfdcda5868ebb59ceaa978177edc9b497e09884f2f23bff",
+  "scope": "S1",
+  "tensors": [
+    "language_model.model.embed_tokens.weight (new rows only)",
+    "E_in_new",
+    "U_new",
+    "b"
+  ],
+  "indices": {
+    "new_ids": [
+      248320,
+      248321,
+      248322,
+      248323,
+      248324,
+      248325,
+      248326,
+      248327
+    ]
+  },
+  "n_changed": 40968,
+  "author": "editor:editor",
+  "session_id": "ed-astra-2",
+  "delta_sha256": "35cda786244d4fee23ccaaa50451eaea3cb9c675edbdeaf61c15f2cac73bcdfe",
+  "created_utc": "2026-11-29T01:29:11Z",
+  "m": 8,
+  "d": 2560,
+  "V": 248320,
+  "disabled_ids": [
+    248323,
+    248325
+  ]
+}

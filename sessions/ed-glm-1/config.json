@@ -1,0 +1,15 @@
+{
+  "session_id": "ed-glm-1",
+  "editor_model": "zai/glm-5.4",
+  "scope": "S1",
+  "check_budget": 10,
+  "usd_cap": 10,
+  "tokens": "runs/e1_select/TS-std-8/tokens.json",
+  "start_patch": "patches/mean_std8_s1",
+  "thinking": "model-default",
+  "time_limit_min": 90,
+  "stub": false,
+  "cumulative_usd_before": 0,
+  "started_utc": "2026-11-27T18:32:10.228Z",
+  "kickoff": "Begin. First call wsp_python with: print(describe_namespace()) and print({i: tok.decode([i]) for i in tok.patch.seq_of}) to see the new tokens, then inspect start_rows and the data. The new tokens are competitive-programming idioms; look at where their sequences occur in data.select_answer_list and data.dev_edit_answers before deciding on a mechanism."
+}

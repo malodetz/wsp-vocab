@@ -1,0 +1,601 @@
+{
+  "3.4.1": {
+    "embedding_rows_V": 248320,
+    "hidden_d": 2560,
+    "n_params_text_backbone": 4205751296,
+    "n_tensors": 426,
+    "n_tensors_in_index": 426,
+    "params_by_kind": {
+      "embedding": 635699200,
+      "linear_attn": 1011356160,
+      "norms": 166400,
+      "mlp": 2264924160,
+      "self_attn": 293605376
+    },
+    "embedding_share_of_params": 0.15114997422805287,
+    "num_hidden_layers": 32,
+    "layer_types_summary": {
+      "linear_attention": 24,
+      "full_attention": 8
+    },
+    "full_attention_interval": 4,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 4,
+    "head_dim": 256,
+    "intermediate_size": 9216,
+    "mlp_only_layers": [],
+    "rope_parameters": {
+      "mrope_interleaved": true,
+      "mrope_section": [
+        11,
+        11,
+        10
+      ],
+      "rope_theta": 10000000,
+      "partial_rotary_factor": 0.25,
+      "type": "default"
+    },
+    "max_position_embeddings": 262144,
+    "dtype": "mlx.core.bfloat16",
+    "hf_architectures": [
+      "Qwen3_5ForConditionalGeneration"
+    ],
+    "hf_model_type": "qwen3_5",
+    "text_model_type": "qwen3_5_text",
+    "mlx_model_class": "Model",
+    "padding_rows_all_zero": false,
+    "padding_rows_max_abs": 0.064453125,
+    "used_rows_mean_abs": 0.010203241370618343
+  },
+  "3.4.2": {
+    "tie_word_embeddings_config": true,
+    "has_lm_head_attribute": false,
+    "lm_head_tensor_in_checkpoint": false,
+    "lm_head_bias_in_checkpoint": false,
+    "attention_bias": false,
+    "logits_equals_h_dot_Et_max_abs_diff_bf16": 0.0,
+    "logits_equals_h_dot_Et_max_abs_diff_fp32": 0.06140327453613281,
+    "logits_shape": [
+      1,
+      19,
+      248320
+    ],
+    "output_path_in_mlx_lm": "language_model.model(inputs) -> norm -> embed_tokens.as_linear(h)"
+  },
+  "3.4.3": {
+    "tokenizer_class": "BPE",
+    "is_byte_level_bpe": true,
+    "all_256_gpt2_byte_chars_present": true,
+    "base_vocab_size": 248044,
+    "n_added_tokens": 26,
+    "special_tokens": [
+      "<|box_end|>",
+      "<|box_start|>",
+      "<|endoftext|>",
+      "<|im_end|>",
+      "<|im_start|>",
+      "<|image_pad|>",
+      "<|object_ref_end|>",
+      "<|object_ref_start|>",
+      "<|quad_end|>",
+      "<|quad_start|>",
+      "<|video_pad|>",
+      "<|vision_end|>",
+      "<|vision_pad|>",
+      "<|vision_start|>"
+    ],
+    "added_tokens": [
+      "<|endoftext|>",
+      "<|im_start|>",
+      "<|im_end|>",
+      "<|object_ref_start|>",
+      "<|object_ref_end|>",
+      "<|box_start|>",
+      "<|box_end|>",
+      "<|quad_start|>",
+      "<|quad_end|>",
+      "<|vision_start|>",
+      "<|vision_end|>",
+      "<|vision_pad|>",
+      "<|image_pad|>",
+      "<|video_pad|>",
+      "<tool_call>",
+      "</tool_call>",
+      "<|fim_prefix|>",
+      "<|fim_middle|>",
+      "<|fim_suffix|>",
+      "<|fim_pad|>",
+      "<|repo_name|>",
+      "<|file_sep|>",
+      "<tool_response>",
+      "</tool_response>",
+      "<think>",
+      "</think>"
+    ],
+    "n_merges": 247587,
+    "normalizer": "NFC",
+    "pre_tokenizer": "Sequence",
+    "decoder": "ByteLevel",
+    "used_ids_total": 248070,
+    "embedding_rows": 248320,
+    "padding_rows": 250,
+    "mlx_tokenizer_agrees_on_sample": true,
+    "chat_template_flag_enable_thinking": true,
+    "eos_token": "<|im_end|>",
+    "eos_token_id": 248046,
+    "pad_token": "<|endoftext|>"
+  },
+  "3.4.4": {
+    "python_version_used_for_stdlib_list": "3.13.13",
+    "n_stdlib_modules": 290,
+    "n_single_token_plain": 100,
+    "n_single_token_leading_space": 102,
+    "multi_token_examples_plain": [
+      "__future__",
+      "_abc",
+      "_aix_support",
+      "_android_support",
+      "_apple_support",
+      "_asyncio",
+      "_bisect",
+      "_blake2",
+      "_bz2",
+      "_codecs",
+      "_codecs_cn",
+      "_codecs_hk",
+      "_codecs_iso2022",
+      "_codecs_jp",
+      "_codecs_kr",
+      "_codecs_tw",
+      "_collections_abc",
+      "_colorize",
+      "_compat_pickle",
+      "_compression",
+      "_contextvars",
+      "_ctypes",
+      "_curses",
+      "_curses_panel",
+      "_dbm",
+      "_elementtree",
+      "_frozen_importlib",
+      "_frozen_importlib_external",
+      "_functools",
+      "_gdbm",
+      "_hashlib",
+      "_heapq",
+      "_interpchannels",
+      "_interpqueues",
+      "_interpreters",
+      "_ios_support",
+      "_lsprof",
+      "_lzma",
+      "_markupbase",
+      "_md5"
+    ],
+    "probes": [
+      {
+        "text": "max",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "max"
+        ]
+      },
+      {
+        "text": "len",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "len"
+        ]
+      },
+      {
+        "text": "print",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "print"
+        ]
+      },
+      {
+        "text": "min",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "min"
+        ]
+      },
+      {
+        "text": "sum",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "sum"
+        ]
+      },
+      {
+        "text": "range",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "range"
+        ]
+      },
+      {
+        "text": "int",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "int"
+        ]
+      },
+      {
+        "text": "str",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "str"
+        ]
+      },
+      {
+        "text": "list",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "list"
+        ]
+      },
+      {
+        "text": "dict",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "dict"
+        ]
+      },
+      {
+        "text": "set",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "set"
+        ]
+      },
+      {
+        "text": "sorted",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "sorted"
+        ]
+      },
+      {
+        "text": "def main():",
+        "n_tokens": 3,
+        "n_tokens_leading_space": 3,
+        "tokens": [
+          "def",
+          " main",
+          "():"
+        ]
+      },
+      {
+        "text": "if __name__ == '__main__':",
+        "n_tokens": 9,
+        "n_tokens_leading_space": 9,
+        "tokens": [
+          "if",
+          " __",
+          "name",
+          "__",
+          " ==",
+          " '__",
+          "main",
+          "__",
+          "':"
+        ]
+      },
+      {
+        "text": "if __name__ == \"__main__\":",
+        "n_tokens": 9,
+        "n_tokens_leading_space": 9,
+        "tokens": [
+          "if",
+          " __",
+          "name",
+          "__",
+          " ==",
+          " \"__",
+          "main",
+          "__",
+          "\":"
+        ]
+      },
+      {
+        "text": "input()",
+        "n_tokens": 2,
+        "n_tokens_leading_space": 2,
+        "tokens": [
+          "input",
+          "()"
+        ]
+      },
+      {
+        "text": "input().split()",
+        "n_tokens": 4,
+        "n_tokens_leading_space": 4,
+        "tokens": [
+          "input",
+          "().",
+          "split",
+          "()"
+        ]
+      },
+      {
+        "text": "map(int, input().split())",
+        "n_tokens": 7,
+        "n_tokens_leading_space": 7,
+        "tokens": [
+          "map",
+          "(int",
+          ",",
+          " input",
+          "().",
+          "split",
+          "())"
+        ]
+      },
+      {
+        "text": "for _ in range(int(input())):",
+        "n_tokens": 8,
+        "n_tokens_leading_space": 8,
+        "tokens": [
+          "for",
+          " _",
+          " in",
+          " range",
+          "(int",
+          "(input",
+          "()))",
+          ":"
+        ]
+      },
+      {
+        "text": "import sys",
+        "n_tokens": 2,
+        "n_tokens_leading_space": 2,
+        "tokens": [
+          "import",
+          " sys"
+        ]
+      },
+      {
+        "text": "import heapq",
+        "n_tokens": 2,
+        "n_tokens_leading_space": 2,
+        "tokens": [
+          "import",
+          " heapq"
+        ]
+      },
+      {
+        "text": "from collections import defaultdict",
+        "n_tokens": 4,
+        "n_tokens_leading_space": 4,
+        "tokens": [
+          "from",
+          " collections",
+          " import",
+          " defaultdict"
+        ]
+      },
+      {
+        "text": "sys.stdin.readline",
+        "n_tokens": 3,
+        "n_tokens_leading_space": 3,
+        "tokens": [
+          "sys",
+          ".stdin",
+          ".readline"
+        ]
+      },
+      {
+        "text": "sys.stdin",
+        "n_tokens": 2,
+        "n_tokens_leading_space": 2,
+        "tokens": [
+          "sys",
+          ".stdin"
+        ]
+      },
+      {
+        "text": "heapq.heappush(",
+        "n_tokens": 6,
+        "n_tokens_leading_space": 5,
+        "tokens": [
+          "heap",
+          "q",
+          ".he",
+          "app",
+          "ush",
+          "("
+        ]
+      },
+      {
+        "text": "heapq.heappush(heap, x)",
+        "n_tokens": 9,
+        "n_tokens_leading_space": 8,
+        "tokens": [
+          "heap",
+          "q",
+          ".he",
+          "app",
+          "ush",
+          "(heap",
+          ",",
+          " x",
+          ")"
+        ]
+      },
+      {
+        "text": "heapq.heappop(heap)",
+        "n_tokens": 7,
+        "n_tokens_leading_space": 6,
+        "tokens": [
+          "heap",
+          "q",
+          ".he",
+          "app",
+          "op",
+          "(heap",
+          ")"
+        ]
+      },
+      {
+        "text": "math.inf",
+        "n_tokens": 2,
+        "n_tokens_leading_space": 2,
+        "tokens": [
+          "math",
+          ".inf"
+        ]
+      },
+      {
+        "text": "float('inf')",
+        "n_tokens": 4,
+        "n_tokens_leading_space": 4,
+        "tokens": [
+          "float",
+          "('",
+          "inf",
+          "')"
+        ]
+      },
+      {
+        "text": "math.gcd(",
+        "n_tokens": 4,
+        "n_tokens_leading_space": 4,
+        "tokens": [
+          "math",
+          ".g",
+          "cd",
+          "("
+        ]
+      },
+      {
+        "text": "itertools.combinations(",
+        "n_tokens": 5,
+        "n_tokens_leading_space": 4,
+        "tokens": [
+          "it",
+          "ertools",
+          ".com",
+          "binations",
+          "("
+        ]
+      },
+      {
+        "text": "bisect.bisect_left(",
+        "n_tokens": 7,
+        "n_tokens_leading_space": 7,
+        "tokens": [
+          "bis",
+          "ect",
+          ".b",
+          "is",
+          "ect",
+          "_left",
+          "("
+        ]
+      },
+      {
+        "text": "np.array(",
+        "n_tokens": 3,
+        "n_tokens_leading_space": 3,
+        "tokens": [
+          "np",
+          ".array",
+          "("
+        ]
+      },
+      {
+        "text": "numpy",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 1,
+        "tokens": [
+          "numpy"
+        ]
+      },
+      {
+        "text": "collections.Counter(",
+        "n_tokens": 3,
+        "n_tokens_leading_space": 3,
+        "tokens": [
+          "collections",
+          ".Counter",
+          "("
+        ]
+      },
+      {
+        "text": "print(*ans)",
+        "n_tokens": 4,
+        "n_tokens_leading_space": 4,
+        "tokens": [
+          "print",
+          "(*",
+          "ans",
+          ")"
+        ]
+      },
+      {
+        "text": "return ans",
+        "n_tokens": 2,
+        "n_tokens_leading_space": 2,
+        "tokens": [
+          "return",
+          " ans"
+        ]
+      },
+      {
+        "text": "n, m = map(int, input().split())",
+        "n_tokens": 11,
+        "n_tokens_leading_space": 11,
+        "tokens": [
+          "n",
+          ",",
+          " m",
+          " =",
+          " map",
+          "(int",
+          ",",
+          " input",
+          "().",
+          "split",
+          "())"
+        ]
+      },
+      {
+        "text": "\\n",
+        "n_tokens": 1,
+        "n_tokens_leading_space": 2,
+        "tokens": [
+          "\\n"
+        ]
+      },
+      {
+        "text": "    return ",
+        "n_tokens": 3,
+        "n_tokens_leading_space": 3,
+        "tokens": [
+          "   ",
+          " return",
+          " "
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "base_sha256_file": "$WSP_ROOT/runs/e0_convert/base_sha256.txt",
+    "utc": "2026-11-27T01:51:35Z"
+  }
+}

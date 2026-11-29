@@ -1,0 +1,45 @@
++ cd $WSP_ROOT
++ uv venv -q --python 3.13 .venv_lcb
++ . .venv_lcb/bin/activate
+++ '[' -z '' ']'
+++ '[' -n x ']'
+++ SCRIPT_PATH=.venv_lcb/bin/activate
+++ '[' .venv_lcb/bin/activate = runs/e0_lcb_setup.sh ']'
+++ deactivate nondestructive
+++ unset -f pydoc
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ hash -r
+++ '[' -z '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=$WSP_ROOT/.venv_lcb
+++ '[' darwin25.1.0 = cygwin ']'
+++ '[' darwin25.1.0 = msys ']'
+++ export VIRTUAL_ENV
+++ '[' -z '' ']'
+++ unset SCRIPT_PATH
+++ _OLD_VIRTUAL_PATH=~/.pi/agent/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:/opt/homebrew/bin
+++ PATH=$WSP_ROOT/.venv_lcb/bin:~/.pi/agent/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/Library/TeX/texbin:/opt/homebrew/bin
+++ export PATH
+++ '[' x '!=' x ']'
++++ basename $WSP_ROOT/.venv_lcb
+++ VIRTUAL_ENV_PROMPT=.venv_lcb
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -z '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(.venv_lcb) '
+++ export PS1
+++ alias pydoc
+++ true
+++ hash -r
++ uv pip install -q torch numpy tqdm pydantic annotated-types pebble datasets
++ uv pip install -q --no-deps -e data/lcb_raw/LiveCodeBench
++ python -c 'import lcb_runner, torch; print('\''lcb_runner ok; torch'\'', torch.__version__)'
+lcb_runner ok; torch 2.15.0
++ uv pip freeze
+Using Python 3.13.13 environment at: .venv_lcb
++ echo SETUP_DONE
+SETUP_DONE

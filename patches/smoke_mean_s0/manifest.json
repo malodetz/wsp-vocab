@@ -1,0 +1,30 @@
+{
+  "base_sha256": "61d953cd6e4ceed9120664e743ffa91ae76c77aa405d07b5c318b3548febbba2",
+  "tokenizer_patch_sha256": "dd1275037b03d4c9e5ad1a19b1d5f5115d5b916197e1bf0a1d9062a45f480fed",
+  "scope": "S0",
+  "tensors": [
+    "language_model.model.embed_tokens.weight (new rows only)"
+  ],
+  "indices": {
+    "new_ids": [
+      248320,
+      248321,
+      248322,
+      248323,
+      248324,
+      248325,
+      248326,
+      248327,
+      248328,
+      248329
+    ]
+  },
+  "n_changed": 25600,
+  "author": "smoke",
+  "session_id": null,
+  "delta_sha256": "1cc90901f302e8ea54f6dc2755e5afc5c1eb6212fc08a5a09a38996dbc0759fd",
+  "created_utc": "2026-11-27T02:51:37Z",
+  "m": 10,
+  "d": 2560,
+  "V": 248320
+}

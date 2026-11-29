@@ -1,0 +1,278 @@
+/**
+ * wsp-editor — EDITOR SIDE (SPEC §8.1). Loaded ONLY into the isolated child pi process:
+ *
+ *   pi --mode json -p --no-session --tools wsp_python,wsp_check,wsp_submit --no-extensions -e editor.ts ...
+ *
+ * Registers exactly three tools and relays them to the Python kernel (src/guard/kernel.py) over JSON-RPC.
+ * The child has no bash/read/write: the orchestrator restricts the tool set on the command line; this file
+ * additionally blocks any other tool call via the tool_call event (defence in depth).
+ * Configuration comes from WSP_* environment variables written by the orchestrator (session.mjs).
+ */
+import { type ExtensionAPI, isToolCallEventType } from "@earendil-works/pi-coding-agent";
+import { Type } from "typebox";
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
+import { createInterface } from "node:readline";
+import { appendFileSync } from "node:fs";
+import { join } from "node:path";
+import { wrapKernel } from "./sandbox.mjs";
+
+type Pending = { resolve: (v: unknown) => void; reject: (e: Error) => void; timer: NodeJS.Timeout };
+
+const ENV = process.env;
+const SESSION_DIR = ENV.WSP_SESSION_DIR ?? "";
+const KERNEL_STUB = ENV.WSP_KERNEL_STUB === "1";
+// v2 fix: one source of truth for check durations and the time limit (v1 used DUR_MIN.probe / DUR_MIN.mini, which do not
+// exist -> "~undefined min" in the tool description, and a 90-minute fallback that contradicted the 150-minute brief)
+const DUR_MIN: { probe_min: string; mini_min: string } = {
+  probe_min: "5-10",
+  mini_min: "10-15",
+  ...(ENV.WSP_CHECK_DURATIONS ? JSON.parse(ENV.WSP_CHECK_DURATIONS) : {}),
+};
+const LIMIT_MIN = Number(ENV.WSP_TIME_LIMIT_MIN ?? "150");
+
+export default function (pi: ExtensionAPI) {
+  let kernel: ChildProcess | null = null;
+  let nextId = 1;
+  const pending = new Map<number, Pending>();
+  const toolLog = (rec: Record<string, unknown>) => {
+    if (!SESSION_DIR) return;
+    try {
+      appendFileSync(join(SESSION_DIR, "tools_log.jsonl"), JSON.stringify({ t: Date.now(), ...rec }) + "\n");
+    } catch {
+      /* ignore */
+    }
+  };
+
+  async function request(method: string, params: Record<string, unknown>, timeoutMs = 60 * 60 * 1000): Promise<any> {
+    if (KERNEL_STUB) return stubRequest(method, params);
+    if (!kernel || kernel.exitCode !== null) throw new Error("kernel is not running");
+    const id = nextId++;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        pending.delete(id);
+        reject(new Error(`kernel request ${method} timed out after ${timeoutMs / 1000}s`));
+      }, timeoutMs);
+      pending.set(id, { resolve, reject, timer });
+      kernel!.stdin!.write(JSON.stringify({ id, method, params }) + "\n");
+    });
+  }
+
+  // ------------------------------------------------------------------ self-test stub (no Python, no GPU)
+  const stubState = { checks: 0, execs: 0 };
+  async function stubRequest(method: string, params: Record<string, unknown>): Promise<any> {
+    const budget = Number(ENV.WSP_CHECK_BUDGET ?? "10");
+    if (method === "exec") {
+      stubState.execs++;
+      return { ok: true, stdout: `[stub kernel] executed ${String(params.code).length} chars`, guard_triggers: [], elapsed_s: 0.1, timed_out: false, forwards_in_call: 0, automated_sweep: false, minutes_left: 60, checks_left: budget - stubState.checks, forwards_left: 300 };
+    }
+    if (method === "check") {
+      if (stubState.checks >= budget) return { ok: false, error: `check budget exhausted (0 of ${budget} left)` };
+      stubState.checks++;
+      return { ok: true, kind: params.kind, minutes_left: 60, checks_left: budget - stubState.checks, forwards_left: 300, elapsed_s: 1, metrics: { stub: true, emit_recall: 0.5, "pass@1": 0.4, drift_old_KL_mean: 0, control_nll_delta: 0, side_effects: false }, check_dir: `${SESSION_DIR}/checks/stub_${stubState.checks}` };
+    }
+    if (method === "submit") return { ok: true, patch_dir: `${SESSION_DIR}/patch`, notes: `${SESSION_DIR}/NOTES.md`, checks_used: stubState.checks, minutes_left: 60, checks_left: budget - stubState.checks, forwards_left: 300 };
+    if (method === "state") return { ok: true, checks_left: budget - stubState.checks, n_exec: stubState.execs };
+    throw new Error(`unknown method ${method}`);
+  }
+
+  function startKernel() {
+    if (KERNEL_STUB || kernel) return;
+    const py = ENV.WSP_PYTHON ?? "python";
+    const args = [
+      ENV.WSP_KERNEL ?? "src/guard/kernel.py",
+      "--session", ENV.WSP_SESSION_ID ?? "session",
+      "--scope", ENV.WSP_SCOPE ?? "S1",
+      "--check-budget", ENV.WSP_CHECK_BUDGET ?? "10",
+      "--tokens", ENV.WSP_TOKENS ?? "",
+      "--time-limit-min", String(LIMIT_MIN),
+    ];
+    if (ENV.WSP_START_PATCH) args.push("--start-patch", ENV.WSP_START_PATCH);
+    let wrapped: { cmd: string; args: string[]; kind: string };
+    try {
+      wrapped = wrapKernel({ py, args, sessionDir: SESSION_DIR, root: ENV.WSP_ROOT ?? process.cwd(), stub: KERNEL_STUB });
+    } catch (e) {
+      toolLog({ kernel_sandbox_error: String(e) });
+      throw e;
+    }
+    toolLog({ kernel_sandbox: wrapped.kind });
+    const cmd = wrapped.cmd;
+    const cmdArgs = wrapped.args;
+    kernel = spawn(cmd, cmdArgs, { cwd: ENV.WSP_ROOT ?? process.cwd(), env: { ...process.env, PYTHONUNBUFFERED: "1" }, stdio: ["pipe", "pipe", "pipe"] });
+    kernel.on("error", (err) => {
+      toolLog({ kernel_spawn_error: String(err) });
+      for (const p of pending.values()) {
+        clearTimeout(p.timer);
+        p.reject(new Error(`kernel spawn error: ${err}`));
+      }
+      pending.clear();
+    });
+    kernel.stderr!.on("data", (d: Buffer) => {
+      try {
+        appendFileSync(join(SESSION_DIR, "kernel_stderr.log"), d);
+      } catch {
+        /* ignore */
+      }
+    });
+    const rl = createInterface({ input: kernel.stdout! });
+    rl.on("line", (line) => {
+      let msg: any;
+      try {
+        msg = JSON.parse(line);
+      } catch {
+        return;
+      }
+      toolLog({ kernel: msg });
+      const id = typeof msg.id === "number" ? msg.id : null;
+      if (id !== null && pending.has(id)) {
+        const p = pending.get(id)!;
+        clearTimeout(p.timer);
+        pending.delete(id);
+        p.resolve(msg);
+      }
+    });
+    kernel.on("exit", (code, signal) => {
+      toolLog({ kernel_exit: code, signal });
+      for (const p of pending.values()) {
+        clearTimeout(p.timer);
+        p.reject(new Error(`kernel exited (code ${code}, signal ${signal})`));
+      }
+      pending.clear();
+    });
+  }
+
+  function stopKernel() {
+    if (!kernel) return;
+    try {
+      kernel.stdin!.write(JSON.stringify({ id: 0, method: "shutdown" }) + "\n");
+    } catch {
+      /* ignore */
+    }
+    setTimeout(() => {
+      if (kernel && kernel.exitCode === null) kernel.kill("SIGTERM");
+    }, 3000).unref();
+  }
+
+  // ------------------------------------------------------------------ time-budget warnings (method-neutral)
+  // The editor cannot see the clock; without warnings it may spend the whole session on analysis
+  // (dry run ed-glm-1: 62 turns of offline analysis, no check, no submit). Warn at 50 % and 83 % of the limit.
+  const START_TS = Number(ENV.WSP_START_TS ?? String(Date.now()));
+  const warned = new Set<number>();
+  const timeTimer = setInterval(() => {
+    const elapsedMin = (Date.now() - START_TS) / 60000;
+    const leftMin = Math.round(LIMIT_MIN - elapsedMin);
+    const DUR = DUR_MIN;
+    for (const frac of [0.5, 0.75, 0.9]) {
+      const at = LIMIT_MIN * frac;
+      if (elapsedMin >= at && !warned.has(frac)) {
+        warned.add(frac);
+        const msg = frac >= 0.9
+          ? `TIME: about ${leftMin} minutes left (${LIMIT_MIN}-minute session). Submit now: call wsp_submit with your best patch immediately (the last patch that passed a probe check WITHOUT the side-effect flag is auto-submitted at the time limit, flagged auto_submitted; an explicit submit is better).`
+          : `Time check: about ${leftMin} minutes of the ${LIMIT_MIN}-minute session remain. A probe check takes ~${DUR.probe_min} min, a mini check ~${DUR.mini_min} min. Plan to call wsp_submit before the end; an unsubmitted session counts as no result.`;
+        pi.sendMessage({ customType: "wsp-time", content: msg, display: false }, { triggerTurn: true, deliverAs: "steer" });
+        toolLog({ time_warning: frac, leftMin });
+      }
+    }
+  }, 30_000);
+  timeTimer.unref();
+
+  // ------------------------------------------------------------------ lifecycle
+  pi.on("session_start", async () => {
+    if (!SESSION_DIR) {
+      // loaded outside an orchestrator-started session (e.g. pi -e for inspection): do not spawn anything
+      return;
+    }
+    startKernel();
+    pi.sendMessage(
+      {
+        customType: "wsp-kernel",
+        content: "Kernel started. Call wsp_python with code `print(describe_namespace())` to list the preloaded objects if unsure.",
+        display: false,
+      },
+      { triggerTurn: false, deliverAs: "nextTurn" },
+    );
+  });
+  pi.on("session_shutdown", async () => {
+    clearInterval(timeTimer);
+    stopKernel();
+  });
+
+  // defence in depth: only the three editor tools may execute in this process
+  const ALLOWED = new Set(["wsp_python", "wsp_check", "wsp_submit"]);
+  pi.on("tool_call", async (event) => {
+    if (!ALLOWED.has(event.toolName)) {
+      toolLog({ blocked_tool: event.toolName });
+      return { block: true, reason: `tool '${event.toolName}' is not available in the editor session`, terminate: false };
+    }
+    return undefined;
+  });
+
+  const MAX_OUT = 6000;
+  const text = (obj: unknown) => {
+    let t = JSON.stringify(obj);
+    if (t.length > MAX_OUT) t = t.slice(0, MAX_OUT) + ` …[truncated: ${t.length - MAX_OUT} characters omitted; keep outputs under ${MAX_OUT} characters]`;
+    return { type: "text" as const, text: t };
+  };
+
+  pi.registerTool({
+    name: "wsp_python",
+    label: "wsp_python",
+    description:
+      "Execute Python code in the persistent sandboxed kernel (working directory: your sandbox; wall limit 300 s per call, state kept on timeout). Preloaded: base (original model), tok (patched tokenizer), data (SELECT and DEV-EDIT), start_rows, baseline_probe, acts/hidden_states(texts, layers), logits(texts, ids|top_k), seq_positions(), get_text(), fwd_patched(patch, texts) (SELECT texts only, 300 calls/session, <=64 texts), write_patch(...), E, np and the backend array module (mx/nn on the MLX backend, torch on the CUDA backend). Start with print(describe_namespace()). Gradients/optimisers/solvers are blocked by the no-train guard.",
+    parameters: Type.Object({ code: Type.String({ description: "Python source to execute" }) }),
+    async execute(_id, params) {
+      const r = await request("exec", { code: params.code });
+      toolLog({ tool: "wsp_python", ok: r.ok, error: r.error, guard_triggers: r.guard_triggers, code: params.code });
+      return { content: [text(r)], details: { ok: r.ok, guard_triggers: r.guard_triggers ?? [], elapsed_s: r.elapsed_s }, isError: r.ok === false };
+    },
+  });
+
+  pi.registerTool({
+    name: "wsp_check",
+    label: "wsp_check",
+    description:
+      `The ONLY way to run the model with your patch applied on DEV-EDIT. kind='probe': teacher-forced diagnostics (per-token calib_out, emit_recall, emit_fp, KL_in, top1_in, drift_old, CONTROL NLL change with a side-effect flag) — ~${DUR_MIN.probe_min} min. kind='mini': greedy generation on 15 fixed DEV-EDIT problems (pass@1, token saving vs the original model, use_rate, syntax) — ~${DUR_MIN.mini_min} min; use it at most twice. Each successful check costs 1 of your budget; every response carries checks_left, minutes_left, forwards_left. patch_path is relative to your sandbox.`,
+    parameters: Type.Object({
+      patch_path: Type.String({ description: "patch directory written with write_patch(), relative to the sandbox" }),
+      kind: Type.Union([Type.Literal("probe"), Type.Literal("mini")]),
+    }),
+    async execute(_id, params) {
+      let r = await request("check", { patch_path: params.patch_path, kind: params.kind });
+      if (params.kind === "mini" && r.pending_eval) {
+        // P19: the stock evaluator cannot run inside the kernel's sandbox (no fork/exec/network there): run it here
+        const t0 = Date.now();
+        const ev = spawnSync("bash", [join(ENV.WSP_ROOT ?? process.cwd(), "src", "eval", "evaluate.sh"), r.pending_eval, "12", "6"], { cwd: ENV.WSP_ROOT ?? process.cwd(), encoding: "utf8"});
+        toolLog({ tool: "wsp_check", kind: "mini", evaluator_exit: ev.status, evaluator_s: (Date.now() - t0) / 1000, stderr_tail: (ev.stderr || "").slice(-400) });
+        r = await request("eval_mini", { run_dir: r.pending_eval });
+        r.evaluator_s = (Date.now() - t0) / 1000;
+      }
+      toolLog({ tool: "wsp_check", kind: params.kind, ok: r.ok, error: r.error, checks_left: r.checks_left, metrics: r.metrics });
+      if (r.ok === false && /budget exhausted/.test(String(r.error ?? ""))) {
+        pi.sendMessage(
+          {
+            customType: "wsp-budget",
+            content: "Check budget exhausted: no further checks are possible. Call wsp_submit now with your best patch (patch_path, notes_path).",
+            display: false,
+          },
+          { triggerTurn: false, deliverAs: "nextTurn" },
+        );
+      }
+      return { content: [text(r)], details: r, isError: r.ok === false };
+    },
+  });
+
+  pi.registerTool({
+    name: "wsp_submit",
+    label: "wsp_submit",
+    description:
+      "Submit the final patch (directory written with write_patch(), relative to the sandbox) and your NOTES.md (relative path in the sandbox). NOTES.md must describe: the mechanism you found, what you changed and why, which checks you ran, what you expect on unseen data, what did not work. After submitting, stop.",
+    parameters: Type.Object({
+      patch_path: Type.String(),
+      notes_path: Type.Optional(Type.String()),
+    }),
+    async execute(_id, params) {
+      const r = await request("submit", { patch_path: params.patch_path, notes_path: params.notes_path });
+      toolLog({ tool: "wsp_submit", ok: r.ok, error: r.error, patch_dir: r.patch_dir });
+      return { content: [text(r)], details: r, isError: r.ok === false };
+    },
+  });
+}

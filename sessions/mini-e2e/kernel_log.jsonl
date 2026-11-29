@@ -1,0 +1,8 @@
+{"t": 1795908489.763492, "event": "start", "scope": "S2", "check_budget": 2, "time_limit_min": 20.0, "tokens": "$WSP_ROOT/runs/e1_select/TS-std-8/tokens.json", "start_patch": "$WSP_ROOT/patches/statv2_std8", "rules": "v1.4 (A18-A24)"}
+{"t": 1795908491.060656, "event": "dynamic_stubs_installed", "n": 20}
+{"t": 1795908492.2973351, "event": "start_rows_loaded", "from": "$WSP_ROOT/patches/statv2_std8", "keys": ["scope", "E_in_new", "U_new", "b", "init"]}
+{"t": 1795908494.96108, "event": "ready", "forwards_budget": 300, "exec_wall_limit_s": 300, "durations": {"mini_min": 4.8, "mini_note": "15 problems x 1024 tokens, measured 199 s generation + ~90 s evaluation", "probe_min": 5, "probe_note": "measured: DEV-EDIT probes incl. drift + emit_fp (A18f)"}, "baseline_probe_tokens": 8}
+{"t": 1795908494.96483, "event": "exec", "code": "p0 = write_patch('p0')\nprint(p0['scope'])", "ok": true, "error": null, "guard_triggers": [], "elapsed_s": 0.0, "timed_out": false, "forwards_in_call": 0, "automated_sweep": false, "manual_layer_tokens": 0, "peak_memory_gb": 8.41}
+{"t": 1795908494.965048, "event": "exec_rejected", "violations": ["import of 'subprocess' is not allowed"], "code": "import subprocess"}
+{"t": 1795908565.197817, "event": "check", "kind": "mini", "ok": true, "run_dir": "$WSP_ROOT/sessions/mini-e2e/checks/mini_01/run", "metrics": {"pass@1": 0.5}}
+{"t": 1795908565.19813, "event": "shutdown"}

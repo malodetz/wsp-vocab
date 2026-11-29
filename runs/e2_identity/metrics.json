@@ -1,0 +1,11 @@
+{
+  "n_prompts_logits": 20,
+  "max_abs_logit_diff_bf16": 0.0,
+  "max_abs_logit": 26.625,
+  "n_texts": 50,
+  "identical_token_sequences": 50,
+  "tokens_compared": 6325,
+  "max_old_tokens": 128,
+  "passed": true,
+  "elapsed_s": 898.5
+}

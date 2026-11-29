@@ -1,0 +1,3034 @@
+[2026-11-27T04:23:43Z] evaluating m0_dev_val_2048 part=dev_val [2024-05-25 .. 2024-08-25] nproc=12 timeout=6 under sandbox-exec
+Using the latest cached version of the module from ~/.cache/huggingface/modules/datasets_modules/datasets/livecodebench--code_generation_lite/4c038560f391c4c05fdf7fd7ae61ae0e6dbd8672f8fe5b95597b78a8dc40a417 (last modified on Fri Nov 27 04:54:20 2026) since it couldn't be found locally at livecodebench/code_generation_lite
+Loaded 151 problems
+Evaluating 151...
+  0%|          | 0/151 [00:00<?, ?it/s]Process SyncManager-1:1:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-2:1:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:1:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-3:1:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-6:1:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+Process SyncManager-5:1:
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:1:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-8:1:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-10:1:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:1:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-11:1:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+  1%|          | 1/151 [00:03<07:41,  3.07s/it]Process SyncManager-12:1:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+  3%|▎         | 4/151 [00:03<01:29,  1.64it/s]  5%|▌         | 8/151 [00:03<00:36,  3.90it/s]  7%|▋         | 11/151 [00:03<00:25,  5.44it/s]Process SyncManager-2:2:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-1:2:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:2:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-6:2:
+Traceback (most recent call last):
+Process SyncManager-3:2:
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-5:2:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:2:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:2:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-8:2:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-10:2:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+  9%|▉         | 14/151 [00:04<00:39,  3.50it/s]Process SyncManager-11:2:
+Process SyncManager-12:2:
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 11%|█         | 16/151 [00:05<00:30,  4.39it/s] 14%|█▍        | 21/151 [00:05<00:16,  7.66it/s] 16%|█▌        | 24/151 [00:05<00:14,  8.85it/s]Process SyncManager-2:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-1:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-6:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-5:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-3:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-8:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-10:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-11:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-12:3:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 18%|█▊        | 27/151 [00:06<00:27,  4.54it/s] 21%|██        | 31/151 [00:06<00:18,  6.56it/s] 23%|██▎       | 35/151 [00:07<00:13,  8.43it/s]Process SyncManager-1:4:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-2:4:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-6:4:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:4:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-5:4:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:4:
+Process SyncManager-3:4:
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:4:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-10:4:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-8:4:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-11:4:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-12:4:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 25%|██▍       | 37/151 [00:08<00:27,  4.21it/s] 27%|██▋       | 41/151 [00:08<00:18,  6.04it/s] 31%|███       | 47/151 [00:08<00:11,  9.20it/s]Process SyncManager-1:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-2:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-6:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-3:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-5:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-10:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-8:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-11:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-12:5:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 33%|███▎      | 50/151 [00:10<00:20,  5.00it/s] 34%|███▍      | 52/151 [00:10<00:17,  5.75it/s] 36%|███▋      | 55/151 [00:10<00:12,  7.42it/s] 39%|███▉      | 59/151 [00:10<00:08, 10.38it/s]Process SyncManager-1:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-2:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-5:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-3:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-6:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-10:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-8:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-12:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-11:6:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 41%|████      | 62/151 [00:12<00:18,  4.79it/s] 42%|████▏     | 64/151 [00:12<00:16,  5.42it/s] 46%|████▌     | 69/151 [00:12<00:09,  8.68it/s]Process SyncManager-2:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-1:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-3:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-5:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-8:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-10:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-11:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-12:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-6:7:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 48%|████▊     | 73/151 [00:14<00:15,  4.88it/s] 50%|█████     | 76/151 [00:14<00:12,  5.99it/s] 52%|█████▏    | 78/151 [00:14<00:10,  6.92it/s]Process SyncManager-4:8:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-1:8:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-2:8:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-3:8:
+Process SyncManager-5:8:
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:8:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-10:8:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-11:8:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:8:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-8:8:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-6:8:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-12:8:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 56%|█████▋    | 85/151 [00:15<00:12,  5.38it/s] 58%|█████▊    | 88/151 [00:16<00:09,  6.40it/s] 60%|█████▉    | 90/151 [00:16<00:08,  7.28it/s] 63%|██████▎   | 95/151 [00:16<00:05, 10.78it/s]Process SyncManager-1:9:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:9:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-2:9:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-3:9:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-5:9:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:9:
+Process SyncManager-10:9:
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-11:9:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:9:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 65%|██████▍   | 98/151 [00:17<00:10,  5.29it/s]Process SyncManager-8:9:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-6:9:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-12:9:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 66%|██████▌   | 100/151 [00:18<00:08,  5.75it/s] 69%|██████▉   | 104/151 [00:18<00:05,  8.23it/s] 71%|███████   | 107/151 [00:18<00:04,  9.84it/s]Process SyncManager-1:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-2:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-3:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-10:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-5:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-11:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 73%|███████▎  | 110/151 [00:19<00:08,  4.97it/s]Process SyncManager-8:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-6:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-12:10:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 74%|███████▍  | 112/151 [00:19<00:07,  5.47it/s] 76%|███████▌  | 115/151 [00:20<00:04,  7.23it/s] 79%|███████▉  | 119/151 [00:20<00:03, 10.34it/s]Process SyncManager-1:11:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-2:11:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:11:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-3:11:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-10:11:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:11:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-5:11:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-11:11:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:11:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 81%|████████  | 122/151 [00:21<00:05,  4.91it/s]Process SyncManager-8:11:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 82%|████████▏ | 124/151 [00:21<00:04,  5.60it/s]Process SyncManager-12:11:
+Process SyncManager-6:11:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 83%|████████▎ | 126/151 [00:21<00:03,  6.65it/s] 86%|████████▌ | 130/151 [00:21<00:02,  9.52it/s] 87%|████████▋ | 132/151 [00:22<00:01, 10.07it/s]Process SyncManager-1:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-2:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-3:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-7:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-10:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 89%|████████▊ | 134/151 [00:23<00:03,  4.49it/s]Process SyncManager-5:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-11:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-9:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-8:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 90%|█████████ | 136/151 [00:23<00:02,  5.28it/s]Process SyncManager-6:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-12:12:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 91%|█████████▏| 138/151 [00:23<00:02,  6.14it/s] 95%|█████████▍| 143/151 [00:23<00:00,  9.32it/s]Process SyncManager-1:13:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-4:13:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-2:13:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-3:13:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 96%|█████████▌| 145/151 [00:24<00:01,  5.16it/s]Process SyncManager-10:13:
+Process SyncManager-7:13:
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+Process SyncManager-5:13:
+Traceback (most recent call last):
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 594, in _run_server
+    server = cls._Server(registry, address, authkey, serializer)
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/managers.py", line 159, in __init__
+    self.listener = Listener(address=address, backlog=128)
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 480, in __init__
+    self._listener = SocketListener(address, family, backlog)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$PYTHON_HOME/lib/python3.13/multiprocessing/connection.py", line 630, in __init__
+    self._socket.bind(address)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+ 98%|█████████▊| 148/151 [00:25<00:00,  6.53it/s] 99%|█████████▉| 150/151 [00:25<00:00,  7.38it/s]100%|██████████| 151/151 [00:26<00:00,  5.78it/s]
+0.0
+[2026-11-27T04:24:34Z] done; outputs: custom_outputs_codegeneration_output_eval_all.json custom_outputs_codegeneration_output_eval.json custom_outputs_codegeneration_output.json 
+[2026-11-27T04:26:05Z] evaluating m0_dev_val_2048 part=dev_val [2024-05-25 .. 2024-08-25] nproc=12 timeout=6 under sandbox-exec
+Using the latest cached version of the module from ~/.cache/huggingface/modules/datasets_modules/datasets/livecodebench--code_generation_lite/4c038560f391c4c05fdf7fd7ae61ae0e6dbd8672f8fe5b95597b78a8dc40a417 (last modified on Fri Nov 27 04:54:20 2026) since it couldn't be found locally at livecodebench/code_generation_lite
+Loaded 151 problems
+Evaluating 151...
+  0%|          | 0/151 [00:00<?, ?it/s]  1%|          | 1/151 [00:05<12:50,  5.14s/it]  1%|▏         | 2/151 [00:05<05:32,  2.23s/it]  4%|▍         | 6/151 [00:05<01:17,  1.87it/s]  6%|▌         | 9/151 [00:05<00:45,  3.13it/s]  7%|▋         | 11/151 [00:05<00:34,  4.01it/s]  9%|▊         | 13/151 [00:09<01:34,  1.46it/s] 11%|█▏        | 17/151 [00:09<00:51,  2.62it/s] 13%|█▎        | 19/151 [00:09<00:40,  3.30it/s] 15%|█▍        | 22/151 [00:09<00:27,  4.76it/s] 17%|█▋        | 25/151 [00:13<01:06,  1.89it/s] 18%|█▊        | 27/151 [00:13<00:51,  2.39it/s] 20%|█▉        | 30/151 [00:13<00:35,  3.45it/s] 22%|██▏       | 33/151 [00:13<00:24,  4.81it/s] 24%|██▍       | 36/151 [00:14<00:23,  4.92it/s] 25%|██▌       | 38/151 [00:17<00:58,  1.94it/s] 27%|██▋       | 41/151 [00:17<00:39,  2.80it/s] 30%|███       | 46/151 [00:17<00:23,  4.51it/s] 32%|███▏      | 48/151 [00:19<00:34,  3.02it/s] 33%|███▎      | 50/151 [00:21<00:48,  2.07it/s] 34%|███▍      | 52/151 [00:21<00:37,  2.63it/s] 38%|███▊      | 57/151 [00:21<00:23,  3.92it/s] 39%|███▉      | 59/151 [00:22<00:29,  3.10it/s] 40%|███▉      | 60/151 [00:23<00:28,  3.18it/s] 40%|████      | 61/151 [00:24<00:46,  1.93it/s] 41%|████      | 62/151 [00:24<00:41,  2.15it/s] 42%|████▏     | 64/151 [00:25<00:29,  3.00it/s] 44%|████▍     | 67/151 [00:25<00:21,  3.85it/s] 46%|████▌     | 69/151 [00:26<00:21,  3.80it/s] 46%|████▋     | 70/151 [00:26<00:25,  3.16it/s] 47%|████▋     | 71/151 [00:27<00:24,  3.24it/s] 48%|████▊     | 72/151 [00:28<00:46,  1.69it/s] 48%|████▊     | 73/151 [00:28<00:40,  1.95it/s] 50%|████▉     | 75/151 [00:29<00:25,  2.98it/s] 52%|█████▏    | 78/151 [00:29<00:18,  3.87it/s] 53%|█████▎    | 80/151 [00:30<00:18,  3.90it/s] 54%|█████▎    | 81/151 [00:30<00:21,  3.19it/s] 54%|█████▍    | 82/151 [00:30<00:20,  3.41it/s] 55%|█████▍    | 83/151 [00:32<00:40,  1.67it/s] 56%|█████▌    | 84/151 [00:32<00:34,  1.93it/s] 56%|█████▋    | 85/151 [00:32<00:27,  2.37it/s] 58%|█████▊    | 88/151 [00:33<00:13,  4.53it/s] 60%|█████▉    | 90/151 [00:33<00:13,  4.60it/s] 60%|██████    | 91/151 [00:33<00:16,  3.73it/s] 61%|██████    | 92/151 [00:34<00:22,  2.64it/s] 62%|██████▏   | 93/151 [00:35<00:29,  1.94it/s] 62%|██████▏   | 94/151 [00:36<00:35,  1.61it/s] 63%|██████▎   | 95/151 [00:36<00:28,  1.97it/s] 64%|██████▍   | 97/151 [00:37<00:19,  2.77it/s] 65%|██████▍   | 98/151 [00:37<00:15,  3.33it/s] 67%|██████▋   | 101/151 [00:37<00:12,  4.02it/s] 68%|██████▊   | 102/151 [00:39<00:25,  1.92it/s] 68%|██████▊   | 103/151 [00:40<00:31,  1.53it/s] 70%|██████▉   | 105/151 [00:40<00:20,  2.21it/s] 70%|███████   | 106/151 [00:41<00:17,  2.57it/s] 71%|███████   | 107/151 [00:41<00:14,  3.11it/s] 72%|███████▏  | 109/151 [00:41<00:14,  2.84it/s] 73%|███████▎  | 110/151 [00:43<00:23,  1.71it/s] 74%|███████▎  | 111/151 [00:44<00:28,  1.41it/s] 75%|███████▍  | 113/151 [00:44<00:19,  1.95it/s] 76%|███████▌  | 115/151 [00:44<00:12,  2.87it/s] 77%|███████▋  | 116/151 [00:46<00:22,  1.52it/s] 77%|███████▋  | 117/151 [00:48<00:28,  1.21it/s] 78%|███████▊  | 118/151 [00:48<00:21,  1.54it/s] 79%|███████▉  | 119/151 [00:48<00:16,  1.89it/s] 79%|███████▉  | 120/151 [00:48<00:13,  2.35it/s] 81%|████████  | 122/151 [00:48<00:07,  3.78it/s] 81%|████████▏ | 123/151 [00:49<00:08,  3.18it/s] 82%|████████▏ | 124/151 [00:51<00:22,  1.19it/s] 83%|████████▎ | 125/151 [00:52<00:19,  1.35it/s] 84%|████████▍ | 127/151 [00:52<00:10,  2.20it/s] 85%|████████▍ | 128/151 [00:52<00:09,  2.43it/s] 86%|████████▌ | 130/151 [00:52<00:05,  3.74it/s] 87%|████████▋ | 131/151 [00:53<00:06,  3.18it/s] 87%|████████▋ | 132/151 [00:55<00:17,  1.08it/s] 88%|████████▊ | 133/151 [00:56<00:14,  1.24it/s] 89%|████████▊ | 134/151 [00:56<00:11,  1.54it/s] 90%|█████████ | 136/151 [00:56<00:06,  2.26it/s] 92%|█████████▏| 139/151 [00:57<00:03,  3.45it/s] 93%|█████████▎| 140/151 [00:57<00:03,  3.28it/s] 93%|█████████▎| 141/151 [00:59<00:06,  1.50it/s] 95%|█████████▍| 143/151 [01:00<00:03,  2.01it/s] 95%|█████████▌| 144/151 [01:00<00:03,  2.27it/s] 97%|█████████▋| 146/151 [01:00<00:01,  3.08it/s] 98%|█████████▊| 148/151 [01:00<00:00,  4.30it/s] 99%|█████████▊| 149/151 [01:01<00:00,  3.84it/s] 99%|█████████▉| 150/151 [01:02<00:00,  2.17it/s]100%|██████████| 151/151 [01:03<00:00,  1.74it/s]100%|██████████| 151/151 [01:03<00:00,  2.36it/s]
+0.4304635761589404
+[2026-11-27T04:27:33Z] done; outputs: custom_outputs_codegeneration_output_eval_all.json custom_outputs_codegeneration_output_eval.json custom_outputs_codegeneration_output.json metrics_eval.json 

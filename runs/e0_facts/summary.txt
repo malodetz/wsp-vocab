@@ -1,0 +1,104 @@
+
+== 3.4.1 ==
+  embedding_rows_V: 248320
+  hidden_d: 2560
+  n_params_text_backbone: 4205751296
+  n_tensors: 426
+  n_tensors_in_index: 426
+  params_by_kind: {'embedding': 635699200, 'linear_attn': 1011356160, 'norms': 166400, 'mlp': 2264924160, 'self_attn': 293605376}
+  embedding_share_of_params: 0.15114997422805287
+  num_hidden_layers: 32
+  layer_types_summary: {'linear_attention': 24, 'full_attention': 8}
+  full_attention_interval: 4
+  num_attention_heads: 16
+  num_key_value_heads: 4
+  head_dim: 256
+  intermediate_size: 9216
+  mlp_only_layers: []
+  rope_parameters: {'mrope_interleaved': True, 'mrope_section': [11, 11, 10], 'rope_theta': 10000000, 'partial_rotary_factor': 0.25, 'type': 'default'}
+  max_position_embeddings: 262144
+  dtype: mlx.core.bfloat16
+  hf_architectures: ['Qwen3_5ForConditionalGeneration']
+  hf_model_type: qwen3_5
+  text_model_type: qwen3_5_text
+  mlx_model_class: Model
+  padding_rows_all_zero: False
+  padding_rows_max_abs: 0.064453125
+  used_rows_mean_abs: 0.010203241370618343
+
+== 3.4.2 ==
+  tie_word_embeddings_config: True
+  has_lm_head_attribute: False
+  lm_head_tensor_in_checkpoint: False
+  lm_head_bias_in_checkpoint: False
+  attention_bias: False
+  logits_equals_h_dot_Et_max_abs_diff_bf16: 0.0
+  logits_equals_h_dot_Et_max_abs_diff_fp32: 0.06140327453613281
+  logits_shape: [1, 19, 248320]
+  output_path_in_mlx_lm: language_model.model(inputs) -> norm -> embed_tokens.as_linear(h)
+
+== 3.4.3 ==
+  tokenizer_class: BPE
+  is_byte_level_bpe: True
+  all_256_gpt2_byte_chars_present: True
+  base_vocab_size: 248044
+  n_added_tokens: 26
+  special_tokens: ['<|box_end|>', '<|box_start|>', '<|endoftext|>', '<|im_end|>', '<|im_start|>', '<|image_pad|>', '<|object_ref_end|>', '<|object_ref_start|>', '<|quad_end|>', '<|quad_start|>', '<|video_pad|>', '<|vision_end|>', '<|vision_pad|>', '<|vision_start|>']
+  n_merges: 247587
+  normalizer: NFC
+  pre_tokenizer: Sequence
+  decoder: ByteLevel
+  used_ids_total: 248070
+  embedding_rows: 248320
+  padding_rows: 250
+  mlx_tokenizer_agrees_on_sample: True
+  chat_template_flag_enable_thinking: True
+  eos_token: <|im_end|>
+  eos_token_id: 248046
+  pad_token: <|endoftext|>
+
+== 3.4.4 ==
+  stdlib modules: 290, single token plain: 100, with leading space: 102
+  multi-token examples: ['__future__', '_abc', '_aix_support', '_android_support', '_apple_support', '_asyncio', '_bisect', '_blake2', '_bz2', '_codecs', '_codecs_cn', '_codecs_hk', '_codecs_iso2022', '_codecs_jp', '_codecs_kr', '_codecs_tw', '_collections_abc', '_colorize', '_compat_pickle', '_compression', '_contextvars', '_ctypes', '_curses', '_curses_panel', '_dbm']
+   1 /  1  'max'                                         ['max']
+   1 /  1  'len'                                         ['len']
+   1 /  1  'print'                                       ['print']
+   1 /  1  'min'                                         ['min']
+   1 /  1  'sum'                                         ['sum']
+   1 /  1  'range'                                       ['range']
+   1 /  1  'int'                                         ['int']
+   1 /  1  'str'                                         ['str']
+   1 /  1  'list'                                        ['list']
+   1 /  1  'dict'                                        ['dict']
+   1 /  1  'set'                                         ['set']
+   1 /  1  'sorted'                                      ['sorted']
+   3 /  3  'def main():'                                 ['def', ' main', '():']
+   9 /  9  "if __name__ == '__main__':"                  ['if', ' __', 'name', '__', ' ==', " '__", 'main', '__', "':"]
+   9 /  9  'if __name__ == "__main__":'                  ['if', ' __', 'name', '__', ' ==', ' "__', 'main', '__', '":']
+   2 /  2  'input()'                                     ['input', '()']
+   4 /  4  'input().split()'                             ['input', '().', 'split', '()']
+   7 /  7  'map(int, input().split())'                   ['map', '(int', ',', ' input', '().', 'split', '())']
+   8 /  8  'for _ in range(int(input())):'               ['for', ' _', ' in', ' range', '(int', '(input', '()))', ':']
+   2 /  2  'import sys'                                  ['import', ' sys']
+   2 /  2  'import heapq'                                ['import', ' heapq']
+   4 /  4  'from collections import defaultdict'         ['from', ' collections', ' import', ' defaultdict']
+   3 /  3  'sys.stdin.readline'                          ['sys', '.stdin', '.readline']
+   2 /  2  'sys.stdin'                                   ['sys', '.stdin']
+   6 /  5  'heapq.heappush('                             ['heap', 'q', '.he', 'app', 'ush', '(']
+   9 /  8  'heapq.heappush(heap, x)'                     ['heap', 'q', '.he', 'app', 'ush', '(heap', ',', ' x', ')']
+   7 /  6  'heapq.heappop(heap)'                         ['heap', 'q', '.he', 'app', 'op', '(heap', ')']
+   2 /  2  'math.inf'                                    ['math', '.inf']
+   4 /  4  "float('inf')"                                ['float', "('", 'inf', "')"]
+   4 /  4  'math.gcd('                                   ['math', '.g', 'cd', '(']
+   5 /  4  'itertools.combinations('                     ['it', 'ertools', '.com', 'binations', '(']
+   7 /  7  'bisect.bisect_left('                         ['bis', 'ect', '.b', 'is', 'ect', '_left', '(']
+   3 /  3  'np.array('                                   ['np', '.array', '(']
+   1 /  1  'numpy'                                       ['numpy']
+   3 /  3  'collections.Counter('                        ['collections', '.Counter', '(']
+   4 /  4  'print(*ans)'                                 ['print', '(*', 'ans', ')']
+   2 /  2  'return ans'                                  ['return', ' ans']
+  11 / 11  'n, m = map(int, input().split())'            ['n', ',', ' m', ' =', ' map', '(int', ',', ' input', '().', 'split', '())']
+   1 /  2  '\\n'                                         ['\\n']
+   3 /  3  '    return '                                 ['   ', ' return', ' ']
+
+written: $WSP_ROOT/runs/e0_facts/facts.json

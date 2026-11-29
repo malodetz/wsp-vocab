@@ -1,0 +1,23 @@
+{
+  "session_id": "ed-astra-2",
+  "state": "completed",
+  "usd": 9.959889,
+  "turns": 75,
+  "input_tokens": 222,
+  "cached_tokens": 4492244,
+  "output_tokens": 78465,
+  "checks": 16,
+  "submitted": true,
+  "aborted_reason": null,
+  "started_utc": "2026-11-28T23:30:01.095Z",
+  "explicit_submit": true,
+  "auto_submitted": false,
+  "f_used": 144,
+  "automated_sweeps": 1,
+  "timed_out_execs": 0,
+  "n_exec": 51,
+  "forward_search_label": "bounded forward search, F used = 144",
+  "exit_code": 0,
+  "exit_signal": null,
+  "ended_utc": "2026-11-29T01:36:29.831Z"
+}

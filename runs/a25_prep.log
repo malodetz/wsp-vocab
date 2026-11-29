@@ -1,0 +1,15 @@
+[2026-11-28T18:01:52Z] prep start patches/statv2_std8
+[97s] probes 250/257
+[174s] docs 50/300 fp 43 tp 13
+[237s] docs 100/300 fp 74 tp 35
+[269s] docs 150/300 fp 95 tp 37
+[293s] docs 200/300 fp 95 tp 37
+[319s] docs 250/300 fp 95 tp 37
+[345s] docs 300/300 fp 95 tp 37
+{"engine": "patch:patches/statv2_std8", "part": "dev_edit", "m": 8, "n_docs": 300, "ctx": 512, "after": 12, "max_probes": 2000, "n_probe_candidates": 257, "n_probes_sampled": 257, "n_probes": 257, "n_probes_greedy0": 245, "n_probes_input_side": 0, "n_probes_output_side": 257, "calib_out_mean": 1.32945, "calib_out_median": 1.59719, "calib_out_mean_greedy0": 1.34053, "emit_recall": 0.37551, "emit_argmax_new_is_a_all_probes": 0.36576, "KL_in_first_mean": 0.71126, "KL_in_next8_mean": 0.38295, "top1_in_first": 0.82879, "top1_in_next8": 0.88619, "emit_fp_positions": 95, "emit_tp_positions_extra": 37, "n_code_positions": 290771, "emit_fp": 0.00033, "drift_old_KL_mean": 0.00568, "drift_old_KL_max": 0.51623, "n_drift": 200, "elapsed_s": 344.9}
+baseline_probe written: {'n_probes': 257, 'n_probes_greedy0': 245, 'calib_out_mean': 1.329, 'emit_recall': 0.376, 'emit_fp': 0.0, 'KL_in_first_mean': 0.711, 'KL_in_next8_mean': 0.383, 'top1_in_first': 0.829, 'top1_in_next8': 0.886, 'drift_old_KL_mean': 0.006}
+control_nll_base 2.18676
+mini_ref_m0: {'n': 15, 'pass@1': 0.8666666666666667, 'out_tokens_total': 5893, 'generation_s': 198.7}
+check_durations: {'mini_min': 4.8, 'mini_note': '15 problems x 1024 tokens, measured 199 s generation + ~90 s evaluation'}
+check_durations: {'mini_min': 4.8, 'mini_note': '15 problems x 1024 tokens, measured 199 s generation + ~90 s evaluation', 'probe_min': 5, 'probe_note': 'measured: DEV-EDIT probes incl. drift + emit_fp (A18f)'}
+[2026-11-28T18:12:14Z] prep done

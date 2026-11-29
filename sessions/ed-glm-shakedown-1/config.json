@@ -1,0 +1,15 @@
+{
+  "session_id": "ed-glm-shakedown-1",
+  "editor_model": "zai/glm-5.4",
+  "scope": "S1",
+  "check_budget": 3,
+  "usd_cap": 10,
+  "tokens": "runs/e1_std_provisional/TS-std-8/tokens.json",
+  "start_patch": "patches/prov_std8_mean_s1",
+  "thinking": "off",
+  "time_limit_min": 90,
+  "stub": false,
+  "cumulative_usd_before": 0,
+  "started_utc": "2026-11-27T04:56:03.835Z",
+  "kickoff": "Begin. First call wsp_python with: print(describe_namespace()) and print({k: tok.decode([i]) for i in tok.patch.seq_of}) to see the new tokens. Then investigate the starting rows (start_rows) and the data before deciding on a mechanism."
+}

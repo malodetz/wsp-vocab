@@ -1,0 +1,7 @@
+[2026-11-28T18:01:52Z] prep start patches/statv2_std8
+baseline_probe written: {'n_probes': 257, 'n_probes_greedy0': 245, 'calib_out_mean': 1.329, 'emit_recall': 0.376, 'emit_fp': 0.0, 'KL_in_first_mean': 0.711, 'KL_in_next8_mean': 0.383, 'top1_in_first': 0.829, 'top1_in_next8': 0.886, 'drift_old_KL_mean': 0.006}
+control_nll_base 2.18676
+mini_ref_m0: {'n': 15, 'pass@1': 0.8666666666666667, 'out_tokens_total': 5893, 'generation_s': 198.7}
+check_durations: {'mini_min': 4.8, 'mini_note': '15 problems x 1024 tokens, measured 199 s generation + ~90 s evaluation'}
+check_durations: {'mini_min': 4.8, 'mini_note': '15 problems x 1024 tokens, measured 199 s generation + ~90 s evaluation', 'probe_min': 5, 'probe_note': 'measured: DEV-EDIT probes incl. drift + emit_fp (A18f)'}
+[2026-11-28T18:12:14Z] prep done

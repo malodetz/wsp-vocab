@@ -1,0 +1,77 @@
+{
+ "ed-astra-2_dev_val": {
+  "positions": "exact (gen_ids)",
+  "n_answers": 97,
+  "n_broken": 24,
+  "attributed_harm_window30": {
+   "a_correct_input_role": 20,
+   "b_spurious_output_role": 4,
+   "a_answers": 19,
+   "b_answers": 4,
+   "share_b": 0.16666666666666666
+  },
+  "overall": {
+   "correct": 60,
+   "spurious": 7,
+   "after": 157,
+   "answers_with_spurious": 7,
+   "answers_with_correct_broken": 0,
+   "emissions": 224,
+   "false_emission_rate": 0.03125
+  },
+  "per_token": {
+   "248321": {
+    "correct": 40,
+    "spurious": 2,
+    "after": 129,
+    "correct_broken": 17,
+    "correct_passing": 11,
+    "spurious_broken": 1,
+    "spurious_passing": 1,
+    "text": " in range(",
+    "emissions": 171,
+    "false_emission_rate": 0.011695906432748537,
+    "harm_rate_correct": 0.425
+   },
+   "248324": {
+    "correct": 19,
+    "spurious": 5,
+    "after": 21,
+    "correct_broken": 4,
+    "correct_passing": 8,
+    "spurious_broken": 3,
+    "spurious_passing": 2,
+    "text": " = iter(input",
+    "emissions": 45,
+    "false_emission_rate": 0.1111111111111111,
+    "harm_rate_correct": 0.21052631578947367
+   },
+   "248322": {
+    "correct": 1,
+    "spurious": 0,
+    "after": 1,
+    "correct_broken": 0,
+    "correct_passing": 0,
+    "spurious_broken": 0,
+    "spurious_passing": 0,
+    "text": " = int(input",
+    "emissions": 2,
+    "false_emission_rate": 0.0,
+    "harm_rate_correct": 0.0
+   },
+   "248327": {
+    "correct": 0,
+    "spurious": 0,
+    "after": 6,
+    "correct_broken": 0,
+    "correct_passing": 0,
+    "spurious_broken": 0,
+    "spurious_passing": 0,
+    "text": " = max(max",
+    "emissions": 6,
+    "false_emission_rate": 0.0,
+    "harm_rate_correct": null
+   }
+  }
+ }
+}

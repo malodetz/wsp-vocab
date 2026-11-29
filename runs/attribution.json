@@ -1,0 +1,2671 @@
+{
+ "statv2_dev_val": {
+  "n_answers": 97,
+  "n_broken": 32,
+  "reconstructed_emissions": 410,
+  "recorded_emissions": 260,
+  "broken_with_window": 24,
+  "broken_without_window": 8,
+  "per_token": {
+   "248320": {
+    "text": " = int(next",
+    "emissions": 56,
+    "reconstructed": 56,
+    "broken_answers_attributed": 1,
+    "broken_answers_unique": 0,
+    "emissions_followed_by_divergence": 1,
+    "emissions_in_broken_answers": 49,
+    "dist_tokens": [
+     0
+    ],
+    "share_followed_by_divergence": 0.017857142857142856,
+    "dist_median": 0
+   },
+   "248321": {
+    "text": " in range(",
+    "emissions": 168,
+    "reconstructed": 168,
+    "broken_answers_attributed": 12,
+    "broken_answers_unique": 10,
+    "emissions_followed_by_divergence": 16,
+    "emissions_in_broken_answers": 66,
+    "dist_tokens": [
+     0,
+     0,
+     3,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share_followed_by_divergence": 0.09523809523809523,
+    "dist_median": 0
+   },
+   "248322": {
+    "text": " = int(input",
+    "emissions": 77,
+    "reconstructed": 77,
+    "broken_answers_attributed": 6,
+    "broken_answers_unique": 0,
+    "emissions_followed_by_divergence": 7,
+    "emissions_in_broken_answers": 14,
+    "dist_tokens": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "share_followed_by_divergence": 0.09090909090909091,
+    "dist_median": 0
+   },
+   "248323": {
+    "text": " = set()\n",
+    "emissions": 20,
+    "reconstructed": 20,
+    "broken_answers_attributed": 0,
+    "broken_answers_unique": 0,
+    "emissions_followed_by_divergence": 0,
+    "emissions_in_broken_answers": 1,
+    "dist_tokens": [],
+    "share_followed_by_divergence": 0.0,
+    "dist_median": null
+   },
+   "248324": {
+    "text": " = iter(input",
+    "emissions": 55,
+    "reconstructed": 55,
+    "broken_answers_attributed": 10,
+    "broken_answers_unique": 5,
+    "emissions_followed_by_divergence": 15,
+    "emissions_in_broken_answers": 28,
+    "dist_tokens": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share_followed_by_divergence": 0.2727272727272727,
+    "dist_median": 0
+   },
+   "248325": {
+    "text": " max(0,",
+    "emissions": 12,
+    "reconstructed": 12,
+    "broken_answers_attributed": 0,
+    "broken_answers_unique": 0,
+    "emissions_followed_by_divergence": 0,
+    "emissions_in_broken_answers": 0,
+    "dist_tokens": [],
+    "share_followed_by_divergence": 0.0,
+    "dist_median": null
+   },
+   "248326": {
+    "text": "        print(\"",
+    "emissions": 16,
+    "reconstructed": 16,
+    "broken_answers_attributed": 0,
+    "broken_answers_unique": 0,
+    "emissions_followed_by_divergence": 0,
+    "emissions_in_broken_answers": 5,
+    "dist_tokens": [],
+    "share_followed_by_divergence": 0.0,
+    "dist_median": null
+   },
+   "248327": {
+    "text": " = max(max",
+    "emissions": 6,
+    "reconstructed": 6,
+    "broken_answers_attributed": 2,
+    "broken_answers_unique": 2,
+    "emissions_followed_by_divergence": 2,
+    "emissions_in_broken_answers": 2,
+    "dist_tokens": [
+     0,
+     0
+    ],
+    "share_followed_by_divergence": 0.3333333333333333,
+    "dist_median": 0
+   }
+  },
+  "per_problem": [
+   {
+    "qid": "3420",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 647,
+    "i_d": 149,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3423",
+    "broken": false,
+    "n_recon": 11,
+    "n_recorded": 1,
+    "div_char": 9040,
+    "i_d": 2637,
+    "window_tokens": [
+     " max(0,"
+    ],
+    "first_window_token": " max(0,",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3428",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 429,
+    "i_d": 104,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3446",
+    "broken": true,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 202,
+    "i_d": 109,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3451",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 533,
+    "i_d": 132,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc355_a",
+    "broken": true,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 486,
+    "i_d": 232,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc355_b",
+    "broken": true,
+    "n_recon": 6,
+    "n_recorded": 3,
+    "div_char": 194,
+    "i_d": 56,
+    "window_tokens": [
+     " = iter(input",
+     " = int(next"
+    ],
+    "first_window_token": " = int(next",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc355_c",
+    "broken": false,
+    "n_recon": 3,
+    "n_recorded": 5,
+    "div_char": 202,
+    "i_d": 59,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc355_d",
+    "broken": true,
+    "n_recon": 3,
+    "n_recorded": 3,
+    "div_char": 294,
+    "i_d": 948,
+    "window_tokens": [
+     " = max(max"
+    ],
+    "first_window_token": " = max(max",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3426",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 2267,
+    "i_d": 514,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3430",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 1394,
+    "i_d": 641,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3436",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 3120,
+    "i_d": 753,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc356_a",
+    "broken": false,
+    "n_recon": 3,
+    "n_recorded": 0,
+    "div_char": 631,
+    "i_d": 200,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc356_b",
+    "broken": true,
+    "n_recon": 5,
+    "n_recorded": 3,
+    "div_char": 202,
+    "i_d": 73,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc356_c",
+    "broken": true,
+    "n_recon": 28,
+    "n_recorded": 14,
+    "div_char": 2882,
+    "i_d": 925,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc356_d",
+    "broken": false,
+    "n_recon": 3,
+    "n_recorded": 1,
+    "div_char": 3290,
+    "i_d": 1841,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc356_e",
+    "broken": false,
+    "n_recon": 3,
+    "n_recorded": 2,
+    "div_char": 202,
+    "i_d": 56,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3413",
+    "broken": true,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 1644,
+    "i_d": 665,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3422",
+    "broken": true,
+    "n_recon": 6,
+    "n_recorded": 11,
+    "div_char": 3182,
+    "i_d": 1026,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3442",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 2685,
+    "i_d": 577,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3447",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 743,
+    "i_d": 158,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3450",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 3828,
+    "i_d": 1116,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3456",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 11770,
+    "i_d": 3223,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc357_a",
+    "broken": true,
+    "n_recon": 4,
+    "n_recorded": 2,
+    "div_char": 194,
+    "i_d": 56,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc357_b",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 308,
+    "i_d": 95,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc357_c",
+    "broken": true,
+    "n_recon": 6,
+    "n_recorded": 3,
+    "div_char": 585,
+    "i_d": 394,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc357_d",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 8029,
+    "i_d": 3035,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc357_e",
+    "broken": false,
+    "n_recon": 5,
+    "n_recorded": 4,
+    "div_char": 304,
+    "i_d": 83,
+    "window_tokens": [
+     " = iter(input",
+     " = int(next"
+    ],
+    "first_window_token": " = int(next",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3421",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 2884,
+    "i_d": 769,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3437",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 4,
+    "div_char": 1864,
+    "i_d": 590,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3438",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 2,
+    "div_char": 2716,
+    "i_d": 1084,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc358_a",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 0,
+    "div_char": 520,
+    "i_d": 148,
+    "window_tokens": [
+     "        print(\""
+    ],
+    "first_window_token": "        print(\"",
+    "dist_from_nearest": 19
+   },
+   {
+    "qid": "abc358_b",
+    "broken": true,
+    "n_recon": 5,
+    "n_recorded": 3,
+    "div_char": 194,
+    "i_d": 56,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3461",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 1703,
+    "i_d": 783,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3471",
+    "broken": true,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 294,
+    "i_d": 69,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 3
+   },
+   {
+    "qid": "3475",
+    "broken": true,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 2454,
+    "i_d": 970,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3476",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 498,
+    "i_d": 124,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc359_a",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 0,
+    "div_char": 658,
+    "i_d": 186,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc359_b",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 1,
+    "div_char": 197,
+    "i_d": 51,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3439",
+    "broken": false,
+    "n_recon": 7,
+    "n_recorded": 5,
+    "div_char": 4436,
+    "i_d": 1625,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3469",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 2555,
+    "i_d": 684,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc360_a",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 0,
+    "div_char": 385,
+    "i_d": 122,
+    "window_tokens": [
+     "        print(\"",
+     "        print(\""
+    ],
+    "first_window_token": "        print(\"",
+    "dist_from_nearest": 19
+   },
+   {
+    "qid": "abc360_b",
+    "broken": true,
+    "n_recon": 5,
+    "n_recorded": 4,
+    "div_char": 1472,
+    "i_d": 470,
+    "window_tokens": [
+     " in range(",
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc360_d",
+    "broken": false,
+    "n_recon": 10,
+    "n_recorded": 10,
+    "div_char": 6058,
+    "i_d": 1900,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3453",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 2310,
+    "i_d": 522,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3463",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 199,
+    "i_d": 49,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 3
+   },
+   {
+    "qid": "3466",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 9955,
+    "i_d": 2517,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3468",
+    "broken": false,
+    "n_recon": 5,
+    "n_recorded": 6,
+    "div_char": 1108,
+    "i_d": 483,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3492",
+    "broken": true,
+    "n_recon": 1,
+    "n_recorded": 2,
+    "div_char": 2074,
+    "i_d": 634,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc361_a",
+    "broken": true,
+    "n_recon": 5,
+    "n_recorded": 2,
+    "div_char": 312,
+    "i_d": 89,
+    "window_tokens": [
+     " = int(input",
+     " = int(input",
+     " in range(",
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc361_b",
+    "broken": false,
+    "n_recon": 14,
+    "n_recorded": 0,
+    "div_char": 1542,
+    "i_d": 508,
+    "window_tokens": [
+     "        print(\"",
+     "        print(\""
+    ],
+    "first_window_token": "        print(\"",
+    "dist_from_nearest": 19
+   },
+   {
+    "qid": "abc361_c",
+    "broken": true,
+    "n_recon": 4,
+    "n_recorded": 2,
+    "div_char": 197,
+    "i_d": 51,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc361_e",
+    "broken": true,
+    "n_recon": 0,
+    "n_recorded": 3,
+    "div_char": 3163,
+    "i_d": 2121,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3484",
+    "broken": true,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 2394,
+    "i_d": 734,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc362_a",
+    "broken": false,
+    "n_recon": 3,
+    "n_recorded": 0,
+    "div_char": 842,
+    "i_d": 253,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc362_b",
+    "broken": false,
+    "n_recon": 8,
+    "n_recorded": 0,
+    "div_char": 907,
+    "i_d": 301,
+    "window_tokens": [
+     "        print(\"",
+     "        print(\""
+    ],
+    "first_window_token": "        print(\"",
+    "dist_from_nearest": 19
+   },
+   {
+    "qid": "abc362_c",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 3,
+    "div_char": 2002,
+    "i_d": 586,
+    "window_tokens": [
+     " = iter(input",
+     " = int(next"
+    ],
+    "first_window_token": " = int(next",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc362_e",
+    "broken": false,
+    "n_recon": 23,
+    "n_recorded": 16,
+    "div_char": 816,
+    "i_d": 227,
+    "window_tokens": [
+     " = iter(input",
+     " = int(next"
+    ],
+    "first_window_token": " = int(next",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3454",
+    "broken": false,
+    "n_recon": 3,
+    "n_recorded": 4,
+    "div_char": 2103,
+    "i_d": 654,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3508",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 3899,
+    "i_d": 1375,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3511",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 1955,
+    "i_d": 653,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc363_a",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 952,
+    "i_d": 322,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc363_b",
+    "broken": false,
+    "n_recon": 5,
+    "n_recorded": 2,
+    "div_char": 202,
+    "i_d": 61,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc363_c",
+    "broken": true,
+    "n_recon": 2,
+    "n_recorded": 2,
+    "div_char": 1379,
+    "i_d": 501,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3507",
+    "broken": true,
+    "n_recon": 11,
+    "n_recorded": 9,
+    "div_char": 4916,
+    "i_d": 1690,
+    "window_tokens": [
+     " in range(",
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3515",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 794,
+    "i_d": 184,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc364_a",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 2,
+    "div_char": 431,
+    "i_d": 168,
+    "window_tokens": [
+     "        print(\""
+    ],
+    "first_window_token": "        print(\"",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc364_b",
+    "broken": true,
+    "n_recon": 0,
+    "n_recorded": 1,
+    "div_char": 317,
+    "i_d": 350,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc364_c",
+    "broken": false,
+    "n_recon": 6,
+    "n_recorded": 3,
+    "div_char": 1769,
+    "i_d": 405,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc364_d",
+    "broken": false,
+    "n_recon": 5,
+    "n_recorded": 7,
+    "div_char": 3038,
+    "i_d": 968,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc364_e",
+    "broken": false,
+    "n_recon": 11,
+    "n_recorded": 8,
+    "div_char": 202,
+    "i_d": 52,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3517",
+    "broken": true,
+    "n_recon": 1,
+    "n_recorded": 2,
+    "div_char": 2110,
+    "i_d": 550,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3519",
+    "broken": false,
+    "n_recon": 7,
+    "n_recorded": 7,
+    "div_char": 1814,
+    "i_d": 549,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3526",
+    "broken": false,
+    "n_recon": 11,
+    "n_recorded": 11,
+    "div_char": 1795,
+    "i_d": 554,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc365_a",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 561,
+    "i_d": 178,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc365_b",
+    "broken": true,
+    "n_recon": 1,
+    "n_recorded": 2,
+    "div_char": 300,
+    "i_d": 234,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc365_d",
+    "broken": false,
+    "n_recon": 12,
+    "n_recorded": 10,
+    "div_char": 4318,
+    "i_d": 1589,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc365_e",
+    "broken": false,
+    "n_recon": 17,
+    "n_recorded": 8,
+    "div_char": 2890,
+    "i_d": 935,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3533",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 575,
+    "i_d": 154,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3535",
+    "broken": false,
+    "n_recon": 5,
+    "n_recorded": 4,
+    "div_char": 2770,
+    "i_d": 1018,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc366_a",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 0,
+    "div_char": 833,
+    "i_d": 225,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc366_b",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 5,
+    "div_char": 198,
+    "i_d": 64,
+    "window_tokens": [
+     " = int(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc366_c",
+    "broken": true,
+    "n_recon": 6,
+    "n_recorded": 4,
+    "div_char": 248,
+    "i_d": 83,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc366_d",
+    "broken": true,
+    "n_recon": 13,
+    "n_recorded": 5,
+    "div_char": 202,
+    "i_d": 72,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc367_a",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 887,
+    "i_d": 283,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc367_b",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 702,
+    "i_d": 168,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc367_c",
+    "broken": true,
+    "n_recon": 5,
+    "n_recorded": 3,
+    "div_char": 194,
+    "i_d": 56,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc367_f",
+    "broken": true,
+    "n_recon": 28,
+    "n_recorded": 12,
+    "div_char": 2062,
+    "i_d": 546,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3522",
+    "broken": true,
+    "n_recon": 2,
+    "n_recorded": 3,
+    "div_char": 237,
+    "i_d": 157,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3550",
+    "broken": true,
+    "n_recon": 6,
+    "n_recorded": 6,
+    "div_char": 2345,
+    "i_d": 635,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3525",
+    "broken": true,
+    "n_recon": 2,
+    "n_recorded": 3,
+    "div_char": 1971,
+    "i_d": 677,
+    "window_tokens": [
+     " = max(max"
+    ],
+    "first_window_token": " = max(max",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3543",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 2,
+    "div_char": 1103,
+    "i_d": 1027,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc368_a",
+    "broken": true,
+    "n_recon": 4,
+    "n_recorded": 2,
+    "div_char": 285,
+    "i_d": 80,
+    "window_tokens": [
+     " = int(input",
+     " in range(",
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc368_b",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 1,
+    "div_char": 226,
+    "i_d": 54,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3534",
+    "broken": false,
+    "n_recon": 23,
+    "n_recorded": 4,
+    "div_char": 865,
+    "i_d": 285,
+    "window_tokens": [
+     " = set()\n"
+    ],
+    "first_window_token": " = set()\n",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3555",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 1,
+    "div_char": 1120,
+    "i_d": 578,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "arc183_a",
+    "broken": false,
+    "n_recon": 7,
+    "n_recorded": 3,
+    "div_char": 5992,
+    "i_d": 1642,
+    "window_tokens": [
+     " in range(",
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   }
+  ]
+ },
+ "ed-glm-2_dev_val": {
+  "n_answers": 97,
+  "n_broken": 21,
+  "reconstructed_emissions": 353,
+  "recorded_emissions": 262,
+  "broken_with_window": 13,
+  "broken_without_window": 8,
+  "per_token": {
+   "248320": {
+    "text": " = int(next",
+    "emissions": 24,
+    "reconstructed": 24,
+    "broken_answers_attributed": 0,
+    "broken_answers_unique": 0,
+    "emissions_followed_by_divergence": 0,
+    "emissions_in_broken_answers": 17,
+    "dist_tokens": [],
+    "share_followed_by_divergence": 0.0,
+    "dist_median": null
+   },
+   "248321": {
+    "text": " in range(",
+    "emissions": 139,
+    "reconstructed": 139,
+    "broken_answers_attributed": 5,
+    "broken_answers_unique": 5,
+    "emissions_followed_by_divergence": 7,
+    "emissions_in_broken_answers": 29,
+    "dist_tokens": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share_followed_by_divergence": 0.050359712230215826,
+    "dist_median": 0
+   },
+   "248322": {
+    "text": " = int(input",
+    "emissions": 94,
+    "reconstructed": 94,
+    "broken_answers_attributed": 0,
+    "broken_answers_unique": 0,
+    "emissions_followed_by_divergence": 0,
+    "emissions_in_broken_answers": 27,
+    "dist_tokens": [],
+    "share_followed_by_divergence": 0.0,
+    "dist_median": null
+   },
+   "248323": {
+    "text": " = set()\n",
+    "emissions": 3,
+    "reconstructed": 3,
+    "broken_answers_attributed": 0,
+    "broken_answers_unique": 0,
+    "emissions_followed_by_divergence": 0,
+    "emissions_in_broken_answers": 1,
+    "dist_tokens": [],
+    "share_followed_by_divergence": 0.0,
+    "dist_median": null
+   },
+   "248324": {
+    "text": " = iter(input",
+    "emissions": 49,
+    "reconstructed": 49,
+    "broken_answers_attributed": 6,
+    "broken_answers_unique": 6,
+    "emissions_followed_by_divergence": 12,
+    "emissions_in_broken_answers": 27,
+    "dist_tokens": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "share_followed_by_divergence": 0.24489795918367346,
+    "dist_median": 0
+   },
+   "248325": {
+    "text": " max(0,",
+    "emissions": 24,
+    "reconstructed": 24,
+    "broken_answers_attributed": 0,
+    "broken_answers_unique": 0,
+    "emissions_followed_by_divergence": 0,
+    "emissions_in_broken_answers": 0,
+    "dist_tokens": [],
+    "share_followed_by_divergence": 0.0,
+    "dist_median": null
+   },
+   "248326": {
+    "text": "        print(\"",
+    "emissions": 16,
+    "reconstructed": 16,
+    "broken_answers_attributed": 0,
+    "broken_answers_unique": 0,
+    "emissions_followed_by_divergence": 0,
+    "emissions_in_broken_answers": 3,
+    "dist_tokens": [],
+    "share_followed_by_divergence": 0.0,
+    "dist_median": null
+   },
+   "248327": {
+    "text": " = max(max",
+    "emissions": 4,
+    "reconstructed": 4,
+    "broken_answers_attributed": 2,
+    "broken_answers_unique": 2,
+    "emissions_followed_by_divergence": 2,
+    "emissions_in_broken_answers": 3,
+    "dist_tokens": [
+     0,
+     0
+    ],
+    "share_followed_by_divergence": 0.5,
+    "dist_median": 0
+   }
+  },
+  "per_problem": [
+   {
+    "qid": "3420",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 647,
+    "i_d": 149,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3423",
+    "broken": false,
+    "n_recon": 12,
+    "n_recorded": 1,
+    "div_char": 10420,
+    "i_d": 3042,
+    "window_tokens": [
+     " max(0,"
+    ],
+    "first_window_token": " max(0,",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3428",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 429,
+    "i_d": 104,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3446",
+    "broken": true,
+    "n_recon": 0,
+    "n_recorded": 1,
+    "div_char": 202,
+    "i_d": 103,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3451",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 533,
+    "i_d": 132,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc355_a",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 486,
+    "i_d": 260,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc355_b",
+    "broken": false,
+    "n_recon": 6,
+    "n_recorded": 4,
+    "div_char": 194,
+    "i_d": 56,
+    "window_tokens": [
+     " = iter(input",
+     " = int(next"
+    ],
+    "first_window_token": " = int(next",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc355_c",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 3,
+    "div_char": 202,
+    "i_d": 59,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc355_d",
+    "broken": true,
+    "n_recon": 3,
+    "n_recorded": 3,
+    "div_char": 294,
+    "i_d": 948,
+    "window_tokens": [
+     " = max(max"
+    ],
+    "first_window_token": " = max(max",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3426",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 2267,
+    "i_d": 514,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3430",
+    "broken": true,
+    "n_recon": 0,
+    "n_recorded": 1,
+    "div_char": 1363,
+    "i_d": 656,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3436",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 3120,
+    "i_d": 753,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc356_a",
+    "broken": false,
+    "n_recon": 3,
+    "n_recorded": 0,
+    "div_char": 631,
+    "i_d": 200,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc356_b",
+    "broken": true,
+    "n_recon": 5,
+    "n_recorded": 5,
+    "div_char": 202,
+    "i_d": 73,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc356_c",
+    "broken": true,
+    "n_recon": 25,
+    "n_recorded": 18,
+    "div_char": 2882,
+    "i_d": 925,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc356_d",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 1,
+    "div_char": 3290,
+    "i_d": 1357,
+    "window_tokens": [
+     " max(0,"
+    ],
+    "first_window_token": " max(0,",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc356_e",
+    "broken": false,
+    "n_recon": 3,
+    "n_recorded": 2,
+    "div_char": 202,
+    "i_d": 56,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3413",
+    "broken": true,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 1835,
+    "i_d": 659,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3422",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 2,
+    "div_char": 3182,
+    "i_d": 1025,
+    "window_tokens": [
+     " in range(",
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3442",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 2685,
+    "i_d": 577,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3447",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 743,
+    "i_d": 158,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3450",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 3828,
+    "i_d": 1116,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3456",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 11770,
+    "i_d": 3223,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc357_a",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 2,
+    "div_char": 194,
+    "i_d": 56,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc357_b",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 308,
+    "i_d": 95,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc357_c",
+    "broken": true,
+    "n_recon": 4,
+    "n_recorded": 4,
+    "div_char": 671,
+    "i_d": 333,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc357_d",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 8029,
+    "i_d": 3035,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc357_e",
+    "broken": false,
+    "n_recon": 12,
+    "n_recorded": 14,
+    "div_char": 304,
+    "i_d": 83,
+    "window_tokens": [
+     " = iter(input",
+     " = int(next"
+    ],
+    "first_window_token": " = int(next",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3421",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 2884,
+    "i_d": 769,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3437",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 2,
+    "div_char": 1864,
+    "i_d": 600,
+    "window_tokens": [
+     " = max(max"
+    ],
+    "first_window_token": " = max(max",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3438",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 2,
+    "div_char": 2716,
+    "i_d": 786,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc358_a",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 0,
+    "div_char": 520,
+    "i_d": 148,
+    "window_tokens": [
+     "        print(\""
+    ],
+    "first_window_token": "        print(\"",
+    "dist_from_nearest": 19
+   },
+   {
+    "qid": "abc358_b",
+    "broken": false,
+    "n_recon": 5,
+    "n_recorded": 3,
+    "div_char": 194,
+    "i_d": 56,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3461",
+    "broken": true,
+    "n_recon": 0,
+    "n_recorded": 2,
+    "div_char": 1703,
+    "i_d": 783,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3471",
+    "broken": true,
+    "n_recon": 0,
+    "n_recorded": 1,
+    "div_char": 294,
+    "i_d": 132,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3475",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 2454,
+    "i_d": 887,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3476",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 498,
+    "i_d": 124,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc359_a",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 0,
+    "div_char": 658,
+    "i_d": 186,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc359_b",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 1,
+    "div_char": 197,
+    "i_d": 51,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3439",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 5,
+    "div_char": 4436,
+    "i_d": 1346,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3469",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 2555,
+    "i_d": 684,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc360_a",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 0,
+    "div_char": 385,
+    "i_d": 122,
+    "window_tokens": [
+     "        print(\"",
+     "        print(\""
+    ],
+    "first_window_token": "        print(\"",
+    "dist_from_nearest": 19
+   },
+   {
+    "qid": "abc360_b",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 2,
+    "div_char": 1549,
+    "i_d": 674,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc360_d",
+    "broken": false,
+    "n_recon": 7,
+    "n_recorded": 7,
+    "div_char": 6058,
+    "i_d": 1900,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3453",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 2310,
+    "i_d": 522,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3463",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 199,
+    "i_d": 118,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3466",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 9955,
+    "i_d": 2517,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3468",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 1108,
+    "i_d": 346,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3492",
+    "broken": true,
+    "n_recon": 0,
+    "n_recorded": 6,
+    "div_char": 2074,
+    "i_d": 1278,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc361_a",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 1,
+    "div_char": 312,
+    "i_d": 236,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc361_b",
+    "broken": false,
+    "n_recon": 14,
+    "n_recorded": 0,
+    "div_char": 1542,
+    "i_d": 508,
+    "window_tokens": [
+     "        print(\"",
+     "        print(\""
+    ],
+    "first_window_token": "        print(\"",
+    "dist_from_nearest": 19
+   },
+   {
+    "qid": "abc361_c",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 2,
+    "div_char": 197,
+    "i_d": 51,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc361_e",
+    "broken": true,
+    "n_recon": 0,
+    "n_recorded": 3,
+    "div_char": 3163,
+    "i_d": 2127,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3484",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 2394,
+    "i_d": 734,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc362_a",
+    "broken": false,
+    "n_recon": 3,
+    "n_recorded": 0,
+    "div_char": 842,
+    "i_d": 253,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc362_b",
+    "broken": false,
+    "n_recon": 8,
+    "n_recorded": 0,
+    "div_char": 907,
+    "i_d": 301,
+    "window_tokens": [
+     "        print(\"",
+     "        print(\""
+    ],
+    "first_window_token": "        print(\"",
+    "dist_from_nearest": 19
+   },
+   {
+    "qid": "abc362_c",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 3,
+    "div_char": 2002,
+    "i_d": 586,
+    "window_tokens": [
+     " = iter(input",
+     " = int(next"
+    ],
+    "first_window_token": " = int(next",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc362_e",
+    "broken": false,
+    "n_recon": 6,
+    "n_recorded": 11,
+    "div_char": 816,
+    "i_d": 227,
+    "window_tokens": [
+     " = iter(input",
+     " = int(next"
+    ],
+    "first_window_token": " = int(next",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3454",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 3,
+    "div_char": 2103,
+    "i_d": 693,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3508",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 3899,
+    "i_d": 1375,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3511",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 1955,
+    "i_d": 653,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc363_a",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 952,
+    "i_d": 322,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc363_b",
+    "broken": false,
+    "n_recon": 5,
+    "n_recorded": 2,
+    "div_char": 202,
+    "i_d": 61,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc363_c",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 1379,
+    "i_d": 447,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3507",
+    "broken": false,
+    "n_recon": 8,
+    "n_recorded": 8,
+    "div_char": 4916,
+    "i_d": 1796,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3515",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 794,
+    "i_d": 184,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc364_a",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 1,
+    "div_char": 467,
+    "i_d": 163,
+    "window_tokens": [
+     "        print(\""
+    ],
+    "first_window_token": "        print(\"",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc364_b",
+    "broken": true,
+    "n_recon": 0,
+    "n_recorded": 1,
+    "div_char": 317,
+    "i_d": 348,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc364_c",
+    "broken": false,
+    "n_recon": 6,
+    "n_recorded": 3,
+    "div_char": 1769,
+    "i_d": 405,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc364_d",
+    "broken": true,
+    "n_recon": 28,
+    "n_recorded": 18,
+    "div_char": 3038,
+    "i_d": 968,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc364_e",
+    "broken": false,
+    "n_recon": 9,
+    "n_recorded": 7,
+    "div_char": 202,
+    "i_d": 52,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3517",
+    "broken": true,
+    "n_recon": 1,
+    "n_recorded": 2,
+    "div_char": 2110,
+    "i_d": 550,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3519",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 1814,
+    "i_d": 702,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3526",
+    "broken": true,
+    "n_recon": 3,
+    "n_recorded": 3,
+    "div_char": 1795,
+    "i_d": 470,
+    "window_tokens": [
+     " in range(",
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc365_a",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 561,
+    "i_d": 178,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc365_b",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 876,
+    "i_d": 235,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc365_d",
+    "broken": true,
+    "n_recon": 4,
+    "n_recorded": 4,
+    "div_char": 4318,
+    "i_d": 1589,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc365_e",
+    "broken": false,
+    "n_recon": 21,
+    "n_recorded": 17,
+    "div_char": 2890,
+    "i_d": 935,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3533",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 575,
+    "i_d": 154,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "3535",
+    "broken": false,
+    "n_recon": 19,
+    "n_recorded": 7,
+    "div_char": 2770,
+    "i_d": 1020,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc366_a",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 0,
+    "div_char": 833,
+    "i_d": 225,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc366_b",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 198,
+    "i_d": 4094,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc366_c",
+    "broken": true,
+    "n_recon": 3,
+    "n_recorded": 3,
+    "div_char": 248,
+    "i_d": 83,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc366_d",
+    "broken": true,
+    "n_recon": 16,
+    "n_recorded": 9,
+    "div_char": 202,
+    "i_d": 72,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc367_a",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 887,
+    "i_d": 283,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc367_b",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 0,
+    "div_char": 702,
+    "i_d": 168,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc367_c",
+    "broken": false,
+    "n_recon": 5,
+    "n_recorded": 3,
+    "div_char": 194,
+    "i_d": 56,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "abc367_f",
+    "broken": true,
+    "n_recon": 9,
+    "n_recorded": 11,
+    "div_char": 2062,
+    "i_d": 546,
+    "window_tokens": [
+     " = iter(input",
+     " = iter(input"
+    ],
+    "first_window_token": " = iter(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3522",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 2,
+    "div_char": 237,
+    "i_d": 157,
+    "window_tokens": [
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3550",
+    "broken": true,
+    "n_recon": 2,
+    "n_recorded": 2,
+    "div_char": 2345,
+    "i_d": 571,
+    "window_tokens": [
+     " in range(",
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3525",
+    "broken": true,
+    "n_recon": 3,
+    "n_recorded": 4,
+    "div_char": 1971,
+    "i_d": 659,
+    "window_tokens": [
+     " = max(max"
+    ],
+    "first_window_token": " = max(max",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3543",
+    "broken": false,
+    "n_recon": 1,
+    "n_recorded": 1,
+    "div_char": 1103,
+    "i_d": 4094,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc368_a",
+    "broken": false,
+    "n_recon": 3,
+    "n_recorded": 1,
+    "div_char": 285,
+    "i_d": 363,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "abc368_b",
+    "broken": false,
+    "n_recon": 2,
+    "n_recorded": 1,
+    "div_char": 226,
+    "i_d": 54,
+    "window_tokens": [
+     " = iter(input",
+     " = int(input"
+    ],
+    "first_window_token": " = int(input",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3534",
+    "broken": false,
+    "n_recon": 21,
+    "n_recorded": 21,
+    "div_char": 865,
+    "i_d": 206,
+    "window_tokens": [
+     " in range(",
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   },
+   {
+    "qid": "3555",
+    "broken": false,
+    "n_recon": 0,
+    "n_recorded": 4,
+    "div_char": 1120,
+    "i_d": 2097,
+    "window_tokens": [],
+    "first_window_token": null,
+    "dist_from_nearest": null
+   },
+   {
+    "qid": "arc183_a",
+    "broken": false,
+    "n_recon": 4,
+    "n_recorded": 2,
+    "div_char": 5992,
+    "i_d": 1638,
+    "window_tokens": [
+     " in range(",
+     " in range("
+    ],
+    "first_window_token": " in range(",
+    "dist_from_nearest": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+[99s] probes 250/617
+[196s] probes 500/617
+[303s] docs 50/704 fp 54 tp 15
+[350s] docs 100/704 fp 99 tp 27
+[380s] docs 150/704 fp 117 tp 34
+[403s] docs 200/704 fp 117 tp 34
+[425s] docs 250/704 fp 117 tp 34
+[450s] docs 300/704 fp 117 tp 34
+[473s] docs 350/704 fp 117 tp 34
+[497s] docs 400/704 fp 117 tp 34
+[523s] docs 450/704 fp 117 tp 34
+[549s] docs 500/704 fp 117 tp 34
+[571s] docs 550/704 fp 117 tp 34
+[595s] docs 600/704 fp 117 tp 34
+[621s] docs 650/704 fp 117 tp 34
+[645s] docs 700/704 fp 117 tp 34
+{"engine": "patch:patches/statv2_std8", "part": "select", "m": 8, "n_docs": 704, "ctx": 512, "after": 12, "max_probes": 2000, "n_probe_candidates": 617, "n_probes_sampled": 617, "n_probes": 617, "n_probes_greedy0": 567, "n_probes_input_side": 1, "n_probes_output_side": 616, "calib_out_mean": 1.22773, "calib_out_median": 1.4358, "calib_out_mean_greedy0": 1.26325, "emit_recall": 0.39683, "emit_argmax_new_is_a_all_probes": 0.3906, "KL_in_first_mean": 0.72562, "KL_in_next8_mean": 0.3731, "top1_in_first": 0.82334, "top1_in_next8": 0.89769, "emit_fp_positions": 117, "emit_tp_positions_extra": 34, "n_code_positions": 636683, "emit_fp": 0.00018, "drift_old_KL_mean": 0.00379, "drift_old_KL_max": 0.32333, "n_drift": 201, "elapsed_s": 648.3}

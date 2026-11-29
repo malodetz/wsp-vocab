@@ -1,0 +1,20 @@
+ok   OPENROUTER_API_KEY set (non-empty)
+ok   tokenizer tests (5.4) passed on >=4 real sets
+ok   wrapper identity test (exact, 128-token prefixes, 50 SELECT problems)
+ok   extension self-test passed
+ok   guard tests (static + dynamic; solvers still blocked) and kernel-rule tests (forward budget, per-call timeout, auto-submit)
+ok   stat-v2-safe list frozen (A17)
+ok   stat-v2-safe measured: DEV-VAL probes + DEV-VAL-fast (A17)
+ok   prep file runs/mini_list.json
+ok   prep file runs/mini_ref_m0/metrics.json
+ok   prep file runs/check_durations.json
+ok   prep file runs/baseline_probe_statv2_std8.json
+ok   prep file runs/control_nll_base.json
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'sessions/ed-glm-2/status.json'
+FAIL GLM session ed-glm-2: completed, >= 2 successful probe checks, explicit submit (A25 gate)
+ok   budget: cumulative 0.0 USD + 2 sessions x 10 <= 90
+ok   pi catalogue lists openrouter/openai/gpt-6-astra for this key
+ok   pi catalogue lists openrouter/anthropic/claude-fable-5.2 for this key
+---- 15 ok, 1 failed

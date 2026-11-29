@@ -1,0 +1,8 @@
+[93s] probes 250/276
+[144s] docs 50/302 fp 25 tp 13
+[189s] docs 100/302 fp 60 tp 21
+[224s] docs 150/302 fp 67 tp 25
+[251s] docs 200/302 fp 67 tp 25
+[282s] docs 250/302 fp 67 tp 25
+[310s] docs 300/302 fp 67 tp 25
+{"engine": "patch:sessions/ed-astra-1/patch_unsubmitted", "part": "dev_val", "m": 8, "n_docs": 302, "ctx": 512, "after": 12, "max_probes": 2000, "n_probe_candidates": 276, "n_probes_sampled": 276, "n_probes": 276, "n_probes_greedy0": 259, "n_probes_input_side": 0, "n_probes_output_side": 276, "calib_out_mean": 1.29522, "calib_out_median": 1.54375, "calib_out_mean_greedy0": 1.34039, "emit_recall": 0.28571, "emit_argmax_new_is_a_all_probes": 0.27174, "KL_in_first_mean": 0.45873, "KL_in_next8_mean": 0.3743, "top1_in_first": 0.86232, "top1_in_next8": 0.90444, "emit_fp_positions": 67, "emit_tp_positions_extra": 25, "n_code_positions": 315869, "emit_fp": 0.00021, "drift_old_KL_mean": 0.01019, "drift_old_KL_max": 1.56611, "n_drift": 200, "elapsed_s": 311.8}

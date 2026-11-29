@@ -1,0 +1,5 @@
+bash runs/qpause.sh && . .venv/bin/activate && python src/baselines/statv2_safe.py --select-probes runs/statv2_select_probes --from patches/statv2_std8 --out patches/statv2safe_std8 > runs/statv2safe_build.log 2>&1 && bash src/eval/run_arm.sh statv2safe patches/statv2safe_std8 runs/e1_select/TS-std-8/tokens.json dev_val --fast
+bash runs/qpause.sh && . .venv/bin/activate && bash src/eval/a25_prep.sh patches/statv2_std8 > runs/a25_prep.out 2>&1
+bash runs/qpause.sh && . .venv/bin/activate && python tests/kernel_smoke.py > runs/kernel_smoke.log 2>&1
+bash runs/qpause.sh && . .venv/bin/activate && bash ext/wsp-editor/preflight.sh --session ed-glm-2 > runs/preflight_ed-glm-2.txt 2>&1; true
+bash runs/qpause.sh && node ext/wsp-editor/cli.mjs --editor-model zai/glm-5.4 --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 10 --usd-cap 10 --start-patch patches/statv2_std8 --session ed-glm-2 --time-limit-min 120 --kickoff "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "

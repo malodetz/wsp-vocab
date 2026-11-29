@@ -1,0 +1,22 @@
+{
+  "n": 150,
+  "out_tokens_mean": 1938.4533333333334,
+  "out_tokens_median": 1210.5,
+  "out_tokens_max": 4096,
+  "out_tokens_total": 290768,
+  "out_tokens_T0_total": 290771,
+  "in_tokens_total": 89750,
+  "truncated_share": 0.32,
+  "finish_eos_share": 0.68,
+  "syntax_ok_share": 0.96,
+  "empty_code_share": 0.25333333333333335,
+  "tok_per_s_decode_mean": 30.27607395635879,
+  "tok_per_s_decode_median": 30.291349095518456,
+  "prefill_s_mean": 0.21282600000000002,
+  "prefill_s_first": 0.2756,
+  "wall_s_total": 9647.0,
+  "wall_s_mean": 64.31336666666667,
+  "n_padding_ids_emitted_total": 0,
+  "n_gen_ids_ge_used_total": 0,
+  "elapsed_s": 9647.5
+}

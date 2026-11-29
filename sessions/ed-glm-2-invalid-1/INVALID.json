@@ -1,0 +1,5 @@
+{
+ "reason": "harness: kernel failed to launch under sandbox-exec (profile denied process-exec); every tool call failed, editor spun",
+ "not_counted_as": "editor failure (A25 gate attempts)",
+ "evidence": "kernel_stderr.log: sandbox-exec: execvp() of python failed: Operation not permitted"
+}

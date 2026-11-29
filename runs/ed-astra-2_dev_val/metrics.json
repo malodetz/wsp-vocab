@@ -1,0 +1,90 @@
+{
+  "n": 97,
+  "label": "DEV-VAL-fast",
+  "out_tokens_mean": 1203.639175257732,
+  "out_tokens_median": 588,
+  "out_tokens_max": 4090,
+  "out_tokens_total": 116753,
+  "out_tokens_T0_total": 117148,
+  "in_tokens_total": 49847,
+  "truncated_share": 0.1134020618556701,
+  "finish_eos_share": 0.8865979381443299,
+  "syntax_ok_share": 0.7319587628865979,
+  "empty_code_share": 0.030927835051546393,
+  "tok_per_s_decode_mean": 28.36518801398,
+  "tok_per_s_decode_median": 30.13268276906296,
+  "prefill_s_mean": 0.21407525773195876,
+  "prefill_s_first": 0.3263,
+  "wall_s_total": 4163.1,
+  "wall_s_mean": 42.91901030927835,
+  "n_padding_ids_emitted_total": 0,
+  "n_gen_ids_ge_used_total": 224,
+  "elapsed_s": 4163.5,
+  "n_new_ids_emitted_total": 224,
+  "free_running_false_emission": {
+    "overall": {
+      "correct": 60,
+      "spurious": 7,
+      "after": 157,
+      "answers_with_spurious": 7,
+      "answers_with_correct_broken": 0,
+      "emissions": 224,
+      "false_emission_rate": 0.03125
+    },
+    "per_token": {
+      "248321": {
+        "correct": 40,
+        "spurious": 2,
+        "after": 129,
+        "correct_broken": 0,
+        "correct_passing": 0,
+        "spurious_broken": 0,
+        "spurious_passing": 2,
+        "text": " in range(",
+        "emissions": 171,
+        "false_emission_rate": 0.011695906432748537,
+        "harm_rate_correct": 0.0
+      },
+      "248324": {
+        "correct": 19,
+        "spurious": 5,
+        "after": 21,
+        "correct_broken": 0,
+        "correct_passing": 0,
+        "spurious_broken": 0,
+        "spurious_passing": 5,
+        "text": " = iter(input",
+        "emissions": 45,
+        "false_emission_rate": 0.1111111111111111,
+        "harm_rate_correct": 0.0
+      },
+      "248322": {
+        "correct": 1,
+        "spurious": 0,
+        "after": 1,
+        "correct_broken": 0,
+        "correct_passing": 0,
+        "spurious_broken": 0,
+        "spurious_passing": 0,
+        "text": " = int(input",
+        "emissions": 2,
+        "false_emission_rate": 0.0,
+        "harm_rate_correct": 0.0
+      },
+      "248327": {
+        "correct": 0,
+        "spurious": 0,
+        "after": 6,
+        "correct_broken": 0,
+        "correct_passing": 0,
+        "spurious_broken": 0,
+        "spurious_passing": 0,
+        "text": " = max(max",
+        "emissions": 6,
+        "false_emission_rate": 0.0,
+        "harm_rate_correct": null
+      }
+    },
+    "positions": "exact (gen_ids)"
+  }
+}

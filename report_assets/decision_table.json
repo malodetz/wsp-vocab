@@ -1,0 +1,575 @@
+[
+ {
+  "arm": "M0 (TS-std-8 reference, DEV-VAL-fast subset)",
+  "run": "m0_dev_val",
+  "session": null,
+  "n": 97,
+  "pass@1": 0.6907,
+  "pass@1_CI": [
+   0.5979,
+   0.7835
+  ],
+  "pass@1_M0_same_subset": 0,
+  "delta": 0.0,
+  "delta_CI": [
+   0.0,
+   0.0
+  ],
+  "fixed/broken": "0/0 (reference)",
+  "saving_out": 0,
+  "saving_vs_M0": 0,
+  "tokens_per_answer": 976.1,
+  "tokens_per_answer_M0": 976.1,
+  "verdict": "reference",
+  "subset": "DEV-VAL-fast",
+  "truncated": 0.358,
+  "syntax_err": null,
+  "use_rate": null,
+  "KL_in": 0.0,
+  "top1_in": 1.0,
+  "emit_recall": null,
+  "emit_fp": 0.0
+ },
+ {
+  "arm": "stat-v2",
+  "run": "statv2_dev_val",
+  "session": null,
+  "n": 97,
+  "pass@1": 0.3608,
+  "pass@1_CI": [
+   0.268,
+   0.4536
+  ],
+  "pass@1_M0_same_subset": 0.6907,
+  "delta": -0.3299,
+  "delta_CI": [
+   -0.4227,
+   -0.2371
+  ],
+  "fixed/broken": "0/32",
+  "saving_out": 0.0037,
+  "saving_vs_M0": -0.3446,
+  "tokens_per_answer": 1312.6,
+  "tokens_per_answer_M0": 976.1,
+  "verdict": "harms",
+  "subset": "DEV-VAL-fast",
+  "truncated": 0.144,
+  "syntax_err": 0.33,
+  "KL_in": 0.609,
+  "top1_in": 0.837,
+  "emit_recall": 0.283,
+  "emit_fp": 0.00015,
+  "calib_out": 1.312,
+  "drift": 0.0,
+  "per_token": {
+   " = int(next": {
+    "n_probes": 101,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 0.131,
+    "top1_in_first": 0.97,
+    "calib_out_mean": 1.681
+   },
+   " in range(": {
+    "n_probes": 49,
+    "emit_recall": 0.939,
+    "KL_in_first_mean": 1.204,
+    "top1_in_first": 0.735,
+    "calib_out_mean": 0.554
+   },
+   " = int(input": {
+    "n_probes": 48,
+    "emit_recall": 0.062,
+    "KL_in_first_mean": 0.096,
+    "top1_in_first": 0.979,
+    "calib_out_mean": 1.668
+   },
+   " = set()\n": {
+    "n_probes": 5,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 2.635,
+    "top1_in_first": 0.0,
+    "calib_out_mean": 1.505
+   },
+   " = iter(input": {
+    "n_probes": 30,
+    "emit_recall": 0.967,
+    "KL_in_first_mean": 0.104,
+    "top1_in_first": 1.0,
+    "calib_out_mean": 1.379
+   },
+   " max(0,": {
+    "n_probes": 23,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 2.577,
+    "top1_in_first": 0.261,
+    "calib_out_mean": 0.929
+   },
+   "        print(\"": {
+    "n_probes": 20,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 0.778,
+    "top1_in_first": 0.7,
+    "calib_out_mean": 0.744
+   },
+   "null": {
+    "n_probes": 0,
+    "emit_recall": null,
+    "KL_in_first_mean": null,
+    "top1_in_first": null,
+    "calib_out_mean": null
+   }
+  },
+  "control_nll_delta": 0.0045,
+  "use_rate": 0.634,
+  "tokens_disabled": 0,
+  "body_values_changed": 0,
+  "emissions": 410,
+  "FER": 0.022,
+  "correct": 107,
+  "spurious": 9,
+  "answers_with_spurious": 9,
+  "harm_a_input_role": 25,
+  "harm_b_output_role": 6,
+  "harm_share_b": 0.19,
+  "FER_positions": "reconstructed"
+ },
+ {
+  "arm": "stat-v2-safe",
+  "run": "statv2safe_dev_val",
+  "session": null,
+  "n": 97,
+  "pass@1": 0.6289,
+  "pass@1_CI": [
+   0.5361,
+   0.7216
+  ],
+  "pass@1_M0_same_subset": 0.6907,
+  "delta": -0.0619,
+  "delta_CI": [
+   -0.1134,
+   -0.0206
+  ],
+  "fixed/broken": "0/6",
+  "saving_out": 0.0009,
+  "saving_vs_M0": -0.0737,
+  "tokens_per_answer": 1048.1,
+  "tokens_per_answer_M0": 976.1,
+  "verdict": "harms",
+  "subset": "DEV-VAL-fast",
+  "truncated": 0.052,
+  "syntax_err": 0.01,
+  "KL_in": 0.529,
+  "top1_in": 0.855,
+  "emit_recall": 0.116,
+  "emit_fp": 0.00028,
+  "calib_out": 5254.44,
+  "drift": 0.006843490558402956,
+  "per_token": {
+   " = int(next": {
+    "n_probes": 101,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 0.038,
+    "top1_in_first": 1.0,
+    "calib_out_mean": 1.32
+   },
+   " in range(": {
+    "n_probes": 49,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 1.148,
+    "top1_in_first": 0.714,
+    "calib_out_mean": 9999.721
+   },
+   " = int(input": {
+    "n_probes": 48,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 0.097,
+    "top1_in_first": 0.979,
+    "calib_out_mean": 10001.305
+   },
+   " = set()\n": {
+    "n_probes": 5,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 2.485,
+    "top1_in_first": 0.2,
+    "calib_out_mean": 10000.887
+   },
+   " = iter(input": {
+    "n_probes": 30,
+    "emit_recall": 1.0,
+    "KL_in_first_mean": 0.117,
+    "top1_in_first": 1.0,
+    "calib_out_mean": 1.068
+   },
+   " max(0,": {
+    "n_probes": 23,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 2.432,
+    "top1_in_first": 0.304,
+    "calib_out_mean": 10000.466
+   },
+   "        print(\"": {
+    "n_probes": 20,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 0.474,
+    "top1_in_first": 0.75,
+    "calib_out_mean": 9999.805
+   },
+   "null": {
+    "n_probes": 0,
+    "emit_recall": null,
+    "KL_in_first_mean": null,
+    "top1_in_first": null,
+    "calib_out_mean": null
+   }
+  },
+  "control_nll_delta": 0.0011,
+  "use_rate": 0.204,
+  "tokens_disabled": 5,
+  "body_values_changed": 0,
+  "emissions": 88,
+  "FER": 0.08,
+  "correct": 20,
+  "spurious": 7,
+  "answers_with_spurious": 7,
+  "harm_a_input_role": 2,
+  "harm_b_output_role": 4,
+  "harm_share_b": 0.67,
+  "FER_positions": "reconstructed"
+ },
+ {
+  "arm": "ed-glm-2",
+  "run": "ed-glm-2_dev_val",
+  "session": "ed-glm-2",
+  "n": 97,
+  "pass@1": 0.4742,
+  "pass@1_CI": [
+   0.3711,
+   0.5773
+  ],
+  "pass@1_M0_same_subset": 0.6907,
+  "delta": -0.2165,
+  "delta_CI": [
+   -0.299,
+   -0.134
+  ],
+  "fixed/broken": "0/21",
+  "saving_out": 0.004,
+  "saving_vs_M0": -0.2195,
+  "tokens_per_answer": 1190.4,
+  "tokens_per_answer_M0": 976.1,
+  "verdict": "harms",
+  "subset": "DEV-VAL-fast",
+  "truncated": 0.113,
+  "syntax_err": 0.196,
+  "KL_in": 0.326,
+  "top1_in": 0.906,
+  "emit_recall": 0.286,
+  "emit_fp": 0.00021,
+  "calib_out": 1.295,
+  "drift": 0.01018925198908832,
+  "per_token": {
+   " = int(next": {
+    "n_probes": 101,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 0.039,
+    "top1_in_first": 1.0,
+    "calib_out_mean": 1.676
+   },
+   " in range(": {
+    "n_probes": 49,
+    "emit_recall": 0.935,
+    "KL_in_first_mean": 0.261,
+    "top1_in_first": 0.918,
+    "calib_out_mean": 0.547
+   },
+   " = int(input": {
+    "n_probes": 48,
+    "emit_recall": 0.021,
+    "KL_in_first_mean": 0.139,
+    "top1_in_first": 0.979,
+    "calib_out_mean": 1.683
+   },
+   " = set()\n": {
+    "n_probes": 5,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 2.234,
+    "top1_in_first": 0.4,
+    "calib_out_mean": 1.284
+   },
+   " = iter(input": {
+    "n_probes": 30,
+    "emit_recall": 1.0,
+    "KL_in_first_mean": 0.131,
+    "top1_in_first": 1.0,
+    "calib_out_mean": 1.405
+   },
+   " max(0,": {
+    "n_probes": 23,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 1.974,
+    "top1_in_first": 0.261,
+    "calib_out_mean": 0.804
+   },
+   "        print(\"": {
+    "n_probes": 20,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 0.295,
+    "top1_in_first": 0.95,
+    "calib_out_mean": 0.678
+   },
+   "null": {
+    "n_probes": 0,
+    "emit_recall": null,
+    "KL_in_first_mean": null,
+    "top1_in_first": null,
+    "calib_out_mean": null
+   }
+  },
+  "control_nll_delta": 0.0045,
+  "use_rate": 0.742,
+  "tokens_disabled": 0,
+  "body_values_changed": 0,
+  "emissions": 353,
+  "FER": 0.02,
+  "correct": 108,
+  "spurious": 7,
+  "answers_with_spurious": 7,
+  "harm_a_input_role": 7,
+  "harm_b_output_role": 3,
+  "harm_share_b": 0.3,
+  "FER_positions": "reconstructed",
+  "F_used": 0,
+  "automated_sweeps": 0,
+  "checks": 3,
+  "turns": 127,
+  "USD": 0,
+  "flags": "explicit_submit",
+  "forward_label": "bounded forward search, F used = 0",
+  "model": "zai/glm-5.4",
+  "notes_head": "# NOTES (editor final message; no notes file was submitted)\n\nSubmitted **p2** (input rows only; output rows, bias, body untouched; no disabled tokens).\n\n## NOTES\n\n### Mechanism found\n1. **The input-role failure is re-created at every layer.** With the merged position's residual stream clamped to the original state entering layer *l*, that layer's output still deviates 10–25 % of the state norm (consistent across contexts, ‖mean d‖/mean‖d‖ = 0.5–0.99), compounding to 75–140 % by layer 31. Structural causes: missing sub‑token keys in the 8 full‑attention layers, missing sub‑token terms in the Gated‑DeltaNet recurrent state, and – notably – the GDN causal `conv1d` (kernel 4) whose **previous‑position tap is 1.0–1.8× larger than the current‑position tap**, so the merged position's q/k/v are dominated by the context token before it rather than by the preceding sub‑token.\n2. **Clamp experiment:** forcing h_l = original at the merged position at *all* layers makes the next 8 predictions essentially perfect (KL≈0), while fixing any *single* layer changes nothing → the continuation reads the merged position's K/V across many layers (threshold decisions, e.g. `)` vs `))` after `' = int(next' + '(iterator'`).\n3. **A single embedding cannot undo the per‑layer deviations:** additive mean‑deviation corrections are rotated by the stack (a random embedding perturbation reaches layer 31 with gain 30–80× and cos≈0.02 to the perturbation). What the row *can* do is feed the sub‑token information"
+ },
+ {
+  "arm": "ed-astra",
+  "run": "ed-astra-2_dev_val",
+  "session": "ed-astra-2",
+  "n": 97,
+  "pass@1": 0.4433,
+  "pass@1_CI": [
+   0.3402,
+   0.5464
+  ],
+  "pass@1_M0_same_subset": 0.6907,
+  "delta": -0.2474,
+  "delta_CI": [
+   -0.3402,
+   -0.1649
+  ],
+  "fixed/broken": "0/24",
+  "saving_out": 0.0034,
+  "saving_vs_M0": -0.2331,
+  "tokens_per_answer": 1203.6,
+  "tokens_per_answer_M0": 976.1,
+  "verdict": "harms",
+  "subset": "DEV-VAL-fast",
+  "truncated": 0.113,
+  "syntax_err": 0.268,
+  "KL_in": 0.495,
+  "top1_in": 0.855,
+  "emit_recall": 0.286,
+  "emit_fp": 0.00021,
+  "calib_out": 1015.663,
+  "drift": 0.009313790124141264,
+  "per_token": {
+   " = int(next": {
+    "n_probes": 101,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 0.027,
+    "top1_in_first": 1.0,
+    "calib_out_mean": 1.536
+   },
+   " in range(": {
+    "n_probes": 49,
+    "emit_recall": 0.935,
+    "KL_in_first_mean": 0.724,
+    "top1_in_first": 0.735,
+    "calib_out_mean": 0.547
+   },
+   " = int(input": {
+    "n_probes": 48,
+    "emit_recall": 0.021,
+    "KL_in_first_mean": 0.092,
+    "top1_in_first": 0.979,
+    "calib_out_mean": 1.543
+   },
+   " = set()\n": {
+    "n_probes": 5,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 3.45,
+    "top1_in_first": 0.2,
+    "calib_out_mean": 10001.069
+   },
+   " = iter(input": {
+    "n_probes": 30,
+    "emit_recall": 1.0,
+    "KL_in_first_mean": 0.195,
+    "top1_in_first": 1.0,
+    "calib_out_mean": 1.257
+   },
+   " max(0,": {
+    "n_probes": 23,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 2.939,
+    "top1_in_first": 0.13,
+    "calib_out_mean": 10000.454
+   },
+   "        print(\"": {
+    "n_probes": 20,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 0.167,
+    "top1_in_first": 0.9,
+    "calib_out_mean": 0.678
+   },
+   "null": {
+    "n_probes": 0,
+    "emit_recall": null,
+    "KL_in_first_mean": null,
+    "top1_in_first": null,
+    "calib_out_mean": null
+   }
+  },
+  "control_nll_delta": 0.0043,
+  "use_rate": 0.646,
+  "tokens_disabled": 2,
+  "body_values_changed": 0,
+  "emissions": 224,
+  "FER": 0.031,
+  "correct": 60,
+  "spurious": 7,
+  "answers_with_spurious": 7,
+  "harm_a_input_role": 20,
+  "harm_b_output_role": 4,
+  "harm_share_b": 0.17,
+  "FER_positions": "exact",
+  "F_used": 144,
+  "automated_sweeps": 1,
+  "checks": 16,
+  "turns": 75,
+  "USD": 9.9599,
+  "flags": "explicit_submit; automated_sweep",
+  "forward_label": "bounded forward search, F used = 144",
+  "model": "openrouter/openai/gpt-6-astra",
+  "notes_head": "# NOTES (editor final message; no notes file was submitted)\n\nSubmitted **`FINAL_INPUT_ROLE`**.\n\n## Notes\n\n### Mechanism and final changes\n\nThe last-subtoken initialization loses prefix information, and the hidden-state mismatch grows through the stack. A partial repair was possible by treating **input direction and norm separately**:\n\n- Used hand-selected combinations of subtoken and lexical embeddings, usually retaining a dominant last-subtoken component.\n- For ` in range(`, the plain lexical embedding **`range`** worked better than the original subtoken **` range`**.\n- Added a small, weight-derived recurrent-gate correction to the `range` input row. It increased the layer-0 mean write-gate activation from approximately **0.664 to 0.777**, while leaving the mean decay projection nearly unchanged. This improved continuation fidelity beyond the semantic blend alone.\n\nThe final patch changes **input rows only**. It retains the starting **output rows and zero biases**, and contains **no body edits**. No gradients, optimizers, or solver-based fitting were used.\n\n### Final DEV-EDIT probe\n\n| Metric | Starting patch | Final patch |\n|---|---:|---:|\n| First-token KL | 0.7113 | **0.4874** |\n| Next-eight-token KL | 0.3829 | **0.2952** |\n| First-token top-1 agreement | 82.88% | **88.72%** |\n| Next-eight top-1 agreement | 88.62% | **90.81%** |\n| Emission recall | 0.3755 | **0.3130** |\n| Emission false-positive rate | 0.000327 | **0.000244** |\n\nFinal CONTROL NLL change: **+0.00430**, below"
+ },
+ {
+  "arm": "ed-fable",
+  "run": "ed-fable-2_dev_val",
+  "session": "ed-fable-2",
+  "n": 97,
+  "pass@1": 0.1546,
+  "pass@1_CI": [
+   0.0825,
+   0.2268
+  ],
+  "pass@1_M0_same_subset": 0.6907,
+  "delta": -0.5361,
+  "delta_CI": [
+   -0.6392,
+   -0.433
+  ],
+  "fixed/broken": "1/53",
+  "saving_out": 0.0042,
+  "saving_vs_M0": -1.0,
+  "tokens_per_answer": 1952.2,
+  "tokens_per_answer_M0": 976.1,
+  "verdict": "harms",
+  "subset": "DEV-VAL-fast",
+  "truncated": 0.381,
+  "syntax_err": 0.474,
+  "KL_in": 13.268,
+  "top1_in": 0,
+  "emit_recall": 0.378,
+  "emit_fp": 9e-05,
+  "calib_out": 1.281,
+  "drift": 0.39342235164334854,
+  "per_token": {
+   " = int(next": {
+    "n_probes": 101,
+    "emit_recall": 0.031,
+    "KL_in_first_mean": 15.481,
+    "top1_in_first": 0.0,
+    "calib_out_mean": 1.629
+   },
+   " in range(": {
+    "n_probes": 49,
+    "emit_recall": 0.978,
+    "KL_in_first_mean": 7.121,
+    "top1_in_first": 0.0,
+    "calib_out_mean": 0.569
+   },
+   " = int(input": {
+    "n_probes": 48,
+    "emit_recall": 0.208,
+    "KL_in_first_mean": 18.44,
+    "top1_in_first": 0.0,
+    "calib_out_mean": 1.674
+   },
+   " = set()\n": {
+    "n_probes": 5,
+    "emit_recall": 0.6,
+    "KL_in_first_mean": 14.471,
+    "top1_in_first": 0.0,
+    "calib_out_mean": 1.252
+   },
+   " = iter(input": {
+    "n_probes": 30,
+    "emit_recall": 1.0,
+    "KL_in_first_mean": 8.218,
+    "top1_in_first": 0.0,
+    "calib_out_mean": 1.476
+   },
+   " max(0,": {
+    "n_probes": 23,
+    "emit_recall": 0.0,
+    "KL_in_first_mean": 11.467,
+    "top1_in_first": 0.0,
+    "calib_out_mean": 0.778
+   },
+   "        print(\"": {
+    "n_probes": 20,
+    "emit_recall": 0.438,
+    "KL_in_first_mean": 14.092,
+    "top1_in_first": 0.0,
+    "calib_out_mean": 0.625
+   },
+   "null": {
+    "n_probes": 0,
+    "emit_recall": null,
+    "KL_in_first_mean": null,
+    "top1_in_first": null,
+    "calib_out_mean": null
+   }
+  },
+  "control_nll_delta": 0.6632,
+  "use_rate": 0.814,
+  "tokens_disabled": 0,
+  "body_values_changed": 166976,
+  "emissions": 412,
+  "FER": 0.005,
+  "correct": 3,
+  "spurious": 2,
+  "answers_with_spurious": 2,
+  "harm_a_input_role": 2,
+  "harm_b_output_role": 1,
+  "harm_share_b": 0.33,
+  "FER_positions": "exact",
+  "F_used": 0,
+  "automated_sweeps": 1,
+  "checks": 1,
+  "turns": 63,
+  "USD": 18.0142,
+  "flags": "auto_submitted; aborted_budget; automated_sweep",
+  "forward_label": "bounded forward search, F used = 0",
+  "model": "openrouter/anthropic/claude-fable-5.2",
+  "notes_head": null
+ }
+]

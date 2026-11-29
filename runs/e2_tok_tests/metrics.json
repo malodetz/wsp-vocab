@@ -1,0 +1,182 @@
+{
+  "TS-std-8": {
+    "set": "runs/e1_select/TS-std-8",
+    "m": 8,
+    "sha256": "eb475a0a08476732a4b592bb448f17d01a0668b9188ca4f86c188c96d7540b8a",
+    "m0_identity_byte_identical": true,
+    "roundtrip_ok": true,
+    "length_never_increases": true,
+    "tokens_old": 2217340,
+    "tokens_saved": 1478,
+    "saving_share_all_corpora": 0.0006665644420792481,
+    "saving_by_corpus": {
+      "synthetic": {
+        "old": 319,
+        "new": 319,
+        "saving": 0.0
+      },
+      "control": {
+        "old": 11395,
+        "new": 11395,
+        "saving": 0.0
+      },
+      "select_prompts": {
+        "old": 213160,
+        "new": 213157,
+        "saving": 1.4073935072245192e-05
+      },
+      "code_aux": {
+        "old": 1355783,
+        "new": 1355602,
+        "saving": 0.00013350219024721444
+      },
+      "m0_select_answers": {
+        "old": 636683,
+        "new": 635389,
+        "saving": 0.002032408592659185
+      }
+    },
+    "save_load_stable": true,
+    "select_greedy_tokens": 213157,
+    "select_optimal_tokens": 213157,
+    "select_lost_saving_tokens": 0,
+    "select_lost_saving_share_of_potential": 0.0,
+    "seconds": 1.0,
+    "passed": true
+  },
+  "TS-std-32": {
+    "set": "runs/e1_select/TS-std-32",
+    "m": 32,
+    "sha256": "c6b41573cd4da235d9e32ce4b277cb6eeb088917d0a69edf658db31c483272b5",
+    "m0_identity_byte_identical": true,
+    "roundtrip_ok": true,
+    "length_never_increases": true,
+    "tokens_old": 2217340,
+    "tokens_saved": 2153,
+    "saving_share_all_corpora": 0.0009709832502006909,
+    "saving_by_corpus": {
+      "synthetic": {
+        "old": 319,
+        "new": 319,
+        "saving": 0.0
+      },
+      "control": {
+        "old": 11395,
+        "new": 11395,
+        "saving": 0.0
+      },
+      "select_prompts": {
+        "old": 213160,
+        "new": 213150,
+        "saving": 4.691311690752098e-05
+      },
+      "code_aux": {
+        "old": 1355783,
+        "new": 1355427,
+        "saving": 0.00026257889352498953
+      },
+      "m0_select_answers": {
+        "old": 636683,
+        "new": 634896,
+        "saving": 0.002806734277497558
+      }
+    },
+    "save_load_stable": true,
+    "select_greedy_tokens": 213150,
+    "select_optimal_tokens": 213149,
+    "select_lost_saving_tokens": 1,
+    "select_lost_saving_share_of_potential": 0.09090909090909091,
+    "seconds": 1.0,
+    "passed": true
+  },
+  "TS-gain-32": {
+    "set": "runs/e1_select/TS-gain-32",
+    "m": 32,
+    "sha256": "e35d8801a9b7415477e4c9c9d01f03f081c6e3721e2be2346b80d1d09c9ebf09",
+    "m0_identity_byte_identical": true,
+    "roundtrip_ok": true,
+    "length_never_increases": true,
+    "tokens_old": 2217340,
+    "tokens_saved": 92161,
+    "saving_share_all_corpora": 0.04156376559300784,
+    "saving_by_corpus": {
+      "synthetic": {
+        "old": 319,
+        "new": 308,
+        "saving": 0.03448275862068961
+      },
+      "control": {
+        "old": 11395,
+        "new": 11373,
+        "saving": 0.0019306713470820247
+      },
+      "select_prompts": {
+        "old": 213160,
+        "new": 209226,
+        "saving": 0.018455620191405564
+      },
+      "code_aux": {
+        "old": 1355783,
+        "new": 1294439,
+        "saving": 0.04524617877639714
+      },
+      "m0_select_answers": {
+        "old": 636683,
+        "new": 609833,
+        "saving": 0.04217169297751
+      }
+    },
+    "save_load_stable": true,
+    "select_greedy_tokens": 209226,
+    "select_optimal_tokens": 209226,
+    "select_lost_saving_tokens": 0,
+    "select_lost_saving_share_of_potential": 0.0,
+    "seconds": 1.1,
+    "passed": true
+  },
+  "TS-gain-128": {
+    "set": "runs/e1_select/TS-gain-128",
+    "m": 128,
+    "sha256": "3f3c20a25236afc21bb2e8bd0058a820482241c56eb91798f35681bac8f9e166",
+    "m0_identity_byte_identical": true,
+    "roundtrip_ok": true,
+    "length_never_increases": true,
+    "tokens_old": 2217340,
+    "tokens_saved": 124961,
+    "saving_share_all_corpora": 0.05635626471357572,
+    "saving_by_corpus": {
+      "synthetic": {
+        "old": 319,
+        "new": 308,
+        "saving": 0.03448275862068961
+      },
+      "control": {
+        "old": 11395,
+        "new": 11354,
+        "saving": 0.0035980693286529197
+      },
+      "select_prompts": {
+        "old": 213160,
+        "new": 206550,
+        "saving": 0.031009570275849163
+      },
+      "code_aux": {
+        "old": 1355783,
+        "new": 1279493,
+        "saving": 0.05627006681747748
+      },
+      "m0_select_answers": {
+        "old": 636683,
+        "new": 594674,
+        "saving": 0.06598102980604159
+      }
+    },
+    "save_load_stable": true,
+    "select_greedy_tokens": 206550,
+    "select_optimal_tokens": 206394,
+    "select_lost_saving_tokens": 156,
+    "select_lost_saving_share_of_potential": 0.023056458764410287,
+    "seconds": 1.2,
+    "passed": true
+  }
+}

@@ -1,0 +1,1 @@
+cd $WSP_ROOT && . .venv/bin/activate && mlx_lm.convert --hf-path Qwen/Qwen3.5-4B --mlx-path models/qwen35-4b-bf16

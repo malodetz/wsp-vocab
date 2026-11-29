@@ -1,0 +1,21 @@
+[2026-11-28T09:14:59Z] run_arm exp_dev_val engine=patch:patches/exp_std8 limit=4096 a0=no
+[58s] docs 20/302 probes 23 fp 0 tp 0
+[136s] docs 40/302 probes 56 fp 0 tp 0
+[167s] docs 60/302 probes 64 fp 0 tp 0
+[190s] docs 80/302 probes 70 fp 0 tp 0
+[207s] docs 100/302 probes 76 fp 0 tp 0
+[250s] docs 120/302 probes 92 fp 0 tp 0
+[289s] docs 140/302 probes 118 fp 0 tp 0
+[365s] docs 160/302 probes 158 fp 0 tp 0
+[384s] docs 180/302 probes 163 fp 0 tp 0
+[425s] docs 200/302 probes 185 fp 0 tp 0
+[449s] docs 220/302 probes 195 fp 0 tp 0
+[494s] docs 240/302 probes 222 fp 0 tp 0
+[541s] docs 260/302 probes 237 fp 0 tp 0
+[570s] docs 280/302 probes 252 fp 0 tp 0
+[635s] docs 300/302 probes 276 fp 0 tp 0
+{"engine": "patch:patches/exp_std8", "part": "dev_val", "m": 8, "n_docs": 302, "n_probes": 276, "n_probes_greedy0": 276, "n_probes_input_side": 0, "n_probes_output_side": 276, "calib_out_mean": 2.53693, "calib_out_median": 2.56131, "calib_out_mean_greedy0": 2.53693, "emit_recall": 0.0, "emit_argmax_new_is_a_all_probes": 0.0, "KL_in_first_mean": 0.59398, "KL_in_next8_mean": 0.29754, "top1_in_first": 0.83333, "top1_in_next8": 0.89991, "emit_fp_positions": 0, "emit_tp_positions_extra": 0, "n_code_positions": 315869, "emit_fp": 0.0, "drift_old_KL_mean": 0.0, "drift_old_KL_max": 0.0, "n_drift": 204, "elapsed_s": 637.4}
+[2026-11-28 12:25:41] start {"engine": "patch:patches/exp_std8", "part": "dev_val", "n_problems": 151, "max_old_tokens": 4096, "code_version": "d29ccf1917a3d996f849e13f7432a7623f23b0c5+dirty"}; already done: 0
+[2026-11-28 12:25:41] start {"engine": "patch:patches/exp_std8", "part": "dev_val", "n_problems": 151, "max_old_tokens": 4096, "code_version": "d29ccf1917a3d996f849e13f7432a7623f23b0c5+dirty"}; already done: 0
+[2026-11-28 12:31:33] 10/151 done; last: out=4096 tok, 29.7 tok/s, finish=length, syntax_ok=True
+[2026-11-28 12:31:33] 10/151 done; last: out=4096 tok, 29.7 tok/s, finish=length, syntax_ok=True

@@ -1,0 +1,18 @@
+{
+ "auto_submitted": true,
+ "reason": "budget_abort",
+ "utc": "2026-11-29T03:48:36Z",
+ "candidate": "$WSP_ROOT/sessions/ed-fable-2/sandbox/exp1",
+ "submit_result": {
+  "ok": true,
+  "patch_dir": "$WSP_ROOT/sessions/ed-fable-2/patch",
+  "notes": null,
+  "checks_used": 1,
+  "disabled_ids": [],
+  "body_values_changed": 166976,
+  "minutes_left": 96.3,
+  "checks_left": 24,
+  "forwards_left": 0,
+  "rss_gb": 17.4
+ }
+}

@@ -1,0 +1,22 @@
+;; Seatbelt profile for the stock LiveCodeBench evaluator (SPEC §3.2: run generated code in a sandbox).
+;; Denied: all network except loopback TCP and local unix sockets (Python's multiprocessing needs them);
+;; file writes outside the run directory, temp locations and the HF cache.
+(version 1)
+(allow default)
+(deny network*)
+(allow network* (local unix-socket) (remote unix-socket))
+(allow network-bind (local ip "localhost:*"))
+(allow network-inbound (local ip "localhost:*"))
+(allow network-outbound (remote ip "localhost:*"))
+(deny file-write*
+  (require-all
+    (require-not (subpath "__RUNDIR__"))
+    (require-not (subpath "/private/tmp"))
+    (require-not (subpath "/tmp"))
+    (require-not (subpath "/private/var/folders"))
+    (require-not (subpath "/private/var/tmp"))
+    (require-not (subpath "__HOME__/.cache/huggingface"))
+    (require-not (literal "/dev/null"))
+    (require-not (literal "/dev/stdout"))
+    (require-not (literal "/dev/stderr"))
+    (require-not (regex #"^/dev/tty"))))

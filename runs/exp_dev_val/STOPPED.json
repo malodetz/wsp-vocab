@@ -1,0 +1,7 @@
+{
+ "status": "stopped_by_user",
+ "reason": "A9 (amendment v1.3): exp generation stopped; only the section 7.2 probes on DEV-VAL are kept",
+ "partial_outputs": 16,
+ "stopped_utc": "2026-11-28T09:35:20Z",
+ "note": "partial outputs.jsonl kept; no evaluation; not used in any table"
+}

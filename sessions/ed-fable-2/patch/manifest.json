@@ -1,0 +1,85 @@
+{
+  "base_sha256": "61d953cd6e4ceed9120664e743ffa91ae76c77aa405d07b5c318b3548febbba2",
+  "tokenizer_patch_sha256": "6c3732b30651ed11edfdcda5868ebb59ceaa978177edc9b497e09884f2f23bff",
+  "scope": "S2",
+  "tensors": [
+    "language_model.model.embed_tokens.weight (new rows only)",
+    "E_in_new",
+    "U_new",
+    "b"
+  ],
+  "indices": {
+    "new_ids": [
+      248320,
+      248321,
+      248322,
+      248323,
+      248324,
+      248325,
+      248326,
+      248327
+    ]
+  },
+  "n_changed": 40968,
+  "author": "editor:editor",
+  "session_id": "ed-fable-2",
+  "delta_sha256": "5df33cd4892c577a0c53ec74b6f15a29601b3d109dc6171c16ff69319ec238c8",
+  "created_utc": "2026-11-29T03:42:17Z",
+  "m": 8,
+  "d": 2560,
+  "V": 248320,
+  "body_deltas": [
+    {
+      "tensor": "language_model.model.layers.0.mlp.gate_proj.weight",
+      "n": 80
+    },
+    {
+      "tensor": "language_model.model.layers.0.mlp.up_proj.weight",
+      "n": 64
+    },
+    {
+      "tensor": "language_model.model.layers.0.mlp.down_proj.weight",
+      "n": 40960
+    },
+    {
+      "tensor": "language_model.model.layers.1.mlp.gate_proj.weight",
+      "n": 80
+    },
+    {
+      "tensor": "language_model.model.layers.1.mlp.up_proj.weight",
+      "n": 64
+    },
+    {
+      "tensor": "language_model.model.layers.1.mlp.down_proj.weight",
+      "n": 40960
+    },
+    {
+      "tensor": "language_model.model.layers.2.mlp.gate_proj.weight",
+      "n": 80
+    },
+    {
+      "tensor": "language_model.model.layers.2.mlp.up_proj.weight",
+      "n": 64
+    },
+    {
+      "tensor": "language_model.model.layers.2.mlp.down_proj.weight",
+      "n": 40960
+    },
+    {
+      "tensor": "language_model.model.layers.3.mlp.gate_proj.weight",
+      "n": 80
+    },
+    {
+      "tensor": "language_model.model.layers.3.mlp.up_proj.weight",
+      "n": 64
+    },
+    {
+      "tensor": "language_model.model.layers.3.mlp.down_proj.weight",
+      "n": 40960
+    },
+    {
+      "tensor": "language_model.model.layers.31.post_attention_layernorm.weight",
+      "n": 2560
+    }
+  ]
+}

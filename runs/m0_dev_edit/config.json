@@ -1,0 +1,17 @@
+{
+  "run_id": "m0_dev_edit",
+  "arm": "M0",
+  "engine": "base",
+  "part": "dev_edit",
+  "n_problems": 150,
+  "max_old_tokens": 4096,
+  "decoding": "greedy (temperature 0)",
+  "reasoning": "off (enable_thinking=False)",
+  "seed": 0,
+  "base_sha256": "61d953cd6e4ceed9120664e743ffa91ae76c77aa405d07b5c318b3548febbba2",
+  "patch_sha256": null,
+  "code_version": "576190e37333b5b6d16fe8f7ec00aca2d29ae0fb+dirty",
+  "started_utc": "2026-11-27T15:50:11Z",
+  "model_dir": "$WSP_ROOT/models/qwen35-4b-bf16",
+  "prompt": "stock LCB (system=SYSTEM_MESSAGE_GENERIC, user=get_generic_question_template_answer)"
+}

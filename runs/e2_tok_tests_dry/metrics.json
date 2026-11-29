@@ -1,0 +1,42 @@
+{
+  "TS-gain-128": {
+    "set": "runs/e1_select_prof/TS-gain-128",
+    "m": 16,
+    "sha256": "5b376b488dcc2a96fcfe2e6618d214fbdc3a1bd11bd2d11fc4dbe1fa9abef243",
+    "m0_identity_byte_identical": true,
+    "roundtrip_ok": true,
+    "length_never_increases": true,
+    "tokens_old": 1580657,
+    "tokens_saved": 91204,
+    "saving_share_all_corpora": 0.05770005763426221,
+    "saving_by_corpus": {
+      "synthetic": {
+        "old": 319,
+        "new": 314,
+        "saving": 0.01567398119122254
+      },
+      "control": {
+        "old": 11395,
+        "new": 10970,
+        "saving": 0.03729706011408518
+      },
+      "select_prompts": {
+        "old": 213160,
+        "new": 193892,
+        "saving": 0.09039219365734663
+      },
+      "code_aux": {
+        "old": 1355783,
+        "new": 1284277,
+        "saving": 0.052741478540444864
+      }
+    },
+    "save_load_stable": true,
+    "select_greedy_tokens": 193892,
+    "select_optimal_tokens": 193892,
+    "select_lost_saving_tokens": 0,
+    "select_lost_saving_share_of_potential": 0.0,
+    "seconds": 0.8,
+    "passed": true
+  }
+}

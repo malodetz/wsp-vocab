@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "failures": [],
+  "sessions": {
+    "full_cycle": {
+      "session_id": "selftest_full_cycle_1795970318515",
+      "status": {
+        "session_id": "selftest_full_cycle_1795970318515",
+        "state": "completed",
+        "usd": 9.92e-9,
+        "turns": 4,
+        "input_tokens": 1600,
+        "cached_tokens": 3200,
+        "output_tokens": 160,
+        "checks": 1,
+        "submitted": true,
+        "aborted_reason": null,
+        "started_utc": "2026-11-29T16:38:38.515Z",
+        "last_turn_usd": 2.48e-9,
+        "explicit_submit": true,
+        "auto_submitted": false,
+        "exit_code": 0,
+        "exit_signal": null,
+        "ended_utc": "2026-11-29T16:38:39.690Z"
+      }
+    },
+    "budget": {
+      "session_id": "selftest_budget_1795970319692",
+      "status": {
+        "session_id": "selftest_budget_1795970319692",
+        "state": "completed",
+        "usd": 1.984e-8,
+        "turns": 8,
+        "input_tokens": 3200,
+        "cached_tokens": 6400,
+        "output_tokens": 320,
+        "checks": 2,
+        "submitted": true,
+        "aborted_reason": null,
+        "started_utc": "2026-11-29T16:38:39.692Z",
+        "last_turn_usd": 2.48e-9,
+        "explicit_submit": true,
+        "auto_submitted": false,
+        "exit_code": 0,
+        "exit_signal": null,
+        "ended_utc": "2026-11-29T16:38:40.771Z"
+      }
+    },
+    "money": {
+      "session_id": "selftest_money_1795970320772",
+      "status": {
+        "session_id": "selftest_money_1795970320772",
+        "state": "aborted_budget",
+        "usd": 0.20000020000000002,
+        "turns": 4,
+        "input_tokens": 200000,
+        "cached_tokens": 0,
+        "output_tokens": 4000000000,
+        "checks": 1,
+        "submitted": true,
+        "aborted_reason": "aborted_budget",
+        "started_utc": "2026-11-29T16:38:40.772Z",
+        "last_turn_usd": 0.050000050000000004,
+        "explicit_submit": true,
+        "auto_submitted": false,
+        "exit_code": 0,
+        "exit_signal": null,
+        "ended_utc": "2026-11-29T16:38:41.849Z"
+      }
+    }
+  },
+  "n_mock_requests": 16,
+  "ledger_rows": 16
+}

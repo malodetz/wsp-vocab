@@ -1,0 +1,23 @@
+{
+  "session_id": "ed-glm-2",
+  "state": "completed",
+  "usd": 0,
+  "turns": 127,
+  "input_tokens": 181228,
+  "cached_tokens": 10183488,
+  "output_tokens": 121406,
+  "checks": 3,
+  "submitted": true,
+  "aborted_reason": null,
+  "started_utc": "2026-11-28T20:15:35.489Z",
+  "explicit_submit": true,
+  "auto_submitted": false,
+  "f_used": 0,
+  "automated_sweeps": 0,
+  "timed_out_execs": 1,
+  "n_exec": 115,
+  "forward_search_label": "bounded forward search, F used = 0",
+  "exit_code": 0,
+  "exit_signal": null,
+  "ended_utc": "2026-11-28T21:29:13.552Z"
+}

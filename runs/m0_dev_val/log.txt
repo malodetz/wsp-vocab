@@ -1,0 +1,31 @@
+[2026-11-27 05:29:47] start {"engine": "base", "part": "dev_val", "n_problems": 151, "max_old_tokens": 2048, "code_version": "ee5e794190cec2cfe16f66c1fb7887a87e299f55+dirty"}; already done: 0
+[2026-11-27 05:33:49] 10/151 done; last: out=2048 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 05:41:56] 20/151 done; last: out=1360 tok, 18.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 05:51:45] 30/151 done; last: out=769 tok, 26.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 05:59:48] 40/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 06:05:28] 50/151 done; last: out=684 tok, 30.6 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 06:13:03] 60/151 done; last: out=2048 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 06:19:55] 70/151 done; last: out=734 tok, 30.6 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 06:27:49] 80/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 06:35:21] 90/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 06:42:07] 100/151 done; last: out=860 tok, 30.5 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 06:49:27] 110/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 06:57:28] 120/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 07:05:57] 130/151 done; last: out=2048 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 07:12:31] 140/151 done; last: out=585 tok, 30.6 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 07:21:58] 150/151 done; last: out=2048 tok, 30.5 tok/s, finish=length, syntax_ok=True
+[2026-11-27 07:23:06] 151/151 done; last: out=2048 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 07:23:06] done: {"n": 151, "out_tokens_mean": 1275.497, "out_tokens_median": 1375, "out_tokens_max": 2048, "out_tokens_total": 192600, "out_tokens_T0_total": 192600, "in_tokens_total": 87902, "truncated_share": 0.45, "finish_eos_share": 0.55, "syntax_ok_share": 0.987, "empty_code_share": 0.397, "tok_per_s_decode_mean": 29.16, "tok_per_s_decode_median": 30.462, "prefill_s_mean": 0.437, "prefill_s_first": 0.183, "wall_s_total": 6797.0, "wall_s_mean": 45.013, "n_padding_ids_emitted_total": 0, "n_gen_ids_ge_used_total": 0, "elapsed_s": 6798.4}
+[2026-11-27 07:23:12] --redo-truncated: dropped 68 truncated records, kept 83
+[2026-11-27 07:23:13] start {"engine": "base", "part": "dev_val", "n_problems": 151, "max_old_tokens": 4096, "code_version": "e9c30b36313fb1df59087969e684ef8fea7f70f2+dirty"}; already done: 83
+[2026-11-27 07:27:35] 85/151 done; last: out=4096 tok, 27.2 tok/s, finish=length, syntax_ok=True
+[2026-11-27 07:48:27] 95/151 done; last: out=4096 tok, 30.0 tok/s, finish=length, syntax_ok=True
+[2026-11-27 08:11:58] 104/151 done; last: out=2517 tok, 27.7 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 08:42:43] 113/151 done; last: out=4096 tok, 16.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 08:59:38] 118/151 done; last: out=4096 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 09:20:15] 126/151 done; last: out=4096 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 09:31:35] 132/151 done; last: out=4096 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 09:47:22] 139/151 done; last: out=4096 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 10:11:50] 150/151 done; last: out=4096 tok, 30.4 tok/s, finish=length, syntax_ok=True
+[2026-11-27 10:14:06] 151/151 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 10:14:06] done: {"n": 151, "out_tokens_mean": 2091.848, "out_tokens_median": 1375, "out_tokens_max": 4096, "out_tokens_total": 315869, "out_tokens_T0_total": 315869, "in_tokens_total": 87902, "truncated_share": 0.358, "finish_eos_share": 0.642, "syntax_ok_share": 0.98, "empty_code_share": 0.291, "tok_per_s_decode_mean": 28.041, "tok_per_s_decode_median": 30.362, "prefill_s_mean": 0.582, "prefill_s_first": 0.183, "wall_s_total": 12227.5, "wall_s_mean": 80.977, "n_padding_ids_emitted_total": 0, "n_gen_ids_ge_used_total": 0, "elapsed_s": 10252.2}

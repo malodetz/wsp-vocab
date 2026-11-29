@@ -1,0 +1,22 @@
+{
+  "base_sha256": "61d953cd6e4ceed9120664e743ffa91ae76c77aa405d07b5c318b3548febbba2",
+  "tokenizer_patch_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "scope": "S1",
+  "tensors": [
+    "language_model.model.embed_tokens.weight (new rows only)",
+    "E_in_new",
+    "U_new",
+    "b"
+  ],
+  "indices": {
+    "new_ids": []
+  },
+  "n_changed": 0,
+  "author": "orchestrator:empty",
+  "session_id": null,
+  "delta_sha256": null,
+  "created_utc": "2026-11-27T02:34:48Z",
+  "m": 0,
+  "d": 2560,
+  "V": 248320
+}

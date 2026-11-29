@@ -1,0 +1,719 @@
+{
+ "tool": "saving_potential.py",
+ "logs_file": "m0_logs.jsonl",
+ "tokenizer": "tk_ds",
+ "chat_template_used": false,
+ "params": {
+  "w_in": 0.25,
+  "w_out": 1.0,
+  "min_df": 3,
+  "ngram": "2-4",
+  "split": "first 80% select / last 20% held-out by timestamp",
+  "no_strings": false
+ },
+ "rows": {
+  "total": 653,
+  "bad_lines": 0,
+  "select": 522,
+  "heldout": 131
+ },
+ "tokens": {
+  "select_input": 0,
+  "select_output": 897398,
+  "heldout_input": 0,
+  "heldout_output": 291213
+ },
+ "n_candidates_picked": 512,
+ "heldout_saving": {
+  "m=32": {
+   "input": {
+    "old_tokens": 0,
+    "new_tokens": 0,
+    "saving": null
+   },
+   "output": {
+    "old_tokens": 291213,
+    "new_tokens": 271690,
+    "saving": 0.06704027636128884
+   }
+  },
+  "m=128": {
+   "input": {
+    "old_tokens": 0,
+    "new_tokens": 0,
+    "saving": null
+   },
+   "output": {
+    "old_tokens": 291213,
+    "new_tokens": 255038,
+    "saving": 0.12422178954923024
+   }
+  },
+  "m=512": {
+   "input": {
+    "old_tokens": 0,
+    "new_tokens": 0,
+    "saving": null
+   },
+   "output": {
+    "old_tokens": 291213,
+    "new_tokens": 232872,
+    "saving": 0.20033789700322446
+   }
+  }
+ },
+ "select_saving": {
+  "m=32": {
+   "input": {
+    "old_tokens": 0,
+    "new_tokens": 0,
+    "saving": null
+   },
+   "output": {
+    "old_tokens": 897398,
+    "new_tokens": 836376,
+    "saving": 0.06799881434993171
+   }
+  },
+  "m=128": {
+   "input": {
+    "old_tokens": 0,
+    "new_tokens": 0,
+    "saving": null
+   },
+   "output": {
+    "old_tokens": 897398,
+    "new_tokens": 778478,
+    "saving": 0.13251645312336335
+   }
+  },
+  "m=512": {
+   "input": {
+    "old_tokens": 0,
+    "new_tokens": 0,
+    "saving": null
+   },
+   "output": {
+    "old_tokens": 897398,
+    "new_tokens": 702994,
+    "saving": 0.21663074800701587
+   }
+  }
+ },
+ "top_candidates": [
+  {
+   "new_id": 0,
+   "seq": [
+    223,
+    19
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 6975,
+   "G": 6975.0,
+   "text": " 1"
+  },
+  {
+   "new_id": 1,
+   "seq": [
+    1320,
+    1320,
+    1320,
+    1320
+   ],
+   "k": 4,
+   "f_in": 0,
+   "f_out": 1272,
+   "G": 3816.0,
+   "text": "000000000000"
+  },
+  {
+   "new_id": 2,
+   "seq": [
+    223,
+    18
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 3799,
+   "G": 3799.0,
+   "text": " 0"
+  },
+  {
+   "new_id": 3,
+   "seq": [
+    223,
+    20
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 3634,
+   "G": 3634.0,
+   "text": " 2"
+  },
+  {
+   "new_id": 4,
+   "seq": [
+    14,
+    579
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 3560,
+   "G": 3560.0,
+   "text": ", we"
+  },
+  {
+   "new_id": 5,
+   "seq": [
+    361,
+    1823
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 2829,
+   "G": 2829.0,
+   "text": "    #"
+  },
+  {
+   "new_id": 6,
+   "seq": [
+    14,
+    270
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 2750,
+   "G": 2750.0,
+   "text": ", the"
+  },
+  {
+   "new_id": 7,
+   "seq": [
+    15,
+    19
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 2738,
+   "G": 2738.0,
+   "text": "-1"
+  },
+  {
+   "new_id": 8,
+   "seq": [
+    19,
+    14
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1958,
+   "G": 1958.0,
+   "text": "1,"
+  },
+  {
+   "new_id": 9,
+   "seq": [
+    294,
+    270
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1947,
+   "G": 1947.0,
+   "text": " of the"
+  },
+  {
+   "new_id": 10,
+   "seq": [
+    1167,
+    294
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1889,
+   "G": 1889.0,
+   "text": " number of"
+  },
+  {
+   "new_id": 11,
+   "seq": [
+    528,
+    1823
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1813,
+   "G": 1813.0,
+   "text": "        #"
+  },
+  {
+   "new_id": 12,
+   "seq": [
+    295,
+    270
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1760,
+   "G": 1760.0,
+   "text": " in the"
+  },
+  {
+   "new_id": 13,
+   "seq": [
+    262,
+    565
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1759,
+   "G": 1759.0,
+   "text": "   -"
+  },
+  {
+   "new_id": 14,
+   "seq": [
+    579,
+    588
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1728,
+   "G": 1728.0,
+   "text": " we can"
+  },
+  {
+   "new_id": 15,
+   "seq": [
+    13,
+    19
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1716,
+   "G": 1716.0,
+   "text": "+1"
+  },
+  {
+   "new_id": 16,
+   "seq": [
+    223,
+    21
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1591,
+   "G": 1591.0,
+   "text": " 3"
+  },
+  {
+   "new_id": 17,
+   "seq": [
+    7155,
+    28,
+    270
+   ],
+   "k": 3,
+   "f_in": 0,
+   "f_out": 727,
+   "G": 1454.0,
+   "text": " note: the"
+  },
+  {
+   "new_id": 18,
+   "seq": [
+    344,
+    270
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1359,
+   "G": 1359.0,
+   "text": " is the"
+  },
+  {
+   "new_id": 19,
+   "seq": [
+    3608,
+    77,
+    66
+   ],
+   "k": 3,
+   "f_in": 0,
+   "f_out": 656,
+   "G": 1312.0,
+   "text": " `k`"
+  },
+  {
+   "new_id": 20,
+   "seq": [
+    982,
+    262
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1265,
+   "G": 1265.0,
+   "text": " *  "
+  },
+  {
+   "new_id": 21,
+   "seq": [
+    1309,
+    304
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1265,
+   "G": 1265.0,
+   "text": " need to"
+  },
+  {
+   "new_id": 22,
+   "seq": [
+    20,
+    14
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1204,
+   "G": 1204.0,
+   "text": "2,"
+  },
+  {
+   "new_id": 23,
+   "seq": [
+    3166,
+    63
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1195,
+   "G": 1195.0,
+   "text": "[i]"
+  },
+  {
+   "new_id": 24,
+   "seq": [
+    18,
+    14
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1174,
+   "G": 1174.0,
+   "text": "0,"
+  },
+  {
+   "new_id": 25,
+   "seq": [
+    14,
+    1539
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1101,
+   "G": 1101.0,
+   "text": ", then"
+  },
+  {
+   "new_id": 26,
+   "seq": [
+    223,
+    553,
+    64
+   ],
+   "k": 3,
+   "f_in": 0,
+   "f_out": 544,
+   "G": 1088.0,
+   "text": " 10^"
+  },
+  {
+   "new_id": 27,
+   "seq": [
+    14,
+    305
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1065,
+   "G": 1065.0,
+   "text": ", and"
+  },
+  {
+   "new_id": 28,
+   "seq": [
+    33,
+    48837
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 1054,
+   "G": 1054.0,
+   "text": "? Actually"
+  },
+  {
+   "new_id": 29,
+   "seq": [
+    362,
+    1008,
+    295,
+    3291
+   ],
+   "k": 4,
+   "f_in": 0,
+   "f_out": 347,
+   "G": 1041.0,
+   "text": " for i in range"
+  },
+  {
+   "new_id": 30,
+   "seq": [
+    3608,
+    75,
+    66
+   ],
+   "k": 3,
+   "f_in": 0,
+   "f_out": 501,
+   "G": 1002.0,
+   "text": " `i`"
+  },
+  {
+   "new_id": 31,
+   "seq": [
+    9854,
+    36490,
+    201
+   ],
+   "k": 3,
+   "f_in": 0,
+   "f_out": 498,
+   "G": 996.0,
+   "text": "```python\n"
+  },
+  {
+   "new_id": 32,
+   "seq": [
+    855,
+    579
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 985,
+   "G": 985.0,
+   "text": " if we"
+  },
+  {
+   "new_id": 33,
+   "seq": [
+    63,
+    438
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 970,
+   "G": 970.0,
+   "text": "] ="
+  },
+  {
+   "new_id": 34,
+   "seq": [
+    438,
+    688,
+    65102,
+    10
+   ],
+   "k": 4,
+   "f_in": 0,
+   "f_out": 322,
+   "G": 966.0,
+   "text": " = int(next("
+  },
+  {
+   "new_id": 35,
+   "seq": [
+    16,
+    3016
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 936,
+   "G": 936.0,
+   "text": ". So"
+  },
+  {
+   "new_id": 36,
+   "seq": [
+    16,
+    2619
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 928,
+   "G": 928.0,
+   "text": ". **"
+  },
+  {
+   "new_id": 37,
+   "seq": [
+    362,
+    1660
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 893,
+   "G": 893.0,
+   "text": " for each"
+  },
+  {
+   "new_id": 38,
+   "seq": [
+    3608,
+    37955
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 853,
+   "G": 853.0,
+   "text": " `nums"
+  },
+  {
+   "new_id": 39,
+   "seq": [
+    63,
+    66
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 839,
+   "G": 839.0,
+   "text": "]`"
+  },
+  {
+   "new_id": 40,
+   "seq": [
+    362,
+    270
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 833,
+   "G": 833.0,
+   "text": " for the"
+  },
+  {
+   "new_id": 41,
+   "seq": [
+    304,
+    270
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 826,
+   "G": 826.0,
+   "text": " to the"
+  },
+  {
+   "new_id": 42,
+   "seq": [
+    16,
+    2275
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 814,
+   "G": 814.0,
+   "text": ". But"
+  },
+  {
+   "new_id": 43,
+   "seq": [
+    3608,
+    90
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 806,
+   "G": 806.0,
+   "text": " `x"
+  },
+  {
+   "new_id": 44,
+   "seq": [
+    3166,
+    3014,
+    76
+   ],
+   "k": 3,
+   "f_in": 0,
+   "f_out": 403,
+   "G": 806.0,
+   "text": "[i][j"
+  },
+  {
+   "new_id": 45,
+   "seq": [
+    1507,
+    1823
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 805,
+   "G": 805.0,
+   "text": "                #"
+  },
+  {
+   "new_id": 46,
+   "seq": [
+    14,
+    790
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 792,
+   "G": 792.0,
+   "text": ", but"
+  },
+  {
+   "new_id": 47,
+   "seq": [
+    438,
+    223
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 791,
+   "G": 791.0,
+   "text": " = "
+  },
+  {
+   "new_id": 48,
+   "seq": [
+    396,
+    270
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 783,
+   "G": 783.0,
+   "text": " that the"
+  },
+  {
+   "new_id": 49,
+   "seq": [
+    16,
+    455
+   ],
+   "k": 2,
+   "f_in": 0,
+   "f_out": 773,
+   "G": 773.0,
+   "text": ". The"
+  }
+ ],
+ "elapsed_s": 7.1,
+ "note": "saving = 1 - new_tokens/old_tokens by actual greedy re-tokenisation; input side counts messages (chat template if available), output side counts response text; new IDs are 0..m-1 here (real IDs start at the model's V)"
+}

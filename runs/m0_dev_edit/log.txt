@@ -1,0 +1,17 @@
+[2026-11-27 18:50:11] start {"engine": "base", "part": "dev_edit", "n_problems": 150, "max_old_tokens": 4096, "code_version": "576190e37333b5b6d16fe8f7ec00aca2d29ae0fb+dirty"}; already done: 0
+[2026-11-27 19:02:54] 10/150 done; last: out=2965 tok, 29.8 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 19:11:29] 20/150 done; last: out=173 tok, 30.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 19:24:08] 30/150 done; last: out=166 tok, 30.2 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 19:36:11] 40/150 done; last: out=2830 tok, 30.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 19:48:36] 50/150 done; last: out=4096 tok, 30.2 tok/s, finish=length, syntax_ok=True
+[2026-11-27 19:57:39] 60/150 done; last: out=4096 tok, 30.2 tok/s, finish=length, syntax_ok=True
+[2026-11-27 20:06:38] 70/150 done; last: out=159 tok, 30.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 20:17:26] 80/150 done; last: out=930 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 20:27:47] 90/150 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 20:36:01] 100/150 done; last: out=62 tok, 30.0 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 20:44:13] 110/150 done; last: out=569 tok, 30.4 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 20:55:44] 120/150 done; last: out=203 tok, 30.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 21:06:45] 130/150 done; last: out=4096 tok, 30.2 tok/s, finish=length, syntax_ok=True
+[2026-11-27 21:18:31] 140/150 done; last: out=2886 tok, 30.3 tok/s, finish=eos, syntax_ok=True
+[2026-11-27 21:30:58] 150/150 done; last: out=4096 tok, 30.3 tok/s, finish=length, syntax_ok=True
+[2026-11-27 21:30:58] done: {"n": 150, "out_tokens_mean": 1938.453, "out_tokens_median": 1210.5, "out_tokens_max": 4096, "out_tokens_total": 290768, "out_tokens_T0_total": 290771, "in_tokens_total": 89750, "truncated_share": 0.32, "finish_eos_share": 0.68, "syntax_ok_share": 0.96, "empty_code_share": 0.253, "tok_per_s_decode_mean": 30.276, "tok_per_s_decode_median": 30.291, "prefill_s_mean": 0.213, "prefill_s_first": 0.276, "wall_s_total": 9647.0, "wall_s_mean": 64.313, "n_padding_ids_emitted_total": 0, "n_gen_ids_ge_used_total": 0, "elapsed_s": 9647.5}

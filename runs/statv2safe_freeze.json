@@ -1,0 +1,81 @@
+{
+ "kept": [
+  {
+   "new_id": 248320,
+   "text": " = int(next",
+   "n_probes": 208,
+   "top1_in_first": 0.9903846153846154,
+   "KL_in_first_mean": 0.06359492756228764,
+   "calib_out_mean": 1.7328117077167218,
+   "emit_recall": 0.0
+  },
+  {
+   "new_id": 248324,
+   "text": " = iter(input",
+   "n_probes": 53,
+   "top1_in_first": 1.0,
+   "KL_in_first_mean": 0.10109892111482485,
+   "calib_out_mean": 1.4049725802439563,
+   "emit_recall": 1.0
+  },
+  {
+   "new_id": 248327,
+   "text": " = max(max",
+   "n_probes": 34,
+   "top1_in_first": 0.9705882352941176,
+   "KL_in_first_mean": 0.1927691362798214,
+   "calib_out_mean": 1.5704006868250229,
+   "emit_recall": 0.36363636363636365
+  }
+ ],
+ "disabled": [
+  {
+   "new_id": 248321,
+   "text": " in range(",
+   "n_probes": 165,
+   "top1_in_first": 0.6484848484848484,
+   "KL_in_first_mean": 1.2122289665043353,
+   "calib_out_mean": 0.5569554646809896,
+   "emit_recall": 0.9716312056737588
+  },
+  {
+   "new_id": 248322,
+   "text": " = int(input",
+   "n_probes": 54,
+   "top1_in_first": 0.9259259259259259,
+   "KL_in_first_mean": 0.331580663582793,
+   "calib_out_mean": 1.569358366507071,
+   "emit_recall": 0.38461538461538464
+  },
+  {
+   "new_id": 248323,
+   "text": " = set()\n",
+   "n_probes": 36,
+   "top1_in_first": 0.4444444444444444,
+   "KL_in_first_mean": 3.3689271930553435,
+   "calib_out_mean": 1.214113023546007,
+   "emit_recall": 0.10714285714285714
+  },
+  {
+   "new_id": 248325,
+   "text": " max(0,",
+   "n_probes": 28,
+   "top1_in_first": 0.2857142857142857,
+   "KL_in_first_mean": 2.460587292909622,
+   "calib_out_mean": 0.7490273203168597,
+   "emit_recall": 0.0
+  },
+  {
+   "new_id": 248326,
+   "text": "        print(\"",
+   "n_probes": 39,
+   "top1_in_first": 0.8974358974358975,
+   "KL_in_first_mean": 0.3709721043228339,
+   "calib_out_mean": 0.7153992775159005,
+   "emit_recall": 0.0
+  }
+ ],
+ "delta_sha256": "9e0337aef1b904b34a59f52d93edb0b6ad398b5bfb76042bc1370cc628f74420",
+ "tokens_sha256": "5ac25e39504e43bee905253ad553eff6f88eea0f4ae5b680a84fc8d7377a6803",
+ "threshold": 0.95
+}

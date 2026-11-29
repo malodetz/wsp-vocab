@@ -1,0 +1,156 @@
+{
+ "engine": "patch:patches/statv2_gain32",
+ "tokens_sha256": "e35d8801a9b7415477e4c9c9d01f03f081c6e3721e2be2346b80d1d09c9ebf09",
+ "control_nll_base": 2.1867645187003104,
+ "embed_rows_untouched": true,
+ "control_nll_patched_no_new_tokens_in_input": 2.3405696524738895,
+ "control_nll_delta": 0.15380513377357907,
+ "n_changed": 163872,
+ "body_paths": [],
+ "scope": "S1",
+ "masked_noinput_vs_m0": {
+  "n_prompts": 100,
+  "max_abs_logit_diff_masked_noinput": 0.0,
+  "identical_prefixes": 10,
+  "n_prefix_checks": 10,
+  "prefix_tokens": 64
+ },
+ "use": {
+  "n_answers": 97,
+  "sequence_occurrences": 18648,
+  "new_tokens_emitted": 3782,
+  "use_rate": 0.20280995280995281,
+  "syntax_error_share": 0.1958762886597938,
+  "per_token": {
+   "248320": {
+    "text": "0000",
+    "occurrences": 1288
+   },
+   "248321": {
+    "text": ":\n",
+    "occurrences": 1521
+   },
+   "248322": {
+    "text": "    #",
+    "occurrences": 1333
+   },
+   "248323": {
+    "text": ")\n",
+    "occurrences": 4958
+   },
+   "248324": {
+    "text": " + 1",
+    "occurrences": 659
+   },
+   "248325": {
+    "text": "        #",
+    "occurrences": 2047
+   },
+   "248326": {
+    "text": " = 0",
+    "occurrences": 1282
+   },
+   "248327": {
+    "text": "00",
+    "occurrences": 1416
+   },
+   "248328": {
+    "text": " 1\n",
+    "occurrences": 396
+   },
+   "248329": {
+    "text": "):\n",
+    "occurrences": 103
+   },
+   "248330": {
+    "text": " from 0 to",
+    "occurrences": 50
+   },
+   "248331": {
+    "text": " for i in range",
+    "occurrences": 544
+   },
+   "248332": {
+    "text": "]\n",
+    "occurrences": 338
+   },
+   "248333": {
+    "text": "```python\n",
+    "occurrences": 181
+   },
+   "248334": {
+    "text": "(next(iterator))\n",
+    "occurrences": 207
+   },
+   "248335": {
+    "text": "2749",
+    "occurrences": 67
+   },
+   "248336": {
+    "text": "                #",
+    "occurrences": 75
+   },
+   "248337": {
+    "text": " = sys.stdin.read",
+    "occurrences": 188
+   },
+   "248338": {
+    "text": "-1,",
+    "occurrences": 22
+   },
+   "248339": {
+    "text": " for _ in range",
+    "occurrences": 48
+   },
+   "248340": {
+    "text": "            #",
+    "occurrences": 250
+   },
+   "248341": {
+    "text": " __name__ ==",
+    "occurrences": 22
+   },
+   "248342": {
+    "text": ", the problem is",
+    "occurrences": 250
+   },
+   "248343": {
+    "text": " == 0",
+    "occurrences": 23
+   },
+   "248344": {
+    "text": "()\n",
+    "occurrences": 234
+   },
+   "248345": {
+    "text": " = []\n",
+    "occurrences": 300
+   },
+   "248346": {
+    "text": " -1",
+    "occurrences": 32
+   },
+   "248347": {
+    "text": "        return",
+    "occurrences": 284
+   },
+   "248348": {
+    "text": " = int",
+    "occurrences": 392
+   },
+   "248349": {
+    "text": "def solve():\n",
+    "occurrences": 57
+   },
+   "248350": {
+    "text": "main__\":\n",
+    "occurrences": 15
+   },
+   "248351": {
+    "text": "            if",
+    "occurrences": 66
+   }
+  }
+ },
+ "elapsed_s": 123.7
+}

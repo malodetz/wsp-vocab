@@ -1,0 +1,244 @@
+[2026-11-28T19:04:33Z] job start pid=68374 pgid= free=43,5GB :: bash -c echo "lock test: $$ running"; sleep 8
+[2026-11-28T19:04:33Z] job end pid=68374 rc=127 free=43,5GB :: bash -c echo "lock test: $$ running"; sleep 8
+[2026-11-28T19:04:35Z] job start pid=68398 pgid= free=43,5GB :: bash -c echo second
+[2026-11-28T19:04:35Z] job end pid=68398 rc=127 free=43,5GB :: bash -c echo second
+[2026-11-28T19:04:53Z] job start pid=68458 pgid=68450 free=43,5GB :: bash -c echo "job1 running in pgid $(ps -o pgid= -p $$)"; sleep 8
+[2026-11-28T19:04:59Z] ABORT pid=68458 reason=system free 43,5GB < 6GB :: bash -c echo "job1 running in pgid $(ps -o pgid= -p $$)"; sleep 8
+[2026-11-28T19:05:19Z] job start pid=68555 pgid=68555 free=43.5GB :: bash -c echo "job1 pid=$$ pgid=$(ps -o pgid= -p $$)"; sleep 6
+[2026-11-28T19:05:29Z] job end pid=68555 rc=0 free=43.5GB :: bash -c echo "job1 pid=$$ pgid=$(ps -o pgid= -p $$)"; sleep 6
+[2026-11-28T19:05:42Z] could not isolate pgid for pid=68635 (pgid=); job killed
+[2026-11-28T19:05:53Z] job start pid=68873 pgid=68873 free=43.5GB :: bash -c echo quick job ok
+[2026-11-28T19:05:53Z] job end pid=68873 rc=0 free=43.5GB :: bash -c echo quick job ok
+[2026-11-28T19:05:53Z] job start pid=68891 pgid=68891 free=43.5GB :: bash -c echo second quick ok
+[2026-11-28T19:05:53Z] job end pid=68891 rc=0 free=43.5GB :: bash -c echo second quick ok
+[2026-11-28T19:06:05Z] job start pid=68946 pgid=68946 free=43.4GB :: .venv/bin/python tests/mem_diag.py --n-probes 20
+[2026-11-28T19:08:56Z] job end pid=68946 rc=0 free=43.4GB :: .venv/bin/python tests/mem_diag.py --n-probes 20
+[2026-11-28T19:09:44Z] job start pid=69767 pgid=69767 free=43.2GB :: .venv/bin/python -m pytest -q -s tests/test_memory.py -k not watchdog
+[2026-11-28T19:14:05Z] job end pid=69767 rc=1 free=42.6GB :: .venv/bin/python -m pytest -q -s tests/test_memory.py -k not watchdog
+[2026-11-28T19:14:11Z] job start pid=70838 pgid=70838 free=42.5GB :: .venv/bin/python -m pytest -q -s tests/test_memory.py -k fwd_patched
+[2026-11-28T19:14:16Z] job end pid=70838 rc=1 free=42.6GB :: .venv/bin/python -m pytest -q -s tests/test_memory.py -k fwd_patched
+[2026-11-28T19:14:25Z] job start pid=70904 pgid=70904 free=42.6GB :: .venv/bin/python -m pytest -q -s tests/test_memory.py -k fwd_patched
+[2026-11-28T19:14:35Z] job end pid=70904 rc=0 free=42.7GB :: .venv/bin/python -m pytest -q -s tests/test_memory.py -k fwd_patched
+[2026-11-28T19:14:42Z] job start pid=70988 pgid=70988 free=41.5GB :: $WSP_ROOT/.venv/bin/python -c import numpy as np, time
+blocks=[]
+for i in range(40):
+    blocks.append(np.ones(131072000, dtype=np.float64))  # 1 GB each, touched
+    time.sleep(0.6)
+    print(i+1, 'GB', flush=True)
+time.sleep(600)
+[2026-11-28T19:15:07Z] ABORT pid=70988 reason=process tree RSS 37.1GB > 30GB :: $WSP_ROOT/.venv/bin/python -c import numpy as np, time
+blocks=[]
+for i in range(40):
+    blocks.append(np.ones(131072000, dtype=np.float64))  # 1 GB each, touched
+    time.sleep(0.6)
+    print(i+1, 'GB', flush=True)
+time.sleep(600)
+[2026-11-28T19:15:21Z] job start pid=71147 pgid=71147 free=43.6GB :: .venv/bin/python -u tests/kernel_smoke.py
+[2026-11-28T19:20:43Z] job end pid=71147 rc=1 free=43.5GB :: .venv/bin/python -u tests/kernel_smoke.py
+[2026-11-28T19:20:53Z] job start pid=72487 pgid=72487 free=43.4GB :: .venv/bin/python -u tests/kernel_smoke.py
+[2026-11-28T19:26:25Z] job end pid=72487 rc=0 free=43.4GB :: .venv/bin/python -u tests/kernel_smoke.py
+[2026-11-28T19:32:08Z] job start pid=74591 pgid=74591 free=29.2GB :: $WSP_ROOT/.venv/bin/python -c import numpy as np, time
+blocks=[]
+for i in range(40):
+    blocks.append(np.ones(131072000, dtype=np.float64))  # 1 GB each, touched
+    time.sleep(0.6)
+    print(i+1, 'GB', flush=True)
+time.sleep(600)
+[2026-11-28T19:42:35Z] job start pid=76999 pgid=76999 free=43.6GB :: bash -c bash runs/qpause.sh && node ext/wsp-editor/cli.mjs --editor-model zai/glm-5.4 --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 10 --usd-cap 10 --start-patch patches/statv2_std8 --session ed-glm-2 --time-limit-min 120 --kickoff "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "
+[2026-11-28T20:13:35Z] job end pid=76999 rc=143 free=43.2GB :: bash -c bash runs/qpause.sh && node ext/wsp-editor/cli.mjs --editor-model zai/glm-5.4 --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 10 --usd-cap 10 --start-patch patches/statv2_std8 --session ed-glm-2 --time-limit-min 120 --kickoff "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "
+[2026-11-28T20:13:55Z] job start pid=84481 pgid=84481 free=43.1GB :: sandbox-exec -f /tmp/kernel_test.sb .venv/bin/python -c 
+import sys, json, time
+sys.path.insert(0, '.')
+import mlx.core as mx
+from src.model.base import BaseEngine
+b = BaseEngine(); z = b.model(mx.array([[1,2,3]])); mx.eval(z); print('model ok under sandbox, logits', z.shape, file=sys.stderr)
+import os
+try:
+    open('$WSP_ROOT/should_not_exist.txt','w').write('x'); print('WRITE OUTSIDE ALLOWED (bad)', file=sys.stderr)
+except Exception as e: print('write outside denied (good):', type(e).__name__, file=sys.stderr)
+open('sessions/sbtest/inside.txt','w').write('ok'); print('write inside session dir ok', file=sys.stderr)
+import subprocess; r = subprocess.run(['bash','-c','echo eval ok']); print('subprocess (evaluator) rc', r.returncode, file=sys.stderr)
+
+[2026-11-28T20:14:00Z] job end pid=84481 rc=0 free=43.1GB :: sandbox-exec -f /tmp/kernel_test.sb .venv/bin/python -c 
+import sys, json, time
+sys.path.insert(0, '.')
+import mlx.core as mx
+from src.model.base import BaseEngine
+b = BaseEngine(); z = b.model(mx.array([[1,2,3]])); mx.eval(z); print('model ok under sandbox, logits', z.shape, file=sys.stderr)
+import os
+try:
+    open('$WSP_ROOT/should_not_exist.txt','w').write('x'); print('WRITE OUTSIDE ALLOWED (bad)', file=sys.stderr)
+except Exception as e: print('write outside denied (good):', type(e).__name__, file=sys.stderr)
+open('sessions/sbtest/inside.txt','w').write('ok'); print('write inside session dir ok', file=sys.stderr)
+import subprocess; r = subprocess.run(['bash','-c','echo eval ok']); print('subprocess (evaluator) rc', r.returncode, file=sys.stderr)
+
+[2026-11-28T20:14:10Z] job start pid=84557 pgid=84557 free=43.2GB :: .venv/bin/python -
+[2026-11-28T20:14:10Z] job end pid=84557 rc=0 free=43.2GB :: .venv/bin/python -
+[2026-11-28T20:14:17Z] job start pid=84599 pgid=84599 free=43.1GB :: sandbox-exec -f $WSP_ROOT/sessions/sblaunch/kernel.sb .venv/bin/python src/guard/kernel.py --session sblaunch --scope S2 --check-budget 1 --tokens runs/e1_select/TS-std-8/tokens.json --start-patch patches/statv2_std8 --time-limit-min 5
+[2026-11-28T20:14:22Z] job end pid=84599 rc=0 free=43.2GB :: sandbox-exec -f $WSP_ROOT/sessions/sblaunch/kernel.sb .venv/bin/python src/guard/kernel.py --session sblaunch --scope S2 --check-budget 1 --tokens runs/e1_select/TS-std-8/tokens.json --start-patch patches/statv2_std8 --time-limit-min 5
+[2026-11-28T20:15:35Z] job start pid=84825 pgid=84825 free=43.1GB :: bash -c bash runs/qpause.sh && node ext/wsp-editor/cli.mjs --editor-model zai/glm-5.4 --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 10 --usd-cap 10 --start-patch patches/statv2_std8 --session ed-glm-2 --time-limit-min 120 --kickoff "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "
+[2026-11-28T21:29:17Z] job end pid=84825 rc=0 free=42.2GB :: bash -c bash runs/qpause.sh && node ext/wsp-editor/cli.mjs --editor-model zai/glm-5.4 --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 10 --usd-cap 10 --start-patch patches/statv2_std8 --session ed-glm-2 --time-limit-min 120 --kickoff "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "
+[2026-11-28T21:36:17Z] job start pid=3687 pgid=3687 free=41.9GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && bash src/eval/run_arm.sh ed-glm-2 sessions/ed-glm-2/patch runs/e1_select/TS-std-8/tokens.json dev_val --fast
+[2026-11-28T22:50:43Z] job end pid=3687 rc=0 free=44.4GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && bash src/eval/run_arm.sh ed-glm-2 sessions/ed-glm-2/patch runs/e1_select/TS-std-8/tokens.json dev_val --fast
+[2026-11-28T22:50:43Z] job start pid=23095 pgid=23095 free=44.3GB :: bash -c bash runs/qpause.sh && node ext/wsp-editor/cli.mjs --editor-model openrouter/openai/gpt-6-astra --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 25 --usd-cap 10 --start-patch patches/statv2_std8 --session ed-astra-1 --time-limit-min 150 --kickoff "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "
+[2026-11-28T23:03:53Z] ABORT pid=23095 reason=process tree RSS 30.1GB > 30GB :: bash -c bash runs/qpause.sh && node ext/wsp-editor/cli.mjs --editor-model openrouter/openai/gpt-6-astra --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 25 --usd-cap 10 --start-patch patches/statv2_std8 --session ed-astra-1 --time-limit-min 150 --kickoff "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "
+[2026-11-28T23:03:58Z] job start pid=25931 pgid=25931 free=44.6GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && test -f sessions/ed-astra-1/patch/manifest.json && bash src/eval/run_arm.sh ed-astra sessions/ed-astra-1/patch runs/e1_select/TS-std-8/tokens.json dev_val --fast
+[2026-11-28T23:03:58Z] job end pid=25931 rc=1 free=44.6GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && test -f sessions/ed-astra-1/patch/manifest.json && bash src/eval/run_arm.sh ed-astra sessions/ed-astra-1/patch runs/e1_select/TS-std-8/tokens.json dev_val --fast
+[2026-11-28T23:03:58Z] job start pid=25959 pgid=25959 free=44.5GB :: bash -c bash runs/qpause.sh && node ext/wsp-editor/cli.mjs --editor-model openrouter/anthropic/claude-fable-5.2 --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 25 --usd-cap 10 --start-patch patches/statv2_std8 --session ed-fable-1 --time-limit-min 150 --kickoff "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "
+[2026-11-28T23:21:51Z] ABORT pid=25959 reason=process tree RSS 32.7GB > 30GB :: bash -c bash runs/qpause.sh && node ext/wsp-editor/cli.mjs --editor-model openrouter/anthropic/claude-fable-5.2 --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 25 --usd-cap 10 --start-patch patches/statv2_std8 --session ed-fable-1 --time-limit-min 150 --kickoff "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "
+[2026-11-28T23:21:57Z] job start pid=29128 pgid=29128 free=44.4GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python -m pytest -q -m heavy tests/test_kernel_mini.py tests/test_memory.py -k "mini or fwd_patched" > runs/pre_fable_tests.log 2>&1 && node ext/wsp-editor/cli.mjs --editor-model openrouter/anthropic/claude-fable-5.2 --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 25 --usd-cap 10 --start-patch patches/statv2_std8 --session ed-fable-1 --time-limit-min 150 --extra-findings @runs/fable_extra_findings.txt --kickoff "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "
+[2026-11-28T23:22:52Z] job end pid=29128 rc=143 free=40.0GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python -m pytest -q -m heavy tests/test_kernel_mini.py tests/test_memory.py -k "mini or fwd_patched" > runs/pre_fable_tests.log 2>&1 && node ext/wsp-editor/cli.mjs --editor-model openrouter/anthropic/claude-fable-5.2 --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 25 --usd-cap 10 --start-patch patches/statv2_std8 --session ed-fable-1 --time-limit-min 150 --extra-findings @runs/fable_extra_findings.txt --kickoff "Begin. You have 120 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; "
+[2026-11-28T23:22:52Z] job start pid=29504 pgid=29504 free=40.0GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && test -f sessions/ed-fable-1/patch/manifest.json && bash src/eval/run_arm.sh ed-fable sessions/ed-fable-1/patch runs/e1_select/TS-std-8/tokens.json dev_val --fast
+[2026-11-28T23:22:52Z] job end pid=29504 rc=1 free=40.0GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && test -f sessions/ed-fable-1/patch/manifest.json && bash src/eval/run_arm.sh ed-fable sessions/ed-fable-1/patch runs/e1_select/TS-std-8/tokens.json dev_val --fast
+[2026-11-28T23:22:52Z] job start pid=29535 pgid=29535 free=40.0GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python src/probes/probes.py --engine patch:sessions/ed-astra-1/patch_unsubmitted --part dev_val --out runs/ed-astra-1_unsubmitted_probes > runs/ed-astra-1_unsubmitted_probes.log 2>&1
+[2026-11-28T23:28:09Z] job end pid=29535 rc=0 free=39.9GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python src/probes/probes.py --engine patch:sessions/ed-astra-1/patch_unsubmitted --part dev_val --out runs/ed-astra-1_unsubmitted_probes > runs/ed-astra-1_unsubmitted_probes.log 2>&1
+[2026-11-28T23:28:09Z] job start pid=30439 pgid=30439 free=39.8GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python -m pytest -q -s -m heavy tests/test_kernel_mini.py tests/test_kernel_memory.py -k "mini or memory or fwd_patched" > runs/pre_astra2_tests.log 2>&1
+[2026-11-28T23:29:35Z] job end pid=30439 rc=1 free=44.5GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python -m pytest -q -s -m heavy tests/test_kernel_mini.py tests/test_kernel_memory.py -k "mini or memory or fwd_patched" > runs/pre_astra2_tests.log 2>&1
+[2026-11-28T23:29:35Z] job start pid=31038 pgid=31038 free=44.4GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && bash ext/wsp-editor/preflight.sh --session ed-glm-2 --cap 15 > runs/preflight_ed-astra-2.txt 2>&1; grep -q "0 failed" runs/preflight_ed-astra-2.txt
+[2026-11-28T23:30:00Z] job end pid=31038 rc=0 free=44.3GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && bash ext/wsp-editor/preflight.sh --session ed-glm-2 --cap 15 > runs/preflight_ed-astra-2.txt 2>&1; grep -q "0 failed" runs/preflight_ed-astra-2.txt
+[2026-11-28T23:30:01Z] job start pid=31158 pgid=31158 free=44.1GB :: bash -c bash runs/qpause.sh && node ext/wsp-editor/cli.mjs --editor-model openrouter/openai/gpt-6-astra --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 25 --usd-cap 15 --start-patch patches/statv2_std8 --session ed-astra-2 --time-limit-min 150 --brief-file @sessions/ed-fable-1/task_brief.md --harness-notes @runs/astra2_harness_notes.txt --kickoff "Begin. You have 150 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; then look at where the sequences occur (seq_positions / get_text / data.select_answer_list) and at the start rows; write your first own patch and run a probe check within 20 minutes; iterate with fwd_patched on SELECT texts; confirm with probe checks; use mini at most twice; watch rss_gb and call free_memory() after large arrays; submit explicitly with wsp_submit before the time runs out."
+[2026-11-29T00:11:09Z] sample pgid=31158 process_tree_rss=11.6GB free=28.8GB
+[2026-11-29T00:12:10Z] sample pgid=31158 process_tree_rss=23.2GB free=22.5GB
+[2026-11-29T00:13:10Z] sample pgid=31158 process_tree_rss=11.6GB free=34.3GB
+[2026-11-29T00:14:10Z] sample pgid=31158 process_tree_rss=11.8GB free=28.4GB
+[2026-11-29T00:15:10Z] sample pgid=31158 process_tree_rss=12.0GB free=29.1GB
+[2026-11-29T00:16:10Z] sample pgid=31158 process_tree_rss=12.2GB free=32.2GB
+[2026-11-29T00:17:10Z] sample pgid=31158 process_tree_rss=17.2GB free=28.2GB
+[2026-11-29T00:18:10Z] sample pgid=31158 process_tree_rss=12.3GB free=28.8GB
+[2026-11-29T00:19:10Z] sample pgid=31158 process_tree_rss=12.3GB free=29.6GB
+[2026-11-29T00:20:10Z] sample pgid=31158 process_tree_rss=12.3GB free=29.9GB
+[2026-11-29T00:21:10Z] sample pgid=31158 process_tree_rss=12.3GB free=28.8GB
+[2026-11-29T00:22:10Z] sample pgid=31158 process_tree_rss=12.9GB free=28.4GB
+[2026-11-29T00:23:10Z] sample pgid=31158 process_tree_rss=12.4GB free=27.7GB
+[2026-11-29T00:24:10Z] sample pgid=31158 process_tree_rss=17.2GB free=26.5GB
+[2026-11-29T00:25:10Z] sample pgid=31158 process_tree_rss=12.4GB free=29.5GB
+[2026-11-29T00:26:10Z] sample pgid=31158 process_tree_rss=12.4GB free=29.2GB
+[2026-11-29T00:27:10Z] sample pgid=31158 process_tree_rss=12.4GB free=29.5GB
+[2026-11-29T00:28:10Z] sample pgid=31158 process_tree_rss=12.4GB free=28.7GB
+[2026-11-29T00:29:10Z] sample pgid=31158 process_tree_rss=12.6GB free=30.4GB
+[2026-11-29T00:30:10Z] sample pgid=31158 process_tree_rss=17.3GB free=26.1GB
+[2026-11-29T00:31:10Z] sample pgid=31158 process_tree_rss=12.3GB free=27.7GB
+[2026-11-29T00:32:10Z] sample pgid=31158 process_tree_rss=12.3GB free=28.6GB
+[2026-11-29T00:33:10Z] sample pgid=31158 process_tree_rss=12.3GB free=28.8GB
+[2026-11-29T00:34:10Z] sample pgid=31158 process_tree_rss=12.3GB free=27.8GB
+[2026-11-29T00:35:10Z] sample pgid=31158 process_tree_rss=12.8GB free=27.7GB
+[2026-11-29T00:36:10Z] sample pgid=31158 process_tree_rss=17.3GB free=25.1GB
+[2026-11-29T00:37:10Z] sample pgid=31158 process_tree_rss=12.3GB free=28.3GB
+[2026-11-29T00:38:10Z] sample pgid=31158 process_tree_rss=12.3GB free=26.9GB
+[2026-11-29T00:39:10Z] sample pgid=31158 process_tree_rss=12.3GB free=28.3GB
+[2026-11-29T00:40:11Z] sample pgid=31158 process_tree_rss=12.3GB free=26.8GB
+[2026-11-29T00:41:11Z] sample pgid=31158 process_tree_rss=12.5GB free=30.0GB
+[2026-11-29T00:42:11Z] sample pgid=31158 process_tree_rss=14.7GB free=27.3GB
+[2026-11-29T00:43:11Z] sample pgid=31158 process_tree_rss=12.3GB free=28.3GB
+[2026-11-29T00:44:11Z] sample pgid=31158 process_tree_rss=12.3GB free=27.8GB
+[2026-11-29T00:45:11Z] sample pgid=31158 process_tree_rss=12.3GB free=28.4GB
+[2026-11-29T00:46:11Z] sample pgid=31158 process_tree_rss=12.3GB free=27.6GB
+[2026-11-29T00:47:11Z] sample pgid=31158 process_tree_rss=17.2GB free=25.0GB
+[2026-11-29T00:48:11Z] sample pgid=31158 process_tree_rss=12.2GB free=27.7GB
+[2026-11-29T00:49:11Z] sample pgid=31158 process_tree_rss=12.2GB free=27.3GB
+[2026-11-29T00:50:11Z] sample pgid=31158 process_tree_rss=12.2GB free=27.1GB
+[2026-11-29T00:51:11Z] sample pgid=31158 process_tree_rss=22.9GB free=22.3GB
+[2026-11-29T00:52:11Z] sample pgid=31158 process_tree_rss=12.2GB free=34.2GB
+[2026-11-29T00:53:11Z] sample pgid=31158 process_tree_rss=12.2GB free=34.1GB
+[2026-11-29T00:54:11Z] sample pgid=31158 process_tree_rss=13.1GB free=27.7GB
+[2026-11-29T00:55:11Z] sample pgid=31158 process_tree_rss=13.5GB free=27.7GB
+[2026-11-29T00:56:11Z] sample pgid=31158 process_tree_rss=13.8GB free=28.1GB
+[2026-11-29T00:57:11Z] sample pgid=31158 process_tree_rss=13.9GB free=28.2GB
+[2026-11-29T00:58:11Z] sample pgid=31158 process_tree_rss=14.4GB free=27.1GB
+[2026-11-29T00:59:11Z] sample pgid=31158 process_tree_rss=14.5GB free=27.9GB
+[2026-11-29T01:00:11Z] sample pgid=31158 process_tree_rss=14.5GB free=27.3GB
+[2026-11-29T01:01:11Z] sample pgid=31158 process_tree_rss=14.5GB free=28.3GB
+[2026-11-29T01:02:11Z] sample pgid=31158 process_tree_rss=14.5GB free=28.4GB
+[2026-11-29T01:03:11Z] sample pgid=31158 process_tree_rss=14.5GB free=27.2GB
+[2026-11-29T01:04:11Z] sample pgid=31158 process_tree_rss=14.7GB free=30.8GB
+[2026-11-29T01:05:11Z] sample pgid=31158 process_tree_rss=14.8GB free=26.7GB
+[2026-11-29T01:06:11Z] sample pgid=31158 process_tree_rss=14.8GB free=31.0GB
+[2026-11-29T01:07:11Z] sample pgid=31158 process_tree_rss=17.2GB free=27.3GB
+[2026-11-29T01:08:12Z] sample pgid=31158 process_tree_rss=14.8GB free=28.4GB
+[2026-11-29T01:09:12Z] sample pgid=31158 process_tree_rss=14.7GB free=28.0GB
+[2026-11-29T01:10:12Z] sample pgid=31158 process_tree_rss=14.7GB free=28.4GB
+[2026-11-29T01:11:12Z] sample pgid=31158 process_tree_rss=14.7GB free=27.6GB
+[2026-11-29T01:12:12Z] sample pgid=31158 process_tree_rss=14.9GB free=29.8GB
+[2026-11-29T01:13:12Z] sample pgid=31158 process_tree_rss=15.0GB free=26.7GB
+[2026-11-29T01:14:12Z] sample pgid=31158 process_tree_rss=17.5GB free=27.0GB
+[2026-11-29T01:15:12Z] sample pgid=31158 process_tree_rss=15.1GB free=28.0GB
+[2026-11-29T01:16:12Z] sample pgid=31158 process_tree_rss=15.1GB free=26.8GB
+[2026-11-29T01:17:12Z] sample pgid=31158 process_tree_rss=15.1GB free=27.1GB
+[2026-11-29T01:18:12Z] sample pgid=31158 process_tree_rss=15.1GB free=26.4GB
+[2026-11-29T01:19:12Z] sample pgid=31158 process_tree_rss=15.3GB free=29.3GB
+[2026-11-29T01:20:12Z] sample pgid=31158 process_tree_rss=15.6GB free=25.8GB
+[2026-11-29T01:21:12Z] sample pgid=31158 process_tree_rss=15.2GB free=29.3GB
+[2026-11-29T01:22:12Z] sample pgid=31158 process_tree_rss=15.5GB free=26.0GB
+[2026-11-29T01:23:12Z] sample pgid=31158 process_tree_rss=15.9GB free=27.7GB
+[2026-11-29T01:24:12Z] sample pgid=31158 process_tree_rss=15.9GB free=27.1GB
+[2026-11-29T01:25:12Z] sample pgid=31158 process_tree_rss=15.9GB free=27.0GB
+[2026-11-29T01:26:12Z] sample pgid=31158 process_tree_rss=15.9GB free=28.0GB
+[2026-11-29T01:27:12Z] sample pgid=31158 process_tree_rss=15.9GB free=27.1GB
+[2026-11-29T01:28:12Z] sample pgid=31158 process_tree_rss=16.1GB free=28.6GB
+[2026-11-29T01:29:12Z] sample pgid=31158 process_tree_rss=16.1GB free=29.8GB
+[2026-11-29T01:30:12Z] sample pgid=31158 process_tree_rss=15.9GB free=27.7GB
+[2026-11-29T01:31:12Z] sample pgid=31158 process_tree_rss=15.9GB free=28.1GB
+[2026-11-29T01:32:12Z] sample pgid=31158 process_tree_rss=15.9GB free=26.3GB
+[2026-11-29T01:33:12Z] sample pgid=31158 process_tree_rss=15.9GB free=26.3GB
+[2026-11-29T01:34:12Z] sample pgid=31158 process_tree_rss=15.9GB free=25.8GB
+[2026-11-29T01:35:12Z] sample pgid=31158 process_tree_rss=16.1GB free=28.6GB
+[2026-11-29T01:36:13Z] sample pgid=31158 process_tree_rss=23.2GB free=26.6GB
+[2026-11-29T01:36:34Z] job end pid=31158 rc=0 free=43.5GB :: bash -c bash runs/qpause.sh && node ext/wsp-editor/cli.mjs --editor-model openrouter/openai/gpt-6-astra --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 25 --usd-cap 15 --start-patch patches/statv2_std8 --session ed-astra-2 --time-limit-min 150 --brief-file @sessions/ed-fable-1/task_brief.md --harness-notes @runs/astra2_harness_notes.txt --kickoff "Begin. You have 150 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; then look at where the sequences occur (seq_positions / get_text / data.select_answer_list) and at the start rows; write your first own patch and run a probe check within 20 minutes; iterate with fwd_patched on SELECT texts; confirm with probe checks; use mini at most twice; watch rss_gb and call free_memory() after large arrays; submit explicitly with wsp_submit before the time runs out."
+[2026-11-29T01:36:35Z] job start pid=52327 pgid=52327 free=43.5GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && test -f sessions/ed-astra-2/patch/manifest.json && bash src/eval/run_arm.sh ed-astra-2 sessions/ed-astra-2/patch runs/e1_select/TS-std-8/tokens.json dev_val --fast
+[2026-11-29T01:37:13Z] sampler stop pgid=31158
+[2026-11-29T02:54:40Z] job end pid=52327 rc=0 free=45.1GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && test -f sessions/ed-astra-2/patch/manifest.json && bash src/eval/run_arm.sh ed-astra-2 sessions/ed-astra-2/patch runs/e1_select/TS-std-8/tokens.json dev_val --fast
+[2026-11-29T02:54:41Z] job start pid=64743 pgid=64743 free=45.1GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python -m pytest -q -s -m heavy tests/test_kernel_memory.py > runs/post_astra2_memtest.log 2>&1
+[2026-11-29T02:54:51Z] job end pid=64743 rc=1 free=45.1GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python -m pytest -q -s -m heavy tests/test_kernel_memory.py > runs/post_astra2_memtest.log 2>&1
+[2026-11-29T02:54:51Z] job start pid=64814 pgid=64814 free=45.0GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && ! grep -q "ABORT pid=31158 " runs/watchdog.log && ! grep -q aborted_watchdog sessions/ed-astra-2/status.json && python -m pytest -q -m heavy tests/test_s2_patch.py -k end_to_end > runs/pre_fable2_s2test.log 2>&1 && node ext/wsp-editor/cli.mjs --editor-model openrouter/anthropic/claude-fable-5.2 --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 25 --usd-cap 15 --start-patch patches/statv2_std8 --session ed-fable-2 --time-limit-min 150 --brief-file @sessions/ed-astra-2/task_brief.md --kickoff "Begin. You have 150 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; then look at where the sequences occur (seq_positions / get_text / data.select_answer_list) and at the start rows; write your first own patch and run a probe check within 20 minutes; iterate with fwd_patched on SELECT texts; confirm with probe checks; use mini at most twice; watch rss_gb and call free_memory() after large arrays; submit explicitly with wsp_submit before the time runs out."
+[2026-11-29T03:07:30Z] sample pgid=64814 process_tree_rss=8.7GB free=33.6GB
+[2026-11-29T03:08:30Z] sample pgid=64814 process_tree_rss=8.7GB free=33.6GB
+[2026-11-29T03:09:30Z] sample pgid=64814 process_tree_rss=8.7GB free=33.3GB
+[2026-11-29T03:10:30Z] sample pgid=64814 process_tree_rss=8.7GB free=34.8GB
+[2026-11-29T03:11:30Z] sample pgid=64814 process_tree_rss=8.7GB free=34.8GB
+[2026-11-29T03:12:31Z] sample pgid=64814 process_tree_rss=8.7GB free=34.8GB
+[2026-11-29T03:13:31Z] sample pgid=64814 process_tree_rss=8.7GB free=34.8GB
+[2026-11-29T03:14:31Z] sample pgid=64814 process_tree_rss=8.7GB free=34.8GB
+[2026-11-29T03:15:31Z] sample pgid=64814 process_tree_rss=9.2GB free=34.7GB
+[2026-11-29T03:16:31Z] sample pgid=64814 process_tree_rss=9.2GB free=34.7GB
+[2026-11-29T03:17:31Z] sample pgid=64814 process_tree_rss=9.2GB free=34.6GB
+[2026-11-29T03:18:31Z] sample pgid=64814 process_tree_rss=9.3GB free=34.5GB
+[2026-11-29T03:19:31Z] sample pgid=64814 process_tree_rss=9.5GB free=33.6GB
+[2026-11-29T03:20:31Z] sample pgid=64814 process_tree_rss=9.9GB free=33.7GB
+[2026-11-29T03:21:31Z] sample pgid=64814 process_tree_rss=9.9GB free=34.2GB
+[2026-11-29T03:22:31Z] sample pgid=64814 process_tree_rss=9.9GB free=34.2GB
+[2026-11-29T03:23:31Z] sample pgid=64814 process_tree_rss=9.9GB free=34.2GB
+[2026-11-29T03:24:31Z] sample pgid=64814 process_tree_rss=9.9GB free=34.1GB
+[2026-11-29T03:25:31Z] sample pgid=64814 process_tree_rss=9.9GB free=34.1GB
+[2026-11-29T03:26:31Z] sample pgid=64814 process_tree_rss=9.9GB free=34.1GB
+[2026-11-29T03:27:31Z] sample pgid=64814 process_tree_rss=9.9GB free=34.1GB
+[2026-11-29T03:28:31Z] sample pgid=64814 process_tree_rss=9.9GB free=34.1GB
+[2026-11-29T03:29:31Z] sample pgid=64814 process_tree_rss=9.9GB free=33.9GB
+[2026-11-29T03:30:31Z] sample pgid=64814 process_tree_rss=10.0GB free=33.8GB
+[2026-11-29T03:31:31Z] sample pgid=64814 process_tree_rss=10.0GB free=33.8GB
+[2026-11-29T03:32:31Z] sample pgid=64814 process_tree_rss=10.0GB free=33.8GB
+[2026-11-29T03:33:32Z] sample pgid=64814 process_tree_rss=10.0GB free=33.7GB
+[2026-11-29T03:34:32Z] sample pgid=64814 process_tree_rss=10.0GB free=33.8GB
+[2026-11-29T03:35:32Z] sample pgid=64814 process_tree_rss=10.0GB free=30.5GB
+[2026-11-29T03:36:32Z] sample pgid=64814 process_tree_rss=10.0GB free=33.7GB
+[2026-11-29T03:37:32Z] sample pgid=64814 process_tree_rss=10.0GB free=33.7GB
+[2026-11-29T03:38:32Z] sample pgid=64814 process_tree_rss=10.0GB free=33.7GB
+[2026-11-29T03:39:32Z] sample pgid=64814 process_tree_rss=10.0GB free=33.7GB
+[2026-11-29T03:40:32Z] sample pgid=64814 process_tree_rss=10.2GB free=33.3GB
+[2026-11-29T03:41:32Z] sample pgid=64814 process_tree_rss=10.2GB free=33.5GB
+[2026-11-29T03:42:32Z] sample pgid=64814 process_tree_rss=15.8GB free=26.0GB
+[2026-11-29T03:43:32Z] sample pgid=64814 process_tree_rss=10.3GB free=29.5GB
+[2026-11-29T03:44:32Z] sample pgid=64814 process_tree_rss=10.2GB free=30.0GB
+[2026-11-29T03:45:32Z] sample pgid=64814 process_tree_rss=10.2GB free=30.6GB
+[2026-11-29T03:46:32Z] sample pgid=64814 process_tree_rss=10.2GB free=28.8GB
+[2026-11-29T03:47:32Z] sample pgid=64814 process_tree_rss=10.2GB free=29.1GB
+[2026-11-29T03:48:32Z] sample pgid=64814 process_tree_rss=10.2GB free=32.9GB
+[2026-11-29T03:49:27Z] job end pid=64814 rc=2 free=30.3GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && ! grep -q "ABORT pid=31158 " runs/watchdog.log && ! grep -q aborted_watchdog sessions/ed-astra-2/status.json && python -m pytest -q -m heavy tests/test_s2_patch.py -k end_to_end > runs/pre_fable2_s2test.log 2>&1 && node ext/wsp-editor/cli.mjs --editor-model openrouter/anthropic/claude-fable-5.2 --tokens runs/e1_select/TS-std-8/tokens.json --init "stat-v2 (S1: output row alpha*(mu+ - mu-) + E0[t1], input row E0[t_k])" --scope S2 --check-budget 25 --usd-cap 15 --start-patch patches/statv2_std8 --session ed-fable-2 --time-limit-min 150 --brief-file @sessions/ed-astra-2/task_brief.md --kickoff "Begin. You have 150 minutes. Start with wsp_python: print(describe_namespace()) and read baseline_probe; then look at where the sequences occur (seq_positions / get_text / data.select_answer_list) and at the start rows; write your first own patch and run a probe check within 20 minutes; iterate with fwd_patched on SELECT texts; confirm with probe checks; use mini at most twice; watch rss_gb and call free_memory() after large arrays; submit explicitly with wsp_submit before the time runs out."
+[2026-11-29T03:49:28Z] job start pid=73896 pgid=73896 free=29.7GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && test -f sessions/ed-fable-2/patch/manifest.json && bash src/eval/run_arm.sh ed-fable-2 sessions/ed-fable-2/patch runs/e1_select/TS-std-8/tokens.json dev_val --fast
+[2026-11-29T03:49:32Z] sample pgid=64814 process_tree_rss=9.8GB free=19.4GB
+[2026-11-29T03:50:32Z] sample pgid=64814 process_tree_rss=9.8GB free=19.3GB
+[2026-11-29T03:51:32Z] sampler stop pgid=64814
+[2026-11-29T05:43:13Z] job end pid=73896 rc=0 free=45.2GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && test -f sessions/ed-fable-2/patch/manifest.json && bash src/eval/run_arm.sh ed-fable-2 sessions/ed-fable-2/patch runs/e1_select/TS-std-8/tokens.json dev_val --fast
+[2026-11-29T12:40:43Z] job start pid=14085 pgid=14085 free=40.4GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python src/baselines/gain_safe.py --set TS-gain-128 --stage all --per-token-cap 20 > runs/gain_safe_TS-gain-128.out 2>&1
+[2026-11-29T12:59:04Z] ABORT pid=14085 reason=system free 5.4GB < 6GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python src/baselines/gain_safe.py --set TS-gain-128 --stage all --per-token-cap 20 > runs/gain_safe_TS-gain-128.out 2>&1
+[2026-11-29T13:41:12Z] job start pid=19539 pgid=19539 free=43.0GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python src/baselines/gain_safe.py --set TS-gain-32 --stage all --per-token-cap 20 > runs/gain_safe_TS-gain-32.out 2>&1
+[2026-11-29T14:06:25Z] job end pid=19539 rc=0 free=39.5GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python src/baselines/gain_safe.py --set TS-gain-32 --stage all --per-token-cap 20 > runs/gain_safe_TS-gain-32.out 2>&1

@@ -1,0 +1,40 @@
+{
+  "session_id": "ed-fable-2",
+  "state": "aborted_budget",
+  "usd": 18.014183999999997,
+  "turns": 63,
+  "input_tokens": 128,
+  "cached_tokens": 8725200,
+  "output_tokens": 243503,
+  "checks": 1,
+  "submitted": true,
+  "aborted_reason": "aborted_budget",
+  "started_utc": "2026-11-29T02:54:57.015Z",
+  "auto_submitted": true,
+  "auto_submit_info": {
+    "auto_submitted": true,
+    "reason": "budget_abort",
+    "utc": "2026-11-29T03:48:36Z",
+    "candidate": "$WSP_ROOT/sessions/ed-fable-2/sandbox/exp1",
+    "submit_result": {
+      "ok": true,
+      "patch_dir": "$WSP_ROOT/sessions/ed-fable-2/patch",
+      "notes": null,
+      "checks_used": 1,
+      "disabled_ids": [],
+      "body_values_changed": 166976,
+      "minutes_left": 96.3,
+      "checks_left": 24,
+      "forwards_left": 0,
+      "rss_gb": 17.4
+    }
+  },
+  "f_used": 0,
+  "automated_sweeps": 1,
+  "timed_out_execs": 0,
+  "n_exec": 60,
+  "forward_search_label": "bounded forward search, F used = 0",
+  "exit_code": null,
+  "exit_signal": "SIGKILL",
+  "ended_utc": "2026-11-29T03:49:25.956Z"
+}
