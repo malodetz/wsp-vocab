@@ -62,14 +62,38 @@ def text_state_dict(path: str) -> dict[str, torch.Tensor]:
 
 
 def load_text_model(path: str, device: torch.device | str = "cuda") -> tuple[torch.nn.Module, dict]:
-    from transformers import AutoConfig, Qwen3_5ForCausalLM
+    """Text model of a pinned checkpoint on `device`, one copy of the weights. model_type 'lfm2' (T3 testbed, plain text
+    checkpoint: keys as-is, tied lm_head) or 'qwen3_5' (VLM checkpoint: only the 426 text tensors, remapped, v1 reference)."""
+    from transformers import AutoConfig
 
     cfg = AutoConfig.from_pretrained(path)
-    text_cfg = cfg.get_text_config() if hasattr(cfg, "get_text_config") else cfg
-    with torch.device("meta"):
-        model = Qwen3_5ForCausalLM(text_cfg)
-    sd = text_state_dict(path)
+    if cfg.model_type == "lfm2":
+        from transformers import Lfm2ForCausalLM
+
+        with torch.device("meta"):
+            model = Lfm2ForCausalLM(cfg)
+        from safetensors import safe_open
+
+        sd: dict[str, torch.Tensor] = {}
+        shards = sorted(Path(path).glob("model-*.safetensors")) or [Path(path) / "model.safetensors"]
+        for shard in shards:
+            with safe_open(str(shard), framework="pt", device="cpu") as f:
+                for k in f.keys():
+                    sd[k] = f.get_tensor(k)
+        text_cfg = cfg
+    elif cfg.model_type == "qwen3_5":
+        from transformers import Qwen3_5ForCausalLM
+
+        text_cfg = cfg.get_text_config() if hasattr(cfg, "get_text_config") else cfg
+        with torch.device("meta"):
+            model = Qwen3_5ForCausalLM(text_cfg)
+        sd = text_state_dict(path)
+    else:
+        raise ValueError(f"unsupported model_type {cfg.model_type!r} (lfm2, qwen3_5)")
     n_tensors = len(sd)
+    expected_params = sum(t.numel() for t in sd.values()) + (0 if "lm_head.weight" in sd else 0)  # tied head counted once
+    if "lm_head.weight" in sd:
+        expected_params -= sd["lm_head.weight"].numel()  # tied: the same storage under two names
     tied = bool(getattr(text_cfg, "tie_word_embeddings", True))
     if tied:  # one Parameter object for both names, so assign keeps them tied
         emb = torch.nn.Parameter(sd["model.embed_tokens.weight"], requires_grad=False)
@@ -81,7 +105,7 @@ def load_text_model(path: str, device: torch.device | str = "cuda") -> tuple[tor
     # non-persistent buffers (the RoPE inv_freq tables) are computed at __init__ and are not in the checkpoint: rebuild
     # them on CPU (32 fp32 values) instead of leaving meta tensors that .to(device) cannot copy
     meta_bufs = [n for n, b in model.named_buffers() if b.is_meta]
-    if meta_bufs:
+    if meta_bufs and cfg.model_type == "qwen3_5":
         from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5TextRotaryEmbedding
 
         model.model.rotary_emb = Qwen3_5TextRotaryEmbedding(config=text_cfg)
@@ -93,16 +117,28 @@ def load_text_model(path: str, device: torch.device | str = "cuda") -> tuple[tor
     if meta_left:
         raise RuntimeError(f"tensors never materialised: {meta_left[:5]}")
     n_params = sum(p.numel() for p in model.parameters())
-    if n_params != V1_N_PARAMS or n_tensors != V1_N_TENSORS:
+    if cfg.model_type == "qwen3_5" and (n_params != V1_N_PARAMS or n_tensors != V1_N_TENSORS):
         raise RuntimeError(f"text backbone mismatch: {n_params:,} params / {n_tensors} tensors (v1: {V1_N_PARAMS:,} / {V1_N_TENSORS})")
+    if n_params != expected_params:
+        raise RuntimeError(f"parameter count mismatch: model {n_params:,} vs checkpoint {expected_params:,}")
     info = {
-        "model_class": type(model).__name__, "config_class": type(text_cfg).__name__, "n_tensors": n_tensors, "n_params": n_params,
+        "model_type": cfg.model_type, "model_class": type(model).__name__, "config_class": type(text_cfg).__name__, "n_tensors": n_tensors, "n_params": n_params,
         "tied_lm_head": model.lm_head.weight is model.model.embed_tokens.weight, "dtype": str(next(model.parameters()).dtype),
-        "attn_implementation": getattr(text_cfg, "_attn_implementation", None),
-        "layer_types": {k: sum(1 for t in text_cfg.layer_types if t == k) for k in set(text_cfg.layer_types)},
+        "attn_implementation": getattr(text_cfg, "_attn_implementation", None), "vocab_size": int(text_cfg.vocab_size), "hidden_size": int(text_cfg.hidden_size),
+        "layer_types": {k: sum(1 for t in text_cfg.layer_types if t == k) for k in set(text_cfg.layer_types)} if getattr(text_cfg, "layer_types", None) else None,
+        "conv_kernel": ("causal_conv1d" if _has_causal_conv1d() else "reference torch path (causal_conv1d not installed)") if cfg.model_type == "lfm2" else None,
         "device": str(device),
     }
     return model, info
+
+
+def _has_causal_conv1d() -> bool:
+    try:
+        import causal_conv1d  # noqa: F401
+
+        return True
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def structural_copy(model: torch.nn.Module) -> torch.nn.Module:
@@ -171,6 +207,15 @@ class TorchBaseEngine(BaseEngine):
 
         self.hf = Tokenizer.from_file(str(Path(self.model_dir) / "tokenizer.json"))
         self.tok = AutoTokenizer.from_pretrained(self.model_dir)
+        # model-derived constants (v1's src.model.base constants are Qwen3.5-4B's; the T3 testbed has V=128000, D=2048)
+        cfg = self.model.config
+        self.V, self.D = int(cfg.vocab_size), int(cfg.hidden_size)
+        eos = [cfg.eos_token_id] if getattr(cfg, "eos_token_id", None) is not None else []
+        gc_path = Path(self.model_dir) / "generation_config.json"
+        if gc_path.exists():
+            g = json.loads(gc_path.read_text()).get("eos_token_id", [])
+            eos += g if isinstance(g, list) else [g]
+        self.stop_ids = {int(e) for e in eos}
         torch.cuda.reset_peak_memory_stats()
 
     # ---- facts -----------------------------------------------------------------------------
@@ -225,9 +270,10 @@ class TorchBaseEngine(BaseEngine):
 
     # ---- generation ----------------------------------------------------------------------
     @torch.inference_mode()
-    def generate(self, prompt: list[int], max_old_tokens: int, stop_ids=STOP_IDS) -> dict:
+    def generate(self, prompt: list[int], max_old_tokens: int, stop_ids=None) -> dict:
         """Greedy decoding with the model's own cache; the length limit applies to the expanded old-token count of the
         generated part (identity for the base model). argmax in fp32 like the MLX engine."""
+        stop_ids = self.stop_ids if stop_ids is None else stop_ids
         x = self._ids(prompt)
         torch.cuda.synchronize()
         t0 = time.perf_counter()
@@ -286,7 +332,7 @@ class TorchPatchedEngine(TorchBaseEngine):
         else:
             super().__init__(model_dir, device=device)
         delta = load_arrays(self.patch_dir / "delta.safetensors")
-        m, d = self.m, D
+        m, d = self.m, self.D  # model-derived D (Qwen3.5: 2560, LFM2: 2048)
         dev = self.device
         if m == 0:
             self.E_in_new = torch.zeros((0, d), dtype=torch.bfloat16, device=dev)
@@ -343,6 +389,7 @@ class TorchPatchedEngine(TorchBaseEngine):
     def _embed(self, x: torch.Tensor) -> torch.Tensor:
         if self.m == 0:
             return self.E[x]
+        V = self.V  # model-derived (v1 add-rows mode: new ids >= V)
         emb = self.E[x.clamp(max=V - 1)]
         is_new = x >= V
         if bool(is_new.any()):
@@ -372,7 +419,8 @@ class TorchPatchedEngine(TorchBaseEngine):
 
     # ------------------------------------------------------------------ generation
     @torch.inference_mode()
-    def generate(self, prompt: list[int], max_old_tokens: int, stop_ids=STOP_IDS) -> dict:
+    def generate(self, prompt: list[int], max_old_tokens: int, stop_ids=None) -> dict:
+        stop_ids = self.stop_ids if stop_ids is None else stop_ids
         x = self._ids(prompt)
         torch.cuda.synchronize()
         t0 = time.perf_counter()

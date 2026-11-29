@@ -1,0 +1,86 @@
+[
+ {
+  "attempt": "baseline_a1",
+  "outcome": "READY",
+  "attention": "flashinfer (default)",
+  "first_error": null
+ },
+ {
+  "attempt": "dspark_a1",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer",
+  "first_error": "Exception: Capture cuda graph failed: Could not find nvcc and default cuda_home='/usr/local/cuda' doesn't exist"
+ },
+ {
+  "attempt": "dspark_a2",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer",
+  "first_error": "FileNotFoundError: [Errno 2] No such file or directory: 'ninja'"
+ },
+ {
+  "attempt": "dspark_a3",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer",
+  "first_error": "Exception: Capture cuda graph failed: Ninja build failed. Ninja output:"
+ },
+ {
+  "attempt": "dspark_a4",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer",
+  "first_error": "Exception: Capture cuda graph failed: Ninja build failed. Ninja output:"
+ },
+ {
+  "attempt": "dspark_a5",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer",
+  "first_error": "Exception: Capture cuda graph failed: Ninja build failed. Ninja output:"
+ },
+ {
+  "attempt": "dspark_a6",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer",
+  "first_error": "OSError: libcudart.so.13: cannot open shared object file: No such file or directory"
+ },
+ {
+  "attempt": "dspark_a7",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer",
+  "first_error": "Exception: Capture cuda graph failed: Ninja build failed. Ninja output:"
+ },
+ {
+  "attempt": "dspark_a8_triton",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer --attention-backend triton --speculative-draft-attention-backend triton",
+  "first_error": "AssertionError: Lfm2ForCausalLM does not support triton attention backend, as the first layer might not be an attention layer"
+ },
+ {
+  "attempt": "dspark_a9_fa4",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer --attention-backend fa4 --speculative-draft-attention-backend fa4",
+  "first_error": "Exception: Capture cuda graph failed: Failed to build JIT module sgl_kernel_jit_fused_rope_true_64_false_bf16_t_bf16_t in /home/grey/.cache/sglang/jit/sm89/sgl_"
+ },
+ {
+  "attempt": "dspark_a10_fa4",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer --attention-backend fa4 --speculative-draft-attention-backend fa4",
+  "first_error": "Exception: Capture cuda graph failed: Failed to build JIT module sgl_kernel_jit_fused_rope_true_64_false_bf16_t_bf16_t in /home/grey/.cache/sglang/jit/sm89/sgl_"
+ },
+ {
+  "attempt": "dspark_a11_fa4",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer --attention-backend fa4 --speculative-draft-attention-backend fa4",
+  "first_error": "AssertionError: paged KV not supported on SM 8.0"
+ },
+ {
+  "attempt": "dspark_a12_fi",
+  "outcome": "FAILED",
+  "attention": "--speculative-draft-attention-backend flashinfer",
+  "first_error": "Exception: Capture cuda graph failed: Ninja build failed. Ninja output:"
+ },
+ {
+  "attempt": "dspark_a13_fi",
+  "outcome": "READY",
+  "attention": "--speculative-draft-attention-backend flashinfer",
+  "first_error": null
+ }
+]

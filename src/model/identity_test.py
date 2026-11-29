@@ -44,15 +44,19 @@ def main() -> None:
     ap.add_argument("--n-texts", type=int, default=50)
     ap.add_argument("--max-old-tokens", type=int, default=128)
     ap.add_argument("--run-id", default="e2_identity")
+    ap.add_argument("--model", default="qwen35", choices=["qwen35", "lfm2"], help="v1 reference (default) or the T3 testbed")
     args = ap.parse_args()
     backend = current_backend()
+    from src.model.base import HF_REPO, t3_model_dir
+
+    model_dir = None if args.model == "qwen35" else t3_model_dir()
     rdir = ROOT / "runs" / args.run_id
     rdir.mkdir(parents=True, exist_ok=True)
     empty = ROOT / "patches" / "empty"
     if not (empty / "manifest.json").exists():
         write_patch(empty, TokenPatch(), np.zeros((0, 2560), dtype=np.float32), None, None, "S1", author="orchestrator:empty")
     t0 = time.perf_counter()
-    base = BaseEngine()
+    base = BaseEngine(model_dir)
     t_load = time.perf_counter() - t0
     t1 = time.perf_counter()
     pe = PatchedEngine(empty, share=base)
@@ -81,10 +85,10 @@ def main() -> None:
         same += g0["gen_ids"] == g1["gen_ids"]
         total_tok += g0["steps"]
         n += 1
-    info = {"backend": backend, "base_load_s": round(t_load, 2), "patched_construct_s": round(t_patched, 2)}
+    info = {"backend": backend, "model": args.model, "base_load_s": round(t_load, 2), "patched_construct_s": round(t_patched, 2)}
     info.update({k: v for k, v in getattr(base, "load_info", {}).items() if isinstance(v, (str, int, float, bool))})
     metrics = {
-        "backend": backend, "model_dir": str(base.model_dir), "revision": getattr(base, "revision", None), "shared_weights": True,
+        "backend": backend, "model": args.model, "model_dir": str(base.model_dir), "revision": getattr(base, "revision", None), "shared_weights": True,
         "n_prompts_logits": args.n_logits, "prefix_tokens": args.prefix_tokens, "positions_compared": n_pos,
         "max_abs_logit_diff_bf16": max_diff, "max_abs_logit": max_abs_logit, "max_abs_logit_diff_per_prompt": per_prompt,
         "n_texts": n, "identical_token_sequences": same, "tokens_compared": total_tok, "max_old_tokens": args.max_old_tokens,

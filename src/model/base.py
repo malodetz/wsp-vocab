@@ -16,6 +16,28 @@ MODEL_DIR = ROOT / "models" / "qwen35-4b-bf16"   # v1 MLX-converted text backbon
 HF_REPO = "Qwen/Qwen3.5-4B"                       # v2 torch path: the original HF checkpoint (VLM; only the text backbone is loaded)
 HF_REVISION = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"  # = runs/e0_convert/base_sha256.txt; pinned so v1 numbers stay comparable
 
+# v2 P0' testbed T3 (SPEC §7 amendment 2026-11-29, D7): LFM2.5-2.6B always thinks; the DSpark drafter has no embedding/lm_head
+# of its own (only markov_head.markov_w1/w2 [128000, 256]); rows 125017..127999 map to no token, 125017 is the DSpark mask token.
+T3_TARGET_REPO = "LiquidAI/LFM2.5-2.6B"
+T3_TARGET_REVISION = "7141b56cd4650af95c7c7b86983443aed050c96a"
+T3_DRAFTER_REPO = "LiquidAI/LFM2.5-2.6B-DSpark"
+T3_DRAFTER_REVISION = "458cedab07d0f7b2b05700c77e1aa463d43d6f04"
+T3_V, T3_D, T3_EOS_ID = 128_000, 2_048, 124_900
+T3_TOKENIZER_IDS = 125_017            # 124,893 BPE + 124 added; max token id 125,016
+T3_MASK_ID = 125_017                   # DSpark dflash_config.mask_token_id: never a reservoir row
+T3_RESERVOIR = (125_018, 127_999)     # 2,982 rows without a token (11.9x Qwen3.5-4B's 250)
+
+
+def t3_model_dir(which: str = "target") -> str:
+    """Local path of the pinned T3 checkpoint (from the HF cache; downloads once)."""
+    from huggingface_hub import snapshot_download
+
+    repo, rev = (T3_TARGET_REPO, T3_TARGET_REVISION) if which == "target" else (T3_DRAFTER_REPO, T3_DRAFTER_REVISION)
+    try:
+        return snapshot_download(repo, revision=rev, local_files_only=True)
+    except Exception:  # noqa: BLE001
+        return snapshot_download(repo, revision=rev)
+
 V = 248_320          # embedding rows (v1 add-rows mode: new tokens get IDs V, V+1, ...; v2 default: replace reservoir rows)
 D = 2_560            # hidden size
 USED_IDS = 248_070   # 248,044 BPE + 26 added tokens; IDs >= USED_IDS are padding rows

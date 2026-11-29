@@ -11,16 +11,15 @@ Nothing is deleted from this report; corrections are appended.
 
 | | |
 |---|---|
-| **Current stage** | **P0 in progress, paused by the user after the vertical slice** (2026-11-29 ~21:30 UTC). Gates 0, 1, 2 pass on the torch backend; gate 4 is green except `src/tok/tok_tests.py` (MLX-only loader, not ported yet); gates 3 and 6 (vLLM) are **blocked: the KV cache does not fit** on the 12 GB card next to the 8.56 GiB model and Windows' ~1 GB (P30, §12.5); gate 5 (kernel namespace on torch) not started. |
-| **Done** | Host re-check after B1/B2 (§12.1); setup (torch cu128, vLLM 0.34.0 + torch 2.14 cu130, LCB, self-tests); memory guardrails ported to Linux with one source of truth (§12.2, 15 tests); backend layer `src/backend/` with the v1 MLX engines moved verbatim and a PyTorch/CUDA port; vertical slice Qwen3.5-4B @851bf6e bf16 CUDA: token ids, identity (bit-exact, 6,400 positions), CONTROL NLL (§12.3–12.4). |
-| **Not done** | Gate 3 (M0 DEV-VAL on vLLM) and the native-MTP NFE_tgt baseline: `src/eval/vllm_run.py` is written and its step recorder is in place, but the engine failed to initialise three times (§12.5) and the fourth attempt (eager, 0.90, 8 seqs) was interrupted by the user before any result — **unmeasured**. Gate 5 kernel port, `tok_tests.py` port, torch denylist extension: not started. |
-| **Next** | Decide the vLLM memory configuration (§12.5 options), then run gate 3 + MTP on DEV-VAL through `runs/jobwrap.sh`; then gate 5. |
-| **Blockers** | **B3** vLLM KV cache on 12 GB (P30). |
-| **USD spent** | 0 (no editor sessions; `LEDGER.csv` unchanged). |
-| **GPU jobs** | none running; lock released. |
-| **Last update** | 2026-11-29 21:35 UTC |
+| **Current stage** | **P0′ (testbed T3 = LFM2.5-2.6B + DSpark on SGLang, D7)** in progress — steps 1–4 done (§13); DEV-VAL M0 baseline running; steps 5–6 next. |
+| **Done** | P0 gates 0, 1, 2 on Qwen3.5-4B/torch (§12); guardrails port (§12.2); T3 repos pinned + verified, tokenizer/reservoir facts (§13.1–13.2); SGLang 0.5.23 venv + working server command after 13 recorded attempts (§13.3); NFE runner with `spec_verify_ct` cross-check, 20-prompt sanity τ = 4.8 (§13.4); DEV-VAL with DSpark (§13.5). |
+| **Not done** | DEV-VAL baseline (running), LFM2 torch gates (identity, CONTROL NLL reference, round trip), SGLang export round trip, sampled smoke, pass@1 evaluation of the DEV-VAL runs, kernel smoke on torch. |
+| **Blockers** | none open (P33–P35 resolved: CUDA toolchain for the JIT inside the venv, no sudo). |
+| **USD spent** | 0 (no editor sessions). |
+| **GPU jobs** | SGLang baseline server under `runs/jobwrap.sh` (lock held). |
+| **Last update** | 2026-11-29 22:35 UTC |
 
-_(Superseded status of 2026-11-29 17:15 UTC: stopped at the host check, B1 bubblewrap missing, B2 15.5 GiB RAM — both resolved by the user, see §12.1.)_
+_(Superseded statuses: 17:15 UTC stopped at the host check; 21:35 UTC paused after the Qwen3.5 slice — §12.)_
 
 ---
 
@@ -259,3 +258,45 @@ Setup (`bash tools/wsl_setup.sh`, log `runs/p0_setup.log`): `.venv` torch **2.11
 - **21:05–21:12 — gate 0 and gate 1** under `jobwrap.sh` on Linux: splits materialized; identity bit-exact on 6,400 positions (480 s).
 - **21:12–21:25 — slice**: token ids 20/20 + 20/20, CONTROL NLL Δ −0.0003 (gate 2), HF speed. `vllm_run.py` written.
 - **21:25–21:35 — vLLM**: P31 fix (torch cu130); KV-cache failures at 0.85 / 0.90 / 0.95 (§12.5-3); eager attempt interrupted by the user. **Decision: commit and push, stop, report the memory issues.**
+
+
+---
+
+## 13. P0′ — testbed T3: LFM2.5-2.6B + DSpark on SGLang (2026-11-29, D7)
+
+Decision D7 (user, SPEC §7/§8 amendments dated 2026-11-29): T3 replaces Qwen3.5-4B as the NFE testbed; Qwen3.5-4B stays the v1 continuity reference (gates 1–2 passed); T2 deferred. LFM2.5-2.6B always thinks.
+
+### 13.1 Pins and checkpoint facts `[measured]` (`runs/p0_t3_repos.json`)
+
+| | target `LiquidAI/LFM2.5-2.6B` | drafter `LiquidAI/LFM2.5-2.6B-DSpark` |
+|---|---|---|
+| HF commit | `7141b56cd4650af95c7c7b86983443aed050c96a` (2026-11-03) | `458cedab07d0f7b2b05700c77e1aa463d43d6f04` (2026-08-20) |
+| weights | 5.02 GB bf16, 2 shards, 266 tensors | 0.61 GB bf16, 62 tensors |
+| architecture | `Lfm2ForCausalLM`: 30 layers = 22 `conv` + 8 `full_attention`, hidden 2048, 32 Q / 8 KV heads (head_dim 64), intermediate 10,752, conv_L_cache 3, rope_theta 1e7, vocab 128,000, **tied** | `Lfm2DSparkDraftModel` (config `model_type qwen3`): 5 attention layers, **block_size 9**, `markov_rank 256`, `dflash_config.mask_token_id 125017` ✓, `target_layer_ids [2, 9, 17, 21, 27]` ✓, `rope_is_neox_style false` ✓, `enable_confidence_head true`; tensors: `fc` (2048×10240 = 5 target layers), `hidden_norm`, `norm`, 5 × (q/k/v/o + q_norm/k_norm + MLP), `confidence_head.proj` (1×2304), **`markov_head.markov_w1/w2` (128000×256)**; **no embed / lm_head** ✓ |
+| eos / bos / pad | 124900 / 124894 / 124893; `generation_config` eos `[124900]` | — |
+
+### 13.2 Tokenizer and reservoir `[measured]` (`tools/t3_facts.py` → `runs/p0_t3/facts.json`)
+
+- BPE vocab **124,893** (ids 0–124,892) + **124 added tokens** (124,893–125,016; 100 of them `<|img_row_N_col_N|>` = 124,908–125,007, `special=True`) → 125,017 tokenizer entries; model rows 125,017–127,999 (**2,983**) map to no token; **125,017 = DSpark mask token** (excluded) → **reservoir 2,982 rows (125,018–127,999) = 11.9 × Qwen3.5-4B's 250**.
+- None of the no-token rows or the img ids occurs in 502 LCB prompts (SELECT + DEV-EDIT), the stored M0 answers on those parts, CODE-AUX, or the chat template (0 occurrences). The literal `<|img_row_1_col_1|>` does encode to its id (special added token), so img rows are reachable by text and are **not** a free reservoir.
+- Row norms (L2, fp32): `embed_tokens` trained rows mean 0.85 (0.42–1.29); the 2,982 reservoir rows are **near-identical copies** of one vector (norm 0.4256–0.4257, pairwise distance median 0.0), as are the 100 img rows (0.4256); mask row 0.5465. Drafter `markov_w1/w2`: trained rows ≈3.8/4.1 (median 4.2/4.3); reservoir rows small distinct vectors ≈0.32/0.34 (pairwise ≈0.41); img rows ≈0.32/0.34; mask 0.30/0.36. `[inference]` the reservoir rows are padding-like on both sides; replacing them changes nothing the tokenizer can address.
+
+### 13.3 SGLang server `[measured]` (`runs/p0_t3/sglang_attempts.json`, logs `runs/p0_t3/sglang_*.log`)
+
+`.venv_sglang` = SGLang 0.5.23 (2026-10-30; first release with DSpark-for-LFM2 is 0.5.19), torch 2.14.1+cu130, flashinfer 0.7.2, flash-attn-4 4.0.0b41, sglang-kernel 0.4.10, transformers 5.19.0 (`requirements-sglang-lock.txt`, 207 pins; `tools/wsl_setup.sh --with-sglang`; `sglang[all]` is not installable — it needs the flash-attn-4 pre-release marker, base `sglang` is used).
+
+**Working command (attempt 13 = the user's flags unchanged, no memory knob lowered):** `python -m sglang.launch_server --model-path <target@7141b56> --speculative-algorithm DSPARK --speculative-draft-model-path <drafter@458ceda> --speculative-draft-attention-backend flashinfer --disable-radix-cache --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384` → READY in 71 s; DSpark runner `gamma=9, verify_num_draft_tokens=10, query_token_num=9, sample_from_anchor=True, mask_token_id=125017`; weights 5.60 + 0.65 GB; KV pool 93,222 tokens (K 0.71 + V 0.71 GB; drafter 0.44 + 0.44 GB); CUDA graphs bs 1–8 (target verify 23 s, draft 14 s); **1.22 GB free** at the end. Baseline (same without `--speculative-*`): KV pool 195,229 tokens, 1.54 GB free. The server runs under `runs/jobwrap.sh` (`src/eval/sglang_server.sh start|stop`).
+
+The 12 failed attempts were all **environment, not memory**: (1) no `nvcc` (WSL has no CUDA toolkit; fixed with `CUDA_HOME` = the venv's pip toolkit `nvidia/cu13`); (2) `ninja` not on PATH (venv bin); (3–5, 7) flashinfer JIT: vendored CCCL rejects nvcc 13.5 vs CUDA 13.0 headers, then PTX 9.5 vs ptxas 9.0 from a mixed 13.0/13.5 toolchain (fixed by `nvidia-cuda-runtime==13.5.37` so headers/compiler agree); (6) my own too-broad cleanup deleted the shared `nvidia/cu13/lib` (restored from the owning packages' RECORDs); (8) triton backends: "Lfm2ForCausalLM does not support triton attention backend"; (9–10) `fa4`: sgl-kernel JIT link failures (`-lcudart` only versioned, `-lcuda` only under `/usr/lib/wsl/lib`) → fixed with venv-local symlinks + `LIBRARY_PATH`; (11) `fa4`: "paged KV not supported on SM 8.0" (Ada); (12) `-lcuda` symlink. All fixes are inside `.venv_sglang` or `src/eval/sglang_server.sh`; no sudo, no system change (P33–P35).
+
+### 13.4 NFE runner and acceptance sanity `[measured]` (`runs/p0_t3_sanity20_dspark`, `runs/p0_t3_sanity20_baseline`)
+
+`src/eval/sglang_run.py`: prompts = stock LCB messages rendered by the pinned tokenizer (template ends `<|im_start|>assistant\n<think>`), sent as `input_ids`; per request `spec_verify_ct` (target verify steps = target forwards, zero-accept steps included) and `completion_tokens` from `meta_info`; τ = completion/verify; cross-check on 5 prompts: `completion_tokens` = tokens of the returned text **+ 1 EOS** when finished, and verify ≤ committed — holds. Per-request `seed` is not a field of this SGLang version (sampling is governed by the server seed).
+
+20 code prompts, greedy, batch 1, max 2048: **with DSpark τ mean 4.82 / median 4.83 / pooled 4.47**, 245 tok/s, 54.9 target forwards/s, accept rate 0.42 — inside the vendor's range (~4.5 HumanEval), i.e. interleaved RoPE is in effect (the PR's Neox bug gives ~1.9). Baseline: τ = 1.0, 81.5 tok/s → **3.0× at batch 1**. Output: 89.4 % thinking tokens, 10.5 % code, 0 prose; 1/20 truncated at 2048.
+
+### 13.5 DEV-VAL M0 with DSpark `[measured]` (`runs/lfm2_m0_dev_val_dspark/`)
+
+Greedy, 151 problems, max_new_tokens 12,288 (context 16,384), server batch 8: 1,195,166 output tokens (mean 7,915, median 9,811); **44.4 % truncated** at 12,288, 43.7 % never reach `</think>` (empty code 44.4 %); token split **98.1 % think / 0.8 % prose / 1.1 % code** — v1's "75 % prose" does not transfer (the model spends its budget thinking). NFE: **target forwards per request mean 1,757 (median 2,026), total 265,353; τ mean 4.53, median 4.46, pooled 4.50**; 1,337 tok/s aggregate, 297 target forwards/s; wall 894 s. `[inference]` "high enough" for LCB thinking means ≥ 32k context (next phase); the paired baseline below uses the identical limit, so the NFE comparison is valid.
+
+_(steps 5–6 and the P0′ summary follow below as they complete)_

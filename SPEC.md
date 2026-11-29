@@ -196,6 +196,14 @@ Rules:
 - Sandboxes: evaluator `src/eval/evaluate.sh` uses Seatbelt on macOS and bubblewrap on Linux (`WSP_EVAL_UNSANDBOXED=1` only for debugging); the editor kernel is wrapped by `ext/wsp-editor/sandbox.mjs` (bwrap with `--dev-bind /dev` so CUDA and `/dev/dxg` work; network off; writes only in the session directory; refuses to run unsandboxed unless `WSP_ALLOW_UNSANDBOXED=1`).
 - pi: upstream `@earendil-works/pi-coding-agent` (tested 0.74.2 in the handoff; the extension detects optional flags such as `--no-mcp`). `.pi/settings.json` disables auto-compaction (a compaction call is an unaccounted extra model call and changes the editor's context).
 
+**Amendment 2026-11-29 (D7, user decision; the text above stays as written):**
+
+- **New primary NFE testbed T3** = `LiquidAI/LFM2.5-2.6B` (HF commit `7141b56cd4650af95c7c7b86983443aed050c96a`; `Lfm2ForCausalLM`: 30 layers = 22 short-conv + 8 GQA attention, 32/8 heads, tied embeddings, 128,000 vocab rows) + `LiquidAI/LFM2.5-2.6B-DSpark` (HF commit `458cedab07d0f7b2b05700c77e1aa463d43d6f04`; 327.7M drafter: 5 attention layers, block 9, Markov head rank 256, confidence head; **no embedding/lm_head of its own — it reuses the target's**; its only vocab-sized tensors are `markov_head.markov_w1/w2` [128000, 256]). This is the tensor set a DeepSeek-V4 replacement touches (embed, head, markov_w1, markov_w2), and it fits the 12 GB card (5.02 + 0.61 GB bf16, ~16 KiB KV per target token).
+- **NFE engine: SGLang** (the production engine), a version that includes DSpark-for-LFM2 (sgl-project/sglang PR #31041, merged 2026-08-31); own venv `.venv_sglang` (`tools/wsl_setup.sh --with-sglang`). vLLM is kept only for the optional P0' step 7.
+- `Qwen/Qwen3.5-4B` stays the v1 continuity reference on the torch backend (P0 gates 1–2 passed); it is no longer the NFE testbed. T2 (Qwen3-4B + DeepSpec drafters) is deferred (same weight-size problem, REPORT.md P30).
+- LFM2.5-2.6B always thinks (no switch): v1's non-thinking numbers (75.1 % prose etc.) do not transfer and are re-measured.
+- Memory as measured on this host (REPORT.md §12): RAM 23.5 GiB (user `.wslconfig` 24 GB + 16 GB swap); Windows holds ~1.1 GiB of the 12.28 GB VRAM; thresholds derive from MemTotal (`src/guard/meminfo.py`); VRAM is read from the engine's/torch counters, not from `nvidia-smi` (unreliable under WSL).
+
 ---
 
 ## 8. Phases
@@ -265,6 +273,18 @@ The editor's job in v2: improve the input role of replaced tokens and write the 
 Write the decision: does fixed-V vocabulary editing reduce NFE_tgt with speculative decoding on, without training? Include the transfer plan for DeepSeek-V4-Flash-0731 (placeholder reservoir, four matrices, SGLang serving at T = 0.2, the production logs needed to select tokens) — no production change is made by the agent.
 
 Global stop rules: any phase gate fails → stop, report, wait for the user. Δpass@1 < −10 pp on two consecutive frozen arms → stop constructions and report. Budget limits in §10.
+
+### Amendment 2026-11-29 — P0′ (testbed T3, D7; replaces the vLLM/Qwen3.5 NFE part of P0, everything else of P0 stands)
+
+Entry: P0 gates 0–2 passed on the torch backend (REPORT.md §12). GPU jobs through `runs/jobwrap.sh`, one at a time; `git pull --rebase` + push after each passed gate; stop after step 6 or at a blocker that cannot be resolved in 30 minutes; write the P0′ summary in REPORT.md.
+
+1. Pin both HF repos to commit SHAs (§7 amendment), download, verify the drafter config (`block_size 9`, `dflash_config.mask_token_id 125017`, `target_layer_ids [2, 9, 17, 21, 27]`, `rope_is_neox_style false`) and that its safetensors contain no embed/lm_head.
+2. Tokenizer facts: BPE vocab 124,893 + 124 added tokens (max id 125,016); rows 125,017–127,999 map to no token; 125,017 is the DSpark mask token (never a reservoir row). Row norms of `embed_tokens` and `markov_w1/w2` for 125,018–127,999 and for the 100 `<|img_row_N_col_N|>` tokens; check they never occur in LCB prompts/outputs; report the reservoir size next to Qwen3.5-4B's 250.
+3. `.venv_sglang` (separate, lock file, optional flag in `tools/wsl_setup.sh`). Launch target + drafter: `--speculative-algorithm DSPARK --speculative-draft-model-path <drafter> --speculative-draft-attention-backend flashinfer --disable-radix-cache`, starting with `--mem-fraction-static 0.80`, `--max-running-requests 8`, `--context-length` sized for thinking outputs. If init fails, lower one knob at a time and record every attempt. Baseline = the same command without the `--speculative-*` flags.
+4. `src/eval/sglang_run.py` with the artefacts of `runner.py`/`vllm_run.py`: prompt token ids from the pinned tokenizer; per-request target forwards from SGLang's speculative verify counter in `meta_info` (field name confirmed on the installed version, cross-checked against `completion_tokens` on 5 prompts); committed tokens, τ, NFE_tgt. Sanity check on 20 code prompts, greedy, batch 1: mean accept in the vendor's range (~4.5 on HumanEval); ~2 → suspect RoPE style (PR: 1.9 with Neox vs 5.1 interleaved).
+5. Torch backend for LFM2 (`transformers.Lfm2ForCausalLM`; record whether `causal_conv1d` or the reference path runs). Gates on LFM: identity (empty patch, 50 × 128 positions, bit-exact), CONTROL NLL (new reference value), token-id round trip on SELECT, `src/tok/tok_tests.py` and the kernel smoke (gate 5) on torch. Key deliverable: patched-checkpoint export → SGLang round trip — an empty patch exported as target + drafter (Markov rows carried through) must give identical greedy tokens **and** identical per-request NFE vs the original checkpoints.
+6. M0 on DEV-VAL with LFM2.5-2.6B: LCB prompt/extraction adapted to a thinking model (code block after `</think>`), `max_new_tokens` high enough, truncation rate reported; greedy for the NFE metric. Report pass@1, output tokens split into think / prose / code, NFE_tgt with and without DSpark, wall time, peak VRAM. Then a sampled-corpus smoke (T = 0.2, n = 2, 20 problems) with the drafter on.
+7. Optional, time-boxed to 30 min: one Qwen3.5-4B vLLM attempt (`--enforce-eager`, `max_num_seqs 4`, `max_model_len 4608`, `max_num_batched_tokens 1024`, `gpu_memory_utilization 0.95`, or an explicit KV-cache size). If it fails, record it and drop it.
 
 ---
 

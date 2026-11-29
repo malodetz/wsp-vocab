@@ -1,0 +1,317 @@
+{
+ "model_vocab_rows": 128000,
+ "tokenizer_entries": 125017,
+ "bpe_vocab_size": 124893,
+ "max_bpe_id": 124892,
+ "min_bpe_id": 0,
+ "added_tokens": 124,
+ "max_added_id": 125016,
+ "min_added_id": 124893,
+ "max_token_id": 125016,
+ "rows_without_token": {
+  "first": 125017,
+  "last": 127999,
+  "count": 2983,
+  "contiguous": true
+ },
+ "dspark_mask_token_id": 125017,
+ "mask_is_no_token_row": true,
+ "reservoir_rows_excluding_mask": {
+  "first": 125018,
+  "last": 127999,
+  "count": 2982
+ },
+ "img_tokens": {
+  "count": 100,
+  "first_id": 124908,
+  "last_id": 125007,
+  "all_special": true,
+  "all_added": true,
+  "content_example": "<|img_row_1_col_1|>",
+  "literal_encode_yields_id": true
+ },
+ "special_added_tokens": [
+  124893,
+  124894,
+  124895,
+  124896,
+  124897,
+  124898,
+  124899,
+  124900,
+  124903,
+  124904,
+  124907,
+  124908,
+  124909,
+  124910,
+  124911,
+  124912,
+  124913,
+  124914,
+  124915,
+  124916,
+  124917,
+  124918,
+  124919,
+  124920,
+  124921,
+  124922,
+  124923,
+  124924,
+  124925,
+  124926,
+  124927,
+  124928,
+  124929,
+  124930,
+  124931,
+  124932,
+  124933,
+  124934,
+  124935,
+  124936,
+  124937,
+  124938,
+  124939,
+  124940,
+  124941,
+  124942,
+  124943,
+  124944,
+  124945,
+  124946,
+  124947,
+  124948,
+  124949,
+  124950,
+  124951,
+  124952,
+  124953,
+  124954,
+  124955,
+  124956,
+  124957,
+  124958,
+  124959,
+  124960,
+  124961,
+  124962,
+  124963,
+  124964,
+  124965,
+  124966,
+  124967,
+  124968,
+  124969,
+  124970,
+  124971,
+  124972,
+  124973,
+  124974,
+  124975,
+  124976,
+  124977,
+  124978,
+  124979,
+  124980,
+  124981,
+  124982,
+  124983,
+  124984,
+  124985,
+  124986,
+  124987,
+  124988,
+  124989,
+  124990,
+  124991,
+  124992,
+  124993,
+  124994,
+  124995,
+  124996,
+  124997,
+  124998,
+  124999,
+  125000,
+  125001,
+  125002,
+  125003,
+  125004,
+  125005,
+  125006,
+  125007,
+  125008,
+  125009,
+  125010,
+  125011,
+  125012,
+  125013,
+  125014,
+  125015,
+  125016
+ ],
+ "eos": 124900,
+ "bos": 124894,
+ "pad": 124893,
+ "tie_word_embeddings": true,
+ "layer_types": {
+  "full_attention": 8,
+  "conv": 22
+ },
+ "max_producible_id": 125016,
+ "row_norms_L2_fp32": {
+  "embed_tokens": {
+   "trained_rows_sample": {
+    "n": 2000,
+    "mean": 0.8476,
+    "median": 0.8546,
+    "min": 0.4221,
+    "max": 1.2932
+   },
+   "added_tokens": {
+    "n": 124,
+    "mean": 0.4451,
+    "median": 0.4256,
+    "min": 0.3034,
+    "max": 0.9721
+   },
+   "img_tokens": {
+    "n": 100,
+    "mean": 0.4256,
+    "median": 0.4256,
+    "min": 0.4256,
+    "max": 0.4257
+   },
+   "reservoir_rows": {
+    "n": 2982,
+    "mean": 0.4257,
+    "median": 0.4257,
+    "min": 0.4256,
+    "max": 0.5361
+   },
+   "mask_token_row": [
+    0.5465
+   ],
+   "reservoir_pairwise_dist": {
+    "n": 64,
+    "mean": 0.0056,
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.3551
+   },
+   "reservoir_to_trained_nn_dist": {
+    "n": 64,
+    "mean": 0.4793,
+    "median": 0.4779,
+    "min": 0.4779,
+    "max": 0.5657
+   }
+  },
+  "markov_w1": {
+   "trained_rows_sample": {
+    "n": 2000,
+    "mean": 3.825,
+    "median": 4.1842,
+    "min": 0.2842,
+    "max": 9.4651
+   },
+   "added_tokens": {
+    "n": 124,
+    "mean": 0.5056,
+    "median": 0.3207,
+    "min": 0.2681,
+    "max": 7.2661
+   },
+   "img_tokens": {
+    "n": 100,
+    "mean": 0.3191,
+    "median": 0.3203,
+    "min": 0.2778,
+    "max": 0.3563
+   },
+   "reservoir_rows": {
+    "n": 2982,
+    "mean": 0.3196,
+    "median": 0.3196,
+    "min": 0.2708,
+    "max": 0.3688
+   },
+   "mask_token_row": [
+    0.3034
+   ],
+   "reservoir_pairwise_dist": {
+    "n": 64,
+    "mean": 0.4083,
+    "median": 0.4098,
+    "min": 0.384,
+    "max": 0.4312
+   },
+   "reservoir_to_trained_nn_dist": {
+    "n": 64,
+    "mean": 0.5257,
+    "median": 0.529,
+    "min": 0.486,
+    "max": 0.5607
+   }
+  },
+  "markov_w2": {
+   "trained_rows_sample": {
+    "n": 2000,
+    "mean": 4.0576,
+    "median": 4.2708,
+    "min": 0.3082,
+    "max": 11.8242
+   },
+   "added_tokens": {
+    "n": 124,
+    "mean": 0.6481,
+    "median": 0.3461,
+    "min": 0.3151,
+    "max": 6.8767
+   },
+   "img_tokens": {
+    "n": 100,
+    "mean": 0.3437,
+    "median": 0.3455,
+    "min": 0.3151,
+    "max": 0.3866
+   },
+   "reservoir_rows": {
+    "n": 2982,
+    "mean": 0.3437,
+    "median": 0.3436,
+    "min": 0.297,
+    "max": 0.3895
+   },
+   "mask_token_row": [
+    0.3617
+   ],
+   "reservoir_pairwise_dist": {
+    "n": 64,
+    "mean": 0.4088,
+    "median": 0.4083,
+    "min": 0.3876,
+    "max": 0.4324
+   },
+   "reservoir_to_trained_nn_dist": {
+    "n": 64,
+    "mean": 1.1374,
+    "median": 1.1397,
+    "min": 1.088,
+    "max": 1.1701
+   }
+  }
+ },
+ "occurrences_of_no_token_or_img_ids": {
+  "prompts_select_dev_edit": 0,
+  "m0_answers_select_dev_edit": 0,
+  "code_aux_files": 0,
+  "chat_template_ids": 0,
+  "img_literal_in_chat_template": false,
+  "n_prompts": 502
+ },
+ "qwen35_4b_reservoir_rows": 250,
+ "reservoir_ratio_vs_qwen": 11.93
+}

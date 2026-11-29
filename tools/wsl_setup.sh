@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
 # WSL2 (Ubuntu 22.04/24.04) setup for wsp-vocab v2: RTX 4070 Ti 12 GB, 32 GB RAM.
-# Run from the repo root: bash tools/wsl_setup.sh [--check] [--no-vllm]
+# Run from the repo root: bash tools/wsl_setup.sh [--check] [--no-vllm] [--with-sglang]
 # --check runs host checks only, without downloading or installing anything.
+# --with-sglang adds .venv_sglang (SGLang + DSpark, the v2 P0' NFE engine, SPEC §7 amendment 2026-11-29).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
 WITH_VLLM=1
 CHECK_ONLY=0
+WITH_SGLANG=0
 for arg in "$@"; do
   case "$arg" in
     --check) CHECK_ONLY=1 ;;
     --no-vllm) WITH_VLLM=0 ;;
-    *) echo "Usage: bash tools/wsl_setup.sh [--check] [--no-vllm]" >&2; exit 2 ;;
+    --with-sglang) WITH_SGLANG=1 ;;
+    *) echo "Usage: bash tools/wsl_setup.sh [--check] [--no-vllm] [--with-sglang]" >&2; exit 2 ;;
   esac
 done
 export PATH="$HOME/.local/bin:$PATH"
@@ -88,8 +91,20 @@ if ((WITH_VLLM)); then
   deactivate
 fi
 
-say "6. LiveCodeBench evaluator venv (.venv_lcb), pinned as in v1 (LCB @ 28fef95, datasets<4, anthropic==0.42.0)"
-mkdir -p data/lcb_raw
+if ((WITH_SGLANG)); then
+  say "5b. SGLang venv (.venv_sglang): the production engine with DSpark for LFM2 (SPEC §7 amendment 2026-11-29, D7); pinned like requirements-sglang-lock.txt"
+  [ -d .venv_sglang ] || uv venv -q --python 3.12 .venv_sglang
+  . .venv_sglang/bin/activate
+  if [ -f requirements-sglang-lock.txt ] && ! { grep -q "^-e " requirements-sglang-lock.txt; }; then
+    uv pip install -q -r requirements-sglang-lock.txt
+  else
+    uv pip install -q "sglang[all]==0.5.23"   # first release with DSpark-for-LFM2 (PR #31041) is 0.5.19; pins its own torch (cu13)
+  fi
+  python -c "import sglang, torch; print('sglang', sglang.__version__, 'torch', torch.__version__)"
+  deactivate
+fi
+
+say "6. LiveCodeBench evaluator venv (.venv_lcb), pinned as in v1 (LCB @ 28fef95, datasets<4, anthropic==0.42.0)"mkdir -p data/lcb_raw
 [ -d data/lcb_raw/LiveCodeBench ] || git clone -q https://github.com/LiveCodeBench/LiveCodeBench data/lcb_raw/LiveCodeBench
 git -C data/lcb_raw/LiveCodeBench checkout -q 28fef95
 [ -d .venv_lcb ] || uv venv -q --python 3.12 .venv_lcb

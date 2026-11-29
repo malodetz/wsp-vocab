@@ -1,0 +1,85 @@
+{
+  "n": 20,
+  "label": null,
+  "out_tokens_mean": 841.7,
+  "out_tokens_median": 706.0,
+  "out_tokens_max": 2048,
+  "out_tokens_total": 16834,
+  "out_tokens_T0_total": 16815,
+  "in_tokens_total": 747,
+  "truncated_share": 0.05,
+  "finish_eos_share": 0.95,
+  "syntax_ok_share": 1.0,
+  "empty_code_share": 0.05,
+  "no_think_end_share": 0.05,
+  "tok_split": {
+    "think_total": 14903,
+    "prose_total": 0,
+    "code_total": 1912,
+    "think_share": 0.8852916716169656,
+    "prose_share": 0.0,
+    "code_share": 0.11357966021147678
+  },
+  "wall_s_total": 206.6,
+  "wall_s_mean": 10.331,
+  "elapsed_s": 206.7,
+  "nfe": {
+    "definition": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens",
+    "drafter": "none",
+    "batch": 1,
+    "target_forwards_per_request_mean": 841.7,
+    "target_forwards_per_request_median": 706.0,
+    "target_forwards_total": 16834,
+    "tokens_per_forward_tau_mean": null,
+    "tokens_per_forward_tau_median": null,
+    "tokens_per_forward_pooled": 1.0,
+    "engine_wall_s": 206.6,
+    "decode_tokens_per_s": 81.47,
+    "target_forwards_per_s": 81.47,
+    "spec_accept_rate_mean": null,
+    "cross_check_first5": [
+      {
+        "question_id": "sanity:is_prime",
+        "len_tokenize_text": 897,
+        "completion_tokens": 898,
+        "spec_verify_ct": null,
+        "verify_le_committed": true,
+        "completion_minus_text_tokens": 1
+      },
+      {
+        "question_id": "sanity:fib",
+        "len_tokenize_text": 603,
+        "completion_tokens": 604,
+        "spec_verify_ct": null,
+        "verify_le_committed": true,
+        "completion_minus_text_tokens": 1
+      },
+      {
+        "question_id": "sanity:gcd",
+        "len_tokenize_text": 211,
+        "completion_tokens": 212,
+        "spec_verify_ct": null,
+        "verify_le_committed": true,
+        "completion_minus_text_tokens": 1
+      },
+      {
+        "question_id": "sanity:lcs",
+        "len_tokenize_text": 1089,
+        "completion_tokens": 1090,
+        "spec_verify_ct": null,
+        "verify_le_committed": true,
+        "completion_minus_text_tokens": 1
+      },
+      {
+        "question_id": "sanity:sort_pairs",
+        "len_tokenize_text": 172,
+        "completion_tokens": 173,
+        "spec_verify_ct": null,
+        "verify_le_committed": true,
+        "completion_minus_text_tokens": 1
+      }
+    ],
+    "cross_check_ok": true,
+    "completion_tokens_include_eos": true
+  }
+}

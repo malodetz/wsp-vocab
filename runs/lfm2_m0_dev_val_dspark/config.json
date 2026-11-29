@@ -1,0 +1,55 @@
+{
+  "run_id": "lfm2_m0_dev_val_dspark",
+  "arm": "M0+DSpark",
+  "engine": "sglang",
+  "server": "http://127.0.0.1:30000",
+  "server_info": {
+    "speculative_algorithm": "DSPARK",
+    "speculative_draft_model_path": "/home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04",
+    "speculative_draft_attention_backend": "flashinfer",
+    "attention_backend": "flashinfer",
+    "mem_fraction_static": 0.8,
+    "max_running_requests": 8,
+    "context_length": 16384,
+    "disable_radix_cache": true,
+    "random_seed": 660544931,
+    "dtype": "auto",
+    "cuda_graph_max_bs": null
+  },
+  "server_memory_usage": {
+    "weight": 5.602,
+    "kvcache": 1.422,
+    "startup_available": 1.218,
+    "token_capacity": 93222,
+    "token_capacity_swa": null,
+    "graph": {
+      "prefill": 0.0,
+      "decode": 0.0,
+      "target_verify": 0.223,
+      "draft_prefill": 0.0,
+      "draft_decode": 0.104,
+      "draft_extend": 0.0
+    }
+  },
+  "max_total_num_tokens": 93222,
+  "model": "LiquidAI/LFM2.5-2.6B",
+  "revision": "7141b56cd4650af95c7c7b86983443aed050c96a",
+  "part": "dev_val",
+  "n_problems": 151,
+  "max_old_tokens": 12288,
+  "decoding": "greedy (temperature 0)",
+  "reasoning": "always on (chat template ends with <think>)",
+  "prompt": "stock LCB (system=SYSTEM_MESSAGE_GENERIC, user=get_generic_question_template_answer)",
+  "prompt_ids": "chat template of the pinned tokenizer, sent as input_ids",
+  "sampling_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 12288
+  },
+  "n": 1,
+  "batch": "one batch request (server max_running_requests)",
+  "seed": 0,
+  "code_version": "8e5a5ccf00220652ae06364ecd9f2ad12b7333d4+dirty",
+  "started_utc": "2026-11-29T19:07:38Z",
+  "nfe_method": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens"
+}
