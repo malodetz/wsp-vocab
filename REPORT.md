@@ -11,14 +11,16 @@ Nothing is deleted from this report; corrections are appended.
 
 | | |
 |---|---|
-| **Current stage** | **P0 (port MLX → PyTorch/CUDA), stopped at the host check** by the kickoff rule ("if CUDA or sandboxing fails, stop with the exact failing command and a focused remedy"). The sandbox check fails: bubblewrap is not installed and installing it needs `sudo`, which is not passwordless here. |
-| **Done** | Host check with all four facts the kickoff asks for (GPU, RAM, disk, bubblewrap) — §3. `tools/wsl_setup.sh --check` now reports all of them and aggregates failures instead of stopping at the first missing binary (only code change of this run). This report. |
-| **Not done** | Setup (`bash tools/wsl_setup.sh`), the venvs, the model download, the torch backend, P0 gates 1–6 — all **not run** (§5). The kickoff gates the setup on a passed host check. |
-| **Next (user)** | Clear B1 (`sudo apt-get install -y bubblewrap`) and decide on B2 (WSL RAM 15.5 GiB vs the 32 GB the spec assumes; `.wslconfig` on the Windows side). Then re-run the kickoff; §6 is the exact P0 command sequence. |
-| **Blockers** | **B1** bubblewrap missing (§4). **B2** VM sees 15.5 GiB RAM, not 32 GB (§4) — not a blocker for the setup itself, but the kernel/watchdog memory thresholds in `src/guard/kernel.py` (28/34/38 GB) are infeasible on this VM and must be recalibrated before gate 5. |
-| **USD spent** | 0 (no editor sessions; `LEDGER.csv` unchanged, header only). `OPENROUTER_API_KEY` is set in the environment (never printed). |
-| **GPU jobs** | none running; no lock file. |
-| **Last update** | 2026-11-29 17:15 UTC |
+| **Current stage** | **P0 in progress, paused by the user after the vertical slice** (2026-11-29 ~21:30 UTC). Gates 0, 1, 2 pass on the torch backend; gate 4 is green except `src/tok/tok_tests.py` (MLX-only loader, not ported yet); gates 3 and 6 (vLLM) are **blocked: the KV cache does not fit** on the 12 GB card next to the 8.56 GiB model and Windows' ~1 GB (P30, §12.5); gate 5 (kernel namespace on torch) not started. |
+| **Done** | Host re-check after B1/B2 (§12.1); setup (torch cu128, vLLM 0.34.0 + torch 2.14 cu130, LCB, self-tests); memory guardrails ported to Linux with one source of truth (§12.2, 15 tests); backend layer `src/backend/` with the v1 MLX engines moved verbatim and a PyTorch/CUDA port; vertical slice Qwen3.5-4B @851bf6e bf16 CUDA: token ids, identity (bit-exact, 6,400 positions), CONTROL NLL (§12.3–12.4). |
+| **Not done** | Gate 3 (M0 DEV-VAL on vLLM) and the native-MTP NFE_tgt baseline: `src/eval/vllm_run.py` is written and its step recorder is in place, but the engine failed to initialise three times (§12.5) and the fourth attempt (eager, 0.90, 8 seqs) was interrupted by the user before any result — **unmeasured**. Gate 5 kernel port, `tok_tests.py` port, torch denylist extension: not started. |
+| **Next** | Decide the vLLM memory configuration (§12.5 options), then run gate 3 + MTP on DEV-VAL through `runs/jobwrap.sh`; then gate 5. |
+| **Blockers** | **B3** vLLM KV cache on 12 GB (P30). |
+| **USD spent** | 0 (no editor sessions; `LEDGER.csv` unchanged). |
+| **GPU jobs** | none running; lock released. |
+| **Last update** | 2026-11-29 21:35 UTC |
+
+_(Superseded status of 2026-11-29 17:15 UTC: stopped at the host check, B1 bubblewrap missing, B2 15.5 GiB RAM — both resolved by the user, see §12.1.)_
 
 ---
 
@@ -186,3 +188,74 @@ Expected: `bash tools/wsl_setup.sh --check` passes; setup runs. Actions: read SP
 |---|---|---|---|
 | D1 | Setup, venvs and model download were not run; P0 stopped at the host check. | Kickoff: "if CUDA or sandboxing fails, stop with the exact failing command and a focused remedy"; "after the host check passes, run the setup". The sandbox check fails and the fix needs `sudo`. | P0 gates all "not run"; one extra round trip. |
 | D2 | `tools/wsl_setup.sh --check` now reports RAM/disk and the `/mnt/c` location, and aggregates failures (exit 1 at the end) instead of stopping at the first missing binary. Install mode is unchanged (fail-fast); the sandbox logic is unchanged. | The kickoff asks to check GPU, RAM, disk and bubblewrap; the old `--check` hid the RAM discrepancy and never reached the GPU line. | None on setup semantics. |
+
+
+---
+
+## 12. P0 — continuation after B1/B2 (2026-11-29 20:15–21:35 UTC)
+
+### 12.1 Host re-check `[measured]`
+
+| Item | Value | Command |
+|---|---|---|
+| bubblewrap | `bwrap ok (bubblewrap 0.6.1)`; the namespace check passes (22.04, unprivileged userns) | `bash tools/wsl_setup.sh --check` |
+| GPU | RTX 4070 Ti, 12,282 MiB total, **~1,109 MiB held by the Windows side**, 10,886 MiB free, driver 621.24 | `nvidia-smi` |
+| RAM | `memory=24GB, swap=16GB` in `.wslconfig` (user): **MemTotal 24,611,176 kB = 23.5 GiB**, MemAvailable 22.7 GiB, swap 16 GiB | `/proc/meminfo` |
+| Disk | ext4 251 G / 192 G free; backing store `C:` 488 G / **182 G free** (was 63) | `df` |
+| Check result | exit 0 with one WARN (23.5 GiB < the 32 GB of SPEC §7 → D3) | `bash tools/wsl_setup.sh --check` |
+
+Setup (`bash tools/wsl_setup.sh`, log `runs/p0_setup.log`): `.venv` torch **2.11.0+cu128** (CUDA available, bf16 matmul ok), transformers 5.24.1 (= v1 lock), tokenizers 0.23.3, pytest 9.2.0; `.venv_vllm` **vLLM 0.34.0**; `.venv_lcb` LCB @ 28fef95 (`lcb_runner ok`); `sandbox test OK` (bwrap profile), `SELFTEST PASSED`; "Setup done". Model: `Qwen/Qwen3.5-4B` @ `851bf6e` downloaded to the HF cache (2 shards, 5.33 + 3.99 GB, 151 s). **P31**: the setup's `--torch-backend=auto` gave vLLM a `torch 2.14.0+cu126` while its extension links `libcudart.so.13` (`ImportError` at first use); fixed by reinstalling `torch==2.14.0` (+cu130) from PyPI's default build and by removing the flag from `tools/wsl_setup.sh` (uv 0.8.22 cannot express cu13).
+
+### 12.2 Memory guardrails ported to Linux (kickoff item 2) `[measured]`
+
+- `src/guard/meminfo.py` (stdlib only) is the single source of truth: `mem_total_gb`, `mem_available_gb` (Linux MemAvailable; Darwin vm_stat free+inactive+speculative × `hw.pagesize`), `rss_gb` (Linux `/proc/<pid>/statm`, current; Darwin the v1 path), `thresholds()` = 0.70/0.80/0.90/0.10 × MemTotal for warn/refuse/abort/free-floor, env overrides `WSP_MEM_WARN_GB`, `WSP_MEM_REFUSE_GB`, `WSP_WATCHDOG_ABORT_GB`, `WSP_MEM_FREE_FLOOR_GB`. **This host: warn 16.43 / refuse 18.78 / abort 21.12 / floor 2.35 GB** (`python3 -m src.guard.meminfo`).
+- `runs/jobwrap.sh` and `runs/rss_sampler.sh`: `free_gb()` = MemAvailable on Linux, vm_stat kept for Darwin; the v1 literals 38/6 are gone, thresholds are sourced with `eval "$(python3 -m src.guard.meminfo --sh)"`; `WSP_JOBWRAP_LOG` lets tests redirect the (tracked) `runs/watchdog.log`. The wrapper ran the real P0 jobs on Linux (identity 17:58–18:07, slice 18:07–18:09; `runs/watchdog.log` shows `thresholds(mem_total=23.47GB: rss_abort=21.12 free_floor=2.35)`).
+- `src/guard/kernel.py`: `MEM_WARN_GB/MEM_REFUSE_GB/WATCHDOG_ABORT_GB` come from the module (+`MEM_FREE_FLOOR_GB`, `MEM_TOTAL_GB`); `rss_gb()` is the Linux current RSS; `free_memory()` is backend-aware (torch: `gc` + `torch.cuda.empty_cache()`, reports VRAM allocated/reserved; MLX: unchanged) and the brief text (`ENVIRONMENT_DOC["free_memory()"]`) names both backends and the host's numbers; the kernel `ready` message carries `backend` and `memory_thresholds`. `KERNEL_BUDGET_GB` is env-configurable (`WSP_KERNEL_BUDGET_GB`, default 20).
+- Tests: `tests/test_mem_thresholds.py` 15 passed (derivation, overrides, ordering, invalid values, host facts, `--sh` output, wrappers share the source, brief text, a real `jobwrap.sh true` job). Default suite: **37 passed, 10 skipped** (MLX-only unit tests: dynamic stubs, module proxies, S2 paths, one kernel rule — the Linux `mlx` wheel installs but is broken here, `libmlx.so` missing), 8 deselected (heavy). `node ext/wsp-editor/selftest.mjs`: PASSED.
+
+### 12.3 Backend layer and vertical slice (kickoff item 4) `[measured]`
+
+- `src/backend/`: `__init__.py` (`WSP_BACKEND`, default mlx on Darwin, torch elsewhere), `mlx_engine.py` (v1 `BaseEngine`/`PatchedEngine` moved verbatim, `mlx.core` imported lazily), `torch_engine.py` (`TorchBaseEngine`, `TorchPatchedEngine`), `serialize.py` (backend-neutral safetensors). `src/model/base.py` / `patched.py` are facades dispatching on the backend (interface unchanged; `src/model/build_patch.py` and `identity_test.py` are backend-neutral). The MLX path is untested on this host (no Mac) — its code was moved, not changed.
+- What the torch engine loads: only the 426 `model.language_model.*` tensors of the VLM checkpoint, remapped to `Qwen3_5ForCausalLM`, into a meta-device module with `load_state_dict(strict=True, assign=True)`; `lm_head` tied to `embed_tokens` (same Parameter); the two non-persistent RoPE buffers are rebuilt on CPU. Asserted: **4,205,751,296 params, 426 tensors (= v1 facts 3.4.1)**, bf16, sdpa, 24 Gated-DeltaNet + 8 full-attention layers, no `requires_grad`, every forward under `torch.inference_mode()`. `structural_copy` (the `share=` path) rebuilds the tree over the same tensors (verified by `data_ptr()`), +0.03 s, +0 GB.
+- Kernels: `flash-linear-attention` 0.6.0 (Triton 3.6.0) provides the chunk/recurrent GDN kernels; `causal_conv1d` is **not installed** → transformers' reference torch implementation for the causal convolutions (recorded; SPEC §7). HF eager path: load 4.5 s, prefill 87 ms (558 tokens), **decode 40.7 ms/step = 24.6 tok/s**, peak VRAM 8.15–8.19 GB.
+- Token ids on SELECT (`runs/p0_slice/slice.json`): 20/20 stored M0 answers re-encode to exactly `out_tokens_T0`, 20/20 prompts to exactly `prompt_tokens` (same `tokenizer.json`, sha256 `5f9e4d49…`, same chat template: im_start 248045, im_end 248046, empty think block 248068/271/248069/271).
+- Greedy vs the stored MLX text (SELECT, 128 tokens): 12/20 answers identical over the whole generated span, median first divergence 407.5 characters — cross-backend numerics (SPEC §12: compare distributions, not strings).
+
+### 12.4 P0 gates — state at 21:35 UTC (supersedes §5)
+
+| # | Gate | State | Evidence |
+|---|---|---|---|
+| 0 | splits via `--materialize-frozen` | **passed** | 1055 problems dumped; 352/150/151/402 materialized; `pytest -q tests/test_splits.py` 6 passed; `git status data/` clean |
+| 1 | identity (empty patch, 50 × 128) | **passed (torch)** | `runs/p0_identity/metrics.json`: 6,400 positions, **max abs Δlogit 0.0**, 50/50 identical greedy sequences (6,295 tokens), 480 s, peak VRAM 8.146 GB. Command: `bash runs/jobwrap.sh .venv/bin/python src/model/identity_test.py --run-id p0_identity` (it was run with the default `--run-id e2_identity` and the result moved; v1's MLX file is restored unchanged). |
+| 2 | CONTROL NLL within 0.01 of 2.18676 | **passed (torch)** | 2.18645 over 200 texts / 11,195 tokens, Δ −0.0003, 20 s (`runs/p0_slice/slice.json`). Command: `bash runs/jobwrap.sh .venv/bin/python src/model/p0_slice.py --run-id p0_slice` |
+| 3 | M0 DEV-VAL on vLLM ±3 pp | **not run — blocked (P30)** | engine init failed 3×, 4th attempt interrupted |
+| 4 | tok tests + pytest + sandbox + selftest | **partial** | pytest 37/10 skipped green; `test_sandbox.sh` OK; selftest PASSED; `src/tok/tok_tests.py` not run (loads the tokenizer through `mlx_lm`, needs `tokenizer_dir()`) |
+| 5 | kernel smoke, torch backend, ≤ 10 GB | not run | namespace not ported |
+| 6 | speed record | **partial** | HF path measured (§12.3); vLLM tokens/s and `check_durations.json` not measured |
+| — | native-MTP NFE_tgt baseline (user item 4) | **not run** | same blocker; runner written (`src/eval/vllm_run.py`: `prompt_token_ids`, recorder on `engine_core.get_output()`, per-request steps with committed tokens, τ) |
+
+### 12.5 Memory findings during P0 (three different problems)
+
+1. **Host RAM (B2, resolved by the user).** WSL gave the VM 15.5 GiB (50 % of 32 GB); now 23.5 GiB with 16 GiB swap. Everything downstream derives from MemTotal (§12.2); the SPEC's 32 GB budget and its 38 GB abort are no longer assumed (D3).
+2. **VRAM over-reservation from my own facade bug (P29, fixed).** `BaseEngine.__new__` returned an already-initialised subclass instance, so Python ran `TorchBaseEngine.__init__` a second time: every `BaseEngine()` loaded the model **twice**, the first copy was orphaned in cached segments (`allocated 7.93 GB`, `reserved 15.86 GB` on a 12 GB card), and WDDM demoted the live weights to shared system memory. Symptom: decode 856–1,482 ms/step; the torch profiler showed 249 bf16 matrix–vector products per step at 3.7 ms each (≈12.7 GB/s, PCIe-bound) although the same op on a resident weight takes 103 µs (457 GB/s). Diagnosis: `memory_allocated` vs `memory_reserved`, a stand-alone matvec micro-benchmark, per-layer timing (32/32 layers fast right after a clean load). Fix: create the implementation instance uninitialised so `__init__` runs once (`reserved == allocated == 7.93 GB`), plus `structural_copy` rebinds the non-persistent RoPE buffers. After the fix: 38–40 ms/step. Side finding: `nvidia-smi` under WSL is **not** a reliable residency indicator (3.8 GB "used" with 7.9 GB allocated; 11.9 GB when over-reserved).
+3. **vLLM does not fit at SPEC §7's settings (P30, open).** Model loading takes **8.56 GiB**; Windows holds ~1.1 GiB; at `gpu_memory_utilization=0.85` with the default `max_num_batched_tokens=8192` the KV cache gets **−0.08 GiB** ("No available memory for the cache blocks"); 0.90 with 2048 batched tokens → 0.53 GiB, fails after CUDA-graph capture and warmup; 0.95 → 1.12 GiB, still not enough after graphs and warmup. The fourth attempt (`--enforce-eager`, 0.90, `max_num_seqs 8`) was interrupted before any output. Options to try next, in order: `--enforce-eager` with `max_num_seqs 4` at 0.90–0.95; `max_model_len 4608` (prompt ≤ 600 + 4096); vLLM's extensible KV cache (`util 1.0`); if none fits, run gate 3/MTP with batch 1 and eager mode, labelled as such. The DEV-VAL M0 run needs ~316k tokens; eager batch 1 at ~25–60 tok/s is 1.5–3.5 h (estimate), acceptable but it must go through the queue.
+
+### 12.6 Problems and deviations (continue from §10–§11)
+
+- **P26 (bwrap)** — resolved by the user (`bubblewrap 0.6.1`), check passes. **P27 (RAM 15.5 GiB)** — resolved by the user (24 GB → 23.5 GiB); D3. **P28 (C: 88 % full)** — resolved by the user (182 G free).
+- **P29 — double model load through the facade `__new__`** (§12.5-2): cost ≈ 40 min of diagnosis; fixed; lesson: a `__new__` that returns an initialised instance of a subclass makes CPython call `__init__` again — return `super().__new__(Impl)` and let `__init__` run once.
+- **P30 — vLLM KV cache does not fit** (§12.5-3): open; blocks gates 3/6 and the MTP baseline.
+- **P31 — vLLM 0.34.0 + `torch 2.14.0+cu126`** (`libcudart.so.13` ImportError): fixed by the PyPI default build (+cu130); setup script updated so a clean clone does not hit it.
+- **P32 — MLX-only unit tests cannot run here**: the Linux `mlx` wheel installs but `import mlx.core` fails (`libmlx.so`); they are skipped explicitly (`importorskip`) and must run on the Mac.
+- **D3** — RAM budget: SPEC §7 assumes 32 GB; the host has 23.5 GiB by user decision; all thresholds derive from MemTotal.
+- **D4** — `pytest.ini` `testpaths = tests` (so `src/**/*_test.py` is no longer collected as tests); MLX-only tests skip instead of breaking collection.
+- **D5** — `tools/wsl_setup.sh`: `--check` FAILs below 16 GiB RAM and WARNs below 32; vLLM is installed without `--torch-backend` (P31).
+- **D6** — gate 1 compares all 128 positions per prompt (v1: last position only) and runs the patched engine with `share=` (the kernel's path).
+
+### 12.7 Phase log (continuation)
+
+- **2026-11-29 20:15–20:40 UTC — re-check, setup, model download.** Check: exit 0 (WARN RAM). Setup done (P31 found and fixed). Model at `851bf6e` cached. Guardrail port written while downloads ran (tests 15/15).
+- **20:40–21:05 — torch backend.** Text-only load with key remap and strict load (two false starts on the key prefix and meta buffers), synthetic check bit-exact; then the slow-decode investigation (P29, §12.5-2) ending in the facade fix: 24.6 tok/s.
+- **21:05–21:12 — gate 0 and gate 1** under `jobwrap.sh` on Linux: splits materialized; identity bit-exact on 6,400 positions (480 s).
+- **21:12–21:25 — slice**: token ids 20/20 + 20/20, CONTROL NLL Δ −0.0003 (gate 2), HF speed. `vllm_run.py` written.
+- **21:25–21:35 — vLLM**: P31 fix (torch cu130); KV-cache failures at 0.85 / 0.90 / 0.95 (§12.5-3); eager attempt interrupted by the user. **Decision: commit and push, stop, report the memory issues.**
