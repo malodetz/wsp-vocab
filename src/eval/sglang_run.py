@@ -38,6 +38,11 @@ from src.model.base import USED_IDS  # noqa: E402
 TARGET_REPO, TARGET_REV = "LiquidAI/LFM2.5-2.6B", "7141b56cd4650af95c7c7b86983443aed050c96a"
 EVAL_PROMPT = "stock LCB (system=SYSTEM_MESSAGE_GENERIC, user=get_generic_question_template_answer)"
 THINK_END = "</think>"
+A1A_SUFFIX = (  # P1 A1a (D13): the SPEC P1 concise prompt adapted to a model that always thinks; frozen text, sha256 recorded in config.json
+    "\n\nKeep your reasoning brief. After you finish thinking, output only the final Python code in one code block (```python ... ```), "
+    "with no explanation before or after it."
+)
+import hashlib  # noqa: E402
 FENCE = re.compile(r"```.*?```", re.S)
 
 SANITY_PROMPTS = [  # 20 short code prompts (HumanEval-like) for the acceptance sanity check (step 4)
@@ -121,7 +126,13 @@ def main() -> None:
     ap.add_argument("--sanity-20", action="store_true", help="the 20 hand-written code prompts of step 4 instead of an LCB part")
     ap.add_argument("--arm", default=None)
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--max-new-tokens", type=int, default=12288)
+    ap.add_argument("--max-new-tokens", type=int, default=12288, help="per-request cap; 0 = 'auto': context_length - prompt_len - 64 (D13 A0 reference)")
+    ap.add_argument("--context", type=int, default=32768, help="server context length, used for the auto cap")
+    ap.add_argument("--a1a", action="store_true", help="P1 A1a: concise prompt for a thinking model (system suffix, text + sha256 frozen in config.json)")
+    ap.add_argument("--budget", type=int, default=0, help="P1 A1b: thinking budget B (pre-registered 4096 | 8192). Phase 1 generates with max_new_tokens=B; if '</think>' is missing, append '\\n</think>\\n\\n' and continue for up to --continuation-tokens")
+    ap.add_argument("--continuation-tokens", type=int, default=4096)
+    ap.add_argument("--corpus", default=None, help="P2-lite: write samples to data/corpus_v2/<name>.jsonl + .manifest.json (gitignored)")
+    ap.add_argument("--server-log", default=None, help="server log path, to count retractions/preemptions during the run")
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--n", type=int, default=1, help="samples per problem (sampled smoke: 2)")
     ap.add_argument("--top-p", type=float, default=1.0)
@@ -160,16 +171,23 @@ def main() -> None:
         if args.limit:
             problems = problems[: args.limit]
         items = [(q["question_id"], lcb_messages(q)) for q in problems]
+    if args.a1a:
+        items = [(qid, [{**m, "content": m["content"] + (A1A_SUFFIX if m["role"] == "system" else "")} for m in msgs]) for qid, msgs in items]
     prompts = []
     for qid, msgs in items:
         ids = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True, return_dict=False)
         prompts.append({"question_id": qid, "prompt_token_ids": [int(i) for i in ids]})
+    per_req_cap = lambda n_prompt: (args.context - n_prompt - 64) if args.max_new_tokens == 0 else args.max_new_tokens  # noqa: E731
     sp = {"temperature": args.temperature, "top_p": args.top_p, "max_new_tokens": args.max_new_tokens}  # per-request `seed` is not a field of this SGLang version (400: unknown field); sampling is governed by the server's --random-seed
     cfg = {
         "run_id": args.run_id, "arm": args.arm or args.run_id, "engine": "sglang", "server": args.url, "server_info": {k: server.get(k) for k in sa_keys} if isinstance(server, dict) else server, "server_memory_usage": mem_info, "max_total_num_tokens": server.get("max_total_num_tokens") if isinstance(server, dict) else None,
         "model": TARGET_REPO, "revision": TARGET_REV, "part": args.part or "sanity-20", "n_problems": len(prompts), "max_old_tokens": args.max_new_tokens,
         "decoding": "greedy (temperature 0)" if args.temperature == 0 else f"sampled T={args.temperature} top_p={args.top_p} n={args.n}", "reasoning": "always on (chat template ends with <think>)", "prompt": EVAL_PROMPT,
-        "prompt_ids": "chat template of the pinned tokenizer, sent as input_ids", "sampling_params": sp, "n": args.n, "batch": 1 if args.batch_1 else "one batch request (server max_running_requests)", "seed": args.seed,
+        "prompt_ids": "chat template of the pinned tokenizer, sent as input_ids", "sampling_params": sp, "n": args.n, "batch": 1 if args.batch_1 else f"batched requests in chunks of {args.chunk or 'all'} (server max_running_requests)", "seed": args.seed,
+        "server_random_seed": server.get("random_seed") if isinstance(server, dict) else None,
+        "prompt_variant": {"name": "A1a-concise-thinking" if args.a1a else "stock LCB", "a1a_suffix": A1A_SUFFIX if args.a1a else None, "a1a_suffix_sha256": hashlib.sha256(A1A_SUFFIX.encode()).hexdigest() if args.a1a else None,
+                           "first_prompt_sha256": hashlib.sha256(tok.decode(prompts[0]["prompt_token_ids"]).encode()).hexdigest()},
+        "max_new_tokens_rule": "auto = context - prompt - 64" if args.max_new_tokens == 0 else str(args.max_new_tokens), "context": args.context, "thinking_budget_B": args.budget or None, "continuation_tokens": args.continuation_tokens if args.budget else None,
         "code_version": git_commit(), "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "nfe_method": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens",
     }
@@ -177,11 +195,38 @@ def main() -> None:
     say(f"start {json.dumps({k: cfg[k] for k in ('engine','part','n_problems','max_old_tokens','decoding','batch')})} spec={spec_alg}")
     t0 = time.time()
     recs = []
-    if args.batch_1:
+    if args.budget:
+        assert args.batch_1 or args.chunk, "budget forcing runs per request (batch-1 or chunked)"
+        n_forced = 0
         for i, p in enumerate(prompts):
             for s in range(args.n):
                 t1 = time.time()
-                r = post(f"{args.url}/generate", {"input_ids": p["prompt_token_ids"], "sampling_params": sp})
+                r1 = post(f"{args.url}/generate", {"input_ids": p["prompt_token_ids"], "sampling_params": {**sp, "max_new_tokens": args.budget}})
+                txt1, mi1 = r1["text"], r1["meta_info"]
+                phases = [{"phase": "think", "completion_tokens": mi1["completion_tokens"], "spec_verify_ct": mi1.get("spec_verify_ct"), "finish": mi1["finish_reason"]["type"]}]
+                if THINK_END not in txt1 and mi1["finish_reason"]["type"] == "length":
+                    # forcing: append the closing tag and let the model write the answer
+                    out_ids = tok.encode(txt1, add_special_tokens=False)
+                    close_ids = tok.encode("\n" + THINK_END + "\n\n", add_special_tokens=False)
+                    cont_prompt = p["prompt_token_ids"] + out_ids + close_ids
+                    r2 = post(f"{args.url}/generate", {"input_ids": cont_prompt, "sampling_params": {**sp, "max_new_tokens": args.continuation_tokens}})
+                    mi2 = r2["meta_info"]
+                    phases.append({"phase": "continuation", "completion_tokens": mi2["completion_tokens"], "spec_verify_ct": mi2.get("spec_verify_ct"), "finish": mi2["finish_reason"]["type"],
+                                   "continuation_prefill_tokens": int(mi2["prompt_tokens"]), "continuation_prefill_forwards": 1})
+                    n_forced += 1
+                    r = {"text": txt1 + "\n" + THINK_END + "\n\n" + r2["text"], "meta_info": {"completion_tokens": mi1["completion_tokens"] + mi2["completion_tokens"], "prompt_tokens": mi1["prompt_tokens"],
+                          "finish_reason": mi2["finish_reason"], "spec_verify_ct": (mi1.get("spec_verify_ct") or 0) + (mi2.get("spec_verify_ct") or 0), "num_retractions": (mi1.get("num_retractions") or 0) + (mi2.get("num_retractions") or 0),
+                          "spec_accept_rate": None, "reasoning_tokens": None, "e2e_latency": (mi1.get("e2e_latency") or 0) + (mi2.get("e2e_latency") or 0), "_phases": phases}}
+                else:
+                    r = {**r1, "meta_info": {**mi1, "_phases": phases}}
+                recs.append((p, r, time.time() - t1))
+                if (i + 1) % 10 == 0:
+                    say(f"{i + 1}/{len(prompts)} done (forced continuations so far: {n_forced})")
+    elif args.batch_1:
+        for i, p in enumerate(prompts):
+            for s in range(args.n):
+                t1 = time.time()
+                r = post(f"{args.url}/generate", {"input_ids": p["prompt_token_ids"], "sampling_params": {**sp, "max_new_tokens": per_req_cap(len(p["prompt_token_ids"]))}})
                 recs.append((p, r, time.time() - t1))
                 if (i + 1) % 10 == 0:
                     say(f"{i + 1}/{len(prompts)} done")
@@ -194,7 +239,7 @@ def main() -> None:
         for c0 in range(0, len(flat), step):
             chunk = flat[c0 : c0 + step]
             t1 = time.time()
-            out = post(f"{args.url}/generate", {"input_ids": [p["prompt_token_ids"] for p in chunk], "sampling_params": sp})
+            out = post(f"{args.url}/generate", {"input_ids": [p["prompt_token_ids"] for p in chunk], "sampling_params": [{**sp, "max_new_tokens": per_req_cap(len(p["prompt_token_ids"]))} for p in chunk]})
             out = out if isinstance(out, list) else [out]
             assert len(out) == len(chunk), (len(out), len(chunk))
             recs += [(p, r, None) for p, r in zip(chunk, out)]
@@ -220,7 +265,7 @@ def main() -> None:
             "text": text, "code": code, "syntax_ok": syntax_ok, "n_gen_ids_ge_used": None,
             "nfe": {"spec_verify_ct": verify, "completion_tokens": n_tok, "nfe_tgt": int(verify) if verify is not None else n_tok, "tau": (n_tok / verify) if verify else None,
                     "spec_num_correct_drafts": mi.get("spec_num_correct_drafts"), "spec_num_proposed_drafts": mi.get("spec_num_proposed_drafts"), "spec_accept_rate": mi.get("spec_accept_rate"),
-                    "reasoning_tokens": mi.get("reasoning_tokens"), "num_retractions": mi.get("num_retractions"), "e2e_latency_s": mi.get("e2e_latency")},
+                    "reasoning_tokens": mi.get("reasoning_tokens"), "num_retractions": mi.get("num_retractions"), "e2e_latency_s": mi.get("e2e_latency"), "phases": mi.get("_phases")},
             **split_output(tok, text),
         })
     with (rdir / "outputs.jsonl").open("w") as f:
@@ -256,8 +301,30 @@ def main() -> None:
             "cross_check_first5": xc, "cross_check_ok": all(x["completion_minus_text_tokens"] in (0, 1) and x["verify_le_committed"] for x in xc), "completion_tokens_include_eos": True,
         },
     }
+    metrics["retractions_total"] = sum(int(r["nfe"]["num_retractions"] or 0) for r in rows)
+    metrics["forced_continuations"] = sum(1 for r in rows if len(r["nfe"].get("phases") or []) > 1)
+    if args.server_log and Path(args.server_log).exists():
+        sl = Path(args.server_log).read_text(errors="ignore")
+        metrics["server_log"] = {"path": args.server_log, "retract_lines": sl.count("retract"), "preempt_lines": sl.count("Preempt") + sl.count("preempt")}
     (rdir / "metrics.json").write_text(json.dumps(metrics, indent=2))
     (rdir / "nfe_summary.json").write_text(json.dumps(metrics["nfe"], indent=2))
+    if args.corpus:
+        cdir = ROOT / "data" / "corpus_v2"
+        cdir.mkdir(parents=True, exist_ok=True)
+        rows_out = []
+        for k, r in enumerate(rows):
+            rows_out.append({"question_id": r["question_id"], "sample": k % args.n, "text": r["text"], "token_ids": tok.encode(r["text"], add_special_tokens=False), "completion_tokens": r["out_tokens"], "spec_verify_ct": r["nfe"]["spec_verify_ct"],
+                             "finish": r["finish"], "prompt_tokens": r["prompt_tokens"], "split": {kk: r[kk] for kk in ("tok_think", "tok_prose", "tok_code", "has_think_end")}})
+        cpath = cdir / f"{args.corpus}.jsonl"
+        with cpath.open("w") as f:
+            for ro in rows_out:
+                f.write(json.dumps(ro, ensure_ascii=False) + "\n")
+        man = {"name": args.corpus, "part": args.part, "n_problems": len(prompts), "n_per_problem": args.n, "n_samples": len(rows), "temperature": args.temperature, "top_p": args.top_p, "server_random_seed": cfg["server_random_seed"],
+               "drafter": spec_alg, "max_new_tokens_rule": cfg["max_new_tokens_rule"], "context": args.context, "truncated_share": metrics["truncated_share"], "out_tokens_total": metrics["out_tokens_total"],
+               "tokens_per_forward_tau_mean": metrics["nfe"]["tokens_per_forward_tau_mean"], "tok_split": metrics["tok_split"], "model": TARGET_REPO, "revision": TARGET_REV, "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+               "file": str(cpath.relative_to(ROOT)), "sha256": hashlib.sha256(cpath.read_bytes()).hexdigest(), "run_id": args.run_id}
+        (cdir / f"{args.corpus}.manifest.json").write_text(json.dumps(man, indent=1))
+        say(f"corpus written: {json.dumps({k: man[k] for k in ('file', 'n_samples', 'server_random_seed', 'truncated_share', 'tokens_per_forward_tau_mean')})}")
     say(f"done: {json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in metrics.items() if k not in ('nfe',)})}")
     say(f"nfe: {json.dumps(metrics['nfe'])}")
 

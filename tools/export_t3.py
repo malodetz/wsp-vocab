@@ -101,6 +101,9 @@ def main() -> None:
     out = (ROOT / args.out).resolve() if not Path(args.out).is_absolute() else Path(args.out)
     rows = dict(np.load(ROOT / args.rows)) if args.rows else None
     man = export(out, rows)
+    import os
+
+    os.sync()  # P36: a 5.7 GB export left the dirty page cache full and tripped the RAM watchdog on the next GPU job
     print(json.dumps({"out": str(out), "m": len(man["ids"]), "n_changed": man["n_changed"], "tensors": list(man["tensors"])}))
 
 

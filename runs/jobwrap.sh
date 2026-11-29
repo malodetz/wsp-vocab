@@ -24,6 +24,7 @@ acquire() {
     sleep 5
   done
 }
+sync   # P36: flush dirty page cache (large exports/copies) so MemAvailable reflects reality for the watchdog
 acquire
 trap 'rm -rf "$LOCK"' EXIT
 python3 -c 'import os, sys; os.setsid(); os.execvp(sys.argv[1], sys.argv[1:])' "$@" & PID=$!

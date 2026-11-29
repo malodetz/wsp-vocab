@@ -366,3 +366,15 @@ Next phase (proposal): P1 on T3 — (a) M0 with `--context-length 32768` to remo
 - 19:45–20:07 — interim commit `af21f87` pushed; baseline a2 (0.70, chunks) ran 2,512 s.
 - 20:07–20:10 — baseline pass@1 0.5033; greedy agreement 0/151; LFM2 identity gate (bit-exact).
 - 20:10–20:05 — LFM2 slice (CONTROL NLL 3.3944, round trip 40/40); export → SGLang round trip 20/20; sampled smoke; step 7 dropped; tok tests ported. **Stop after step 6 as instructed.**
+
+
+---
+
+## 14. P1′ on T3 — non-weight baselines, P2-lite corpus, X2-T3, gate-5 port (2026-11-30)
+
+Decisions (user, recorded before any run):
+
+- **D13 — development metric**: greedy, drafter ON, **decode target steps per solve** (SPEC §5; `spec_verify_ct` per request from SGLang `meta_info`). T = 0.2 is used only for the P2 corpus now and for finalist confirmation in P7. NFE_off = engine token count (no drafter-OFF rerun on all of DEV-VAL; a 30-problem subset at identical batching gives the wall-clock).
+- **D14 — reservoir cap**: the main T3 arms use at most **1,217 rows** (DeepSeek's placeholder count, so the result transfers); 2,982 rows = upper-bound arm; replacing rare existing tokens (fixed-V idea 2, case 3) = separate arm.
+- **D15 — thinking-budget arms pre-registered at B ∈ {4096, 8192}**: phase 1 generates with `max_new_tokens = B`; if `</think>` is missing, append `\n</think>\n\n` and continue for ≤ 4,096 tokens; both phases' target steps are counted, the continuation prefill is reported separately. No other values, no tuning after any DEV-VAL number.
+- Housekeeping **P36**: `sync` before every GPU job (`runs/jobwrap.sh`) and `os.sync()` after every export (`tools/export_t3.py`).
