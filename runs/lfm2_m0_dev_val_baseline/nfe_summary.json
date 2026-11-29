@@ -1,0 +1,59 @@
+{
+  "definition": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens",
+  "drafter": "none",
+  "batch": "one batch request (server max_running_requests)",
+  "target_forwards_per_request_mean": 7922.18,
+  "target_forwards_per_request_median": 9541,
+  "target_forwards_total": 1196249,
+  "tokens_per_forward_tau_mean": null,
+  "tokens_per_forward_tau_median": null,
+  "tokens_per_forward_pooled": 1.0,
+  "engine_wall_s": 2512.5,
+  "decode_tokens_per_s": 476.12,
+  "target_forwards_per_s": 476.12,
+  "spec_accept_rate_mean": null,
+  "cross_check_first5": [
+    {
+      "question_id": "3420",
+      "len_tokenize_text": 1326,
+      "completion_tokens": 1327,
+      "spec_verify_ct": null,
+      "verify_le_committed": true,
+      "completion_minus_text_tokens": 1
+    },
+    {
+      "question_id": "3423",
+      "len_tokenize_text": 12288,
+      "completion_tokens": 12288,
+      "spec_verify_ct": null,
+      "verify_le_committed": true,
+      "completion_minus_text_tokens": 0
+    },
+    {
+      "question_id": "3428",
+      "len_tokenize_text": 1481,
+      "completion_tokens": 1482,
+      "spec_verify_ct": null,
+      "verify_le_committed": true,
+      "completion_minus_text_tokens": 1
+    },
+    {
+      "question_id": "3446",
+      "len_tokenize_text": 1870,
+      "completion_tokens": 1871,
+      "spec_verify_ct": null,
+      "verify_le_committed": true,
+      "completion_minus_text_tokens": 1
+    },
+    {
+      "question_id": "3451",
+      "len_tokenize_text": 9138,
+      "completion_tokens": 9139,
+      "spec_verify_ct": null,
+      "verify_le_committed": true,
+      "completion_minus_text_tokens": 1
+    }
+  ],
+  "cross_check_ok": true,
+  "completion_tokens_include_eos": true
+}

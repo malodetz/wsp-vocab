@@ -35,3 +35,4 @@ models_v2/
 runs/p0_*.log
 runs/*/hf_modules_cache/
 runs/*/hf_datasets_cache/
+runs/p0_t3/*.log
