@@ -1,0 +1,334 @@
+{
+ "run_a": "lfm2_m0_dev_val_baseline",
+ "run_b": "lfm2_m0_dev_val_dspark",
+ "n_common": 151,
+ "n_a": 151,
+ "n_b": 151,
+ "identical_text": 0,
+ "identical_nfe": 0,
+ "identical_completion_tokens": 59,
+ "identical_finish": 135,
+ "passed": false,
+ "mismatches": [
+  {
+   "question_id": "3264",
+   "text_equal": false,
+   "nfe": [
+    12288,
+    2718
+   ],
+   "completion": [
+    12288,
+    12288
+   ],
+   "finish": [
+    "length",
+    "length"
+   ]
+  },
+  {
+   "question_id": "3413",
+   "text_equal": false,
+   "nfe": [
+    12288,
+    1734
+   ],
+   "completion": [
+    12288,
+    6965
+   ],
+   "finish": [
+    "length",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3420",
+   "text_equal": false,
+   "nfe": [
+    1327,
+    308
+   ],
+   "completion": [
+    1327,
+    1353
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3421",
+   "text_equal": false,
+   "nfe": [
+    3101,
+    682
+   ],
+   "completion": [
+    3101,
+    2967
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3422",
+   "text_equal": false,
+   "nfe": [
+    6467,
+    1127
+   ],
+   "completion": [
+    6467,
+    5540
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3423",
+   "text_equal": false,
+   "nfe": [
+    12288,
+    2311
+   ],
+   "completion": [
+    12288,
+    12288
+   ],
+   "finish": [
+    "length",
+    "length"
+   ]
+  },
+  {
+   "question_id": "3426",
+   "text_equal": false,
+   "nfe": [
+    1426,
+    309
+   ],
+   "completion": [
+    1426,
+    1415
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3428",
+   "text_equal": false,
+   "nfe": [
+    1482,
+    462
+   ],
+   "completion": [
+    1482,
+    1927
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3430",
+   "text_equal": false,
+   "nfe": [
+    2055,
+    580
+   ],
+   "completion": [
+    2055,
+    2645
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3436",
+   "text_equal": false,
+   "nfe": [
+    4321,
+    1540
+   ],
+   "completion": [
+    4321,
+    6278
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3437",
+   "text_equal": false,
+   "nfe": [
+    10183,
+    2350
+   ],
+   "completion": [
+    10183,
+    9811
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3438",
+   "text_equal": false,
+   "nfe": [
+    12288,
+    2474
+   ],
+   "completion": [
+    12288,
+    11176
+   ],
+   "finish": [
+    "length",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3439",
+   "text_equal": false,
+   "nfe": [
+    12288,
+    2661
+   ],
+   "completion": [
+    12288,
+    12288
+   ],
+   "finish": [
+    "length",
+    "length"
+   ]
+  },
+  {
+   "question_id": "3442",
+   "text_equal": false,
+   "nfe": [
+    12288,
+    2752
+   ],
+   "completion": [
+    12288,
+    12288
+   ],
+   "finish": [
+    "length",
+    "length"
+   ]
+  },
+  {
+   "question_id": "3446",
+   "text_equal": false,
+   "nfe": [
+    1871,
+    379
+   ],
+   "completion": [
+    1871,
+    1817
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3447",
+   "text_equal": false,
+   "nfe": [
+    5299,
+    1114
+   ],
+   "completion": [
+    5299,
+    4979
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3450",
+   "text_equal": false,
+   "nfe": [
+    5700,
+    750
+   ],
+   "completion": [
+    5700,
+    3485
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3451",
+   "text_equal": false,
+   "nfe": [
+    9139,
+    2446
+   ],
+   "completion": [
+    9139,
+    11916
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3453",
+   "text_equal": false,
+   "nfe": [
+    3432,
+    972
+   ],
+   "completion": [
+    3432,
+    3873
+   ],
+   "finish": [
+    "eos",
+    "eos"
+   ]
+  },
+  {
+   "question_id": "3454",
+   "text_equal": false,
+   "nfe": [
+    12288,
+    2444
+   ],
+   "completion": [
+    12288,
+    12288
+   ],
+   "finish": [
+    "length",
+    "length"
+   ]
+  }
+ ]
+}

@@ -128,6 +128,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--batch-1", action="store_true", help="send the requests one at a time")
     ap.add_argument("--url", default="http://127.0.0.1:30000")
+    ap.add_argument("--chunk", type=int, default=32, help="requests per batched server call (0 = all at once)")
     args = ap.parse_args()
     rdir = ROOT / "runs" / args.run_id
     rdir.mkdir(parents=True, exist_ok=True)
@@ -185,12 +186,19 @@ def main() -> None:
                 if (i + 1) % 10 == 0:
                     say(f"{i + 1}/{len(prompts)} done")
     else:
-        payload = {"input_ids": [p["prompt_token_ids"] for p in prompts for s in range(args.n)], "sampling_params": sp}  # GenerateReqInput: one batched request
-        out = post(f"{args.url}/generate", payload)
-        out = out if isinstance(out, list) else [out]
         flat = [p for p in prompts for s in range(args.n)]
-        assert len(out) == len(flat), (len(out), len(flat))
-        recs = [(p, r, None) for p, r in zip(flat, out)]
+        # batched GenerateReqInput, in chunks of --chunk requests: the server returns a chunk only when all its requests
+        # finished, so smaller chunks bound what accumulates on the server side (the 151-at-once baseline was aborted by the
+        # RAM watchdog after 12 min, REPORT P36)
+        step = args.chunk or len(flat)
+        for c0 in range(0, len(flat), step):
+            chunk = flat[c0 : c0 + step]
+            t1 = time.time()
+            out = post(f"{args.url}/generate", {"input_ids": [p["prompt_token_ids"] for p in chunk], "sampling_params": sp})
+            out = out if isinstance(out, list) else [out]
+            assert len(out) == len(chunk), (len(out), len(chunk))
+            recs += [(p, r, None) for p, r in zip(chunk, out)]
+            say(f"chunk {c0 // step + 1}: {len(chunk)} requests in {time.time() - t1:.0f} s")
     t_gen = time.time() - t0
     say(f"generation done in {t_gen:.0f} s")
     rows = []

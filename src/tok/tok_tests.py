@@ -48,10 +48,12 @@ def main() -> None:
     ap.add_argument("--sets", nargs="+", required=True)
     ap.add_argument("--out", default="runs/e2_tok_tests")
     args = ap.parse_args()
-    from mlx_lm import load
+    from tokenizers import Tokenizer
 
-    _, tok = load(str(MODEL_DIR))
-    hf = tok._tokenizer
+    from src.model.base import tokenizer_dir
+
+    # v2 P0': the same tokenizer.json through the HF tokenizers library on either backend (v1 loaded it through mlx_lm)
+    hf = Tokenizer.from_file(str(tokenizer_dir() / "tokenizer.json"))
     enc = lambda s: list(hf.encode(s, add_special_tokens=False)) if not hasattr(hf.encode(s), "ids") else list(hf.encode(s, add_special_tokens=False).ids)
     groups = texts()
     old = {g: [enc(t) for t in ts] for g, ts in groups.items()}

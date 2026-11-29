@@ -105,10 +105,8 @@ def load_text_model(path: str, device: torch.device | str = "cuda") -> tuple[tor
     # non-persistent buffers (the RoPE inv_freq tables) are computed at __init__ and are not in the checkpoint: rebuild
     # them on CPU (32 fp32 values) instead of leaving meta tensors that .to(device) cannot copy
     meta_bufs = [n for n, b in model.named_buffers() if b.is_meta]
-    if meta_bufs and cfg.model_type == "qwen3_5":
-        from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5TextRotaryEmbedding
-
-        model.model.rotary_emb = Qwen3_5TextRotaryEmbedding(config=text_cfg)
+    if meta_bufs:
+        rebuild_meta_buffer_modules(model)
     model = model.to(device)
     model.eval()
     for p in model.parameters():
@@ -139,6 +137,24 @@ def _has_causal_conv1d() -> bool:
         return True
     except Exception:  # noqa: BLE001
         return False
+
+
+def rebuild_meta_buffer_modules(model: torch.nn.Module) -> list[str]:
+    """Non-persistent buffers (RoPE tables etc.) are computed in __init__ and are not in any checkpoint, so after a
+    meta-device load they are still meta. Rebuild every module that owns one, on CPU, from its own config (the module
+    must take a single `config` argument); the rebuilt module is re-attached at the same path. Returns the rebuilt names."""
+    rebuilt = []
+    for name, mod in list(model.named_modules()):
+        if any(b is not None and b.is_meta for b in getattr(mod, "_buffers", {}).values()) and hasattr(mod, "config"):
+            fresh = type(mod)(mod.config)
+            if name:
+                parts = name.split(".")
+                parent = model
+                for p in parts[:-1]:
+                    parent = parent[int(p)] if isinstance(parent, torch.nn.ModuleList) else getattr(parent, p)
+                setattr(parent, parts[-1], fresh)
+            rebuilt.append(name)
+    return rebuilt
 
 
 def structural_copy(model: torch.nn.Module) -> torch.nn.Module:
@@ -327,6 +343,7 @@ class TorchPatchedEngine(TorchBaseEngine):
             if not isinstance(share, TorchBaseEngine):
                 raise TypeError(f"share= must be a torch engine of the same backend, got {type(share).__name__}")
             self.device, self.model_dir, self.revision = share.device, share.model_dir, share.revision
+            self.V, self.D, self.stop_ids = share.V, share.D, share.stop_ids
             self.hf, self.tok, self.load_info, self.load_s = share.hf, share.tok, {"share": True}, 0.0
             self.model = structural_copy(share.model)
         else:

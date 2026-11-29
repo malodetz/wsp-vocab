@@ -1,0 +1,206 @@
+{
+  "backend": "torch",
+  "model": "lfm2",
+  "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+  "python": "3.12.11",
+  "load_s": 3.3,
+  "model_dir": "/home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a",
+  "revision": null,
+  "load_info": {
+    "model_type": "lfm2",
+    "model_class": "Lfm2ForCausalLM",
+    "config_class": "Lfm2Config",
+    "n_tensors": 266,
+    "n_params": 2697198592,
+    "tied_lm_head": true,
+    "dtype": "torch.bfloat16",
+    "attn_implementation": "sdpa",
+    "vocab_size": 128000,
+    "hidden_size": 2048,
+    "layer_types": {
+      "full_attention": 8,
+      "conv": 22
+    },
+    "conv_kernel": "reference torch path (causal_conv1d not installed)",
+    "device": "cuda"
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.24.1",
+    "flash_linear_attention": "0.6.0",
+    "causal_conv1d": null,
+    "triton": "3.6.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "torch_cuda": "12.8",
+  "grad_enabled_any_param": false,
+  "token_ids_select": {
+    "n_texts": 40,
+    "round_trip_ok": 40,
+    "prompt_tokens_select_median": 543.0,
+    "failures": [],
+    "prompt_tokens_select_max": 1450,
+    "prompt_tail_decoded": "<|im_end|>\n<|im_start|>assistant\n<think>"
+  },
+  "greedy_speed_sample": {
+    "n": 20,
+    "per_problem": [
+      {
+        "question_id": "2777",
+        "steps": 128,
+        "t_decode_ms_per_step": 22.3,
+        "t_prefill_ms": 202.7,
+        "prompt_tokens": 731
+      },
+      {
+        "question_id": "2779",
+        "steps": 128,
+        "t_decode_ms_per_step": 23.02,
+        "t_prefill_ms": 53.5,
+        "prompt_tokens": 630
+      },
+      {
+        "question_id": "2727",
+        "steps": 128,
+        "t_decode_ms_per_step": 23.04,
+        "t_prefill_ms": 42.6,
+        "prompt_tokens": 400
+      },
+      {
+        "question_id": "2728",
+        "steps": 128,
+        "t_decode_ms_per_step": 24.0,
+        "t_prefill_ms": 42.6,
+        "prompt_tokens": 409
+      },
+      {
+        "question_id": "2730",
+        "steps": 128,
+        "t_decode_ms_per_step": 23.53,
+        "t_prefill_ms": 34.1,
+        "prompt_tokens": 369
+      },
+      {
+        "question_id": "2784",
+        "steps": 128,
+        "t_decode_ms_per_step": 24.07,
+        "t_prefill_ms": 50.6,
+        "prompt_tokens": 564
+      },
+      {
+        "question_id": "abc301_a",
+        "steps": 128,
+        "t_decode_ms_per_step": 23.59,
+        "t_prefill_ms": 42.9,
+        "prompt_tokens": 446
+      },
+      {
+        "question_id": "abc301_b",
+        "steps": 128,
+        "t_decode_ms_per_step": 24.11,
+        "t_prefill_ms": 51.4,
+        "prompt_tokens": 591
+      },
+      {
+        "question_id": "abc301_c",
+        "steps": 128,
+        "t_decode_ms_per_step": 23.36,
+        "t_prefill_ms": 48.4,
+        "prompt_tokens": 503
+      },
+      {
+        "question_id": "abc301_d",
+        "steps": 128,
+        "t_decode_ms_per_step": 21.51,
+        "t_prefill_ms": 43.8,
+        "prompt_tokens": 479
+      },
+      {
+        "question_id": "abc301_e",
+        "steps": 128,
+        "t_decode_ms_per_step": 24.2,
+        "t_prefill_ms": 70.0,
+        "prompt_tokens": 865
+      },
+      {
+        "question_id": "abc301_f",
+        "steps": 128,
+        "t_decode_ms_per_step": 22.35,
+        "t_prefill_ms": 43.6,
+        "prompt_tokens": 462
+      },
+      {
+        "question_id": "2791",
+        "steps": 128,
+        "t_decode_ms_per_step": 20.54,
+        "t_prefill_ms": 52.3,
+        "prompt_tokens": 640
+      },
+      {
+        "question_id": "2792",
+        "steps": 128,
+        "t_decode_ms_per_step": 21.62,
+        "t_prefill_ms": 44.6,
+        "prompt_tokens": 498
+      },
+      {
+        "question_id": "abc302_a",
+        "steps": 128,
+        "t_decode_ms_per_step": 20.6,
+        "t_prefill_ms": 33.5,
+        "prompt_tokens": 327
+      },
+      {
+        "question_id": "abc302_b",
+        "steps": 128,
+        "t_decode_ms_per_step": 21.45,
+        "t_prefill_ms": 92.2,
+        "prompt_tokens": 1077
+      },
+      {
+        "question_id": "abc302_c",
+        "steps": 128,
+        "t_decode_ms_per_step": 20.97,
+        "t_prefill_ms": 44.7,
+        "prompt_tokens": 464
+      },
+      {
+        "question_id": "abc302_d",
+        "steps": 128,
+        "t_decode_ms_per_step": 22.58,
+        "t_prefill_ms": 61.3,
+        "prompt_tokens": 644
+      },
+      {
+        "question_id": "abc302_e",
+        "steps": 128,
+        "t_decode_ms_per_step": 19.24,
+        "t_prefill_ms": 61.6,
+        "prompt_tokens": 716
+      },
+      {
+        "question_id": "abc302_f",
+        "steps": 128,
+        "t_decode_ms_per_step": 19.92,
+        "t_prefill_ms": 69.6,
+        "prompt_tokens": 846
+      }
+    ]
+  },
+  "control_nll": {
+    "n_texts": 200,
+    "n_tokens": 9872,
+    "nll": 3.3943596293053906,
+    "reference": null,
+    "delta_vs_reference": null,
+    "reference_file": "runs/p0_t3/control_nll_lfm2.json",
+    "note": "first measurement = new reference for LFM2.5-2.6B (torch bf16)",
+    "elapsed_s": 7.6
+  },
+  "speed_hf_path": {
+    "decode_ms_per_step_median": 22.465,
+    "prefill_ms_median": 49.5,
+    "prompt_tokens_median": 533.5
+  },
+  "peak_vram_gb": 5.133074760437012
+}

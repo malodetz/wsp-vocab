@@ -1,0 +1,98 @@
+[2026-11-29T19:33:35Z] evaluating lfm2_m0_dev_val_dspark part=dev_val [2024-05-25 .. 2024-08-25] nproc=8 timeout=6 under bwrap
+Using the latest cached version of the module from /home/grey/.cache/huggingface/modules/datasets_modules/datasets/livecodebench--code_generation_lite/4c038560f391c4c05fdf7fd7ae61ae0e6dbd8672f8fe5b95597b78a8dc40a417 (last modified on Sun Nov 29 20:55:34 2026) since it couldn't be found locally at livecodebench/code_generation_lite
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/grey/wsp-vocab/data/lcb_raw/LiveCodeBench/lcb_runner/runner/custom_evaluator.py", line 114, in <module>
+    main()
+  File "/home/grey/wsp-vocab/data/lcb_raw/LiveCodeBench/lcb_runner/runner/custom_evaluator.py", line 18, in main
+    benchmark, _ = build_prompt_benchmark(args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/data/lcb_raw/LiveCodeBench/lcb_runner/runner/scenario_router.py", line 55, in build_prompt_benchmark
+    benchmark = load_code_generation_dataset(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/data/lcb_raw/LiveCodeBench/lcb_runner/benchmarks/code_generation.py", line 125, in load_code_generation_dataset
+    dataset = load_dataset("livecodebench/code_generation_lite", split="test", version_tag=release_version, trust_remote_code=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/datasets/load.py", line 2062, in load_dataset
+    builder_instance = load_dataset_builder(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/datasets/load.py", line 1817, in load_dataset_builder
+    builder_cls = get_dataset_builder_class(dataset_module, dataset_name=dataset_name)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/datasets/load.py", line 245, in get_dataset_builder_class
+    lock_importable_file(dataset_module.importable_file_path)
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_api.py", line 1087, in __enter__
+    self.acquire()
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_api.py", line 1228, in acquire
+    self._poll_until_acquired(
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_api.py", line 1476, in _poll_until_acquired
+    self._acquire_with_fork_tracking()
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_api.py", line 1538, in _acquire_with_fork_tracking
+    self._acquire()
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_unix.py", line 79, in _acquire
+    if (missing_flock := self._acquire_native()) is not None:
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_unix.py", line 84, in _acquire_native
+    if (opened := self._open_lock_file()) is None:
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_unix.py", line 140, in _open_lock_file
+    return self._open_existing_lock_file(open_flags, open_mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_unix.py", line 144, in _open_existing_lock_file
+    return os.open(self._lock_path, open_flags, open_mode), False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/home/grey/.cache/huggingface/modules/datasets_modules/datasets/livecodebench--code_generation_lite.lock'
+[2026-11-29T19:34:02Z] evaluating lfm2_m0_dev_val_dspark part=dev_val [2024-05-25 .. 2024-08-25] nproc=8 timeout=6 under bwrap
+Using the latest cached version of the module from /home/grey/wsp-vocab/runs/lfm2_m0_dev_val_dspark/hf_modules_cache/datasets_modules/datasets/livecodebench--code_generation_lite/4c038560f391c4c05fdf7fd7ae61ae0e6dbd8672f8fe5b95597b78a8dc40a417 (last modified on Sun Nov 29 22:34:02 2026) since it couldn't be found locally at livecodebench/code_generation_lite
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/grey/wsp-vocab/data/lcb_raw/LiveCodeBench/lcb_runner/runner/custom_evaluator.py", line 114, in <module>
+    main()
+  File "/home/grey/wsp-vocab/data/lcb_raw/LiveCodeBench/lcb_runner/runner/custom_evaluator.py", line 18, in main
+    benchmark, _ = build_prompt_benchmark(args)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/data/lcb_raw/LiveCodeBench/lcb_runner/runner/scenario_router.py", line 55, in build_prompt_benchmark
+    benchmark = load_code_generation_dataset(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/data/lcb_raw/LiveCodeBench/lcb_runner/benchmarks/code_generation.py", line 125, in load_code_generation_dataset
+    dataset = load_dataset("livecodebench/code_generation_lite", split="test", version_tag=release_version, trust_remote_code=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/datasets/load.py", line 2062, in load_dataset
+    builder_instance = load_dataset_builder(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/datasets/load.py", line 1819, in load_dataset_builder
+    builder_instance: DatasetBuilder = builder_cls(
+                                       ^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/datasets/builder.py", line 390, in __init__
+    with FileLock(lock_path):
+         ^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_api.py", line 1087, in __enter__
+    self.acquire()
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_api.py", line 1228, in acquire
+    self._poll_until_acquired(
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_api.py", line 1476, in _poll_until_acquired
+    self._acquire_with_fork_tracking()
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_api.py", line 1538, in _acquire_with_fork_tracking
+    self._acquire()
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_unix.py", line 79, in _acquire
+    if (missing_flock := self._acquire_native()) is not None:
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_unix.py", line 84, in _acquire_native
+    if (opened := self._open_lock_file()) is None:
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_unix.py", line 140, in _open_lock_file
+    return self._open_existing_lock_file(open_flags, open_mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/.venv_lcb/lib/python3.12/site-packages/filelock/_unix.py", line 144, in _open_existing_lock_file
+    return os.open(self._lock_path, open_flags, open_mode), False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 30] Read-only file system: '/home/grey/.cache/huggingface/datasets/_home_grey_.cache_huggingface_datasets_livecodebench___code_generation_lite_release_latest-version_tag=release_v6_0.0.0_4c038560f391c4c05fdf7fd7ae61ae0e6dbd8672f8fe5b95597b78a8dc40a417.lock'
+[2026-11-29T19:34:27Z] evaluating lfm2_m0_dev_val_dspark part=dev_val [2024-05-25 .. 2024-08-25] nproc=8 timeout=6 under bwrap
+Using the latest cached version of the module from /home/grey/wsp-vocab/runs/lfm2_m0_dev_val_dspark/hf_modules_cache/datasets_modules/datasets/livecodebench--code_generation_lite/4c038560f391c4c05fdf7fd7ae61ae0e6dbd8672f8fe5b95597b78a8dc40a417 (last modified on Sun Nov 29 22:34:02 2026) since it couldn't be found locally at livecodebench/code_generation_lite
+Loaded 151 problems
+Evaluating 151...
+  0%|          | 0/151 [00:00<?, ?it/s]  1%|          | 1/151 [00:00<00:57,  2.62it/s]  1%|▏         | 2/151 [00:00<00:33,  4.46it/s]  5%|▌         | 8/151 [00:00<00:07, 19.21it/s]  7%|▋         | 11/151 [00:00<00:09, 15.12it/s] 10%|▉         | 15/151 [00:01<00:07, 17.78it/s] 13%|█▎        | 20/151 [00:01<00:05, 22.43it/s] 15%|█▌        | 23/151 [00:01<00:05, 22.97it/s] 17%|█▋        | 26/151 [00:01<00:05, 22.32it/s] 19%|█▉        | 29/151 [00:01<00:05, 21.24it/s] 23%|██▎       | 34/151 [00:01<00:04, 24.71it/s] 25%|██▌       | 38/151 [00:01<00:04, 23.52it/s] 30%|██▉       | 45/151 [00:02<00:03, 28.97it/s] 34%|███▍      | 52/151 [00:02<00:03, 31.97it/s] 38%|███▊      | 58/151 [00:02<00:02, 33.11it/s] 42%|████▏     | 63/151 [00:03<00:04, 18.07it/s] 45%|████▌     | 68/151 [00:03<00:03, 21.84it/s] 48%|████▊     | 72/151 [00:03<00:03, 21.87it/s] 50%|█████     | 76/151 [00:03<00:03, 24.01it/s] 53%|█████▎    | 80/151 [00:03<00:03, 20.62it/s] 55%|█████▍    | 83/151 [00:04<00:04, 14.33it/s] 57%|█████▋    | 86/151 [00:04<00:04, 13.14it/s] 60%|██████    | 91/151 [00:04<00:03, 17.63it/s] 62%|██████▏   | 94/151 [00:05<00:04, 12.44it/s] 64%|██████▎   | 96/151 [00:05<00:07,  6.98it/s] 65%|██████▍   | 98/151 [00:06<00:08,  5.97it/s] 66%|██████▌   | 100/151 [00:06<00:09,  5.15it/s] 67%|██████▋   | 101/151 [00:07<00:10,  4.74it/s] 68%|██████▊   | 103/151 [00:07<00:08,  5.73it/s] 69%|██████▉   | 104/151 [00:07<00:09,  4.93it/s] 70%|███████   | 106/151 [00:07<00:07,  6.21it/s] 71%|███████   | 107/151 [00:08<00:09,  4.61it/s] 72%|███████▏  | 108/151 [00:08<00:09,  4.76it/s] 73%|███████▎  | 110/151 [00:08<00:07,  5.67it/s] 74%|███████▎  | 111/151 [00:09<00:07,  5.22it/s] 74%|███████▍  | 112/151 [00:09<00:07,  5.15it/s] 75%|███████▍  | 113/151 [00:09<00:06,  5.51it/s] 75%|███████▌  | 114/151 [00:09<00:10,  3.68it/s] 76%|███████▌  | 115/151 [00:11<00:20,  1.72it/s] 77%|███████▋  | 116/151 [00:11<00:16,  2.13it/s] 77%|███████▋  | 117/151 [00:11<00:14,  2.43it/s] 78%|███████▊  | 118/151 [00:11<00:11,  2.96it/s] 79%|███████▉  | 119/151 [00:12<00:09,  3.26it/s] 80%|████████  | 121/151 [00:12<00:06,  4.69it/s] 81%|████████  | 122/151 [00:14<00:22,  1.28it/s] 81%|████████▏ | 123/151 [00:15<00:23,  1.21it/s] 82%|████████▏ | 124/151 [00:16<00:19,  1.37it/s] 83%|████████▎ | 125/151 [00:16<00:16,  1.60it/s] 83%|████████▎ | 126/151 [00:17<00:13,  1.88it/s] 84%|████████▍ | 127/151 [00:17<00:11,  2.05it/s] 85%|████████▌ | 129/151 [00:18<00:11,  1.98it/s] 86%|████████▌ | 130/151 [00:19<00:12,  1.66it/s] 87%|████████▋ | 131/151 [00:19<00:09,  2.10it/s] 87%|████████▋ | 132/151 [00:20<00:09,  1.93it/s] 88%|████████▊ | 133/151 [00:20<00:08,  2.20it/s] 90%|█████████ | 136/151 [00:20<00:04,  3.73it/s] 91%|█████████▏| 138/151 [00:21<00:03,  3.65it/s] 93%|█████████▎| 140/151 [00:21<00:02,  4.51it/s] 93%|█████████▎| 141/151 [00:21<00:02,  4.23it/s] 95%|█████████▍| 143/151 [00:21<00:01,  5.84it/s] 96%|█████████▌| 145/151 [00:22<00:01,  4.63it/s] 97%|█████████▋| 147/151 [00:23<00:01,  2.89it/s] 98%|█████████▊| 148/151 [00:23<00:00,  3.16it/s] 99%|█████████▉| 150/151 [00:34<00:01,  1.99s/it]100%|██████████| 151/151 [00:54<00:00,  5.63s/it]100%|██████████| 151/151 [00:54<00:00,  2.75it/s]
+0.5165562913907285
+[2026-11-29T19:36:25Z] done; outputs: custom_outputs_codegeneration_output.json custom_outputs_codegeneration_output_eval.json custom_outputs_codegeneration_output_eval_all.json 

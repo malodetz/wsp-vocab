@@ -1,0 +1,55 @@
+{
+  "run_id": "p0_t3_smoke_t02_select20_dspark",
+  "arm": "p0_t3_smoke_t02_select20_dspark",
+  "engine": "sglang",
+  "server": "http://127.0.0.1:30000",
+  "server_info": {
+    "speculative_algorithm": "DSPARK",
+    "speculative_draft_model_path": "/home/grey/wsp-vocab/models_v2/t3_export/empty/drafter",
+    "speculative_draft_attention_backend": "flashinfer",
+    "attention_backend": "flashinfer",
+    "mem_fraction_static": 0.8,
+    "max_running_requests": 8,
+    "context_length": 16384,
+    "disable_radix_cache": true,
+    "random_seed": 145549057,
+    "dtype": "auto",
+    "cuda_graph_max_bs": null
+  },
+  "server_memory_usage": {
+    "weight": 5.602,
+    "kvcache": 1.422,
+    "startup_available": 1.224,
+    "token_capacity": 93222,
+    "token_capacity_swa": null,
+    "graph": {
+      "prefill": 0.0,
+      "decode": 0.0,
+      "target_verify": 0.223,
+      "draft_prefill": 0.0,
+      "draft_decode": 0.104,
+      "draft_extend": 0.0
+    }
+  },
+  "max_total_num_tokens": 93222,
+  "model": "LiquidAI/LFM2.5-2.6B",
+  "revision": "7141b56cd4650af95c7c7b86983443aed050c96a",
+  "part": "select",
+  "n_problems": 20,
+  "max_old_tokens": 4096,
+  "decoding": "sampled T=0.2 top_p=1.0 n=2",
+  "reasoning": "always on (chat template ends with <think>)",
+  "prompt": "stock LCB (system=SYSTEM_MESSAGE_GENERIC, user=get_generic_question_template_answer)",
+  "prompt_ids": "chat template of the pinned tokenizer, sent as input_ids",
+  "sampling_params": {
+    "temperature": 0.2,
+    "top_p": 1.0,
+    "max_new_tokens": 4096
+  },
+  "n": 2,
+  "batch": "one batch request (server max_running_requests)",
+  "seed": 0,
+  "code_version": "af21f87d9238cd6e92a979c4fa741063dc481826+dirty",
+  "started_utc": "2026-11-29T21:00:18Z",
+  "nfe_method": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens"
+}

@@ -11,15 +11,15 @@ Nothing is deleted from this report; corrections are appended.
 
 | | |
 |---|---|
-| **Current stage** | **P0′ (testbed T3 = LFM2.5-2.6B + DSpark on SGLang, D7)** in progress — steps 1–4 done (§13); DEV-VAL M0 baseline running; steps 5–6 next. |
-| **Done** | P0 gates 0, 1, 2 on Qwen3.5-4B/torch (§12); guardrails port (§12.2); T3 repos pinned + verified, tokenizer/reservoir facts (§13.1–13.2); SGLang 0.5.23 venv + working server command after 13 recorded attempts (§13.3); NFE runner with `spec_verify_ct` cross-check, 20-prompt sanity τ = 4.8 (§13.4); DEV-VAL with DSpark (§13.5). |
-| **Not done** | DEV-VAL baseline (running), LFM2 torch gates (identity, CONTROL NLL reference, round trip), SGLang export round trip, sampled smoke, pass@1 evaluation of the DEV-VAL runs, kernel smoke on torch. |
-| **Blockers** | none open (P33–P35 resolved: CUDA toolchain for the JIT inside the venv, no sudo). |
+| **Current stage** | **P0′ complete through step 6 (stop point); step 7 dropped as instructed** — testbed T3 = LFM2.5-2.6B + DSpark on SGLang (D7), summary in §13.6–13.10. |
+| **Done** | P0 gates 0, 1, 2 on Qwen3.5-4B/torch (§12); guardrails port (§12.2); T3 pinned and verified, tokenizer/reservoir facts (§13.1–13.2); SGLang server (13 recorded attempts, §13.3); NFE runner + 20-prompt sanity τ 4.8 (§13.4); **DEV-VAL M0 with and without DSpark** (§13.5–13.6: pass@1 0.517 vs 0.503, **4.51× fewer target forwards**, τ 4.53); LFM2 torch gates (identity bit-exact, CONTROL NLL reference 3.3944, round trip 40/40, tok tests 5/5 sets); **export → SGLang round trip 20/20 identical tokens and NFE**; sampled smoke T=0.2 (§13.7). |
+| **Not done** | Kernel smoke on torch (gate 5: the kernel namespace is still MLX-only); truncation-free M0 (needs ≥ 32k context); drafter-OFF wall-clock at equal batching. |
+| **Blockers** | none open. |
 | **USD spent** | 0 (no editor sessions). |
-| **GPU jobs** | SGLang baseline server under `runs/jobwrap.sh` (lock held). |
-| **Last update** | 2026-11-29 22:35 UTC |
+| **GPU jobs** | none running; lock released. |
+| **Last update** | 2026-11-29 21:10 UTC |
 
-_(Superseded statuses: 17:15 UTC stopped at the host check; 21:35 UTC paused after the Qwen3.5 slice — §12.)_
+_(Superseded statuses: 17:15 UTC stopped at the host check; 21:35 UTC paused after the Qwen3.5 slice — §12; 22:35 UTC P0′ in progress — §13.)_
 
 ---
 
@@ -299,4 +299,70 @@ The 12 failed attempts were all **environment, not memory**: (1) no `nvcc` (WSL 
 
 Greedy, 151 problems, max_new_tokens 12,288 (context 16,384), server batch 8: 1,195,166 output tokens (mean 7,915, median 9,811); **44.4 % truncated** at 12,288, 43.7 % never reach `</think>` (empty code 44.4 %); token split **98.1 % think / 0.8 % prose / 1.1 % code** — v1's "75 % prose" does not transfer (the model spends its budget thinking). NFE: **target forwards per request mean 1,757 (median 2,026), total 265,353; τ mean 4.53, median 4.46, pooled 4.50**; 1,337 tok/s aggregate, 297 target forwards/s; wall 894 s. `[inference]` "high enough" for LCB thinking means ≥ 32k context (next phase); the paired baseline below uses the identical limit, so the NFE comparison is valid.
 
-_(steps 5–6 and the P0′ summary follow below as they complete)_
+### 13.6 DEV-VAL M0 baseline and the paired comparison `[measured]` (`runs/lfm2_m0_dev_val_baseline/`, `runs/lfm2_m0_dev_val_dspark/`, `metrics_eval.json`)
+
+| | M0 (drafter off) | M0 + DSpark |
+|---|---|---|
+| engine / batching | SGLang 0.5.23, flashinfer, `mem_fraction_static 0.70` (a2, D10), `max_running_requests 8`, client in chunks of 32 (D11) | same flags + `--speculative-algorithm DSPARK --speculative-draft-model-path … --speculative-draft-attention-backend flashinfer`, `mem_fraction_static 0.80`, one batch of 151 |
+| decoding / limit | greedy, max_new_tokens 12,288, context 16,384 | same |
+| **pass@1** (151) | **0.5033** (76) | **0.5166** (78); Δ +1.3 pp, bootstrap CI [−4.0, +6.6], McNemar p 0.80 (9 fixed / 7 broken) |
+| truncated at 12,288 | 44.4 % (0 of 67 pass) | 44.4 % (0 of 67 pass); finished answers 78/84 = 0.929 |
+| output tokens | 1,196,249 (mean 7,922, median 9,541) | 1,195,166 (mean 7,915, median 9,811) |
+| think / prose / code | 98.1 % / 0.7 % / 1.1 % | 98.1 % / 0.8 % / 1.1 % |
+| **NFE_tgt total** | **1,196,249** (one per token) | **265,353** → **4.51× fewer target forwards** |
+| NFE_tgt per request | mean 7,922, median 9,541 | mean 1,757, median 2,026 |
+| τ (tokens per target forward) | 1.0 | mean 4.53, median 4.46, pooled 4.50; engine accept rate 0.39 |
+| wall-clock / throughput | 2,512 s, 476 tok/s aggregate | 894 s, 1,337 tok/s aggregate (batching differs — indicative, 2.81×) |
+| peak VRAM (torch counters in the server log) | weights 5.60 GB, KV 1.49 + 1.49 GB, 1.54 GB free after graphs | weights 5.60 + 0.65 GB, KV 0.71 + 0.71 GB, drafter KV 0.44 + 0.44 GB, graphs 0.32 GB, **1.22 GB free** |
+
+Both runs were evaluated with the stock LCB evaluator under bwrap (`src/eval/evaluate.sh`, now with a per-run HF cache mirror, D9). `[inference]` DSpark at temperature 0 is lossless in pass@1 terms (Δ within noise) but **not token-identical** to the baseline decode: 0/151 identical texts, median first divergence 393 chars, same length 59/151, same finish 135/151 — the verify path's batched kernels flip near-ties (P38). Consequently "identical greedy tokens" can only be required within one engine configuration (the round trip below), not between drafter on/off.
+
+### 13.7 LFM2 torch gates and the export → SGLang round trip `[measured]`
+
+| gate | result | evidence |
+|---|---|---|
+| identity, empty patch, 50 × 128 | **passed**: 6,400 positions, max abs Δlogit **0.0**, 50/50 identical greedy sequences (6,400 tokens), 268 s, peak VRAM 5.14 GB | `runs/p0_t3_identity_lfm2/metrics.json`; `bash runs/jobwrap.sh .venv/bin/python src/model/identity_test.py --model lfm2 --run-id p0_t3_identity_lfm2` |
+| CONTROL NLL (new reference) | **3.3944** (200 texts, 9,872 tokens, torch bf16); not comparable to Qwen3.5's 2.1868 (other tokenizer/model) | `runs/p0_t3/control_nll_lfm2.json`, `runs/p0_t3_slice_lfm2/slice.json` |
+| token-id round trip on SELECT | 40/40 (20 SELECT prompts + 20 CODE-AUX files: decode(encode(x)) == x); SELECT prompts median 543 / max 1,450 tokens; template tail `<|im_end|>\n<|im_start|>assistant\n<think>` | same |
+| `src/tok/tok_tests.py` on torch | **all passed on 5 real sets** (TS-std-8, TS-gain-32, statv2_std8, statv2safe_std8, mean_std8); ported to `tokenizer_dir()` | `runs/e2_tok_tests_torch/metrics.json` |
+| **export → SGLang round trip** | **passed**: `tools/export_t3.py` (empty patch → `models_v2/t3_export/empty/{target,drafter}`, 5.7 GB, 6 s; Markov rows carried through) served by the identical DSpark command (same memory footprint) → **20/20 identical texts, 20/20 identical per-request NFE**, completion tokens and finish reasons identical | `runs/p0_t3_sanity20_dspark_exported/compare_vs_p0_t3_sanity20_dspark.json` |
+| kernel smoke on torch (gate 5) | **not run** — `src/guard/kernel.py`'s namespace (`acts`, `logits`, `fwd_patched`, `_hidden_by_layer`) is still MLX-only | remaining work |
+
+Engine facts (`Lfm2ForCausalLM`, transformers 5.24.1): 266 tensors, 2,697,198,592 params, tied, bf16, sdpa, **conv layers on the reference torch path (`causal_conv1d` not installed)**; HF eager decode 22.5 ms/step (44 tok/s), prefill 49.5 ms at ~534 tokens; load 3.3 s. `src/backend/torch_engine.py` now dispatches on `model_type` (`lfm2`, `qwen3_5`), derives `V`/`D`/stop ids from the loaded model, and rebuilds non-persistent buffers generically.
+
+### 13.8 Sampled-corpus smoke `[measured]` (`runs/p0_t3_smoke_t02_select20_dspark/`)
+
+T = 0.2, n = 2, 20 SELECT problems, drafter on, max_new_tokens 4,096 (one batch): 40 samples, mean 3,705 tokens, τ mean 4.20 (sampling accepts less than greedy, as expected), 905 tok/s, 896 target forwards per sample, 99.1 % thinking, 77.5 % truncated at the small cap. Per-request `seed` is not available on this SGLang version (sampling governed by the server seed) — the P2 corpus needs `--random-seed` per run and must record it.
+
+### 13.9 Step 7 (optional) — dropped `[measured]`
+
+One Qwen3.5-4B vLLM attempt with `--enforce-eager --max-num-seqs 4 --max-model-len 4608 --max-num-batched-tokens 1024 --gpu-memory-utilization 0.95`: "Available KV cache memory: 1.15 GiB" then "No available memory for the cache blocks … after the model, its activations, CUDA graphs and warmup". Recorded (P37), dropped as instructed; Qwen3.5-4B remains the torch-side v1 reference only.
+
+### 13.10 P0′ gates, problems, deviations, next phase
+
+| gate | state |
+|---|---|
+| 1 pins + drafter config/tensors | passed |
+| 2 tokenizer/reservoir facts | passed (reservoir 2,982 rows; mask excluded; img rows reachable by text, not free) |
+| 3 SGLang target + drafter, baseline | passed (13 attempts; user flags unchanged; 0.80 for DSpark, 0.70 for the baseline, D10) |
+| 4 NFE runner + 20-prompt sanity | passed (τ 4.82; cross-check holds) |
+| 5 LFM2 torch gates + round trip | passed except the kernel smoke (not run) |
+| 6 DEV-VAL M0 ± DSpark + sampled smoke | passed (numbers above); truncation 44 % is the limiting factor |
+| 7 optional vLLM | failed, dropped |
+
+Problems (continue from P32): **P33** no CUDA toolkit in WSL → flashinfer/sgl-kernel JIT needed `CUDA_HOME` (pip toolkit), `ninja` on PATH, a uniform 13.5 toolchain (`nvidia-cuda-runtime==13.5.37`), `-lcudart`/`-lcuda` symlinks — all inside `.venv_sglang`/`sglang_server.sh`; **P34** triton backends rejected for LFM2, `fa4` has no paged KV on Ada → flashinfer is mandatory for this model; **P35** my cleanup deleted the shared `nvidia/cu13/lib` (restored from RECORDs); **P36** the first baseline was aborted by the RAM watchdog ("system free 0.6 GB") — caused by my 5.7 GB export filling the dirty page cache, not by the server (RSS 5.4 GB, 18 GB free in the sampler); the re-run used 0.70 (unnecessary in hindsight, D10) and chunked requests (D11); **P37** vLLM step 7; **P38** DSpark greedy ≠ baseline tokens (P38, §13.6); **P39** 44 % of DEV-VAL answers truncate at 12,288 tokens of thinking — "high enough" needs ≥ 32k context (next phase: `--context-length 32768`, max_new_tokens ≥ 24k, KV pool then limits concurrency to ~3 full-length sequences at 0.80).
+
+Deviations: **D7** testbed T3 (SPEC amendments); **D8** SGLang environment fixes inside the venv (flashinfer kept as the user specified; `sglang[all]` not installable → base `sglang==0.5.23`); **D9** `evaluate.sh` mirrors the HF module/dataset caches per run (lock files) instead of exposing the real cache rw to the sandbox that runs untrusted code; **D10** baseline server at `mem_fraction_static 0.70` (misattributed abort; KV 124,828 tokens); **D11** baseline requests in chunks of 32 (per-request NFE unaffected); **D12** completion_tokens includes the EOS token (engine counter) — `out_tokens` of `sglang_run.py` is the engine count, `out_tokens_T0` the text's token count.
+
+Next phase (proposal): P1 on T3 — (a) M0 with `--context-length 32768` to remove truncation (report the truncation rate; keep 12,288 numbers as the paired NFE reference); (b) A1 concise/thinking-budget prompt arm (the model spends 98 % of its tokens thinking — the largest NFE lever by far); (c) the drafter-OFF wall-clock at equal batching; then P2 sampled corpus with server seeds. The kernel torch port (gate 5) remains a prerequisite for P4 constructions.
+
+### 13.11 Phase log (P0′)
+
+- 18:45–18:48 UTC — reading, pins, download (target 91 s, drafter 13 s), config/tensor verification, SPEC amendments, D7.
+- 18:48–19:01 — tokenizer/reservoir facts; SGLang install (`[all]` → base); **13 server attempts** (nvcc, ninja, CCCL/PTX, toolchain, libcuda), READY at 19:01 with the user's flags.
+- 19:02–19:07 — NFE runner; sanity τ 4.82; DSpark DEV-VAL launched.
+- 19:07–19:25 — torch backend generalised (model_type dispatch, V/D from config); DSpark DEV-VAL done (894 s).
+- 19:23–19:36 — baseline a1 aborted by the watchdog at 19:35 (P36, my export's dirty cache); evaluator under bwrap fixed (D9); DSpark pass@1 0.5166.
+- 19:45–20:07 — interim commit `af21f87` pushed; baseline a2 (0.70, chunks) ran 2,512 s.
+- 20:07–20:10 — baseline pass@1 0.5033; greedy agreement 0/151; LFM2 identity gate (bit-exact).
+- 20:10–20:05 — LFM2 slice (CONTROL NLL 3.3944, round trip 40/40); export → SGLang round trip 20/20; sampled smoke; step 7 dropped; tok tests ported. **Stop after step 6 as instructed.**

@@ -1,0 +1,10 @@
+{
+ "control_nll_base": 3.3943596293053906,
+ "model": "lfm2",
+ "revision": "local",
+ "n_texts": 200,
+ "n_tokens": 9872,
+ "dtype": "bf16",
+ "backend": "torch",
+ "measured_utc": "2026-11-29T20:58:11Z"
+}

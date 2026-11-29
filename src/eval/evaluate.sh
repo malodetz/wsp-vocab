@@ -23,7 +23,23 @@ elif [ "$(uname -s)" = "Darwin" ]; then
   SANDBOX=(sandbox-exec -f "$PROFILE"); SBNAME="sandbox-exec"
 else
   command -v bwrap >/dev/null || { echo "bubblewrap (bwrap) is required on Linux/WSL2: sudo apt install bubblewrap"; exit 1; }
-  # the evaluator forks worker processes (allowed); it may write only to the run dir and a private /tmp; no network
+  # the evaluator forks worker processes (allowed); it may write only to the run dir and a private /tmp; no network.
+  # v2 P0': `datasets` creates a module lock file in HF_MODULES_CACHE (read-only under bwrap -> "Read-only file system");
+  # give it a per-run COPY of the (small) dataset-module cache inside the run dir instead of exposing the real cache rw.
+  MODCACHE="$RUN/hf_modules_cache"
+  [ -d "$MODCACHE/datasets_modules" ] || { mkdir -p "$MODCACHE"; cp -r "$HOME/.cache/huggingface/modules/datasets_modules" "$MODCACHE/" 2>/dev/null || true; }
+  export HF_MODULES_CACHE="$MODCACHE"
+  # same for the dataset cache (4.2 GB of arrow files): a per-run mirror with symlinks to the data and real lock files
+  DSCACHE="$RUN/hf_datasets_cache"
+  SRC_DS="$HOME/.cache/huggingface/datasets"
+  if [ ! -d "$DSCACHE" ] && [ -d "$SRC_DS" ]; then
+    mkdir -p "$DSCACHE"
+    (cd "$SRC_DS" && find . -type d) | while read -r d; do mkdir -p "$DSCACHE/$d"; done
+    (cd "$SRC_DS" && find . -type f) | while read -r f; do
+      case "$f" in *.lock) : > "$DSCACHE/$f" ;; *) ln -s "$SRC_DS/$f" "$DSCACHE/$f" ;; esac
+    done
+  fi
+  [ -d "$DSCACHE" ] && export HF_DATASETS_CACHE="$DSCACHE"
   SANDBOX=(bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --bind "$RUN" "$RUN" --unshare-net --unshare-pid --die-with-parent --new-session); SBNAME="bwrap"
 fi
 cd "$ROOT/data/lcb_raw/LiveCodeBench"
