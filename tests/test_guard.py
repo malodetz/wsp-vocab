@@ -1,5 +1,6 @@
 """SPEC §8.4 guard tests. Static: denylist self-test cases; dynamic: stubs raise and log triggers (subprocess)."""
 import json
+import pytest
 import subprocess
 import sys
 from pathlib import Path
@@ -46,6 +47,7 @@ def test_static_allows_analysis():
 
 
 def test_dynamic_stubs_block_and_log():
+    pytest.importorskip("mlx.core", reason="dynamic stubs are installed on the MLX modules here; the torch stubs are tested by tests/test_guard_torch.py (v2 P0 kernel port)")
     code = r'''
 import json, numpy as np, sys
 sys.path.insert(0, %r)

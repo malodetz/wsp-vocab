@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 from tokenizers import Tokenizer
 
-from src.model.base import FIRST_ADDED_ID, MODEL_DIR, V
+from src.model.base import FIRST_ADDED_ID, V, tokenizer_dir
 from src.tok.patch import PatchedTokenizer, TokenPatch
 
 CANDIDATES = [
@@ -25,7 +25,7 @@ SYNTHETIC = [
 
 @pytest.fixture(scope="module")
 def hf() -> Tokenizer:
-    return Tokenizer.from_file(str(MODEL_DIR / "tokenizer.json"))
+    return Tokenizer.from_file(str(tokenizer_dir() / "tokenizer.json"))
 
 
 @pytest.fixture(scope="module")

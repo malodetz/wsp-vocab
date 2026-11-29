@@ -5,7 +5,9 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.model.tree_utils import tree_get, tree_set, resolve_tensor_path  # noqa: E402
-import mlx.core as mx  # noqa: E402
+import pytest  # noqa: E402
+
+mx = pytest.importorskip("mlx.core", reason="MLX-backend unit test (fake MLX module tree); runs on the macOS/MLX host")  # noqa: E402
 import mlx.nn as nn  # noqa: E402
 from src.model.patched import PatchedEngine  # noqa: E402
 from src.model import patched as P  # noqa: E402

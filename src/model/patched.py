@@ -1,4 +1,4 @@
-"""Patched model (SPEC §6): PatchedEngine(base, patch) — one wrapper for all variants.
+"""Patched model (SPEC §6): PatchedEngine(patch_dir, share=None) — one facade for all variants and both backends.
 
 The on-disk checkpoint is never modified. The wrapper keeps the new rows *outside* the base model:
   input  : id < V  -> E[id]                (original embedding, read-only)
@@ -8,177 +8,40 @@ Scope S2 (pointwise body edits): sparse deltas are applied to an in-memory copy 
 tensors when the engine is constructed; the number of changed values is recorded in the manifest.
 Identity requirement (SPEC §6.1): with an empty patch the engine reproduces the base model's logits
 (exact in bf16) and texts — verified by src/model/identity_test.py.
+
+v2 P0: `PatchedEngine(...)` dispatches on WSP_BACKEND to src/backend/mlx_engine.MLXPatchedEngine (the v1 class,
+moved verbatim) or src/backend/torch_engine.TorchPatchedEngine (PyTorch/CUDA). `share=<engine of the same backend>`
+builds the module tree over the SAME tensors (one copy of the weights in memory; overlays only, P17).
 """
 from __future__ import annotations
 
 import json
 from pathlib import Path
 
-import mlx.core as mx
-
-from src.model.base import D, MODEL_DIR, STOP_IDS, V, BaseEngine, base_sha256
-from src.tok.patch import PatchedTokenizer, TokenPatch
+from src.model.base import BaseEngine, _impl_for
 
 
 class PatchedEngine(BaseEngine):
     """Patched view of a model. With `share=<BaseEngine or PatchedEngine>` NO second copy of the weights is loaded:
-    the module tree is rebuilt (same class, same args) and `update()`d with the SHARED arrays, so active memory stays at
-    one copy; only the overlays (new rows, bias, sparse body deltas on touched tensors) are additional (P17)."""
+    the module tree is rebuilt and pointed at the SHARED arrays/tensors, so active memory stays at one copy; only
+    the overlays (new rows, bias, sparse body deltas on touched tensors) are additional (P17)."""
 
-    def __init__(self, patch_dir: Path | str, model_dir: Path | str = MODEL_DIR, share=None):
-        if share is not None:
-            # share tokenizer + weights; structural copy of the module tree referencing the same arrays
-            self.model_dir = getattr(share, "model_dir", str(model_dir))
-            self.tok = share.tok
-            self.hf = share.hf
-            src_model = share.model
-            self.model = type(src_model)(src_model.args) if hasattr(src_model, "args") else None
-            if self.model is None:
-                raise RuntimeError("cannot build a structural copy of the shared model (no .args)")
-            self.model.update(src_model.parameters())
-            self.model.eval()  # a freshly constructed module is in training mode; the loaded one is in eval mode (P17)
-        else:
-            super().__init__(model_dir)
-        self.patch_dir = Path(patch_dir)
-        self.manifest = json.loads((self.patch_dir / "manifest.json").read_text())
-        self.patch = TokenPatch.load(self.patch_dir / "tokens.json")
-        self.scope = self.manifest.get("scope", "S1")
-        self.m = self.patch.m
-        delta_path = self.patch_dir / "delta.safetensors"
-        delta = mx.load(str(delta_path)) if delta_path.exists() else {}
-        m, d = self.m, D
-        self.E = self.model.language_model.model.embed_tokens.weight
-        if m == 0:
-            self.E_in_new = mx.zeros((0, d), dtype=self.E.dtype)
-            self.U_new = self.E_in_new
-            self.b_new = mx.zeros((0,), dtype=mx.float32)
-        else:
-            if "E_new" in delta and "E_in_new" not in delta:  # scope S0 (tied)
-                self.E_in_new = delta["E_new"].astype(self.E.dtype)
-                self.U_new = self.E_in_new
-                self.b_new = mx.zeros((m,), dtype=mx.float32)
-            else:
-                self.E_in_new = delta["E_in_new"].astype(self.E.dtype)
-                self.U_new = delta.get("U_new", self.E_in_new).astype(self.E.dtype)
-                self.b_new = delta.get("b", mx.zeros((m,))).astype(mx.float32)
-            assert self.E_in_new.shape == (m, d), self.E_in_new.shape
-            assert self.U_new.shape == (m, d), self.U_new.shape
-        # scope S2: sparse pointwise body edits applied to an in-memory copy
-        self.n_body_changed = 0
-        self.body_paths: list[str] = []
-        sp = self.patch_dir / "body_deltas.safetensors"
-        if sp.exists():
-            self._apply_body_deltas(mx.load(str(sp)))
-        self.mask_output = bool(self.manifest.get("mask_output", False))  # arm 'input-only' (SPEC E3): new tokens never emitted
-        self.disabled = set(int(x) for x in self.manifest.get("disabled_ids", getattr(self.patch, "disabled", set()) or set()))  # A17/A23: masked on output, never produced by the tokenizer
-        self.new_ids = self.patch.new_ids
-        self.ptok = PatchedTokenizer(self.hf, self.patch)
-        self.E_original_hash_rows = None
+    def __new__(cls, patch_dir: Path | str, model_dir: Path | str | None = None, share=None):
+        if cls is PatchedEngine:
+            from src.backend import current_backend
 
-    def _apply_body_deltas(self, deltas: dict) -> None:
-        """Sparse pointwise edits: manifest['body_deltas'][i] = {"tensor": mlx path, "n": count}; file holds indices_i / values_i.
-        Copy-on-write along the path (dicts AND lists); the shared base tree is never mutated (P19/P24)."""
-        import numpy as np
+            # The implementations subclass the BASE engine of their backend, not this facade, so Python would never
+            # call __init__ on an instance created here: construct it explicitly (and exactly once).
+            return _impl_for(current_backend(), "patched")(patch_dir, model_dir, share=share)
+        return super().__new__(cls)
 
-        from src.model.tree_utils import resolve_tensor_path, tree_get, tree_set
+    def __init__(self, *args, **kwargs):
+        raise NotImplementedError("PatchedEngine is a facade; construct it directly (backend chosen by WSP_BACKEND)")
 
-        tree = self.model.parameters()
-        for i, meta in enumerate(self.manifest.get("body_deltas", [])):
-            name = resolve_tensor_path(tree, meta["tensor"])
-            idx = np.array(deltas[f"indices_{i}"]).astype(np.int64).reshape(-1)
-            vals = np.array(deltas[f"values_{i}"].astype(mx.float32)).reshape(-1)
-            w = tree_get(tree, name.split("."))
-            if w.shape[0] * (w.size // w.shape[0]) == 0:
-                raise ValueError(f"empty tensor at {name}")
-            wn = np.array(w.astype(mx.float32)).reshape(-1)
-            if idx.size and idx.max() >= wn.size:
-                raise ValueError(f"index {idx.max()} out of range for {name} (size {wn.size})")
-            wn[idx] = vals
-            tree = tree_set(tree, name.split("."), mx.array(wn.reshape(tuple(w.shape))).astype(w.dtype))
-            self.body_paths.append(name)
-            self.n_body_changed += int(idx.size)
-        self.model.update(tree)
-
-    # ------------------------------------------------------------------ prompts
-    def prompt_ids(self, messages: list[dict]) -> list[int]:
-        old = super().prompt_ids(messages)
-        return self.patch.replace(old)
-
-    # ------------------------------------------------------------------ expansion / decoding
-    def expand(self, ids: list[int]) -> list[int]:
-        return self.patch.expand(ids)
-
-    def old_decode(self, ids: list[int]) -> str:
-        return self.hf.decode(self.expand(list(ids)), skip_special_tokens=False)
-
-    # ------------------------------------------------------------------ forward pieces
-    def _embed(self, ids: mx.array) -> mx.array:
-        if self.m == 0:
-            return self.model.language_model.model.embed_tokens(ids)
-        safe = mx.minimum(ids, V - 1)
-        emb = self.E[safe[0]]  # (T, d) gather
-        is_new = ids[0] >= V
-        new_rows = self.E_in_new[mx.maximum(ids[0] - V, 0)]
-        return mx.where(is_new[:, None], new_rows, emb)[None]
-
-    def hidden(self, inputs: mx.array, cache=None) -> mx.array:
-        """Final normalised hidden states (what the output matrix multiplies)."""
-        inner = self.model.language_model.model
-        return inner(inputs, cache=cache, input_embeddings=self._embed(inputs))
-
-    def logits_from_hidden(self, h: mx.array) -> mx.array:
-        emb = self.model.language_model.model.embed_tokens  # nn.Embedding; as_linear(h) == h @ weight.T (the base model's exact output path)
-        if self.m == 0:
-            return emb.as_linear(h)
-        new_logits = (h @ self.U_new.T + self.b_new).astype(h.dtype)
-        if self.mask_output:
-            new_logits = mx.full(new_logits.shape, -1e4, dtype=h.dtype)
-        elif self.disabled:
-            new_logits = new_logits + mx.array([(-1e4 if nid in self.disabled else 0.0) for nid in sorted(self.patch.seq_of)], dtype=h.dtype)
-        return mx.concatenate([emb.as_linear(h), new_logits], axis=-1)
-
-    def logits(self, inputs: mx.array, cache=None) -> mx.array:
-        return self.logits_from_hidden(self.hidden(inputs, cache=cache))
-
-    # ------------------------------------------------------------------ generation
-    def generate(self, prompt: list[int], max_old_tokens: int, stop_ids=STOP_IDS) -> dict:
-        import time
-
-        cache = self.model.make_cache()
-        ids = mx.array([prompt])
-        t0 = time.perf_counter()
-        logits = self.logits(ids, cache=cache)
-        mx.eval(logits)
-        next_id = int(mx.argmax(logits[:, -1, :].astype(mx.float32), axis=-1)[0])
-        t_prefill = time.perf_counter() - t0
-        gen: list[int] = []
-        finish = "length"
-        t_decode = 0.0
-        seqlen = {i: len(s) for i, s in self.patch.seq_of.items()}
-        n_old = 0
-        while True:
-            if next_id in stop_ids:
-                finish = "eos"
-                break
-            add = seqlen.get(next_id, 1)
-            if n_old + add > max_old_tokens:
-                break  # D12: stop before a token that would cross the old-token limit
-            gen.append(next_id)
-            n_old += add
-            if n_old >= max_old_tokens:
-                break
-            t1 = time.perf_counter()
-            logits = self.logits(mx.array([[next_id]]), cache=cache)
-            mx.eval(logits)
-            next_id = int(mx.argmax(logits[:, -1, :].astype(mx.float32), axis=-1)[0])
-            t_decode += time.perf_counter() - t1
-        expanded = self.expand(gen)
-        text = self.old_decode(expanded)
-        return {
-            "gen_ids": gen, "expanded_old_ids": expanded, "text": text, "steps": len(gen),
-            "n_old": len(expanded), "n_old_reenc": len(self.old_encode(text)), "finish": finish,
-            "t_prefill_s": t_prefill, "t_decode_s": t_decode, "prompt_tokens": len(prompt), "max_old_tokens": max_old_tokens,
-        }
+    # the attributes every implementation provides (documented here for the readers of kernel.py / probes.py):
+    #   model, model_dir, tok, hf, patch_dir, manifest, patch (TokenPatch), scope, m, E, E_in_new, U_new, b_new,
+    #   mask_output, disabled (set), new_ids, ptok (PatchedTokenizer), n_body_changed, body_paths
+    # methods: prompt_ids, expand, old_decode, hidden, logits_from_hidden, logits, generate
 
 
 def n_changed_values(patch_dir: Path | str) -> int:

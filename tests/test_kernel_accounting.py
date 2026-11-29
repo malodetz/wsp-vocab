@@ -5,8 +5,10 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.guard import kernel as K  # noqa: E402
+import pytest  # noqa: E402
+
+mx = pytest.importorskip("mlx.core", reason="MLX-backend unit test (module proxies); runs on the macOS/MLX host")  # noqa: E402
 import mlx.nn as nn  # noqa: E402
-import mlx.core as mx  # noqa: E402
 
 
 class FakeLayer(nn.Module):

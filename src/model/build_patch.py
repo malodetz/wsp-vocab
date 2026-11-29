@@ -19,20 +19,18 @@ import sys
 import time
 from pathlib import Path
 
-import mlx.core as mx
 import numpy as np
 
-from src.model.base import D, MODEL_DIR, V, base_sha256
+from src.backend.serialize import BF16, save_arrays, to_numpy
+from src.model.base import BaseEngine, D, HF_REVISION, MODEL_DIR, V, base_sha256
 from src.model.patched import PatchedEngine
 from src.tok.patch import TokenPatch
 
 
 def embedding_matrix_float32() -> np.ndarray:
-    from mlx_lm import load
-
-    model, _ = load(str(MODEL_DIR))
-    E = model.language_model.model.embed_tokens.weight
-    return np.array(E.astype(mx.float32))
+    """E (V x D) float32 from the base engine of the active backend (MLX: models/qwen35-4b-bf16; torch: HF checkpoint)."""
+    eng = BaseEngine()
+    return to_numpy(eng.E)
 
 
 def rows_mean(E: np.ndarray, seq: np.ndarray) -> np.ndarray:
@@ -48,18 +46,22 @@ def weights_exp(k: int, sign: float) -> np.ndarray:
 def write_patch(out: Path, patch: TokenPatch, E_in_new: np.ndarray, U_new: np.ndarray | None, b: np.ndarray | None, scope: str, author: str, session_id: str | None = None, extra: dict | None = None) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     m = patch.m
-    arrays = {}
+    arrays: dict[str, np.ndarray] = {}
+    dtypes: dict[str, str] = {}
     if m > 0:
         if scope == "S0":
-            arrays["E_new"] = mx.array(E_in_new).astype(mx.bfloat16)
+            arrays["E_new"] = np.asarray(E_in_new, dtype=np.float32)
+            dtypes["E_new"] = BF16
         else:
-            arrays["E_in_new"] = mx.array(E_in_new).astype(mx.bfloat16)
+            arrays["E_in_new"] = np.asarray(E_in_new, dtype=np.float32)
+            dtypes["E_in_new"] = BF16
             if U_new is not None:
-                arrays["U_new"] = mx.array(U_new).astype(mx.bfloat16)
+                arrays["U_new"] = np.asarray(U_new, dtype=np.float32)
+                dtypes["U_new"] = BF16
             if b is not None:
-                arrays["b"] = mx.array(b).astype(mx.float32)
+                arrays["b"] = np.asarray(b, dtype=np.float32)
     if arrays:
-        mx.save_safetensors(str(out / "delta.safetensors"), arrays)
+        save_arrays(out / "delta.safetensors", arrays, dtypes)  # v2: backend-neutral (MLX or torch writer, same file format)
     patch.save(out / "tokens.json")
     n_changed = int(E_in_new.size) + (int(U_new.size) if U_new is not None and scope != "S0" else 0) + (int(len(b)) if b is not None and scope != "S0" else 0)
     import hashlib

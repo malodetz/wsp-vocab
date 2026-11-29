@@ -32,7 +32,9 @@ def bare_kernel(tmp_path, time_limit=1e9):
     k.pending_mini_run = None
     k.scope = "S1"
     k.session_id = "t"
-    import mlx.core as mx
+    import pytest
+
+    mx = pytest.importorskip("mlx.core", reason="this rule test drives the MLX proxy path; runs on the macOS/MLX host")
     k.mx = mx
     from src.tok.patch import TokenPatch
     k.patch = TokenPatch({248320: [1, 2]})
