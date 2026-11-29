@@ -34,13 +34,13 @@ say "1. GPU visible from WSL (driver is installed on the Windows side; do NOT in
 nvidia-smi --query-gpu=name,memory.total,memory.used,memory.free,driver_version --format=csv,noheader || { fail "nvidia-smi failed (no NVIDIA driver visible to WSL; the driver is installed on the Windows side)"; ((CHECK_ONLY)) || exit 1; }
 [ ! -e /dev/dxg ] || echo "/dev/dxg present (WSL GPU paravirtualisation)"
 
-say "1b. RAM and disk (SPEC v2 §7 budgets 32 GB RAM; the kernel watchdog thresholds assume it)"
-mem_gib=$(( $(awk '/MemTotal/{print $2}' /proc/meminfo) / 1048576 ))
-mem_avail_gib=$(( $(awk '/MemAvailable/{print $2}' /proc/meminfo) / 1048576 ))
+say "1b. RAM and disk (SPEC v2 §7 budgets 32 GB RAM; user decision 2026-11-29: 24 GB via .wslconfig, REPORT.md D3)"
+mem_gib=$(awk '/MemTotal/{printf "%.1f", $2/1048576}' /proc/meminfo)
+mem_avail_gib=$(awk '/MemAvailable/{printf "%.1f", $2/1048576}' /proc/meminfo)
 echo "RAM visible to WSL: MemTotal ${mem_gib} GiB, MemAvailable ${mem_avail_gib} GiB"
-if ((mem_gib < 24)); then
-  fail "only ${mem_gib} GiB RAM visible to WSL (expected >= 32). WSL2 gives the VM 50% of the host RAM by default: set [wsl2] memory=32GB in %UserProfile%\\.wslconfig, then 'wsl --shutdown' (Windows side; needs the user)"
-fi
+# hard floor: below 16 GiB the 4B bf16 model does not fit through CPU RAM next to vLLM; below 32 GiB the SPEC §7 budget is not met (user accepted 24 GB)
+awk -v m="$mem_gib" 'BEGIN{exit !(m<16)}' && fail "only ${mem_gib} GiB RAM visible to WSL (hard floor 16). WSL2 gives the VM 50% of the host RAM by default: set [wsl2] memory=NNGB in %UserProfile%\\.wslconfig, then 'wsl --shutdown' (Windows side; needs the user)"
+awk -v m="$mem_gib" 'BEGIN{exit !(m<32 && m>=16)}' && echo "WARN: ${mem_gib} GiB RAM is below the 32 GB budgeted in SPEC §7; the kernel/watchdog thresholds derive from MemTotal (src/guard/meminfo.py) and scale down accordingly."
 case "$PWD" in /mnt/*) fail "checkout is under $PWD (Windows filesystem): move it to the WSL Linux filesystem (~/), /mnt/c is slow and does not support the file semantics the harness needs" ;; esac
 echo "repo filesystem: $(df --output=fstype,size,avail -BG "$PWD" | tail -1 | xargs) (free space inside the VHDX)"
 if [ -d /mnt/c ]; then echo "backing store /mnt/c: $(df --output=size,avail -BG /mnt/c | tail -1 | xargs) free (the VHDX grows into this; the real download budget)"; fi
@@ -83,7 +83,7 @@ if ((WITH_VLLM)); then
   say "5. Generation venv (.venv_vllm): vLLM >= 0.17 (Qwen3.5 native MTP needs it); separate venv because vLLM pins torch"
   [ -d .venv_vllm ] || uv venv -q --python 3.12 .venv_vllm
   . .venv_vllm/bin/activate
-  uv pip install -q "vllm>=0.17" --torch-backend=auto
+  uv pip install -q "vllm>=0.17"   # PyPI's default torch build matches the vLLM wheel (0.34 -> torch 2.14 cu130). Do NOT pass --torch-backend=auto: uv 0.8 cannot express cu13 and resolved cu126, which fails at import (libcudart.so.13) — P0, 2026-11-29
   python -c "import vllm; print('vllm', vllm.__version__)"
   deactivate
 fi

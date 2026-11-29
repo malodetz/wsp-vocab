@@ -32,3 +32,4 @@ runs/e5_selftest/latest/
 models_v2/
 *.bin
 .pytest_cache/
+runs/p0_*.log

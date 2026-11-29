@@ -242,3 +242,9 @@ import subprocess; r = subprocess.run(['bash','-c','echo eval ok']); print('subp
 [2026-11-29T12:59:04Z] ABORT pid=14085 reason=system free 5.4GB < 6GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python src/baselines/gain_safe.py --set TS-gain-128 --stage all --per-token-cap 20 > runs/gain_safe_TS-gain-128.out 2>&1
 [2026-11-29T13:41:12Z] job start pid=19539 pgid=19539 free=43.0GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python src/baselines/gain_safe.py --set TS-gain-32 --stage all --per-token-cap 20 > runs/gain_safe_TS-gain-32.out 2>&1
 [2026-11-29T14:06:25Z] job end pid=19539 rc=0 free=39.5GB :: bash -c bash runs/qpause.sh && . .venv/bin/activate && python src/baselines/gain_safe.py --set TS-gain-32 --stage all --per-token-cap 20 > runs/gain_safe_TS-gain-32.out 2>&1
+[2026-11-29T17:58:16Z] job start pid=2095 pgid=2095 free=22.6GB thresholds(mem_total=23.47GB: rss_abort=21.12 free_floor=2.35) :: .venv/bin/python src/model/identity_test.py --run-id e2_identity
+[2026-11-29T17:58:26Z] job end pid=2095 rc=1 free=22.5GB :: .venv/bin/python src/model/identity_test.py --run-id e2_identity
+[2026-11-29T17:58:55Z] job start pid=2322 pgid=2322 free=22.4GB thresholds(mem_total=23.47GB: rss_abort=21.12 free_floor=2.35) :: .venv/bin/python src/model/identity_test.py --run-id e2_identity
+[2026-11-29T18:07:01Z] job end pid=2322 rc=0 free=22.6GB :: .venv/bin/python src/model/identity_test.py --run-id e2_identity
+[2026-11-29T18:07:12Z] job start pid=3289 pgid=3289 free=22.4GB thresholds(mem_total=23.47GB: rss_abort=21.12 free_floor=2.35) :: .venv/bin/python src/model/p0_slice.py --run-id p0_slice
+[2026-11-29T18:09:23Z] job end pid=3289 rc=0 free=22.6GB :: .venv/bin/python src/model/p0_slice.py --run-id p0_slice

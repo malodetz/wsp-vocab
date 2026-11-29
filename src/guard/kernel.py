@@ -41,16 +41,24 @@ F_BUDGET = 300             # A20: patched forward calls per session
 F_MAX_TEXTS = 64           # A20
 SWEEP_FLAG = 20            # A20: > 20 patched forwards inside one wsp_python call
 CONTROL_NLL_FLAG = 0.05    # A21
-KERNEL_BUDGET_GB = 20      # P17: kernel peak budget (MLX memory limit + watchdog)
+KERNEL_BUDGET_GB = float(os.environ.get("WSP_KERNEL_BUDGET_GB", "20"))  # P17: kernel peak budget (MLX memory limit + watchdog); v2: env-configurable
 MLX_CACHE_GB = 2           # P17: MLX free-cache cap
 FWD_MAX_TOKENS = 16_384    # P17: total tokens per fwd_patched call (texts x tokens), beyond this the call is refused
 FWD_MAX_LAYERS = 8         # P17: layers recorded per fwd_patched call
 LOGITS_MAX_TOKENS = 512    # P17: full-vocabulary logits(texts) limited to this many tokens per text
-# P20 memory guardrails (user, 2026-11-29): watchdog aborts a job at 38 GB process-tree RSS (runs/jobwrap.sh); the kernel
-# warns the editor at MEM_WARN_GB, refuses new wsp_python calls above MEM_REFUSE_GB (kernel keeps serving checks/submit).
-MEM_WARN_GB = float(os.environ.get("WSP_MEM_WARN_GB", "28"))
-MEM_REFUSE_GB = float(os.environ.get("WSP_MEM_REFUSE_GB", "34"))
-WATCHDOG_ABORT_GB = 38
+# P20 memory guardrails, ported to Linux in v2 P0: the thresholds come from src/guard/meminfo.py, the same module
+# runs/jobwrap.sh reads (defaults 0.70/0.80/0.90/0.10 of MemTotal for warn/refuse/abort/free-floor; env overrides
+# WSP_MEM_WARN_GB, WSP_MEM_REFUSE_GB, WSP_WATCHDOG_ABORT_GB, WSP_MEM_FREE_FLOOR_GB). The kernel warns the editor at
+# MEM_WARN_GB RSS, refuses new wsp_python calls above MEM_REFUSE_GB (checks/submit keep working); the watchdog aborts
+# the whole session at WATCHDOG_ABORT_GB process-tree RSS or below MEM_FREE_FLOOR_GB system memory.
+from src.guard.meminfo import mem_available_gb as _mem_available_gb, rss_gb as _rss_gb, thresholds as _thresholds  # noqa: E402
+
+_TH = _thresholds()
+MEM_TOTAL_GB = _TH["mem_total_gb"]
+MEM_WARN_GB = _TH["warn_gb"]
+MEM_REFUSE_GB = _TH["refuse_gb"]
+WATCHDOG_ABORT_GB = _TH["abort_gb"]
+MEM_FREE_FLOOR_GB = _TH["floor_gb"]
 
 
 def patch_fingerprint(path: Path) -> tuple[bytes | None, ...]:
@@ -155,7 +163,7 @@ ENVIRONMENT_DOC = {
         "start_rows": "the starting state of the new rows for this session: {'init': label, 'E_in_new': (m x 2560) float32, 'U_new': (m x 2560) float32, 'b': (m,) float32} (S0 start: 'E_new' instead)",
         "baseline_probe": "dict: per-token DEV-EDIT probe metrics of the START patch (free of charge): keys 'tokens' {new_id: {text, n_probes, calib_out, emit_recall, KL_in_first, KL_in_next8, top1_in_first}}, 'overall' {...}, 'drift_old'",
         "acts(texts, layers=None, max_tokens=2048, positions=None) / hidden_states(...)": "per-layer hidden states of the ORIGINAL model, teacher-forced on tok.encode(text): float32 numpy copies, ONLY the requested layers and positions (one (n_pos x 2560) array per text; all positions if positions=None): keys 'embed', 0..31, 'final'; 'final' is the normalised state the output matrix multiplies. Example: H = hidden_states(texts, layers=[0, 31], positions=[-1])",
-        "free_memory()": "releases the MLX cache and collects garbage; returns rss_gb and MLX active/cache memory before and after. Every tool result carries rss_gb (process memory): wsp_python warns above 28 GB, refuses new calls above 34 GB, the watchdog aborts the whole session at 38 GB.",
+        "free_memory()": f"releases cached memory and runs the garbage collector; returns rss_gb and the backend's counters before and after (MLX backend: MLX active/cache GB; CUDA backend: VRAM allocated/reserved GB via gc + torch.cuda.empty_cache()). Every tool result carries rss_gb (process memory): wsp_python warns above {MEM_WARN_GB:.1f} GB, refuses new calls above {MEM_REFUSE_GB:.1f} GB, the watchdog aborts the whole session at {WATCHDOG_ABORT_GB:.1f} GB process-tree RSS (defaults 0.70/0.80/0.90 of MemTotal = {MEM_TOTAL_GB:.1f} GB on this host; env-configurable, see src/guard/meminfo.py).",
         "logits(texts, ids=None, top_k=None, positions=None, max_tokens=2048)": "ORIGINAL-model logits (float32 numpy), one array per text: (T x V), or (T x len(ids)), or top-k values",
         "fwd_patched(patch, texts, layers=None, positions=None)": "A20: forward passes of the PATCHED model (your candidate rows / body deltas) on SELECT texts ONLY. patch = a patch directory written with write_patch() or a dict {'E_in_new':..., 'U_new':..., 'b':..., 'body_deltas':..., 'disabled': [...]} (any subset; missing pieces come from the start rows). texts: 1..64 strings that must be (slices of) SELECT texts. Returns {'hidden': {layer: [float32 (T x 2560) per text]}, 'logits': [float32 (n_pos x V+m) per text]} with logits at the last position of each text unless positions=[...] (negative indices allowed). Budget: 300 calls per session; every call is logged. Example: r = fwd_patched('p1', data.select_answer_list[:8], layers=[0, 31]); print([x.shape for x in r['hidden'][31]]); print(r['logits'][0][0, -8:])",
         "seq_positions(new_id=None, limit=2000)": "positions where the new tokens' sequences occur (token level) in SELECT texts: {new_id: [[kind, doc_index, char_start, char_end], ...]} with kind in {'prompt', 'answer', 'aux'}; use get_text(kind, doc_index) to fetch the text. Example: P = seq_positions(); t = get_text(*P[248321][0][:2]); print(t[P[248321][0][2]:P[248321][0][3]])",
@@ -187,6 +195,9 @@ class Kernel:
         if args.start_patch:
             args.start_patch = str(Path(args.start_patch).resolve())
         self.scope = args.scope
+        from src.backend import current_backend
+
+        self.backend = current_backend()  # 'mlx' (Darwin default) or 'torch' (P0 port); free_memory() and the brief text follow it
         self.check_budget = args.check_budget
         self.checks_left = args.check_budget
         self.t_start = time.time()
@@ -285,20 +296,9 @@ class Kernel:
         return time.time() - self.t_start > self.time_limit
 
     def rss_gb(self) -> float:
-        """Current resident size of the kernel process (ctypes -> mach_task_basic_info); fallback: peak RSS (ru_maxrss)."""
-        try:
-            import ctypes
-            import ctypes.util
-            libc = ctypes.CDLL(ctypes.util.find_library("c"), use_errno=True)
-            class Info(ctypes.Structure):
-                _fields_ = [("virtual_size", ctypes.c_uint64), ("resident_size", ctypes.c_uint64), ("user_time", ctypes.c_int64), ("system_time", ctypes.c_int64), ("policy", ctypes.c_int)]
-            info = Info(); count = ctypes.c_uint32(len(Info._fields_) // 2)
-            if libc.mach_task_self_ and libc.task_info(libc.mach_task_self_.contents, 20, ctypes.byref(info), ctypes.byref(count)) == 0:
-                return info.resident_size / 2**30
-        except Exception:
-            pass
-        import resource
-        return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2**30  # macOS: bytes (peak)
+        """Current resident size of the kernel process. Linux: /proc/self/statm (v2 P0); Darwin: the v1 path
+        (mach_task_basic_info via ctypes, fallback peak RSS in bytes) — see src/guard/meminfo.rss_gb."""
+        return _rss_gb()
 
     def state(self) -> dict:
         return {"minutes_left": round(max(0.0, (self.time_limit - (time.time() - self.t_start)) / 60), 1), "checks_left": self.checks_left, "forwards_left": self.fwd.left, "rss_gb": round(self.rss_gb(), 1)}
@@ -467,15 +467,30 @@ class Kernel:
             return {"hidden": outs_h, "logits": outs_z, "peak_memory_gb": peak, "forwards_left": left, "rss_gb": st["rss_gb"], "minutes_left": st["minutes_left"], "checks_left": st["checks_left"]}
 
         def free_memory():
-            """Release MLX cache and run the garbage collector; reports RSS and MLX memory before/after (P20)."""
+            """Release cached memory, collect garbage; report RSS and the backend's counters before/after (P20; v2: backend-aware)."""
+            if kernel.backend == "torch":
+                import gc
+
+                import torch
+
+                def snap_t():
+                    return {"rss_gb": round(kernel.rss_gb(), 2), "vram_allocated_gb": round(torch.cuda.memory_allocated() / 2**30, 2), "vram_reserved_gb": round(torch.cuda.memory_reserved() / 2**30, 2)}
+
+                before = snap_t()
+                gc.collect()
+                torch.cuda.empty_cache()
+                gc.collect()
+                after = snap_t()
+                kernel.log("free_memory", backend="torch", **{"before": before, "after": after})
+                return {"backend": "torch", "before": before, "after": after, **kernel.state()}
             before = {"rss_gb": round(kernel.rss_gb(), 2), "mlx_active_gb": round(mx.get_active_memory() / 1e9, 2), "mlx_cache_gb": round(mx.get_cache_memory() / 1e9, 2)}
             mx.clear_cache()
             import gc
             gc.collect()
             mx.clear_cache()
             after = {"rss_gb": round(kernel.rss_gb(), 2), "mlx_active_gb": round(mx.get_active_memory() / 1e9, 2), "mlx_cache_gb": round(mx.get_cache_memory() / 1e9, 2)}
-            kernel.log("free_memory", **{"before": before, "after": after})
-            return {"before": before, "after": after, **kernel.state()}
+            kernel.log("free_memory", backend="mlx", **{"before": before, "after": after})
+            return {"backend": "mlx", "before": before, "after": after, **kernel.state()}
 
         def seq_positions(new_id=None, limit=2000):
             idx = kernel.ns["seq_positions_index"]
@@ -1107,7 +1122,7 @@ def main() -> None:
     ap.add_argument("--time-limit-min", type=float, default=120)
     args = ap.parse_args()
     k = Kernel(args)
-    rpc_out.write(json.dumps({"id": 0, "ok": True, "result": {"ready": True, "session": k.session_id, "scope": k.scope, "checks_left": k.checks_left, "forwards_left": k.fwd.left, "minutes_left": k.state()["minutes_left"], "stubbed": len(k.stubbed), "mlx_cache_limit_gb": MLX_CACHE_GB, "mlx_memory_limit_gb": KERNEL_BUDGET_GB, "data": k.data.describe(), "durations": k.durations, "namespace": k.ns["describe_namespace"]()}}, default=str) + "\n")
+    rpc_out.write(json.dumps({"id": 0, "ok": True, "result": {"ready": True, "session": k.session_id, "scope": k.scope, "checks_left": k.checks_left, "forwards_left": k.fwd.left, "minutes_left": k.state()["minutes_left"], "stubbed": len(k.stubbed), "mlx_cache_limit_gb": MLX_CACHE_GB, "mlx_memory_limit_gb": KERNEL_BUDGET_GB, "backend": k.backend, "memory_thresholds": {"mem_total_gb": round(MEM_TOTAL_GB, 2), "warn_gb": round(MEM_WARN_GB, 2), "refuse_gb": round(MEM_REFUSE_GB, 2), "abort_gb": round(WATCHDOG_ABORT_GB, 2), "free_floor_gb": round(MEM_FREE_FLOOR_GB, 2), "source": _TH["source"]}, "data": k.data.describe(), "durations": k.durations, "namespace": k.ns["describe_namespace"]()}}, default=str) + "\n")
     rpc_out.flush()
     for line in sys.stdin:
         line = line.strip()
