@@ -2,16 +2,18 @@
 /**
  * Extension self-test (SPEC §8.1.7): a dummy session with a stub model completes the full cycle and aborts
  * correctly on the check budget and on money. Uses the scripted mock provider (no real model, no cost) and the
- * stub kernel (no Python). Ledger rows go to runs/e5_selftest/LEDGER_selftest.csv, never to the real LEDGER.csv.
+ * stub kernel (no Python). Runtime outputs go to runs/e5_selftest/latest/, never to the real LEDGER.csv.
  *   node ext/wsp-editor/selftest.mjs
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import assert from "node:assert/strict";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { startMockServer } from "./mock-server.mjs";
 
 // set the env BEFORE importing session.mjs (ESM imports are hoisted, so use a dynamic import)
-const ROOT = process.env.WSP_ROOT ?? new URL("../..", import.meta.url).pathname;
-const OUT = join(ROOT, "runs", "e5_selftest");
+const ROOT = process.env.WSP_ROOT ?? fileURLToPath(new URL("../..", import.meta.url));
+const OUT = join(ROOT, "runs", "e5_selftest", "latest");
 mkdirSync(OUT, { recursive: true });
 const ledgerPath = join(OUT, "LEDGER_selftest.csv");
 if (existsSync(ledgerPath)) rmSync(ledgerPath);
@@ -46,6 +48,11 @@ async function main() {
     check(t.some((r) => r.type === "tool_execution_end" && r.toolName === "wsp_check" && r.isError === false), "full cycle: wsp_check executed");
     check(t.every((r) => !(r.type === "tool_execution_start" && !["wsp_python", "wsp_check", "wsp_submit"].includes(r.toolName))), "full cycle: no other tool was called");
     check(t.filter((r) => r.type === "assistant_message").length === 4, "full cycle: 4 assistant messages in transcript");
+    const duplicate = { session_id: a.session_id, editor_model: "wsp-stub/full-cycle", brief_text: "must not overwrite", stub: true };
+    assert.throws(() => startSession(duplicate), /EEXIST/);
+    check(readFileSync(join(ROOT, "sessions", a.session_id, "task_brief.md"), "utf8") === brief(10), "duplicate ID: original brief unchanged");
+    assert.throws(() => startSession({ ...duplicate, usd_cap: NaN }), /nonnegative finite/);
+    assert.throws(() => startSession({ ...duplicate, session_id: "../old" }), /Invalid session ID/);
 
     const b = await run("budget", { scenario: "budget-exhaust", B: 2, cap: 10 });
     check(b.status.state === "completed" && b.status.submitted, "budget: session completed and submitted after exhaustion");
@@ -54,9 +61,11 @@ async function main() {
     const refused = tb.filter((r) => r.type === "tool_execution_end" && r.toolName === "wsp_check" && r.isError === true && /budget exhausted/.test(JSON.stringify(r.result)));
     check(refused.length >= 1, `budget: ${refused.length} check(s) refused with 'budget exhausted'`);
 
-    const c = await run("money", { scenario: "money", B: 10, cap: 0.01 });
-    check(c.status.state === "aborted_budget", "money: session aborted on usd_cap");
-    check(c.status.usd > 0.01, "money: usd exceeded the cap before abort");
+    const c = await run("money", { scenario: "money", B: 10, cap: 0.08 });
+    check(c.status.state === "aborted_budget", "money: session aborted on projected spend");
+    check(c.status.usd > 0 && c.status.usd < 0.08, "money: stop happened before crossing the cap");
+    check(requests.filter((r) => r.scenario === "money").length === 1, "money: no second request during the grace period");
+    check(Number(readFileSync(ledgerPath, "utf8").split("\n")[1].split(",")[6]) > 0, "ledger: sub-microdollar spend retained");
 
     const ledger = readFileSync(ledgerPath, "utf8").trim().split("\n");
     check(ledger[0] === "timestamp,session_id,model,input_tokens,cached_tokens,output_tokens,usd,cumulative_usd", "ledger: header intact");

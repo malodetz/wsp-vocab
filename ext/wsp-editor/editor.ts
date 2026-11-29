@@ -12,9 +12,10 @@ import { type ExtensionAPI, isToolCallEventType } from "@earendil-works/pi-codin
 import { Type } from "typebox";
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
 import { createInterface } from "node:readline";
-import { appendFileSync } from "node:fs";
+import { appendFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { wrapKernel } from "./sandbox.mjs";
+import { budgetWouldStop } from "./session.mjs";
 
 type Pending = { resolve: (v: unknown) => void; reject: (e: Error) => void; timer: NodeJS.Timeout };
 
@@ -42,6 +43,36 @@ export default function (pi: ExtensionAPI) {
       /* ignore */
     }
   };
+
+  // The parent sees usage over stdout; pi can request the next turn before the parent reacts.
+  // Enforce the same estimate in-process, before any further provider request.
+  let sessionSpent = 0;
+  let budgetBlocked = false;
+  const sessionCap = Number(ENV.WSP_SESSION_USD_CAP ?? Infinity);
+  const priorSpend = Number(ENV.WSP_LEDGER_USD_BEFORE ?? 0);
+  const globalCap = Number(ENV.WSP_GLOBAL_USD_CAP ?? Infinity);
+  pi.on("message_end", (event) => {
+    if (event.message.role !== "assistant") return;
+    const cost = Number(event.message.usage?.cost?.total ?? 0);
+    if (!Number.isFinite(cost) || cost < 0) {
+      budgetBlocked = true;
+      return;
+    }
+    sessionSpent += cost;
+    budgetBlocked ||= budgetWouldStop(sessionSpent, cost, sessionCap, priorSpend + sessionSpent, globalCap);
+  });
+  pi.on("before_provider_request", async (_event, ctx) => {
+    if (!budgetBlocked && (!SESSION_DIR || !existsSync(join(SESSION_DIR, "ABORT")))) return;
+    // Let the real kernel's five-second watcher record its fallback while provider calls are blocked.
+    if (!KERNEL_STUB && kernel && kernel.exitCode === null && kernel.signalCode === null) {
+      const deadline = Date.now() + 6_000;
+      while (Date.now() < deadline && !existsSync(join(SESSION_DIR, "AUTO_SUBMIT.json"))) {
+        await new Promise((resolve) => setTimeout(resolve, 150));
+      }
+    }
+    ctx.abort();
+    throw new Error("WSP session budget stop; no further provider requests");
+  });
 
   async function request(method: string, params: Record<string, unknown>, timeoutMs = 60 * 60 * 1000): Promise<any> {
     if (KERNEL_STUB) return stubRequest(method, params);
@@ -240,9 +271,13 @@ export default function (pi: ExtensionAPI) {
       if (params.kind === "mini" && r.pending_eval) {
         // P19: the stock evaluator cannot run inside the kernel's sandbox (no fork/exec/network there): run it here
         const t0 = Date.now();
-        const ev = spawnSync("bash", [join(ENV.WSP_ROOT ?? process.cwd(), "src", "eval", "evaluate.sh"), r.pending_eval, "12", "6"], { cwd: ENV.WSP_ROOT ?? process.cwd(), encoding: "utf8"});
+        const ev = spawnSync("bash", [join(ENV.WSP_ROOT ?? process.cwd(), "src", "eval", "evaluate.sh"), r.pending_eval, "12", "6"], { cwd: ENV.WSP_ROOT ?? process.cwd(), encoding: "utf8", timeout: 20 * 60 * 1000 });
         toolLog({ tool: "wsp_check", kind: "mini", evaluator_exit: ev.status, evaluator_s: (Date.now() - t0) / 1000, stderr_tail: (ev.stderr || "").slice(-400) });
-        r = await request("eval_mini", { run_dir: r.pending_eval });
+        if (ev.status === 0) {
+          r = await request("eval_mini", { run_dir: r.pending_eval });
+        } else {
+          r = { ok: false, error: `mini evaluator failed (${ev.error?.message ?? `exit ${ev.status}`}); no check charged`, check_dir: r.check_dir, checks_left: r.checks_left, minutes_left: r.minutes_left, forwards_left: r.forwards_left };
+        }
         r.evaluator_s = (Date.now() - t0) / 1000;
       }
       toolLog({ tool: "wsp_check", kind: params.kind, ok: r.ok, error: r.error, checks_left: r.checks_left, metrics: r.metrics });

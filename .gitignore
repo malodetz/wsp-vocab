@@ -28,6 +28,7 @@ runs/handoff_x1/raw/
 data/corpus_v2/
 sessions/selftest_*/
 runs/e5_selftest/mock_requests.jsonl
+runs/e5_selftest/latest/
 models_v2/
 *.bin
 .pytest_cache/

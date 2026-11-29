@@ -22,11 +22,14 @@ orchestrator. Editors are sandboxed pi agents with three tools and no access to 
 ## Quick start (WSL2 / Linux with an NVIDIA GPU)
 
 ```bash
-bash tools/wsl_setup.sh          # venvs (torch CUDA, vLLM, LCB evaluator), bubblewrap check, pi, self-tests
+bash tools/wsl_setup.sh --check  # host checks only; no downloads
+bash tools/wsl_setup.sh          # torch CUDA, vLLM, LCB evaluator, pi, self-tests
+export PATH="$HOME/.local/bin:$PATH"
+pi "$( < docs/WSL-KICKOFF.md )"
 ```
 
-Then follow SPEC.md §8, Phase P0 (port the MLX code to PyTorch/CUDA with the acceptance tests). The pi kickoff prompt is in
-SPEC.md §13.1.
+Start pi as the orchestrator, not as the editor. The [copy/paste kickoff](docs/WSL-KICKOFF.md) scopes the first run to
+SPEC.md §8, Phase P0 (the PyTorch/CUDA port and acceptance tests). No paid editor session is part of P0.
 
 Model-free tool usable on any chat logs: [`tools/saving_potential.py`](tools/README.md) estimates how many input/output
 tokens a set of merged tokens would save for a given tokenizer.

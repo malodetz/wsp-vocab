@@ -3,11 +3,10 @@
 Run inside .venv_lcb from the repo root (LCB's prompt loader expects CWD = the LCB checkout):
     cd data/lcb_raw/LiveCodeBench && ../../../.venv_lcb/bin/python ../../../tools/dump_lcb_meta.py
 then:
-    python src/eval/make_splits.py && python -m pytest -q tests/test_splits.py
+    python src/eval/make_splits.py --materialize-frozen && python -m pytest -q tests/test_splits.py
 
-The dump drops private_test_cases (v1: a full dump is 9.4 GB, the metadata copy ~2.2 MB). The committed
-data/splits.json and data/*/ids.txt are the frozen v1 splits; make_splits must reproduce the same question ids
-(compare with `git diff data/*/ids.txt`; only input_meta_sha256 in splits.json may change if field order differs).
+The dump drops private_test_cases (v1: a full dump is 9.4 GB, the metadata copy ~2.2 MB).
+--materialize-frozen validates the committed question IDs and does not rewrite the split manifests.
 """
 from __future__ import annotations
 

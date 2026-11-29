@@ -133,9 +133,9 @@ v1's code-restricted selection gave 3.65 % (m = 32) and 5.36 % (m = 128). Top ca
 Definitions (per problem, then averaged over problems; paired against the reference arm on the same problems):
 
 - `L_tok` — output tokens of the answer in the arm's vocabulary.
-- `NFE_tgt` — number of **target-model forward passes** during decoding (prefill counted separately). Without speculative decoding `NFE_tgt = L_tok`. With speculative decoding `NFE_tgt = number of verify steps = L_tok / τ`, where τ = mean tokens committed per verify step (accepted draft tokens + 1).
+- `NFE_tgt` — target decode steps attributable to each request, counted from the engine (prefill, including any token produced by prefill, reported separately). With speculative decoding count actual verify steps, including those with zero accepted draft tokens; separately report mean tokens committed per verify step, τ. Do not infer the counter from visible response length: EOS, truncation, and verification may change that relationship. State the batching policy and report engine forward calls and wall-clock separately for batched runs.
 - `B` — output bytes; `bytes_per_fwd = B / NFE_tgt` (vocabulary-independent).
-- Primary metric: **Δ NFE_tgt per solved problem** relative to the reference arm, measured with the drafter ON, subject to Δ pass@1 ≥ −1 pp (paired bootstrap 95 % CI reported). Secondary: wall-clock decode tokens/s and bytes/s on the 4070 Ti, drafter OFF numbers, use_rate, spurious emission rate, CONTROL ΔNLL.
+- Primary metric: **change in decode target steps per solve**: total target steps over all attempts, including failed attempts, divided by total successful attempts. Undefined if there are no solves. Measure with the drafter ON, subject to Δ pass@1 ≥ −1 pp; report paired bootstrap 95% intervals by resampling problems with all their seeds. Also report mean target steps per attempt, wall-clock decode tokens/s and bytes/s, drafter-OFF numbers, use_rate, spurious emissions, and CONTROL ΔNLL.
 
 Why replacement rather than adding rows `[inference]`: for small m the FLOP difference is negligible (128 extra head rows on 248,320 = +0.05 % of head FLOPs). The real benefits of fixed V are (a) no shape change anywhere — serving configs, CUDA graphs, tensor-parallel divisibility, vocabulary-sized drafter matrices (DSpark `markov_w1/w2`, EAGLE `d2t`) all stay valid; (b) m can grow to thousands without growing the head. Be explicit about this in the report: the per-forward cost is unchanged in both modes; the gain must come from fewer forwards.
 
@@ -179,7 +179,7 @@ v1 showed one embedding row cannot carry the sequence's effect (L1). Directions,
 2. Early-layer detokenization (From Tokens to Words): the state the model builds at the last sub-token in layers 1–4 is the target; search for an input row whose early-layer state matches it — by hand-designed formulas or by the editor; no gradients.
 3. Token-conditioned per-layer residual corrections (in the spirit of Gemma 3n per-layer embeddings, [Gemma 3n](https://ai.google.dev/gemma/docs/gemma-3n)): a small table indexed by token ID added to the residual stream at chosen layers. This is an architecture change (extra lookup per layer, still O(1) per token, no FLOP change worth counting) — **research arm only**, labelled as such; values must come from formulas (mean residual deviation per token and layer), not from fitting.
 4. Disable tokens whose input role cannot be fixed (stat-v2-safe principle): keep only tokens that pass a generation filter. This is the safe floor.
-5. Upper bound, not allowed for the verdict: Token Distillation (gradient-based input rows). Optional, orchestrator-run, labelled `fitting = gradient`, only to bound what is achievable.
+5. Token Distillation is a literature reference only. Do not run it, or any other gradient-based comparison, as part of this project.
 
 ---
 
@@ -206,7 +206,15 @@ Each phase ends with a REPORT entry and a commit `P<n>: <what>`. Times are guida
 
 The v1 code depends on MLX throughout (`src/guard/kernel.py`, `src/probes/probes.py`, `src/model/patched.py`, `src/model/base.py`, `src/baselines/*`, `src/model/facts.py`, tests). Introduce a backend layer (`src/backend/`: `mlx` and `torch`), select with `WSP_BACKEND=torch|mlx`, keep MLX working (the Mac remains a valid host), port module by module. Generation moves to vLLM (`src/eval/runner.py` gets a vLLM path with `prompt_token_ids` and the patched checkpoint).
 
-First regenerate the problem files (they are not in the repo): `tools/dump_lcb_meta.py` in `.venv_lcb`, then `python src/eval/make_splits.py`; the question ids must equal the committed `data/*/ids.txt` (frozen v1 splits: SELECT 352 / DEV-EDIT 150 / DEV-VAL 151 / TEST 402); `tests/test_splits.py` green. Regenerate the corpora only if `data/code_aux*.jsonl` / `data/control.jsonl` are missing (they are committed).
+First regenerate the ignored problem files without changing the frozen split manifests:
+
+```bash
+(cd data/lcb_raw/LiveCodeBench && ../../../.venv_lcb/bin/python ../../../tools/dump_lcb_meta.py)
+.venv/bin/python src/eval/make_splits.py --materialize-frozen
+.venv/bin/python -m pytest -q tests/test_splits.py
+```
+
+The question ids must equal the committed `data/*/ids.txt` (frozen v1 splits: SELECT 352 / DEV-EDIT 150 / DEV-VAL 151 / TEST 402). Regenerate the corpora only if `data/code_aux*.jsonl` / `data/control.jsonl` are missing (they are committed).
 
 Acceptance tests (all must pass before P1):
 
@@ -224,7 +232,7 @@ Measured on DEV-VAL (orchestrator only) for Qwen3.5-4B, greedy and T = 0.2:
 - A0: stock LCB prompt (= M0).
 - A1: concise prompt ("Return only the final Python code in one code block, no explanation"); report pass@1, L_tok, prose share, truncation rate.
 - A2: native MTP-1 on (vLLM), τ and NFE_tgt, wall-clock.
-- A3: n-gram / suffix drafting (vLLM `ngram` method, prompt-lookup), and the v2 token set used as a draft dictionary if the engine supports it (otherwise a simple offline simulation: count verify steps when drafting from the dictionary) — reported as NFE_tgt.
+- A3: n-gram / suffix drafting (vLLM `ngram` method, prompt-lookup), and the v2 token set used as a draft dictionary if supported. Label any offline replay separately as simulated verify steps; do not mix it with measured NFE_tgt.
 
 Stop rule for the project direction: if A1 alone reduces NFE_tgt by more than 3× the best X2 potential at the chosen m with Δpass@1 ≥ −1 pp, all subsequent vocabulary arms are measured **on top of A1** (the prompt is a free baseline, not a competitor to beat).
 
@@ -277,11 +285,13 @@ To do in P0/P6:
 - Add the NFE metrics (τ via the drafter, NFE_tgt) to the mini check, replacement-mode patches (reservoir IDs instead of new IDs), and scope `S-D` (drafter rows) to `write_patch` and the brief.
 - Mini check on GPU: the kernel must release the model (or vLLM must run with a small memory share) — 12 GB holds one 4B model plus KV cache, not two copies.
 
+Post-handoff review: session IDs cannot reuse an existing directory; auto-submit verifies the exact patch files that passed the probe and refuses non-finite CONTROL NLL deltas; mini retries have fresh artifacts and only the pending evaluation can be scored. The pi child checks projected spend before another provider request. The USD cap is an estimate based on completed usage, not a provider-side hard limit. One in-flight response can overrun it, and real sessions must not run concurrently against the same ledger.
+
 ---
 
 ## 10. Budget, authorisation, ledger
 
-- OpenRouter: v2 ledger cap 90 USD (`WSP_GLOBAL_USD_CAP`); per-session caps GLM-5.4 10 USD (free tier when available), GPT-6 Astra 15 USD, Claude Fable 5.2 30 USD. Each paid session needs the user's explicit "go" for that session; run `ext/wsp-editor/preflight.sh` first.
+- OpenRouter: v2 ledger cap 90 USD (`WSP_GLOBAL_USD_CAP`); per-session caps GLM-5.4 10 USD (free tier when available), GPT-6 Astra 15 USD, Claude Fable 5.2 30 USD. Each paid session needs the user's explicit "go" for that session; run `ext/wsp-editor/preflight.sh --session <shakedown-id> --mini-session <smoke-id> --cap <usd>` with fresh evidence from the current backend first.
 - GPU time is free but exclusive; long jobs go through the queue (append-only `runs/queue.txt`, pause file), never edit a line the driver may have read.
 - Never print or store the API key; `.env*` is gitignored.
 
@@ -317,23 +327,7 @@ Hypotheses to test:
 
 ### 13.1 Kickoff (first run on WSL)
 
-```
-You are the orchestrator of the wsp-vocab project (v2). Read SPEC.md completely, then docs/v1/HANDOFF_v1.md and the
-status/conclusions of docs/v1/REPORT_v1.md (sections 1, 2, 6b). Do not read the full v1 report into context at once.
-
-Hard constraints: no training, no gradients, no optimisers; closed-form solvers only as the orchestrator's reference arm;
-editors see no DEV-VAL/TEST data; nothing is tuned after a DEV-VAL number is seen; one GPU job at a time; paid editor sessions
-only with the user's explicit authorisation for that session.
-
-Start with: bash tools/wsl_setup.sh. Fix only environment problems (record each as a P-number in REPORT.md). Then create
-REPORT.md (v2) with the structure of SPEC §11 and begin Phase P0 (MLX -> PyTorch/CUDA port with the acceptance tests of
-SPEC §8 P0). Work in small steps: one goal per iteration, each ending with a REPORT entry and a commit "P0: <what>".
-Commit with the local git identity of this machine; never commit secrets, model weights or generated outputs (.gitignore).
-
-When a phase gate passes, continue with the next phase without asking. When a gate fails, a stop rule fires, or a paid
-session is the next step, stop and write a short summary for the user: what was measured, what you propose, what it costs.
-Tag every claim [measured], [inference] or [hypothesis].
-```
+Use the [WSL kickoff prompt](docs/WSL-KICKOFF.md). It governs the first run and stops after P0 for a handoff.
 
 ### 13.2 Resume (after any interruption)
 

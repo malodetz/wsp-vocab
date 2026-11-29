@@ -17,11 +17,14 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import traceback
@@ -48,6 +51,12 @@ LOGITS_MAX_TOKENS = 512    # P17: full-vocabulary logits(texts) limited to this 
 MEM_WARN_GB = float(os.environ.get("WSP_MEM_WARN_GB", "28"))
 MEM_REFUSE_GB = float(os.environ.get("WSP_MEM_REFUSE_GB", "34"))
 WATCHDOG_ABORT_GB = 38
+
+
+def patch_fingerprint(path: Path) -> tuple[bytes | None, ...]:
+    """Fingerprint the files consumed by PatchedEngine, including optional body deltas."""
+    names = ("manifest.json", "tokens.json", "delta.safetensors", "body_deltas.safetensors")
+    return tuple(hashlib.sha256((path / n).read_bytes()).digest() if (path / n).is_file() else None for n in names)
 
 
 class ForwardBudget:
@@ -184,8 +193,9 @@ class Kernel:
         self.time_limit = args.time_limit_min * 60
         self.exec_count = 0
         self.submitted = None
-        self.last_probe_ok_patch = None
+        self.last_probe_ok_patch = None  # (path, fingerprint of the bytes actually probed)
         self.last_probe_flagged_patch = None
+        self.pending_mini_run = None
         self.auto_submitted = None
         self.fwd = ForwardBudget()
         self._fwd_in_exec = 0
@@ -367,7 +377,7 @@ class Kernel:
             from src.model.build_patch import write_patch as wp
 
             out = (kernel.sandbox / out_dir).resolve()
-            if not str(out).startswith(str(kernel.sandbox)):
+            if out == kernel.sandbox or not out.is_relative_to(kernel.sandbox):
                 raise guard.GuardViolation("patches must be written inside the sandbox")
             m = kernel.patch.m
             sr = kernel.start_rows or {}
@@ -780,11 +790,13 @@ class Kernel:
             return {"ok": False, "error": "session time limit reached", **st}
         if kind not in ("probe", "mini"):
             return {"ok": False, "error": "kind must be 'probe' or 'mini'", **st}
+        if kind == "mini":
+            self.pending_mini_run = None
         if self.checks_left <= 0:
             self.log("check_refused", reason="budget exhausted", patch=patch_path, kind=kind)
             return {"ok": False, "error": f"check budget exhausted (0 of {self.check_budget} left)", **st}
-        p = (self.sandbox / patch_path).resolve() if not Path(patch_path).is_absolute() else Path(patch_path)
-        if not str(p).startswith(str(self.sandbox)) or not (p / "manifest.json").exists():
+        p = (self.sandbox / patch_path).resolve()
+        if p == self.sandbox or not p.is_relative_to(self.sandbox) or not (p / "manifest.json").is_file():
             return {"ok": False, "error": f"patch not found inside sandbox: {patch_path}", **st}
         if not self._check_E_intact():
             self.log("INTEGRITY_VIOLATION", what="embed_tokens hash changed")
@@ -797,10 +809,10 @@ class Kernel:
         from src.model.patched import PatchedEngine
 
         t0 = time.time()
-        cdir = self.sdir / "checks" / f"{kind}_{self.check_budget - self.checks_left + 1:02d}"
-        cdir.mkdir(parents=True, exist_ok=True)
+        cdir = self._new_check_dir(kind)
         mx = self.mx
         mx.reset_peak_memory()
+        fingerprint = patch_fingerprint(p) if kind == "probe" else None
         eng = PatchedEngine(p, share=self.base)  # P17: one copy of the weights
         man = eng.manifest
         res: dict = {"kind": kind, "patch_dir": str(p), "scope": eng.scope, "n_changed": man.get("n_changed"), "delta_sha256": man.get("delta_sha256"),
@@ -820,21 +832,24 @@ class Kernel:
                 # A21: CONTROL NLL change (patched vs base), side-effect flag
                 if self.control_nll_base is None:
                     self.control_nll_base = self._control_nll(self.base)
-                    (ROOT / "runs" / "control_nll_base.json").write_text(json.dumps({"control_nll_base": self.control_nll_base}))
                 nll_p = self._control_nll(eng)
                 res["metrics"]["control_nll_base"] = self.control_nll_base
                 res["metrics"]["control_nll_patched"] = nll_p
                 res["metrics"]["control_nll_delta"] = nll_p - self.control_nll_base
-                res["metrics"]["side_effects"] = (nll_p - self.control_nll_base) > CONTROL_NLL_FLAG
+                delta = nll_p - self.control_nll_base
+                res["metrics"]["side_effects"] = not math.isfinite(delta) or delta > CONTROL_NLL_FLAG
                 # v2 (open issue of v1: ed-fable-2 auto-submitted a destructive S2 patch): only a probe-checked patch
                 # WITHOUT the side-effect flag is an auto-submit candidate; flagged ones are remembered for the report.
                 if res["metrics"]["side_effects"]:
                     self.last_probe_flagged_patch = str(p)
+                    if self.last_probe_ok_patch and self.last_probe_ok_patch[0] == p:
+                        self.last_probe_ok_patch = None
                 else:
-                    self.last_probe_ok_patch = str(p)
+                    self.last_probe_ok_patch = (p, fingerprint)
             else:
                 res.update(self._mini(eng, cdir))
                 if res.get("pending_eval"):
+                    self.pending_mini_run = Path(res["pending_eval"])
                     return {**res, **st}  # not charged yet: the evaluator runs outside, then eval_mini charges
         except Exception as e:
             res["ok"] = False
@@ -848,6 +863,12 @@ class Kernel:
         self.log("check", **res)
         return res
 
+    def _new_check_dir(self, kind: str) -> Path:
+        checks = self.sdir / "checks"
+        checks.mkdir(exist_ok=True)
+        # Failed checks don't consume budget. Use a fresh directory even when the budget slot repeats.
+        return Path(tempfile.mkdtemp(prefix=f"{kind}_{self.check_budget - self.checks_left + 1:02d}_", dir=checks))
+
     def _mini(self, eng, cdir: Path) -> dict:
         import ast
 
@@ -857,17 +878,12 @@ class Kernel:
         ml = json.loads((ROOT / "runs" / "mini_list.json").read_text())
         qids = ml["question_ids"][: int(os.environ.get("WSP_MINI_LIMIT", "0")) or None]
         probs = [q for q in load_problems("dev_edit") if q["question_id"] in set(qids)]
+        if len(probs) != len(qids) or not probs:
+            raise ValueError("mini problem list does not match the materialized DEV-EDIT split")
         out_path = cdir / "outputs.jsonl"
         done = {}
-        if out_path.exists():
-            for l in out_path.read_text().splitlines():
-                if l.strip():
-                    r = json.loads(l)
-                    done[r["question_id"]] = r
-        with out_path.open("a") as fout:
+        with out_path.open("x") as fout:
             for q in probs:
-                if q["question_id"] in done:
-                    continue
                 g = eng.generate(eng.prompt_ids(lcb_messages(q)), MINI_MAX_OLD_TOKENS)
                 code = extract_code_openai_chat(g["text"])
                 try:
@@ -917,9 +933,12 @@ class Kernel:
 
     def do_eval_mini(self, run_dir: str) -> dict:
         st = self.state()
-        rd = (self.sdir / run_dir).resolve() if not Path(run_dir).is_absolute() else Path(run_dir).resolve()
-        if not str(rd).startswith(str(self.sdir / "checks")) or not (rd / "custom_outputs.json").exists():
-            return {"ok": False, "error": f"mini run dir not found inside the session's checks: {run_dir}", **st}
+        rd = (self.sdir / run_dir).resolve()
+        if rd != self.pending_mini_run or not rd.is_relative_to(self.sdir / "checks") or not (rd / "custom_outputs.json").is_file():
+            return {"ok": False, "error": f"not the pending mini run: {run_dir}", **st}
+        self.pending_mini_run = None
+        if self.checks_left <= 0:
+            return {"ok": False, "error": "check budget exhausted", **st}
         eval_all = rd / "custom_outputs_codegeneration_output_eval_all.json"
         if not eval_all.exists():
             return {"ok": False, "error": "stock evaluator produced no output (infrastructure); the check was NOT charged", **st}
@@ -931,11 +950,13 @@ class Kernel:
             emitted += r.get("n_new_ids_emitted", 0)
         graded = {x["question_id"]: bool(x["graded_list"][0]) for x in json.loads(eval_all.read_text())}
         ref = json.loads((ROOT / "runs" / "mini_ref_m0" / "metrics.json").read_text())
-        passed = sum(graded.get(x["question_id"], False) for x in recs)
+        if not recs or any(x["question_id"] not in graded for x in recs):
+            return {"ok": False, "error": "missing mini evaluation results; the check was NOT charged", **st}
+        passed = sum(graded[x["question_id"]] for x in recs)
         self.checks_left -= 1
         self.log("check", kind="mini", ok=True, run_dir=str(rd), metrics={"pass@1": passed / len(recs)})
         return {
-            "ok": True, "kind": "mini", "checks_left": self.checks_left, **self.state(), "patch_dir": cdir.name,
+            "ok": True, "kind": "mini", **self.state(), "check_dir": str(cdir),
             "metrics": {
                 "n": len(recs), "pass@1": passed / len(recs), "n_pass": passed, "m0_pass@1_mini": ref["pass@1"],
                 "out_tokens_total": sum(x["out_tokens"] for x in recs), "m0_out_tokens_total_mini": ref["out_tokens_total"],
@@ -949,10 +970,10 @@ class Kernel:
         }
 
     # ------------------------------------------------------------------ submit
-    def do_submit(self, patch_path: str, notes_path: str | None = None) -> dict:
+    def do_submit(self, patch_path: str, notes_path: str | None = None, *, expected_fingerprint=None) -> dict:
         st = self.state()
-        p = (self.sandbox / patch_path).resolve() if patch_path and not Path(patch_path).is_absolute() else Path(patch_path)
-        if not str(p).startswith(str(self.sandbox)) or not (p / "manifest.json").exists():
+        p = (self.sandbox / patch_path).resolve()
+        if p == self.sandbox or not p.is_relative_to(self.sandbox) or not (p / "manifest.json").is_file():
             return {"ok": False, "error": f"patch not found inside sandbox: {patch_path}", **st}
         if not self._check_E_intact():
             self.log("INTEGRITY_VIOLATION", what="embed_tokens hash changed at submit")
@@ -963,13 +984,18 @@ class Kernel:
         if {k: list(v) for k, v in pt.as_dict().items()} != {k: list(v) for k, v in self.patch.as_dict().items()}:
             return {"ok": False, "error": "tokens.json differs from the session's token set", **st}
         dst = self.sdir / "patch"
-        if dst.exists():
-            shutil.rmtree(dst)
-        shutil.copytree(p, dst)
+        with tempfile.TemporaryDirectory(prefix="submit-", dir=self.sdir) as staging:
+            staged = Path(staging) / "patch"
+            shutil.copytree(p, staged)
+            if expected_fingerprint is not None and patch_fingerprint(staged) != expected_fingerprint:
+                return {"ok": False, "error": "patch files changed since the successful probe", **st}
+            if dst.exists():
+                shutil.rmtree(dst)
+            staged.replace(dst)
         notes = None
         if notes_path:
-            n = (self.sandbox / notes_path).resolve() if not Path(notes_path).is_absolute() else Path(notes_path)
-            if n.exists() and str(n).startswith(str(self.sandbox)):
+            n = (self.sandbox / notes_path).resolve()
+            if n.is_file() and n.is_relative_to(self.sandbox):
                 shutil.copy(n, self.sdir / "NOTES.md")
                 notes = str(self.sdir / "NOTES.md")
         self.submitted = str(dst)
@@ -988,10 +1014,12 @@ class Kernel:
                 reason = "time_limit"
             if reason is None:
                 continue
-            info = {"auto_submitted": False, "reason": reason, "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "candidate": self.last_probe_ok_patch, "skipped_side_effect_candidate": getattr(self, "last_probe_flagged_patch", None)}
+            candidate = self.last_probe_ok_patch
+            info = {"auto_submitted": False, "reason": reason, "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "candidate": str(candidate[0]) if candidate else None, "skipped_side_effect_candidate": self.last_probe_flagged_patch}
             try:
-                if self.last_probe_ok_patch and not self.submitted:
-                    r = self.do_submit(self.last_probe_ok_patch, None)
+                if candidate and not self.submitted:
+                    path, fingerprint = candidate
+                    r = self.do_submit(str(path), expected_fingerprint=fingerprint)
                     info["auto_submitted"] = bool(r.get("ok"))
                     info["submit_result"] = r
                 lm = self.sdir / "last_message.md"

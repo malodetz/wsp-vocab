@@ -13,6 +13,7 @@ Output: data/splits.json, data/<part>/problems.jsonl, data/<part>/ids.txt
 from __future__ import annotations
 
 import collections
+import argparse
 import hashlib
 import json
 import sys
@@ -53,7 +54,13 @@ def choose_boundary(rows: list[dict], cum_target: int) -> int:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--materialize-frozen", action="store_true", help="rebuild ignored problem files without rewriting frozen split manifests")
+    args = parser.parse_args()
     rows = load_rows()
+    if args.materialize_frozen:
+        materialize_frozen(rows, ROOT / "data")
+        return
     assert len(rows) == 1055, len(rows)
     assert len({r["question_id"] for r in rows}) == 1055
     bounds = [0] + [choose_boundary(rows, t) for t in TARGETS] + [len(rows)]
@@ -90,6 +97,33 @@ def main() -> None:
     (ROOT / "data" / "splits.json").write_text(json.dumps(splits, indent=1, ensure_ascii=False))
     print("boundaries (cumulative):", bounds, "targets:", TARGETS)
     print("written data/splits.json")
+
+
+def materialize_frozen(rows: list[dict], data_dir: Path) -> None:
+    """Validate coverage and dates against the committed split before writing any problems."""
+    splits = json.loads((data_dir / "splits.json").read_text())["parts"]
+    by_id = {row["question_id"]: row for row in rows}
+    all_ids = [qid for part in PARTS for qid in splits[part]["question_ids"]]
+    if len(by_id) != len(rows) or len(all_ids) != len(set(all_ids)) or set(by_id) != set(all_ids):
+        raise ValueError("metadata IDs do not match the frozen splits")
+    outputs = {}
+    for part in PARTS:
+        split = splits[part]
+        ids = split["question_ids"]
+        if (data_dir / part / "ids.txt").read_text().split() != ids:
+            raise ValueError(f"{part}: ids.txt does not match splits.json")
+        selected = [by_id[qid] for qid in ids]
+        dates = [row["contest_date"][:10] for row in selected]
+        if min(dates) != split["start_date"] or max(dates) != split["end_date"]:
+            raise ValueError(f"{part}: metadata date range does not match frozen split")
+        if any("private_test_cases" in row for row in selected):
+            raise ValueError("generation metadata must not contain private test cases")
+        outputs[part] = selected
+    for part, selected in outputs.items():
+        path = data_dir / part / "problems.jsonl"
+        with path.open("w", encoding="utf-8") as f:
+            f.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in selected)
+        print(f"{part}: materialized {len(selected)} problems; split unchanged")
 
 
 if __name__ == "__main__":

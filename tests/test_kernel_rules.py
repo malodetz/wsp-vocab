@@ -28,6 +28,8 @@ def bare_kernel(tmp_path, time_limit=1e9):
     k._fwd_in_exec = 0
     k.submitted = None
     k.last_probe_ok_patch = None
+    k.last_probe_flagged_patch = None
+    k.pending_mini_run = None
     k.scope = "S1"
     k.session_id = "t"
     import mlx.core as mx
@@ -96,9 +98,10 @@ def test_exec_result_fields_and_sweep_flag(tmp_path):
 
 def test_auto_submit_on_time_limit(tmp_path):
     k = bare_kernel(tmp_path, time_limit=0.0)  # deadline already passed
-    k.last_probe_ok_patch = "p1"
+    p = k.sandbox / "p1"
+    k.last_probe_ok_patch = (p, (b"fingerprint",))
     calls = []
-    k.do_submit = lambda p, n=None: (calls.append(p), {"ok": True, "patch_dir": str(tmp_path / "patch")})[1]
+    k.do_submit = lambda path, **kw: (calls.append((path, kw)), {"ok": True, "patch_dir": str(tmp_path / "patch")})[1]
     (tmp_path / "last_message.md").write_text("final notes")
     import threading
     th = threading.Thread(target=k._auto_submit_watch, daemon=True)
@@ -108,7 +111,8 @@ def test_auto_submit_on_time_limit(tmp_path):
             break
         time.sleep(0.5)
     info = json.loads((tmp_path / "AUTO_SUBMIT.json").read_text())
-    assert calls == ["p1"] and info["auto_submitted"] is True and info["reason"] == "time_limit"
+    assert calls == [(str(p), {"expected_fingerprint": (b"fingerprint",)})]
+    assert info["auto_submitted"] is True and info["reason"] == "time_limit"
     time.sleep(0.5)
     assert (tmp_path / "NOTES.md").exists() and "final notes" in (tmp_path / "NOTES.md").read_text()
 
@@ -143,7 +147,7 @@ def test_auto_submit_skips_side_effect_patch(tmp_path):
     k.last_probe_ok_patch = None
     k.last_probe_flagged_patch = "bad"
     calls = []
-    k.do_submit = lambda p, n=None: (calls.append(p), {"ok": True})[1]
+    k.do_submit = lambda p, **kw: (calls.append(p), {"ok": True})[1]
     import threading
     threading.Thread(target=k._auto_submit_watch, daemon=True).start()
     for _ in range(30):
@@ -152,3 +156,37 @@ def test_auto_submit_skips_side_effect_patch(tmp_path):
         time.sleep(0.5)
     info = json.loads((tmp_path / "AUTO_SUBMIT.json").read_text())
     assert calls == [] and info["auto_submitted"] is False and info["skipped_side_effect_candidate"] == "bad"
+
+
+def test_submit_refuses_patch_rewritten_after_probe(tmp_path):
+    k = bare_kernel(tmp_path)
+    k._check_E_intact = lambda: True
+    p = k.sandbox / "draft"
+    p.mkdir()
+    k.patch.save(p / "tokens.json")
+    (p / "manifest.json").write_text("{}")
+    rows = p / "delta.safetensors"
+    rows.write_bytes(b"checked")
+    checked = K.patch_fingerprint(p)
+    rows.write_bytes(b"revised")
+    r = k.do_submit(str(p), expected_fingerprint=checked)
+    assert not r["ok"] and "changed since" in r["error"]
+    assert not (k.sdir / "patch").exists()
+    rows.write_bytes(b"checked")
+    assert k.do_submit(str(p), expected_fingerprint=checked)["ok"]
+    assert (k.sdir / "patch" / rows.name).read_bytes() == b"checked"
+
+
+def test_mini_retries_do_not_reuse_artifacts_or_charge_stale_result(tmp_path):
+    k = bare_kernel(tmp_path)
+    first = k._new_check_dir("mini") / "run"
+    second = k._new_check_dir("mini") / "run"
+    assert first != second
+    for run in (first, second):
+        run.mkdir()
+        (run / "custom_outputs.json").write_text("[]")
+    k.pending_mini_run = second
+    assert "not the pending" in k.do_eval_mini(str(first))["error"]
+    assert "produced no output" in k.do_eval_mini(str(second))["error"]
+    assert "not the pending" in k.do_eval_mini(str(second))["error"]
+    assert k.checks_left == 3

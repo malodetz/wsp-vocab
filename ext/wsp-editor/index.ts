@@ -6,9 +6,9 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { generateSessionId, ROOT, startSession, writeTaskBrief } from "./session.mjs";
+import { formatTaskBrief, generateSessionId, readStatus, ROOT, sessionDirectory, startSession, validateSessionOptions } from "./session.mjs";
 
 export default function (pi: ExtensionAPI) {
   const running = new Map<string, Promise<any>>();
@@ -23,7 +23,7 @@ export default function (pi: ExtensionAPI) {
       scope: Type.Union([Type.Literal("S0"), Type.Literal("S1"), Type.Literal("S2")]),
       check_budget: Type.Number({ description: "B in {10, 25, 50}" }),
       usd_cap: Type.Number({ description: "max USD per session (10)" }),
-      tokens: Type.Optional(Type.String({ description: "tokens.json of the session's token set (required if task_brief_path omitted)" })),
+      tokens: Type.Optional(Type.String({ description: "tokens.json of the session's fixed token set (required for every real session)" })),
       init: Type.Optional(Type.String({ description: "starting state label for the brief (mean, stat, ...)" })),
       start_patch: Type.Optional(Type.String({ description: "patch directory to preload as the starting rows" })),
       stub: Type.Optional(Type.Boolean({ description: "self-test: stub kernel, no Python" })),
@@ -31,19 +31,18 @@ export default function (pi: ExtensionAPI) {
     }),
     async execute(_id, p) {
       const session_id = generateSessionId("ed");
-      const dir = join(ROOT, "sessions", session_id);
+      const dir = sessionDirectory(session_id);
+      const options = { ...p, session_id, stub: p.stub ?? false, time_limit_min: p.time_limit_min ?? 150 };
+      validateSessionOptions(options);
       let brief_text: string;
       if (p.task_brief_path) {
         brief_text = readFileSync(p.task_brief_path, "utf8");
       } else {
         if (!p.tokens) throw new Error("tokens is required when task_brief_path is omitted");
         const facts = JSON.parse(execFileSync(join(ROOT, ".venv", "bin", "python"), ["src/model/brief_facts.py", p.tokens, p.init ?? "mean"], { cwd: ROOT, encoding: "utf8" }));
-        brief_text = readFileSync(writeTaskBrief(dir, { model_facts: facts, n_tokens: facts.m, init: p.init ?? "mean", scope: p.scope, check_budget: p.check_budget, hint: null }), "utf8");
+        brief_text = formatTaskBrief({ ...options, model_facts: facts, n_tokens: facts.m, init: p.init ?? "mean", hint: null });
       }
-      const promise = startSession({
-        editor_model: p.editor_model, brief_text, scope: p.scope, check_budget: p.check_budget, usd_cap: p.usd_cap,
-        tokens: p.tokens ?? "", start_patch: p.start_patch ?? null, session_id, stub: p.stub ?? false, time_limit_min: p.time_limit_min ?? 150,
-      });
+      const promise = startSession({ ...options, brief_text });
       running.set(session_id, promise);
       promise.finally(() => running.delete(session_id));
       return { content: [{ type: "text", text: JSON.stringify({ session_id, dir }) }], details: { session_id, dir } };
@@ -56,10 +55,9 @@ export default function (pi: ExtensionAPI) {
     description: "Status of an editor session started with wsp_session_start (state, usd, turns, checks, submitted).",
     parameters: Type.Object({ session_id: Type.String() }),
     async execute(_id, p) {
-      const path = join(ROOT, "sessions", p.session_id, "status.json");
       let status: any = null;
       try {
-        status = JSON.parse(readFileSync(path, "utf8"));
+        status = readStatus(p.session_id) ?? { error: "no such session" };
       } catch {
         status = { error: "no such session" };
       }
