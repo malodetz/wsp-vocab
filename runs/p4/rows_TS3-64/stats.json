@@ -1,0 +1,1323 @@
+{
+ "tokens": "runs/p3/TS3-64/tokens.json",
+ "m": 64,
+ "contexts_per_token": 24,
+ "ctx_cap": 512,
+ "layers": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "per_token": [
+  {
+   "new_id": 125018,
+   "seq": [
+    229,
+    25
+   ],
+   "text": " 1",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 19,
+   "n_neg": 148,
+   "alpha": 0.0015901636575782886,
+   "proj_mean_pos": 628.8660888671875,
+   "norm_diff": 35.075130462646484,
+   "greedy_t1_at_pos": 0.8421052694320679,
+   "markov": {
+    "w1_from": 25,
+    "w2_from": 229
+   }
+  },
+  {
+   "new_id": 125019,
+   "seq": [
+    22,
+    1672
+   ],
+   "text": ". So",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 17,
+   "n_neg": 143,
+   "alpha": 0.0013006802055747929,
+   "proj_mean_pos": 768.8284912109375,
+   "norm_diff": 28.892074584960938,
+   "greedy_t1_at_pos": 0.5882353186607361,
+   "markov": {
+    "w1_from": 1672,
+    "w2_from": 22
+   }
+  },
+  {
+   "new_id": 125020,
+   "seq": [
+    20,
+    278
+   ],
+   "text": ", the",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 12,
+   "n_neg": 316,
+   "alpha": 0.00050819139137927,
+   "proj_mean_pos": 1967.7625732421875,
+   "norm_diff": 45.6512336730957,
+   "greedy_t1_at_pos": 0.9166666865348816,
+   "markov": {
+    "w1_from": 278,
+    "w2_from": 20
+   }
+  },
+  {
+   "new_id": 125021,
+   "seq": [
+    229,
+    26
+   ],
+   "text": " 2",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 266,
+   "alpha": 0.0012314752568479766,
+   "proj_mean_pos": 812.0341796875,
+   "norm_diff": 32.186668395996094,
+   "greedy_t1_at_pos": 0.875,
+   "markov": {
+    "w1_from": 26,
+    "w2_from": 229
+   }
+  },
+  {
+   "new_id": 125022,
+   "seq": [
+    229,
+    24
+   ],
+   "text": " 0",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 16,
+   "n_neg": 114,
+   "alpha": 0.0009053764462869287,
+   "proj_mean_pos": 1104.512939453125,
+   "norm_diff": 42.075592041015625,
+   "greedy_t1_at_pos": 1.0,
+   "markov": {
+    "w1_from": 24,
+    "w2_from": 229
+   }
+  },
+  {
+   "new_id": 125023,
+   "seq": [
+    296,
+    278
+   ],
+   "text": " in the",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 12,
+   "n_neg": 36,
+   "alpha": 0.0006902091573028123,
+   "proj_mean_pos": 1448.836181640625,
+   "norm_diff": 49.48767852783203,
+   "greedy_t1_at_pos": 0.8333333730697632,
+   "markov": {
+    "w1_from": 278,
+    "w2_from": 296
+   }
+  },
+  {
+   "new_id": 125024,
+   "seq": [
+    63908,
+    3911
+   ],
+   "text": ".\n\nBut",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 22,
+   "n_neg": 170,
+   "alpha": 0.0016717425712347632,
+   "proj_mean_pos": 598.17822265625,
+   "norm_diff": 25.838502883911133,
+   "greedy_t1_at_pos": 0.7272727489471436,
+   "markov": {
+    "w1_from": 3911,
+    "w2_from": 63908
+   }
+  },
+  {
+   "new_id": 125025,
+   "seq": [
+    22,
+    1938
+   ],
+   "text": ". But",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 18,
+   "n_neg": 243,
+   "alpha": 0.0013380379173354882,
+   "proj_mean_pos": 747.3629760742188,
+   "norm_diff": 26.976470947265625,
+   "greedy_t1_at_pos": 0.944444477558136,
+   "markov": {
+    "w1_from": 1938,
+    "w2_from": 22
+   }
+  },
+  {
+   "new_id": 125026,
+   "seq": [
+    229,
+    27
+   ],
+   "text": " 3",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 542,
+   "alpha": 0.0017155873635430565,
+   "proj_mean_pos": 582.8907470703125,
+   "norm_diff": 29.9976806640625,
+   "greedy_t1_at_pos": 0.8333333730697632,
+   "markov": {
+    "w1_from": 27,
+    "w2_from": 229
+   }
+  },
+  {
+   "new_id": 125027,
+   "seq": [
+    25,
+    20
+   ],
+   "text": "1,",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 23,
+   "n_neg": 424,
+   "alpha": 0.0009246232290141171,
+   "proj_mean_pos": 1081.5216064453125,
+   "norm_diff": 38.036888122558594,
+   "greedy_t1_at_pos": 0.8260869979858398,
+   "markov": {
+    "w1_from": 20,
+    "w2_from": 25
+   }
+  },
+  {
+   "new_id": 125028,
+   "seq": [
+    302,
+    278
+   ],
+   "text": " of the",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 16,
+   "n_neg": 57,
+   "alpha": 0.0013993501357841092,
+   "proj_mean_pos": 714.617431640625,
+   "norm_diff": 39.65903854370117,
+   "greedy_t1_at_pos": 0.75,
+   "markov": {
+    "w1_from": 278,
+    "w2_from": 302
+   }
+  },
+  {
+   "new_id": 125029,
+   "seq": [
+    63908,
+    4597
+   ],
+   "text": ".\n\nSo",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 20,
+   "n_neg": 209,
+   "alpha": 0.002127334692694662,
+   "proj_mean_pos": 470.07177734375,
+   "norm_diff": 24.530200958251953,
+   "greedy_t1_at_pos": 0.8500000238418579,
+   "markov": {
+    "w1_from": 4597,
+    "w2_from": 63908
+   }
+  },
+  {
+   "new_id": 125030,
+   "seq": [
+    22,
+    1389,
+    2122,
+    20
+   ],
+   "text": ". For example,",
+   "k": 4,
+   "n_contexts": 24,
+   "n_pos": 21,
+   "n_neg": 236,
+   "alpha": 0.0013830440187693525,
+   "proj_mean_pos": 723.0427856445312,
+   "norm_diff": 27.26200294494629,
+   "greedy_t1_at_pos": 0.5714285969734192,
+   "markov": {
+    "w1_from": 20,
+    "w2_from": 22
+   }
+  },
+  {
+   "new_id": 125031,
+   "seq": [
+    355,
+    278
+   ],
+   "text": " is the",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 20,
+   "n_neg": 176,
+   "alpha": 0.0009711604929255961,
+   "proj_mean_pos": 1029.6959228515625,
+   "norm_diff": 35.56612777709961,
+   "greedy_t1_at_pos": 0.9000000357627869,
+   "markov": {
+    "w1_from": 278,
+    "w2_from": 355
+   }
+  },
+  {
+   "new_id": 125032,
+   "seq": [
+    1579,
+    302
+   ],
+   "text": " number of",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 12,
+   "n_neg": 11,
+   "alpha": 0.0008056981110549413,
+   "proj_mean_pos": 1241.15966796875,
+   "norm_diff": 44.81471633911133,
+   "greedy_t1_at_pos": 1.0,
+   "markov": {
+    "w1_from": 302,
+    "w2_from": 1579
+   }
+  },
+  {
+   "new_id": 125033,
+   "seq": [
+    374,
+    1394
+   ],
+   "text": " for each",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 13,
+   "n_neg": 49,
+   "alpha": 0.0012799145057107513,
+   "proj_mean_pos": 781.3021850585938,
+   "norm_diff": 30.262662887573242,
+   "greedy_t1_at_pos": 0.7692307829856873,
+   "markov": {
+    "w1_from": 1394,
+    "w2_from": 374
+   }
+  },
+  {
+   "new_id": 125034,
+   "seq": [
+    310,
+    278
+   ],
+   "text": " to the",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 12,
+   "n_neg": 87,
+   "alpha": 0.0007711480673948769,
+   "proj_mean_pos": 1296.767822265625,
+   "norm_diff": 39.681236267089844,
+   "greedy_t1_at_pos": 1.0,
+   "markov": {
+    "w1_from": 278,
+    "w2_from": 310
+   }
+  },
+  {
+   "new_id": 125035,
+   "seq": [
+    63908,
+    37967,
+    20
+   ],
+   "text": ".\n\nWait,",
+   "k": 3,
+   "n_contexts": 24,
+   "n_pos": 18,
+   "n_neg": 129,
+   "alpha": 0.0016117408394706518,
+   "proj_mean_pos": 620.4471435546875,
+   "norm_diff": 29.73952293395996,
+   "greedy_t1_at_pos": 0.7222222089767456,
+   "markov": {
+    "w1_from": 20,
+    "w2_from": 63908
+   }
+  },
+  {
+   "new_id": 125036,
+   "seq": [
+    355,
+    513
+   ],
+   "text": " is not",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 331,
+   "alpha": 0.001169938075543267,
+   "proj_mean_pos": 854.74609375,
+   "norm_diff": 38.779510498046875,
+   "greedy_t1_at_pos": 0.8333333730697632,
+   "markov": {
+    "w1_from": 513,
+    "w2_from": 355
+   }
+  },
+  {
+   "new_id": 125037,
+   "seq": [
+    355,
+    229
+   ],
+   "text": " is ",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 22,
+   "n_neg": 200,
+   "alpha": 0.0012610593807031592,
+   "proj_mean_pos": 792.9840698242188,
+   "norm_diff": 34.259063720703125,
+   "greedy_t1_at_pos": 0.6818181872367859,
+   "markov": {
+    "w1_from": 229,
+    "w2_from": 355
+   }
+  },
+  {
+   "new_id": 125038,
+   "seq": [
+    22,
+    440
+   ],
+   "text": ". The",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 13,
+   "n_neg": 158,
+   "alpha": 0.0028599627213355245,
+   "proj_mean_pos": 349.6549072265625,
+   "norm_diff": 33.116783142089844,
+   "greedy_t1_at_pos": 0.6153846383094788,
+   "markov": {
+    "w1_from": 440,
+    "w2_from": 22
+   }
+  },
+  {
+   "new_id": 125039,
+   "seq": [
+    22,
+    6134,
+    589
+   ],
+   "text": ". Let's",
+   "k": 3,
+   "n_contexts": 24,
+   "n_pos": 15,
+   "n_neg": 250,
+   "alpha": 0.0014538003560497625,
+   "proj_mean_pos": 687.8523559570312,
+   "norm_diff": 38.95283126831055,
+   "greedy_t1_at_pos": 0.46666669845581055,
+   "markov": {
+    "w1_from": 589,
+    "w2_from": 22
+   }
+  },
+  {
+   "new_id": 125040,
+   "seq": [
+    26,
+    20
+   ],
+   "text": "2,",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 22,
+   "n_neg": 91,
+   "alpha": 0.0011690870660181697,
+   "proj_mean_pos": 855.3682861328125,
+   "norm_diff": 33.562744140625,
+   "greedy_t1_at_pos": 0.9090909361839294,
+   "markov": {
+    "w1_from": 20,
+    "w2_from": 26
+   }
+  },
+  {
+   "new_id": 125041,
+   "seq": [
+    21,
+    25
+   ],
+   "text": "-1",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 16,
+   "n_neg": 23,
+   "alpha": 0.00043735395730588254,
+   "proj_mean_pos": 2286.4775390625,
+   "norm_diff": 51.3399658203125,
+   "greedy_t1_at_pos": 1.0,
+   "markov": {
+    "w1_from": 25,
+    "w2_from": 21
+   }
+  },
+  {
+   "new_id": 125042,
+   "seq": [
+    20,
+    522
+   ],
+   "text": ", we",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 18,
+   "n_neg": 575,
+   "alpha": 0.0010375972581188472,
+   "proj_mean_pos": 963.7650756835938,
+   "norm_diff": 33.64345932006836,
+   "greedy_t1_at_pos": 0.8888888955116272,
+   "markov": {
+    "w1_from": 522,
+    "w2_from": 20
+   }
+  },
+  {
+   "new_id": 125043,
+   "seq": [
+    20,
+    309
+   ],
+   "text": ", and",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 14,
+   "n_neg": 402,
+   "alpha": 0.0006836491274335493,
+   "proj_mean_pos": 1462.7386474609375,
+   "norm_diff": 41.108097076416016,
+   "greedy_t1_at_pos": 0.6428571939468384,
+   "markov": {
+    "w1_from": 309,
+    "w2_from": 20
+   }
+  },
+  {
+   "new_id": 125044,
+   "seq": [
+    510,
+    373
+   ],
+   "text": " can be",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 21,
+   "n_neg": 47,
+   "alpha": 0.001083576670721261,
+   "proj_mean_pos": 922.86962890625,
+   "norm_diff": 50.75014114379883,
+   "greedy_t1_at_pos": 0.5714285969734192,
+   "markov": {
+    "w1_from": 373,
+    "w2_from": 510
+   }
+  },
+  {
+   "new_id": 125045,
+   "seq": [
+    20,
+    1256
+   ],
+   "text": ", then",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 15,
+   "n_neg": 414,
+   "alpha": 0.0007368242300042886,
+   "proj_mean_pos": 1357.17578125,
+   "norm_diff": 34.99565124511719,
+   "greedy_t1_at_pos": 1.0,
+   "markov": {
+    "w1_from": 1256,
+    "w2_from": 20
+   }
+  },
+  {
+   "new_id": 125046,
+   "seq": [
+    22,
+    5150,
+    20
+   ],
+   "text": ". Then,",
+   "k": 3,
+   "n_contexts": 24,
+   "n_pos": 19,
+   "n_neg": 253,
+   "alpha": 0.002048186641007662,
+   "proj_mean_pos": 488.23675537109375,
+   "norm_diff": 26.032894134521484,
+   "greedy_t1_at_pos": 0.7368420958518982,
+   "markov": {
+    "w1_from": 20,
+    "w2_from": 22
+   }
+  },
+  {
+   "new_id": 125047,
+   "seq": [
+    1030,
+    310
+   ],
+   "text": " how to",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 14,
+   "n_neg": 2,
+   "alpha": 0.000560855529243392,
+   "proj_mean_pos": 1782.9903564453125,
+   "norm_diff": 63.2831916809082,
+   "greedy_t1_at_pos": 0.2857142984867096,
+   "markov": {
+    "w1_from": 310,
+    "w2_from": 1030
+   }
+  },
+  {
+   "new_id": 125048,
+   "seq": [
+    20,
+    702
+   ],
+   "text": ", but",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 20,
+   "n_neg": 666,
+   "alpha": 0.0010080810766926105,
+   "proj_mean_pos": 991.9837036132812,
+   "norm_diff": 36.68412780761719,
+   "greedy_t1_at_pos": 0.949999988079071,
+   "markov": {
+    "w1_from": 702,
+    "w2_from": 20
+   }
+  },
+  {
+   "new_id": 125049,
+   "seq": [
+    20,
+    7432,
+    278
+   ],
+   "text": ", perhaps the",
+   "k": 3,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 854,
+   "alpha": 0.0005030001947652122,
+   "proj_mean_pos": 1988.07080078125,
+   "norm_diff": 58.11820983886719,
+   "greedy_t1_at_pos": 0.9166666865348816,
+   "markov": {
+    "w1_from": 278,
+    "w2_from": 20
+   }
+  },
+  {
+   "new_id": 125050,
+   "seq": [
+    229,
+    28
+   ],
+   "text": " 4",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 23,
+   "n_neg": 486,
+   "alpha": 0.0012562256354217598,
+   "proj_mean_pos": 796.0353393554688,
+   "norm_diff": 31.682641983032227,
+   "greedy_t1_at_pos": 0.9130434989929199,
+   "markov": {
+    "w1_from": 28,
+    "w2_from": 229
+   }
+  },
+  {
+   "new_id": 125051,
+   "seq": [
+    19,
+    25
+   ],
+   "text": "+1",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 16,
+   "n_neg": 8,
+   "alpha": 0.00027667769797400457,
+   "proj_mean_pos": 3614.313720703125,
+   "norm_diff": 90.56918334960938,
+   "greedy_t1_at_pos": 1.0,
+   "markov": {
+    "w1_from": 25,
+    "w2_from": 19
+   }
+  },
+  {
+   "new_id": 125052,
+   "seq": [
+    27,
+    20
+   ],
+   "text": "3,",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 22,
+   "n_neg": 61,
+   "alpha": 0.0010636999410498324,
+   "proj_mean_pos": 940.11474609375,
+   "norm_diff": 46.42800521850586,
+   "greedy_t1_at_pos": 0.8636363744735718,
+   "markov": {
+    "w1_from": 20,
+    "w2_from": 27
+   }
+  },
+  {
+   "new_id": 125053,
+   "seq": [
+    278,
+    4713
+   ],
+   "text": " the code",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 22,
+   "n_neg": 253,
+   "alpha": 0.0007700841847156715,
+   "proj_mean_pos": 1298.559326171875,
+   "norm_diff": 37.89850616455078,
+   "greedy_t1_at_pos": 0.7272727489471436,
+   "markov": {
+    "w1_from": 4713,
+    "w2_from": 278
+   }
+  },
+  {
+   "new_id": 125054,
+   "seq": [
+    37,
+    25
+   ],
+   "text": "=1",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 23,
+   "n_neg": 133,
+   "alpha": 0.002228176931990489,
+   "proj_mean_pos": 448.7973937988281,
+   "norm_diff": 29.38124656677246,
+   "greedy_t1_at_pos": 1.0,
+   "markov": {
+    "w1_from": 25,
+    "w2_from": 37
+   }
+  },
+  {
+   "new_id": 125055,
+   "seq": [
+    10,
+    16992,
+    496
+   ],
+   "text": "\" → \"",
+   "k": 3,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 225,
+   "alpha": 0.001146848713967083,
+   "proj_mean_pos": 871.95458984375,
+   "norm_diff": 32.40243911743164,
+   "greedy_t1_at_pos": 0.875,
+   "markov": {
+    "w1_from": 496,
+    "w2_from": 10
+   }
+  },
+  {
+   "new_id": 125056,
+   "seq": [
+    37,
+    26
+   ],
+   "text": "=2",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 158,
+   "alpha": 0.0010498290759850958,
+   "proj_mean_pos": 952.5360107421875,
+   "norm_diff": 29.62822914123535,
+   "greedy_t1_at_pos": 1.0,
+   "markov": {
+    "w1_from": 26,
+    "w2_from": 37
+   }
+  },
+  {
+   "new_id": 125057,
+   "seq": [
+    1094,
+    310
+   ],
+   "text": " need to",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 12,
+   "n_neg": 6,
+   "alpha": 0.0008146475053458757,
+   "proj_mean_pos": 1227.5247802734375,
+   "norm_diff": 41.548973083496094,
+   "greedy_t1_at_pos": 0.9166666865348816,
+   "markov": {
+    "w1_from": 310,
+    "w2_from": 1094
+   }
+  },
+  {
+   "new_id": 125058,
+   "seq": [
+    24,
+    20
+   ],
+   "text": "0,",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 261,
+   "alpha": 0.0017593326562594293,
+   "proj_mean_pos": 568.3973388671875,
+   "norm_diff": 28.567014694213867,
+   "greedy_t1_at_pos": 0.9583333730697632,
+   "markov": {
+    "w1_from": 20,
+    "w2_from": 24
+   }
+  },
+  {
+   "new_id": 125059,
+   "seq": [
+    22,
+    1389,
+    1394
+   ],
+   "text": ". For each",
+   "k": 3,
+   "n_contexts": 24,
+   "n_pos": 13,
+   "n_neg": 184,
+   "alpha": 0.0012537668869023295,
+   "proj_mean_pos": 797.596435546875,
+   "norm_diff": 32.861045837402344,
+   "greedy_t1_at_pos": 0.8461538553237915,
+   "markov": {
+    "w1_from": 1394,
+    "w2_from": 22
+   }
+  },
+  {
+   "new_id": 125060,
+   "seq": [
+    355,
+    310
+   ],
+   "text": " is to",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 21,
+   "n_neg": 281,
+   "alpha": 0.0004873493229758911,
+   "proj_mean_pos": 2051.916259765625,
+   "norm_diff": 46.26395034790039,
+   "greedy_t1_at_pos": 0.9523809552192688,
+   "markov": {
+    "w1_from": 310,
+    "w2_from": 355
+   }
+  },
+  {
+   "new_id": 125061,
+   "seq": [
+    20,
+    643
+   ],
+   "text": ", which",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 21,
+   "n_neg": 573,
+   "alpha": 0.0008322308205184314,
+   "proj_mean_pos": 1201.5897216796875,
+   "norm_diff": 38.259647369384766,
+   "greedy_t1_at_pos": 0.6666666865348816,
+   "markov": {
+    "w1_from": 643,
+    "w2_from": 20
+   }
+  },
+  {
+   "new_id": 125062,
+   "seq": [
+    912,
+    589,
+    267
+   ],
+   "text": " there's a",
+   "k": 3,
+   "n_contexts": 24,
+   "n_pos": 23,
+   "n_neg": 11,
+   "alpha": 0.0011194486715292717,
+   "proj_mean_pos": 893.296875,
+   "norm_diff": 39.61620330810547,
+   "greedy_t1_at_pos": 0.52173912525177,
+   "markov": {
+    "w1_from": 267,
+    "w2_from": 912
+   }
+  },
+  {
+   "new_id": 125063,
+   "seq": [
+    229,
+    29
+   ],
+   "text": " 5",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 443,
+   "alpha": 0.0009712674613544154,
+   "proj_mean_pos": 1029.58251953125,
+   "norm_diff": 37.47687530517578,
+   "greedy_t1_at_pos": 0.7916666865348816,
+   "markov": {
+    "w1_from": 29,
+    "w2_from": 229
+   }
+  },
+  {
+   "new_id": 125064,
+   "seq": [
+    69,
+    550
+   ],
+   "text": "] =",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 180,
+   "alpha": 0.0006471954482061539,
+   "proj_mean_pos": 1545.1282958984375,
+   "norm_diff": 45.08254623413086,
+   "greedy_t1_at_pos": 0.8333333730697632,
+   "markov": {
+    "w1_from": 550,
+    "w2_from": 69
+   }
+  },
+  {
+   "new_id": 125065,
+   "seq": [
+    278,
+    7615
+   ],
+   "text": " the maximum",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 21,
+   "n_neg": 740,
+   "alpha": 0.0004464172833241347,
+   "proj_mean_pos": 2240.056640625,
+   "norm_diff": 48.340538024902344,
+   "greedy_t1_at_pos": 0.9523809552192688,
+   "markov": {
+    "w1_from": 7615,
+    "w2_from": 278
+   }
+  },
+  {
+   "new_id": 125066,
+   "seq": [
+    229,
+    30
+   ],
+   "text": " 6",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 508,
+   "alpha": 0.001052677839203974,
+   "proj_mean_pos": 949.958251953125,
+   "norm_diff": 33.14198303222656,
+   "greedy_t1_at_pos": 0.9166666865348816,
+   "markov": {
+    "w1_from": 30,
+    "w2_from": 229
+   }
+  },
+  {
+   "new_id": 125067,
+   "seq": [
+    395,
+    278
+   ],
+   "text": " that the",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 23,
+   "n_neg": 34,
+   "alpha": 0.0008999290339165149,
+   "proj_mean_pos": 1111.19873046875,
+   "norm_diff": 41.10898208618164,
+   "greedy_t1_at_pos": 0.9130434989929199,
+   "markov": {
+    "w1_from": 278,
+    "w2_from": 395
+   }
+  },
+  {
+   "new_id": 125068,
+   "seq": [
+    22,
+    7656
+   ],
+   "text": ". Because",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 20,
+   "n_neg": 251,
+   "alpha": 0.0009378677498856,
+   "proj_mean_pos": 1066.2484130859375,
+   "norm_diff": 37.91481018066406,
+   "greedy_t1_at_pos": 0.699999988079071,
+   "markov": {
+    "w1_from": 7656,
+    "w2_from": 22
+   }
+  },
+  {
+   "new_id": 125069,
+   "seq": [
+    787,
+    278
+   ],
+   "text": " if the",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 21,
+   "n_neg": 91,
+   "alpha": 0.0015906533581484578,
+   "proj_mean_pos": 628.6724853515625,
+   "norm_diff": 32.28504180908203,
+   "greedy_t1_at_pos": 0.9523809552192688,
+   "markov": {
+    "w1_from": 278,
+    "w2_from": 787
+   }
+  },
+  {
+   "new_id": 125070,
+   "seq": [
+    1946,
+    373
+   ],
+   "text": " must be",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 13,
+   "alpha": 0.0017732217753452257,
+   "proj_mean_pos": 563.9452514648438,
+   "norm_diff": 36.78022384643555,
+   "greedy_t1_at_pos": 0.6666666865348816,
+   "markov": {
+    "w1_from": 373,
+    "w2_from": 1946
+   }
+  },
+  {
+   "new_id": 125071,
+   "seq": [
+    355,
+    267
+   ],
+   "text": " is a",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 289,
+   "alpha": 0.0016126512807949315,
+   "proj_mean_pos": 620.0968627929688,
+   "norm_diff": 33.27655029296875,
+   "greedy_t1_at_pos": 0.7916666865348816,
+   "markov": {
+    "w1_from": 267,
+    "w2_from": 355
+   }
+  },
+  {
+   "new_id": 125072,
+   "seq": [
+    690,
+    1672
+   ],
+   "text": "). So",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 24,
+   "n_neg": 37,
+   "alpha": 0.0023220871175258263,
+   "proj_mean_pos": 430.6470642089844,
+   "norm_diff": 23.10158920288086,
+   "greedy_t1_at_pos": 0.9583333730697632,
+   "markov": {
+    "w1_from": 1672,
+    "w2_from": 690
+   }
+  },
+  {
+   "new_id": 125073,
+   "seq": [
+    278,
+    1008
+   ],
+   "text": " the first",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 22,
+   "n_neg": 523,
+   "alpha": 0.0011085418344635263,
+   "proj_mean_pos": 902.0859375,
+   "norm_diff": 30.94257926940918,
+   "greedy_t1_at_pos": 1.0,
+   "markov": {
+    "w1_from": 1008,
+    "w2_from": 278
+   }
+  },
+  {
+   "new_id": 125074,
+   "seq": [
+    37,
+    27
+   ],
+   "text": "=3",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 23,
+   "n_neg": 172,
+   "alpha": 0.0010888813345974033,
+   "proj_mean_pos": 918.3737182617188,
+   "norm_diff": 30.311017990112305,
+   "greedy_t1_at_pos": 0.95652174949646,
+   "markov": {
+    "w1_from": 27,
+    "w2_from": 37
+   }
+  },
+  {
+   "new_id": 125075,
+   "seq": [
+    28,
+    20
+   ],
+   "text": "4,",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 22,
+   "n_neg": 74,
+   "alpha": 0.0007823182327706156,
+   "proj_mean_pos": 1278.252197265625,
+   "norm_diff": 37.4317741394043,
+   "greedy_t1_at_pos": 0.8636363744735718,
+   "markov": {
+    "w1_from": 20,
+    "w2_from": 28
+   }
+  },
+  {
+   "new_id": 125076,
+   "seq": [
+    9632,
+    302
+   ],
+   "text": " sum of",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 22,
+   "n_neg": 1,
+   "alpha": 0.0029790342103459253,
+   "proj_mean_pos": 335.67926025390625,
+   "norm_diff": 67.3472900390625,
+   "greedy_t1_at_pos": 0.8181818723678589,
+   "markov": {
+    "w1_from": 302,
+    "w2_from": 9632
+   }
+  },
+  {
+   "new_id": 125077,
+   "seq": [
+    786,
+    310
+   ],
+   "text": " up to",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 14,
+   "n_neg": 1,
+   "alpha": 0.0025224855165699002,
+   "proj_mean_pos": 396.43438720703125,
+   "norm_diff": 76.35112762451172,
+   "greedy_t1_at_pos": 0.5714285969734192,
+   "markov": {
+    "w1_from": 310,
+    "w2_from": 786
+   }
+  },
+  {
+   "new_id": 125078,
+   "seq": [
+    2122,
+    20
+   ],
+   "text": " example,",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 20,
+   "n_neg": 16,
+   "alpha": 0.00844680908240775,
+   "proj_mean_pos": 118.38790130615234,
+   "norm_diff": 31.64034652709961,
+   "greedy_t1_at_pos": 0.75,
+   "markov": {
+    "w1_from": 20,
+    "w2_from": 2122
+   }
+  },
+  {
+   "new_id": 125079,
+   "seq": [
+    435,
+    589
+   ],
+   "text": " it's",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 20,
+   "n_neg": 16,
+   "alpha": 0.0009193940977412894,
+   "proj_mean_pos": 1087.6728515625,
+   "norm_diff": 39.19305419921875,
+   "greedy_t1_at_pos": 0.800000011920929,
+   "markov": {
+    "w1_from": 589,
+    "w2_from": 435
+   }
+  },
+  {
+   "new_id": 125080,
+   "seq": [
+    278,
+    2719
+   ],
+   "text": " the problem",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 21,
+   "n_neg": 578,
+   "alpha": 0.0013493963996054927,
+   "proj_mean_pos": 741.0720825195312,
+   "norm_diff": 30.648807525634766,
+   "greedy_t1_at_pos": 0.9047619104385376,
+   "markov": {
+    "w1_from": 2719,
+    "w2_from": 278
+   }
+  },
+  {
+   "new_id": 125081,
+   "seq": [
+    37,
+    24
+   ],
+   "text": "=0",
+   "k": 2,
+   "n_contexts": 24,
+   "n_pos": 22,
+   "n_neg": 130,
+   "alpha": 0.0010410035569104077,
+   "proj_mean_pos": 960.6115112304688,
+   "norm_diff": 34.929542541503906,
+   "greedy_t1_at_pos": 1.0,
+   "markov": {
+    "w1_from": 24,
+    "w2_from": 37
+   }
+  }
+ ],
+ "proxy_KL_mean": {
+  "R1": 1.900634603080107,
+  "L1": 1.4975232621563919,
+  "L2": 1.510760118253529,
+  "L3": 1.601594336112612,
+  "L4": 1.6388517418963602
+ },
+ "proxy_KL_median": {
+  "R1": 1.0019543170928955,
+  "L1": 0.4296184331178665,
+  "L2": 0.4633755534887314,
+  "L3": 0.5620302259922028,
+  "L4": 0.6089919209480286
+ },
+ "chosen_R2_variant": "L1",
+ "rule": "R2 uses the layer variant with the lowest mean proxy KL on SELECT contexts (pre-registered)",
+ "elapsed_s": 413.1,
+ "U_norm_mean": 0.9057021737098694,
+ "E0_row_norm_mean": 0.8919830322265625,
+ "trained_row_norm_mean": 0.8427176475524902
+}

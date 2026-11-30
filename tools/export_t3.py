@@ -40,7 +40,7 @@ def sha(t: torch.Tensor) -> str:
     return hashlib.sha256(t.detach().cpu().contiguous().view(torch.uint8).numpy().tobytes()).hexdigest()
 
 
-def export(out: Path, rows: dict | None, untie: bool = False) -> dict:
+def export(out: Path, rows: dict | None, untie: bool = False, markov: bool = True) -> dict:
     src_t, src_d = Path(t3_model_dir("target")), Path(t3_model_dir("drafter"))
     man = {"created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "target": {"repo": T3_TARGET_REPO, "revision": T3_TARGET_REVISION}, "drafter": {"repo": T3_DRAFTER_REPO, "revision": T3_DRAFTER_REVISION}, "ids": [], "n_changed": 0, "tensors": {}, "untied": untie}
     ids = None
@@ -105,7 +105,7 @@ def export(out: Path, rows: dict | None, untie: bool = False) -> dict:
         for k in f.keys():
             sd[k] = f.get_tensor(k)
     assert not any("embed" in k or "lm_head" in k for k in sd), "the drafter must not own an embedding/head"
-    if ids is not None:
+    if ids is not None and markov:  # --no-markov: P5-lite control, Markov rows left as untouched padding
         for key, arr in (("markov_head.markov_w1.weight", "markov_w1"), ("markov_head.markov_w2.weight", "markov_w2")):
             w = sd[key]
             before = sha(w[ids])
@@ -115,8 +115,6 @@ def export(out: Path, rows: dict | None, untie: bool = False) -> dict:
             man["tensors"][key] = {"before": before, "after": sha(w[ids]), "n_changed_values": int(ids.size * w.shape[1])}
     save_file(sd, str(dr / "model.safetensors"), metadata={"format": "pt"})
     man["n_changed"] = sum(v["n_changed_values"] for v in man["tensors"].values())
-    if untie:
-        man["n_changed"] += int(ids.size * 2048) if ids is not None else 0  # the copied head itself is not a change; only its replaced rows are
     (out / "export_manifest.json").write_text(json.dumps(man, indent=1))
     return man
 
@@ -126,10 +124,11 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--rows", default=None, help="npz with ids, E_in, markov_w1, markov_w2[, U_out] (fixed-V replacement); omitted = empty patch")
     ap.add_argument("--untie", action="store_true", help="D18: tie_word_embeddings=false + separate lm_head.weight (rows = U_out)")
+    ap.add_argument("--no-markov", action="store_true", help="P5-lite control: leave markov_w1/w2 rows untouched (padding)")
     args = ap.parse_args()
     out = (ROOT / args.out).resolve() if not Path(args.out).is_absolute() else Path(args.out)
     rows = dict(np.load(ROOT / args.rows)) if args.rows else None
-    man = export(out, rows, untie=args.untie)
+    man = export(out, rows, untie=args.untie, markov=not args.no_markov)
     import os
 
     os.sync()  # P36: a 5.7 GB export left the dirty page cache full and tripped the RAM watchdog on the next GPU job
