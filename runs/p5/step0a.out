@@ -1,0 +1,70 @@
+[2026-11-30T19:14:14Z] step0a start
+Traceback (most recent call last):
+  File "/home/grey/wsp-vocab/tools/export_t3.py", line 177, in <module>
+    main()
+  File "/home/grey/wsp-vocab/tools/export_t3.py", line 171, in main
+    man = export(out, rows, untie=args.untie, markov=not args.no_markov)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/tools/export_t3.py", line 80, in export
+    man = {"created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "target": {"repo": T3_TARGET_REPO, "revision": T3_TARGET_REVISION}, "drafter": {"repo": T3_DRAFTER_REPO, "revision": T3_DRAFTER_REVISION}, "ids": [], "disabled": [], "n_changed": 0, "tensors": {}, "untied": untied}
+                                                                                                                                                                                                                                                                                             ^^^^^^
+NameError: name 'untied' is not defined. Did you mean: 'untie'?
+EXPORT FAILED
+[2026-11-30T20:16:00Z] step0a start
+{"out": "/home/grey/wsp-vocab/models_v2/t3_export/p5_disabled_test", "m": 64, "n_disabled": 64, "n_changed": 163840, "tensors": ["model.embed_tokens.weight", "lm_head.weight", "markov_head.markov_w1.weight", "markov_head.markov_w2.weight"]}
+[2026-11-30T20:16:07Z] attempt p5_disabled_test: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --skip-tokenizer-init --model-path /home/grey/wsp-vocab/models_v2/t3_export/p5_disabled_test/target --speculative-draft-model-path /home/grey/wsp-vocab/models_v2/t3_export/p5_disabled_test/drafter
+[2026-11-30T20:16:28Z] READY after 21 s
+READY http://127.0.0.1:30000
+[2026-11-30T20:17:41Z] stopped p5_disabled_test
+STOPPED
+Traceback (most recent call last):
+  File "/home/grey/wsp-vocab/src/eval/compare_runs.py", line 49, in <module>
+    main()
+  File "/home/grey/wsp-vocab/src/eval/compare_runs.py", line 30, in main
+    a, b = load(a_id), load(b_id)
+                       ^^^^^^^^^^
+  File "/home/grey/wsp-vocab/src/eval/compare_runs.py", line 21, in load
+    for l in p.read_text().splitlines():
+             ^^^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/grey/wsp-vocab/runs/p5_sanity20_disabled/outputs.jsonl'
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'runs/p5_sanity20_disabled/outputs.jsonl'
+[2026-11-30T20:17:41Z] step0a done
+[2026-11-30T20:23:01Z] step0a start
+Traceback (most recent call last):
+  File "/home/grey/wsp-vocab/tools/export_t3.py", line 177, in <module>
+    main()
+  File "/home/grey/wsp-vocab/tools/export_t3.py", line 171, in main
+    man = export(out, rows, untie=args.untie, markov=not args.no_markov)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/tools/export_t3.py", line 93, in export
+    shutil.copy2(src_t / f, tgt / f)
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/shutil.py", line 475, in copy2
+    copyfile(src, dst, follow_symlinks=follow_symlinks)
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/shutil.py", line 262, in copyfile
+    with open(dst, 'wb') as fdst:
+         ^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: '/home/grey/wsp-vocab/models_v2/t3_export/p5_disabled_test/target/tokenizer.json'
+EXPORT FAILED
+[2026-11-30T20:24:14Z] step0a start
+{"out": "/home/grey/wsp-vocab/models_v2/t3_export/p5_disabled_test", "m": 64, "n_disabled": 64, "n_changed": 163840, "tensors": ["model.embed_tokens.weight", "lm_head.weight", "markov_head.markov_w1.weight", "markov_head.markov_w2.weight"]}
+[2026-11-30T20:24:28Z] attempt p5_disabled_test: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --skip-tokenizer-init --model-path /home/grey/wsp-vocab/models_v2/t3_export/p5_disabled_test/target --speculative-draft-model-path /home/grey/wsp-vocab/models_v2/t3_export/p5_disabled_test/drafter
+[2026-11-30T20:24:29Z] READY after 1 s
+READY http://127.0.0.1:30000
+[2026-11-30T21:24:39Z] step0a start
+{"out": "/home/grey/wsp-vocab/models_v2/t3_export/p5_disabled_test", "m": 64, "n_disabled": 64, "n_changed": 163840, "tensors": ["model.embed_tokens.weight", "lm_head.weight", "markov_head.markov_w1.weight", "markov_head.markov_w2.weight"]}
+[2026-11-30T21:24:52Z] attempt p5_disabled_test: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --skip-tokenizer-init --model-path /home/grey/wsp-vocab/models_v2/t3_export/p5_disabled_test/target --speculative-draft-model-path /home/grey/wsp-vocab/models_v2/t3_export/p5_disabled_test/drafter
+[2026-11-30T21:25:13Z] READY after 21 s
+READY http://127.0.0.1:30000
+[2026-11-30T21:26:27Z] stopped p5_disabled_test (jobwrap pid 18889, server pgid 18900)
+STOPPED
+{"run_a": "p4_sanity20_untied_empty", "run_b": "p5_sanity20_disabled", "n_common": 20, "n_a": 20, "n_b": 20, "identical_text": 20, "identical_nfe": 20, "identical_completion_tokens": 20, "identical_finish": 20, "passed": true}
+{"reservoir_ids_generated": 0, "generated_ids": 16384}
+[2026-11-30T21:26:27Z] step0a done
