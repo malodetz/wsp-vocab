@@ -1,0 +1,27 @@
+[2026-11-30 05:43:30] start {"engine": "sglang", "part": "select", "n_problems": 352, "max_old_tokens": 0, "decoding": "sampled T=0.2 top_p=1.0 n=2", "batch": "batched requests in chunks of 32 (server max_running_requests)"} spec=DSPARK
+[2026-11-30 05:49:04] chunk 1: 32 requests in 334 s
+[2026-11-30 05:54:18] chunk 2: 32 requests in 315 s
+[2026-11-30 05:59:06] chunk 3: 32 requests in 287 s
+[2026-11-30 06:05:25] chunk 4: 32 requests in 379 s
+[2026-11-30 06:10:56] chunk 5: 32 requests in 332 s
+[2026-11-30 06:15:21] chunk 6: 32 requests in 264 s
+[2026-11-30 06:18:59] chunk 7: 32 requests in 218 s
+[2026-11-30 06:24:53] chunk 8: 32 requests in 355 s
+[2026-11-30 06:31:29] chunk 9: 32 requests in 396 s
+[2026-11-30 06:37:44] chunk 10: 32 requests in 374 s
+[2026-11-30 06:43:34] chunk 11: 32 requests in 351 s
+[2026-11-30 06:49:44] chunk 12: 32 requests in 370 s
+[2026-11-30 06:54:57] chunk 13: 32 requests in 313 s
+[2026-11-30 07:01:03] chunk 14: 32 requests in 365 s
+[2026-11-30 07:06:30] chunk 15: 32 requests in 327 s
+[2026-11-30 07:09:49] chunk 16: 32 requests in 199 s
+[2026-11-30 07:14:41] chunk 17: 32 requests in 292 s
+[2026-11-30 07:20:14] chunk 18: 32 requests in 333 s
+[2026-11-30 07:26:29] chunk 19: 32 requests in 375 s
+[2026-11-30 07:31:00] chunk 20: 32 requests in 270 s
+[2026-11-30 07:36:40] chunk 21: 32 requests in 341 s
+[2026-11-30 07:40:42] chunk 22: 32 requests in 241 s
+[2026-11-30 07:40:42] generation done in 7031 s
+[2026-11-30 07:41:08] corpus written: {"file": "data/corpus_v2/p2lite_select_t02_n2.jsonl", "n_samples": 704, "server_random_seed": 20261130, "truncated_share": 0.10511363636363637, "tokens_per_forward_tau_mean": 4.6414}
+[2026-11-30 07:41:08] done: {"n": 704, "label": null, "out_tokens_mean": 11479.717, "out_tokens_median": 7338.0, "out_tokens_max": 32388, "out_tokens_total": 8081721, "out_tokens_T0_total": 8080932, "in_tokens_total": 404394, "truncated_share": 0.105, "finish_eos_share": 0.895, "syntax_ok_share": 1.0, "empty_code_share": 0.105, "no_think_end_share": 0.104, "tok_split": {"think_total": 7842566, "prose_total": 105550, "code_total": 132816, "think_share": 0.9704079118791653, "prose_share": 0.013060337024750051, "code_share": 0.016434123375454312}, "wall_s_total": 7031.5, "wall_s_mean": 9.988, "elapsed_s": 7049.0, "retractions_total": 64, "forced_continuations": 0, "server_log": {"path": "runs/p0_t3/sglang_q2_corpus_a1.log", "retract_lines": 66, "preempt_lines": 2}}
+[2026-11-30 07:41:08] nfe: {"definition": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens", "drafter": "DSPARK", "batch": "batched requests in chunks of 32 (server max_running_requests)", "target_forwards_per_request_mean": 2390.71, "target_forwards_per_request_median": 1671.5, "target_forwards_total": 1683061, "tokens_per_forward_tau_mean": 4.6414, "tokens_per_forward_tau_median": 4.5338, "tokens_per_forward_pooled": 4.8018, "engine_wall_s": 7031.5, "decode_tokens_per_s": 1149.37, "target_forwards_per_s": 239.36, "spec_accept_rate_mean": 0.4045562485605437, "cross_check_first5": [{"question_id": "2777", "len_tokenize_text": 1514, "completion_tokens": 1515, "spec_verify_ct": 320, "verify_le_committed": true, "completion_minus_text_tokens": 1}, {"question_id": "2777", "len_tokenize_text": 3968, "completion_tokens": 3969, "spec_verify_ct": 773, "verify_le_committed": true, "completion_minus_text_tokens": 1}, {"question_id": "2779", "len_tokenize_text": 4656, "completion_tokens": 4657, "spec_verify_ct": 989, "verify_le_committed": true, "completion_minus_text_tokens": 1}, {"question_id": "2779", "len_tokenize_text": 6988, "completion_tokens": 6989, "spec_verify_ct": 1463, "verify_le_committed": true, "completion_minus_text_tokens": 1}, {"question_id": "2727", "len_tokenize_text": 932, "completion_tokens": 933, "spec_verify_ct": 216, "verify_le_committed": true, "completion_minus_text_tokens": 1}], "cross_check_ok": true, "completion_tokens_include_eos": true}
