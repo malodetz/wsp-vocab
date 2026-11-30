@@ -157,6 +157,7 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--batch-1", action="store_true", help="send the requests one at a time")
     ap.add_argument("--url", default="http://127.0.0.1:30000")
+    ap.add_argument("--postprocess-only", action="store_true", help="P45: no server; rebuild outputs/metrics of an existing run from runs/<run-id>/raw_responses.jsonl")
     ap.add_argument("--chunk", type=int, default=32, help="requests per batched server call (0 = all at once)")
     args = ap.parse_args()
     rdir = ROOT / "runs" / args.run_id
@@ -224,7 +225,11 @@ def main() -> None:
     say(f"start {json.dumps({k: cfg[k] for k in ('engine','part','n_problems','max_old_tokens','decoding','batch')})} spec={spec_alg}")
     t0 = time.time()
     recs = []
-    if args.budget:
+    if args.postprocess_only:  # P45: re-run the post-processing of a finished generation from its raw responses
+        raw = [json.loads(l) for l in (rdir / "raw_responses.jsonl").read_text().splitlines() if l.strip()]
+        recs = [({"question_id": r_["question_id"], "prompt_token_ids": r_["prompt_token_ids"]}, r_["response"], None) for r_ in raw]
+        say(f"postprocess-only: {len(recs)} raw responses")
+    elif args.budget:
         assert args.batch_1 or args.chunk, "budget forcing runs per request (batch-1 or chunked)"
         n_forced = 0
         for i, p in enumerate(prompts):
@@ -259,6 +264,8 @@ def main() -> None:
                 recs.append((p, r, time.time() - t1))
                 if (i + 1) % 10 == 0:
                     say(f"{i + 1}/{len(prompts)} done")
+    elif False:
+        pass
     else:
         flat = [p for p in prompts for s in range(args.n)]
         # batched GenerateReqInput, in chunks of --chunk requests: the server returns a chunk only when all its requests
@@ -275,6 +282,16 @@ def main() -> None:
             say(f"chunk {c0 // step + 1}: {len(chunk)} requests in {time.time() - t1:.0f} s")
     t_gen = time.time() - t0
     say(f"generation done in {t_gen:.0f} s")
+    # P45: the raw engine responses are written BEFORE any post-processing (a post-processing crash must never cost the generation)
+    with (rdir / "raw_responses.jsonl").open("w") as f:
+        for p_, r_, _ in recs:
+            f.write(json.dumps({"question_id": p_["question_id"], "prompt_token_ids": p_["prompt_token_ids"], "response": r_}, ensure_ascii=False) + "\n")
+    rows = postprocess(recs, args, rdir, cfg, tok, patch, ptok, t_gen, say, spec_alg)
+
+
+def postprocess(recs, args, rdir, cfg, tok, patch, ptok, t_gen, say, spec_alg=None):
+    """rows + outputs.jsonl/json + custom_outputs.json + metrics.json / nfe_summary.json from (prompt, response) pairs (P5' P45)."""
+    t0 = time.time() - t_gen
     rows = []
     m0_texts = {}
     if args.patch:
@@ -293,14 +310,14 @@ def main() -> None:
             text = tok.decode(list(ids_out), skip_special_tokens=False)
         else:
             text = r["text"]
+        finish = "eos" if mi["finish_reason"]["type"] == "stop" else "length"
+        n_tok = int(mi["completion_tokens"])
+        verify = mi.get("spec_verify_ct")
         n_merged = int(sum(1 for t in (ids_out or []) if t in patch.seq_of)) if patch else 0
         n_expanded = len(patch.expand(list(ids_out))) if (patch and ids_out is not None) else n_tok
         opportunities = 0
         if patch and ids_out is not None:
             opportunities = int(sum(1 for t in patch.replace(patch.expand(list(ids_out))) if t in patch.seq_of))  # re-encode of the expanded ids = merge opportunities
-        finish = "eos" if mi["finish_reason"]["type"] == "stop" else "length"
-        n_tok = int(mi["completion_tokens"])
-        verify = mi.get("spec_verify_ct")
         code = extract_code_thinking(text)
         try:
             ast.parse(code)

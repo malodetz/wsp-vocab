@@ -47,3 +47,4 @@ runs/p5/hidden_*
 runs/p5/*.nohup
 models_v2/t3_export/p5_*
 runs/p5/input_gate/*.bin
+runs/*/raw_responses.jsonl
