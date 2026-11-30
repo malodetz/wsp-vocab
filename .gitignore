@@ -36,3 +36,4 @@ runs/p0_*.log
 runs/*/hf_modules_cache/
 runs/*/hf_datasets_cache/
 runs/p0_t3/*.log
+runs/p2lite_select_t02_n2/outputs.jsonl
