@@ -1,0 +1,1314 @@
+{
+ "corpus": "data/corpus_v2/p2lite_select_t02_n2.jsonl",
+ "n_samples": 704,
+ "n_problems": 352,
+ "split": {
+  "select": 281,
+  "heldout": 71,
+  "rule": "sorted question_id, first 80% / last 20%"
+ },
+ "tokens": {
+  "full": 8080932,
+  "think": 7842566,
+  "answer": 238366,
+  "code": 132816,
+  "prose": 105550
+ },
+ "token_shares": {
+  "full": 1.0,
+  "think": 0.9705,
+  "answer": 0.0295,
+  "code": 0.0164,
+  "prose": 0.0131
+ },
+ "ms": [
+  256,
+  1217,
+  2982
+ ],
+ "min_df": 3,
+ "streams": {
+  "full": {
+   "n_picked": 2982,
+   "heldout_saving": {
+    "m=256": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 28847,
+      "saving": 0.132968651378077
+     },
+     "output": {
+      "old_tokens": 1540241,
+      "new_tokens": 1231307,
+      "saving": 0.20057510480502727
+     }
+    },
+    "m=1217": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 27371,
+      "saving": 0.17733161011090737
+     },
+     "output": {
+      "old_tokens": 1540241,
+      "new_tokens": 1106382,
+      "saving": 0.2816825418879253
+     }
+    },
+    "m=2982": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 25480,
+      "saving": 0.23416789396170834
+     },
+     "output": {
+      "old_tokens": 1540241,
+      "new_tokens": 1035658,
+      "saving": 0.3276000314236538
+     }
+    }
+   },
+   "select_saving": {
+    "m=256": {
+     "output": {
+      "old_tokens": 6540691,
+      "new_tokens": 5137382,
+      "saving": 0.21455057271471778
+     }
+    },
+    "m=1217": {
+     "output": {
+      "old_tokens": 6540691,
+      "new_tokens": 4522030,
+      "saving": 0.30863115227427806
+     }
+    },
+    "m=2982": {
+     "output": {
+      "old_tokens": 6540691,
+      "new_tokens": 4180072,
+      "saving": 0.3609127842914457
+     }
+    }
+   },
+   "top": [
+    {
+     "new_id": 0,
+     "seq": [
+      229,
+      25
+     ],
+     "k": 2,
+     "f_in": 1902,
+     "f_out": 57428,
+     "G": 57903.5,
+     "text": " 1"
+    },
+    {
+     "new_id": 1,
+     "seq": [
+      22,
+      1672
+     ],
+     "k": 2,
+     "f_in": 27,
+     "f_out": 57672,
+     "G": 57678.75,
+     "text": ". So"
+    },
+    {
+     "new_id": 2,
+     "seq": [
+      20,
+      278
+     ],
+     "k": 2,
+     "f_in": 265,
+     "f_out": 42591,
+     "G": 42657.25,
+     "text": ", the"
+    },
+    {
+     "new_id": 3,
+     "seq": [
+      229,
+      26
+     ],
+     "k": 2,
+     "f_in": 1533,
+     "f_out": 38592,
+     "G": 38975.25,
+     "text": " 2"
+    },
+    {
+     "new_id": 4,
+     "seq": [
+      229,
+      24
+     ],
+     "k": 2,
+     "f_in": 761,
+     "f_out": 28323,
+     "G": 28513.25,
+     "text": " 0"
+    },
+    {
+     "new_id": 5,
+     "seq": [
+      296,
+      278
+     ],
+     "k": 2,
+     "f_in": 416,
+     "f_out": 25505,
+     "G": 25609.0,
+     "text": " in the"
+    },
+    {
+     "new_id": 6,
+     "seq": [
+      63908,
+      3911
+     ],
+     "k": 2,
+     "f_in": 0,
+     "f_out": 23299,
+     "G": 23299.0,
+     "text": ".\n\nBut"
+    },
+    {
+     "new_id": 7,
+     "seq": [
+      22,
+      1938
+     ],
+     "k": 2,
+     "f_in": 3,
+     "f_out": 22826,
+     "G": 22826.75,
+     "text": ". But"
+    },
+    {
+     "new_id": 8,
+     "seq": [
+      229,
+      27
+     ],
+     "k": 2,
+     "f_in": 1034,
+     "f_out": 21879,
+     "G": 22137.5,
+     "text": " 3"
+    },
+    {
+     "new_id": 9,
+     "seq": [
+      25,
+      20
+     ],
+     "k": 2,
+     "f_in": 720,
+     "f_out": 20850,
+     "G": 21030.0,
+     "text": "1,"
+    },
+    {
+     "new_id": 10,
+     "seq": [
+      302,
+      278
+     ],
+     "k": 2,
+     "f_in": 385,
+     "f_out": 19304,
+     "G": 19400.25,
+     "text": " of the"
+    },
+    {
+     "new_id": 11,
+     "seq": [
+      63908,
+      4597
+     ],
+     "k": 2,
+     "f_in": 0,
+     "f_out": 18833,
+     "G": 18833.0,
+     "text": ".\n\nSo"
+    },
+    {
+     "new_id": 12,
+     "seq": [
+      22,
+      1389,
+      2122,
+      20
+     ],
+     "k": 4,
+     "f_in": 9,
+     "f_out": 6004,
+     "G": 18018.75,
+     "text": ". For example,"
+    },
+    {
+     "new_id": 13,
+     "seq": [
+      355,
+      278
+     ],
+     "k": 2,
+     "f_in": 175,
+     "f_out": 17358,
+     "G": 17401.75,
+     "text": " is the"
+    },
+    {
+     "new_id": 14,
+     "seq": [
+      1579,
+      302
+     ],
+     "k": 2,
+     "f_in": 264,
+     "f_out": 15791,
+     "G": 15857.0,
+     "text": " number of"
+    }
+   ]
+  },
+  "think": {
+   "n_picked": 2982,
+   "heldout_saving": {
+    "m=256": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 28853,
+      "saving": 0.13278831414745573
+     },
+     "output": {
+      "old_tokens": 1506359,
+      "new_tokens": 1200509,
+      "saving": 0.20303924894397685
+     }
+    },
+    "m=1217": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 27346,
+      "saving": 0.178083015238496
+     },
+     "output": {
+      "old_tokens": 1506359,
+      "new_tokens": 1077209,
+      "saving": 0.2848922468017252
+     }
+    },
+    "m=2982": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 25414,
+      "saving": 0.23615160349854225
+     },
+     "output": {
+      "old_tokens": 1506359,
+      "new_tokens": 1009159,
+      "saving": 0.33006740093165043
+     }
+    }
+   },
+   "select_saving": {
+    "m=256": {
+     "output": {
+      "old_tokens": 6336207,
+      "new_tokens": 4952533,
+      "saving": 0.21837575697889922
+     }
+    },
+    "m=1217": {
+     "output": {
+      "old_tokens": 6336207,
+      "new_tokens": 4356361,
+      "saving": 0.31246548605498525
+     }
+    },
+    "m=2982": {
+     "output": {
+      "old_tokens": 6336207,
+      "new_tokens": 4026894,
+      "saving": 0.3644629981312164
+     }
+    }
+   },
+   "top": [
+    {
+     "new_id": 0,
+     "seq": [
+      22,
+      1672
+     ],
+     "k": 2,
+     "f_in": 27,
+     "f_out": 57672,
+     "G": 57678.75,
+     "text": ". So"
+    },
+    {
+     "new_id": 1,
+     "seq": [
+      229,
+      25
+     ],
+     "k": 2,
+     "f_in": 1902,
+     "f_out": 55477,
+     "G": 55952.5,
+     "text": " 1"
+    },
+    {
+     "new_id": 2,
+     "seq": [
+      20,
+      278
+     ],
+     "k": 2,
+     "f_in": 265,
+     "f_out": 42417,
+     "G": 42483.25,
+     "text": ", the"
+    },
+    {
+     "new_id": 3,
+     "seq": [
+      229,
+      26
+     ],
+     "k": 2,
+     "f_in": 1533,
+     "f_out": 38158,
+     "G": 38541.25,
+     "text": " 2"
+    },
+    {
+     "new_id": 4,
+     "seq": [
+      229,
+      24
+     ],
+     "k": 2,
+     "f_in": 761,
+     "f_out": 27212,
+     "G": 27402.25,
+     "text": " 0"
+    },
+    {
+     "new_id": 5,
+     "seq": [
+      296,
+      278
+     ],
+     "k": 2,
+     "f_in": 416,
+     "f_out": 25068,
+     "G": 25172.0,
+     "text": " in the"
+    },
+    {
+     "new_id": 6,
+     "seq": [
+      63908,
+      3911
+     ],
+     "k": 2,
+     "f_in": 0,
+     "f_out": 23299,
+     "G": 23299.0,
+     "text": ".\n\nBut"
+    },
+    {
+     "new_id": 7,
+     "seq": [
+      22,
+      1938
+     ],
+     "k": 2,
+     "f_in": 3,
+     "f_out": 22826,
+     "G": 22826.75,
+     "text": ". But"
+    },
+    {
+     "new_id": 8,
+     "seq": [
+      229,
+      27
+     ],
+     "k": 2,
+     "f_in": 1034,
+     "f_out": 21780,
+     "G": 22038.5,
+     "text": " 3"
+    },
+    {
+     "new_id": 9,
+     "seq": [
+      25,
+      20
+     ],
+     "k": 2,
+     "f_in": 720,
+     "f_out": 20547,
+     "G": 20727.0,
+     "text": "1,"
+    },
+    {
+     "new_id": 10,
+     "seq": [
+      63908,
+      4597
+     ],
+     "k": 2,
+     "f_in": 0,
+     "f_out": 18833,
+     "G": 18833.0,
+     "text": ".\n\nSo"
+    },
+    {
+     "new_id": 11,
+     "seq": [
+      302,
+      278
+     ],
+     "k": 2,
+     "f_in": 385,
+     "f_out": 18624,
+     "G": 18720.25,
+     "text": " of the"
+    },
+    {
+     "new_id": 12,
+     "seq": [
+      22,
+      1389,
+      2122,
+      20
+     ],
+     "k": 4,
+     "f_in": 9,
+     "f_out": 6001,
+     "G": 18009.75,
+     "text": ". For example,"
+    },
+    {
+     "new_id": 13,
+     "seq": [
+      355,
+      278
+     ],
+     "k": 2,
+     "f_in": 175,
+     "f_out": 17179,
+     "G": 17222.75,
+     "text": " is the"
+    },
+    {
+     "new_id": 14,
+     "seq": [
+      374,
+      1394
+     ],
+     "k": 2,
+     "f_in": 16,
+     "f_out": 15460,
+     "G": 15464.0,
+     "text": " for each"
+    }
+   ]
+  },
+  "answer": {
+   "n_picked": 2982,
+   "heldout_saving": {
+    "m=256": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 27767,
+      "saving": 0.16542935288990412
+     },
+     "output": {
+      "old_tokens": 33882,
+      "new_tokens": 27058,
+      "saving": 0.20140487574523347
+     }
+    },
+    "m=1217": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 24774,
+      "saving": 0.2553875747648102
+     },
+     "output": {
+      "old_tokens": 33882,
+      "new_tokens": 24196,
+      "saving": 0.2858745056372115
+     }
+    },
+    "m=2982": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 23266,
+      "saving": 0.30071233206095394
+     },
+     "output": {
+      "old_tokens": 33882,
+      "new_tokens": 22545,
+      "saving": 0.334602443775456
+     }
+    }
+   },
+   "select_saving": {
+    "m=256": {
+     "output": {
+      "old_tokens": 204484,
+      "new_tokens": 162028,
+      "saving": 0.20762504645840263
+     }
+    },
+    "m=1217": {
+     "output": {
+      "old_tokens": 204484,
+      "new_tokens": 140322,
+      "saving": 0.3137751608927838
+     }
+    },
+    "m=2982": {
+     "output": {
+      "old_tokens": 204484,
+      "new_tokens": 128621,
+      "saving": 0.3709972418379922
+     }
+    }
+   },
+   "top": [
+    {
+     "new_id": 0,
+     "seq": [
+      229,
+      25
+     ],
+     "k": 2,
+     "f_in": 1902,
+     "f_out": 1951,
+     "G": 2426.5,
+     "text": " 1"
+    },
+    {
+     "new_id": 1,
+     "seq": [
+      229,
+      24
+     ],
+     "k": 2,
+     "f_in": 761,
+     "f_out": 1111,
+     "G": 1301.25,
+     "text": " 0"
+    },
+    {
+     "new_id": 2,
+     "seq": [
+      22,
+      7575
+     ],
+     "k": 2,
+     "f_in": 0,
+     "f_out": 1276,
+     "G": 1276.0,
+     "text": ". **"
+    },
+    {
+     "new_id": 3,
+     "seq": [
+      25797,
+      63513,
+      207
+     ],
+     "k": 3,
+     "f_in": 0,
+     "f_out": 501,
+     "G": 1002.0,
+     "text": "```python\n"
+    },
+    {
+     "new_id": 4,
+     "seq": [
+      296,
+      3294
+     ],
+     "k": 2,
+     "f_in": 0,
+     "f_out": 819,
+     "G": 819.0,
+     "text": " in range"
+    },
+    {
+     "new_id": 5,
+     "seq": [
+      229,
+      26
+     ],
+     "k": 2,
+     "f_in": 1533,
+     "f_out": 434,
+     "G": 817.25,
+     "text": " 2"
+    },
+    {
+     "new_id": 6,
+     "seq": [
+      302,
+      278
+     ],
+     "k": 2,
+     "f_in": 385,
+     "f_out": 680,
+     "G": 776.25,
+     "text": " of the"
+    },
+    {
+     "new_id": 7,
+     "seq": [
+      20,
+      522
+     ],
+     "k": 2,
+     "f_in": 87,
+     "f_out": 737,
+     "G": 758.75,
+     "text": ", we"
+    },
+    {
+     "new_id": 8,
+     "seq": [
+      65505,
+      1389,
+      1394
+     ],
+     "k": 3,
+     "f_in": 0,
+     "f_out": 361,
+     "G": 722.0,
+     "text": "**: For each"
+    },
+    {
+     "new_id": 9,
+     "seq": [
+      8,
+      2596,
+      11994,
+      532
+     ],
+     "k": 4,
+     "f_in": 0,
+     "f_out": 228,
+     "G": 684.0,
+     "text": "\n\nTo solve this"
+    },
+    {
+     "new_id": 10,
+     "seq": [
+      14066,
+      46682,
+      13162,
+      207
+     ],
+     "k": 4,
+     "f_in": 0,
+     "f_out": 228,
+     "G": 684.0,
+     "text": "### Solution Code\n"
+    },
+    {
+     "new_id": 11,
+     "seq": [
+      63956,
+      14066,
+      90978,
+      207
+     ],
+     "k": 4,
+     "f_in": 0,
+     "f_out": 227,
+     "G": 681.0,
+     "text": "```\n\n### Explanation\n"
+    },
+    {
+     "new_id": 12,
+     "seq": [
+      3134,
+      46682,
+      833
+     ],
+     "k": 3,
+     "f_in": 164,
+     "f_out": 287,
+     "G": 656.0,
+     "text": "class Solution:\n"
+    },
+    {
+     "new_id": 13,
+     "seq": [
+      1579,
+      302
+     ],
+     "k": 2,
+     "f_in": 264,
+     "f_out": 576,
+     "G": 642.0,
+     "text": " number of"
+    },
+    {
+     "new_id": 14,
+     "seq": [
+      296,
+      278
+     ],
+     "k": 2,
+     "f_in": 416,
+     "f_out": 437,
+     "G": 541.0,
+     "text": " in the"
+    }
+   ]
+  },
+  "code": {
+   "n_picked": 2982,
+   "heldout_saving": {
+    "m=256": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 27423,
+      "saving": 0.1757686874455231
+     },
+     "output": {
+      "old_tokens": 25069,
+      "new_tokens": 19160,
+      "saving": 0.2357094419402449
+     }
+    },
+    "m=1217": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 24536,
+      "saving": 0.26254095157945356
+     },
+     "output": {
+      "old_tokens": 25069,
+      "new_tokens": 16804,
+      "saving": 0.3296900554469664
+     }
+    },
+    "m=2982": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 22704,
+      "saving": 0.31760391932914556
+     },
+     "output": {
+      "old_tokens": 25069,
+      "new_tokens": 15812,
+      "saving": 0.3692608400813754
+     }
+    }
+   },
+   "select_saving": {
+    "m=256": {
+     "output": {
+      "old_tokens": 107747,
+      "new_tokens": 80854,
+      "saving": 0.2495939562122379
+     }
+    },
+    "m=1217": {
+     "output": {
+      "old_tokens": 107747,
+      "new_tokens": 69814,
+      "saving": 0.3520562057412271
+     }
+    },
+    "m=2982": {
+     "output": {
+      "old_tokens": 107747,
+      "new_tokens": 65208,
+      "saving": 0.3948044957168181
+     }
+    }
+   },
+   "top": [
+    {
+     "new_id": 0,
+     "seq": [
+      229,
+      25
+     ],
+     "k": 2,
+     "f_in": 1902,
+     "f_out": 1669,
+     "G": 2144.5,
+     "text": " 1"
+    },
+    {
+     "new_id": 1,
+     "seq": [
+      229,
+      24
+     ],
+     "k": 2,
+     "f_in": 761,
+     "f_out": 996,
+     "G": 1186.25,
+     "text": " 0"
+    },
+    {
+     "new_id": 2,
+     "seq": [
+      25797,
+      63513,
+      207
+     ],
+     "k": 3,
+     "f_in": 0,
+     "f_out": 500,
+     "G": 1000.0,
+     "text": "```python\n"
+    },
+    {
+     "new_id": 3,
+     "seq": [
+      296,
+      3294
+     ],
+     "k": 2,
+     "f_in": 0,
+     "f_out": 816,
+     "G": 816.0,
+     "text": " in range"
+    },
+    {
+     "new_id": 4,
+     "seq": [
+      229,
+      26
+     ],
+     "k": 2,
+     "f_in": 1533,
+     "f_out": 332,
+     "G": 715.25,
+     "text": " 2"
+    },
+    {
+     "new_id": 5,
+     "seq": [
+      3134,
+      46682,
+      833
+     ],
+     "k": 3,
+     "f_in": 164,
+     "f_out": 286,
+     "G": 654.0,
+     "text": "class Solution:\n"
+    },
+    {
+     "new_id": 6,
+     "seq": [
+      5890,
+      44185,
+      1273,
+      6158
+     ],
+     "k": 4,
+     "f_in": 0,
+     "f_out": 171,
+     "G": 513.0,
+     "text": "from typing import List"
+    },
+    {
+     "new_id": 7,
+     "seq": [
+      9495,
+      1006,
+      833
+     ],
+     "k": 3,
+     "f_in": 126,
+     "f_out": 222,
+     "G": 507.0,
+     "text": " -> int:\n"
+    },
+    {
+     "new_id": 8,
+     "seq": [
+      550,
+      1006,
+      40881
+     ],
+     "k": 3,
+     "f_in": 0,
+     "f_out": 241,
+     "G": 482.0,
+     "text": " = int(input"
+    },
+    {
+     "new_id": 9,
+     "seq": [
+      25,
+      20
+     ],
+     "k": 2,
+     "f_in": 721,
+     "f_out": 276,
+     "G": 456.25,
+     "text": "1,"
+    },
+    {
+     "new_id": 10,
+     "seq": [
+      463,
+      374
+     ],
+     "k": 2,
+     "f_in": 0,
+     "f_out": 451,
+     "G": 451.0,
+     "text": "        for"
+    },
+    {
+     "new_id": 11,
+     "seq": [
+      620,
+      787
+     ],
+     "k": 2,
+     "f_in": 0,
+     "f_out": 449,
+     "G": 449.0,
+     "text": "            if"
+    },
+    {
+     "new_id": 12,
+     "seq": [
+      20,
+      64563,
+      34,
+      6158
+     ],
+     "k": 4,
+     "f_in": 72,
+     "f_out": 127,
+     "G": 435.0,
+     "text": ", nums: List"
+    },
+    {
+     "new_id": 13,
+     "seq": [
+      69,
+      550
+     ],
+     "k": 2,
+     "f_in": 110,
+     "f_out": 356,
+     "G": 383.5,
+     "text": "] ="
+    },
+    {
+     "new_id": 14,
+     "seq": [
+      360,
+      1128
+     ],
+     "k": 2,
+     "f_in": 164,
+     "f_out": 327,
+     "G": 368.0,
+     "text": "    def"
+    }
+   ]
+  },
+  "prose": {
+   "n_picked": 2982,
+   "heldout_saving": {
+    "m=256": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 26727,
+      "saving": 0.19668780619758952
+     },
+     "output": {
+      "old_tokens": 8813,
+      "new_tokens": 7060,
+      "saving": 0.19891070010212186
+     }
+    },
+    "m=1217": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 23940,
+      "saving": 0.28045444982116563
+     },
+     "output": {
+      "old_tokens": 8813,
+      "new_tokens": 6367,
+      "saving": 0.2775445364801997
+     }
+    },
+    "m=2982": {
+     "input": {
+      "old_tokens": 33271,
+      "new_tokens": 22362,
+      "saving": 0.32788314147455744
+     },
+     "output": {
+      "old_tokens": 8813,
+      "new_tokens": 6011,
+      "saving": 0.3179394076931805
+     }
+    }
+   },
+   "select_saving": {
+    "m=256": {
+     "output": {
+      "old_tokens": 96737,
+      "new_tokens": 74338,
+      "saving": 0.231545323919493
+     }
+    },
+    "m=1217": {
+     "output": {
+      "old_tokens": 96737,
+      "new_tokens": 63711,
+      "saving": 0.34139987801978555
+     }
+    },
+    "m=2982": {
+     "output": {
+      "old_tokens": 96737,
+      "new_tokens": 58672,
+      "saving": 0.3934895644892854
+     }
+    }
+   },
+   "top": [
+    {
+     "new_id": 0,
+     "seq": [
+      22,
+      7575
+     ],
+     "k": 2,
+     "f_in": 0,
+     "f_out": 1276,
+     "G": 1276.0,
+     "text": ". **"
+    },
+    {
+     "new_id": 1,
+     "seq": [
+      229,
+      25
+     ],
+     "k": 2,
+     "f_in": 1902,
+     "f_out": 282,
+     "G": 757.5,
+     "text": " 1"
+    },
+    {
+     "new_id": 2,
+     "seq": [
+      302,
+      278
+     ],
+     "k": 2,
+     "f_in": 385,
+     "f_out": 653,
+     "G": 749.25,
+     "text": " of the"
+    },
+    {
+     "new_id": 3,
+     "seq": [
+      20,
+      522
+     ],
+     "k": 2,
+     "f_in": 87,
+     "f_out": 713,
+     "G": 734.75,
+     "text": ", we"
+    },
+    {
+     "new_id": 4,
+     "seq": [
+      65505,
+      1389,
+      1394
+     ],
+     "k": 3,
+     "f_in": 0,
+     "f_out": 361,
+     "G": 722.0,
+     "text": "**: For each"
+    },
+    {
+     "new_id": 5,
+     "seq": [
+      8,
+      2596,
+      11994,
+      532
+     ],
+     "k": 4,
+     "f_in": 0,
+     "f_out": 228,
+     "G": 684.0,
+     "text": "\n\nTo solve this"
+    },
+    {
+     "new_id": 6,
+     "seq": [
+      7,
+      14066,
+      90978,
+      207
+     ],
+     "k": 4,
+     "f_in": 0,
+     "f_out": 227,
+     "G": 681.0,
+     "text": "\n\n\n### Explanation\n"
+    },
+    {
+     "new_id": 7,
+     "seq": [
+      1579,
+      302
+     ],
+     "k": 2,
+     "f_in": 264,
+     "f_out": 542,
+     "G": 608.0,
+     "text": " number of"
+    },
+    {
+     "new_id": 8,
+     "seq": [
+      63908,
+      14066,
+      46682,
+      13162
+     ],
+     "k": 4,
+     "f_in": 0,
+     "f_out": 194,
+     "G": 582.0,
+     "text": ".\n\n### Solution Code"
+    },
+    {
+     "new_id": 9,
+     "seq": [
+      63908,
+      14066,
+      44965,
+      207
+     ],
+     "k": 4,
+     "f_in": 0,
+     "f_out": 172,
+     "G": 516.0,
+     "text": ".\n\n### Approach\n"
+    },
+    {
+     "new_id": 10,
+     "seq": [
+      296,
+      278
+     ],
+     "k": 2,
+     "f_in": 416,
+     "f_out": 402,
+     "G": 506.0,
+     "text": " in the"
+    },
+    {
+     "new_id": 11,
+     "seq": [
+      229,
+      26
+     ],
+     "k": 2,
+     "f_in": 1533,
+     "f_out": 102,
+     "G": 485.25,
+     "text": " 2"
+    },
+    {
+     "new_id": 12,
+     "seq": [
+      63908,
+      1942,
+      3854
+     ],
+     "k": 3,
+     "f_in": 0,
+     "f_out": 190,
+     "G": 380.0,
+     "text": ".\n\nThis approach"
+    },
+    {
+     "new_id": 13,
+     "seq": [
+      310,
+      278
+     ],
+     "k": 2,
+     "f_in": 128,
+     "f_out": 321,
+     "G": 353.0,
+     "text": " to the"
+    },
+    {
+     "new_id": 14,
+     "seq": [
+      22,
+      440
+     ],
+     "k": 2,
+     "f_in": 121,
+     "f_out": 317,
+     "G": 347.25,
+     "text": ". The"
+    }
+   ]
+  }
+ },
+ "nfe_inference": {
+  "m=256": {
+   "token_saving": 0.20057510480502727,
+   "nfe_reduction_if_tau_unchanged": 0.20057510480502727,
+   "nfe_reduction_if_drafter_already_covered_spans": 0.0,
+   "note": "NFE = L_tok / tau; tau measured 4.53 (DEV-VAL, DSpark on); merged spans = predictable spans the drafter accepts -> lower bound on NFE saving is 0"
+  },
+  "m=1217": {
+   "token_saving": 0.2816825418879253,
+   "nfe_reduction_if_tau_unchanged": 0.2816825418879253,
+   "nfe_reduction_if_drafter_already_covered_spans": 0.0,
+   "note": "NFE = L_tok / tau; tau measured 4.53 (DEV-VAL, DSpark on); merged spans = predictable spans the drafter accepts -> lower bound on NFE saving is 0"
+  },
+  "m=2982": {
+   "token_saving": 0.3276000314236538,
+   "nfe_reduction_if_tau_unchanged": 0.3276000314236538,
+   "nfe_reduction_if_drafter_already_covered_spans": 0.0,
+   "note": "NFE = L_tok / tau; tau measured 4.53 (DEV-VAL, DSpark on); merged spans = predictable spans the drafter accepts -> lower bound on NFE saving is 0"
+  }
+ },
+ "elapsed_s": 89.9
+}

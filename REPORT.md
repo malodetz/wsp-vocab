@@ -411,6 +411,25 @@ Budget forcing (D15): phase 1 `max_new_tokens = B`; if `</think>` is missing, ap
 
 Verdict `[inference]`: the concise prompt does not make a thinking model think less — it thinks *more* (29.8 % truncation) and loses 6.6 pp → **A1a rejected**. A1b-4096 cuts steps per solve by 57 % but costs 4.0 pp → fails the Δ ≥ −1 pp condition. **A1b-8192 is the base candidate for the vocabulary arms**: −45 % target steps per solve at +2.0 pp (within noise, 17 fixed / 14 broken). Whether the SPEC P1 stop rule fires ("A1 reduces NFE by more than 3× the best X2 potential at the chosen m") is decided against the X2-T3 potential in §14.3.
 
+### 14.3 P2-lite corpus and X2 on T3 `[measured]` (`runs/p1/p2lite_manifest.json`, `runs/p1/x2_t3.json`; corpus file gitignored)
+
+**P2-lite**: SELECT (352 problems) × n = 2, T = 0.2, DSpark on, 32k context, server `--random-seed 20261130` (recorded in the manifest; per-request seeds are not available on this SGLang version), drafter on → 704 samples, **8,081,721 tokens**, truncation 10.5 %, τ 4.64, think / prose / code 97.0 / 1.3 / 1.6 %; file `data/corpus_v2/p2lite_select_t02_n2.jsonl` (sha256 `757addc7…`). Never generated on DEV-VAL/TEST.
+
+**X2-T3 potential** (`tools/x2_t3.py` = the v1 X2 procedure on this corpus; split by problem, 281 SELECT / 71 held-out; held-out saving by actual greedy re-tokenisation):
+
+| stream | m = 256 | m = 1,217 (D14 main) | m = 2,982 (upper bound) |
+|---|---|---|---|
+| full output | 20.1 % | **28.2 %** | 32.8 % |
+| think | 20.3 % | 28.5 % | 33.0 % |
+| answer | 20.1 % | 28.6 % | 33.5 % |
+| code | 23.6 % | 33.0 % | 36.9 % |
+| prose | 19.9 % | 27.8 % | 31.8 % |
+| (v1 Qwen3.5-4B, M0 outputs, for scale) | 8.7 % | 14.6 % (m = 128) | 22.5 % (m = 512) |
+
+`[inference]` NFE effect: the merged spans are exactly the predictable spans DSpark already accepts (τ 4.9 means ≈ 80 % of committed tokens arrive via drafts), so the token saving is an **upper bound** on the NFE saving: if τ is unchanged NFE falls by the token saving (28 % at m = 1,217); if the drafter already covered those spans, NFE does not fall at all — and an unadapted drafter cannot draft a new token ID, so each merged token costs a verify step that previously accepted the whole span. P5 measures which bound holds.
+
+**SPEC P1 stop rule**: A1b-8192 reduces target steps per solve by 45 %; 3 × the best X2 potential at m = 1,217 is 3 × 28.2 % = 84.6 % → the rule does **not** fire. **The vocabulary arms are measured on the stock prompt (A0) base.** Caveat for the user: the X2 number counts tokens, not forwards; under the composition risk the realisable NFE potential of the vocabulary arms is well below 28 %, so measuring the main arm *also* on top of A1b-8192 (a free prompt change, +2.0 pp, −45 % steps/solve) is cheap and informative — proposed as a secondary comparison, not a tuning step (D15).
+
 ### 14.4 Gate 5 — kernel namespace on the torch backend (LFM2) `[measured]`
 
 Ported in `src/guard/kernel.py`: `acts`/`hidden_states` and `_hidden_by_layer` through HF `output_hidden_states` (keys `embed`, `0..n-1`, `final` = after the final norm; patched engine via `engine._embed`), `logits` (base logits with positions/ids/top-k on torch), `fwd_patched` (forward budget, SELECT-only membership check, peak via `torch.cuda.max_memory_allocated`), `write_patch` (backend-neutral safetensors: int32 indices / f32 values; S2 limit = 0.02 % of the loaded model's parameters), `_load_candidate` (float32 numpy → bf16 CUDA overlays; body edits rebind cloned `Parameter`s on the shared copy, originals restored per candidate), `_control_nll` (torch branch), module proxies/forward accounting (`_official_ids` by identity, `inputs_embeds` = injected embeddings), `free_memory` (backend-aware). New: `DrafterView` — read-only float32 numpy view of the pinned drafter (`markov_w1/w2` 128000×256, `fc` 2048×10240, `hidden_norm`, `norm`, confidence head; no embedding/head), exposed as `drafter`; the torch module as `th`. `src/probes/probes.py` is backend-agnostic through `src/backend/ops.py`; prompts/answers come from the base engine's `prompt_ids`/`old_encode`. Guard: `torch.autograd/optim/func` are blocked namespaces, `torch.linalg.{lstsq,pinv,solve,tensorsolve,tensorinv,inv}` raisers, new static substrings (`autograd`, `requires_grad_`, `enable_grad`, `set_grad_enabled`, `jacobian`, `hessian`, `vjp`, `jvp`); `set_grad_enabled`/`enable_grad` are **not** stubbed dynamically because `torch.inference_mode()` itself calls `set_grad_enabled` (the engine's forwards run under it).
