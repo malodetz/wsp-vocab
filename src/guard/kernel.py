@@ -698,9 +698,19 @@ class Kernel:
                 raise guard.GuardViolation(f"import of '{name}' is not allowed")
             return importlib.import_module(name)
 
+        from src.gates.kernel_tools import check_input_agreement as _check_input_agreement, check_output_precision as _check_output_precision
+
+        def check_output_precision(patch):
+            """P5' step 2 gate (FIT, stored states, no forward): output-role precision/recall/false-emission rate of the candidate's U rows."""
+            return _check_output_precision(kernel, patch)
+
+        def check_input_agreement(patch, max_docs=6, occ_per_doc=200, after=16):
+            """P5' step 3 gate (FIT texts, forward budget charged by tokens): input-role agreement/KL of the candidate's E_in rows."""
+            return _check_input_agreement(kernel, patch, int(max_docs), int(occ_per_doc), int(after))
+
         ns = {
             "__name__": "wsp_kernel", "base": BaseView(kernel, base), "tok": tok, "data": data, "acts": acts, "hidden_states": acts, "logits": logits, "write_patch": write_patch,
-            "fwd_patched": fwd_patched, "seq_positions": seq_positions, "get_text": get_text, "free_memory": free_memory,
+            "fwd_patched": fwd_patched, "seq_positions": seq_positions, "get_text": get_text, "free_memory": free_memory, "check_output_precision": check_output_precision, "check_input_agreement": check_input_agreement,
             "E": self.E, "V": self.V, "D": self.D, "np": np_, "mx": mx, "nn": self.nn, "rng": self.rng,
             "th": self.th, "drafter": self.drafter,
             "describe_namespace": describe_namespace, "TokenPatch": TokenPatch, "__import__": safe_import,

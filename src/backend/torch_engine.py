@@ -376,6 +376,17 @@ class TorchPatchedEngine(TorchBaseEngine):
         self.disabled = set(int(x) for x in self.manifest.get("disabled_ids", getattr(self.patch, "disabled", set()) or set()))
         self._dis_mask = torch.tensor([(-1e4 if nid in self.disabled else 0.0) for nid in sorted(self.patch.seq_of)], dtype=torch.float32, device=dev)
         self.new_ids = self.patch.new_ids
+        # P5' (step 0a): replace mode (v2 fixed-V, SPEC §6.2) — the new ids are reservoir rows INSIDE V; the overlay rows are
+        # indexed by the sorted new ids (build_patch / kernel write order); input: E_in_new[row of id]; output: the base logits
+        # at the new ids are REPLACED by h @ U_new^T + b (shape stays V). add mode (v1): ids >= V, logits concatenated (V+m).
+        self.replace = getattr(self.patch, "mode", "add") == "replace"
+        if self.replace:
+            self._new_ids_t = torch.tensor(sorted(self.patch.seq_of), dtype=torch.long, device=dev)
+            lut = torch.full((self.V,), -1, dtype=torch.long, device=dev)
+            lut[self._new_ids_t] = torch.arange(m, device=dev)
+            self._new_lut = lut
+        else:
+            self._new_lut = None
         self.ptok = PatchedTokenizer(self.hf, self.patch)
 
     def _apply_body_deltas(self, deltas: dict) -> None:
@@ -406,7 +417,14 @@ class TorchPatchedEngine(TorchBaseEngine):
     def _embed(self, x: torch.Tensor) -> torch.Tensor:
         if self.m == 0:
             return self.E[x]
-        V = self.V  # model-derived (v1 add-rows mode: new ids >= V)
+        if self._new_lut is not None:  # replace mode: new ids are reservoir rows inside V
+            idx = self._new_lut[x]
+            emb = self.E[x]
+            is_new = idx >= 0
+            if bool(is_new.any()):
+                emb = torch.where(is_new[..., None], self.E_in_new[idx.clamp(min=0)], emb)
+            return emb
+        V = self.V  # add mode (v1): new ids >= V
         emb = self.E[x.clamp(max=V - 1)]
         is_new = x >= V
         if bool(is_new.any()):
@@ -428,6 +446,9 @@ class TorchPatchedEngine(TorchBaseEngine):
             new = torch.full_like(new, -1e4)
         elif self.disabled:
             new = new + self._dis_mask.to(h.dtype)
+        if self._new_lut is not None:  # replace mode: the new rows take over their reservoir columns (shape stays V)
+            base.index_copy_(-1, self._new_ids_t, new)
+            return base
         return torch.cat([base, new], dim=-1)
 
     @torch.inference_mode()

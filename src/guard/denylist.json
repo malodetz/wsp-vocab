@@ -316,7 +316,9 @@
   "seq_positions",
   "baseline_probe",
   "describe_namespace",
-  "TokenPatch"
+  "TokenPatch",
+  "check_output_precision",
+  "check_input_agreement"
  ],
  "_note_torch": "v2 P1' (SPEC \u00a79): the torch backend exposes the module as `th` in the kernel; autograd/optim/func namespaces are blocked namespaces (statically by substring, dynamically by stubs); torch.linalg solvers are raisers like numpy.linalg's. no_grad/inference_mode stay available to the kernel itself only."
 }
