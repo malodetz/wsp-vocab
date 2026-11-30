@@ -44,17 +44,14 @@ def test_fp_ladder_bounded():
 
 def test_sweep_keeps_separable_token():
     E0, w, Hb, z, y, fit = make(True)
-    pt, info = OG.sweep_fit(Hb, z, y, fit, E0, 1, w)
+    pt, hd, info = OG.sweep_fit([(Hb, z, y, fit)], E0, 1, w)
     assert pt is not None and pt["fit"]["precision"] >= OG.PRECISION_MIN and pt["fit"]["tp"] >= OG.MIN_TP_FIT, (pt, info)
-    hold = ~fit
-    hres, U = OG.hold_eval(Hb[hold], z[hold], y[hold], int((y[hold] == 1).sum()), int((y[hold] == 0).sum()), E0, 1, pt, w)
-    assert hres["keep"] and hres["precision"] >= 0.99 and hres["recall"] >= 0.3, hres
-    assert U.dtype == torch.bfloat16
+    assert hd["keep"] and hd["precision"] >= 0.99 and hd["recall"] >= 0.3, hd
 
 
 def test_sweep_rejects_non_separable_token():
     E0, w, Hb, z, y, fit = make(False)
-    pt, info = OG.sweep_fit(Hb, z, y, fit, E0, 1, w)
+    pt, hd, info = OG.sweep_fit([(Hb, z, y, fit)], E0, 1, w)
     assert pt is None and "no threshold" in info["reason"]
 
 
