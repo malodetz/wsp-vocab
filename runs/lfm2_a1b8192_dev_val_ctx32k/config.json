@@ -1,0 +1,66 @@
+{
+  "run_id": "lfm2_a1b8192_dev_val_ctx32k",
+  "arm": "A1b-8192",
+  "engine": "sglang",
+  "server": "http://127.0.0.1:30000",
+  "server_info": {
+    "speculative_algorithm": "DSPARK",
+    "speculative_draft_model_path": "/home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04",
+    "speculative_draft_attention_backend": "flashinfer",
+    "attention_backend": "flashinfer",
+    "mem_fraction_static": 0.85,
+    "max_running_requests": 8,
+    "context_length": 32768,
+    "disable_radix_cache": true,
+    "random_seed": 33122314,
+    "dtype": "auto",
+    "cuda_graph_max_bs": null
+  },
+  "server_memory_usage": {
+    "weight": 5.602,
+    "kvcache": 1.753,
+    "startup_available": 0.836,
+    "token_capacity": 114884,
+    "token_capacity_swa": null,
+    "graph": {
+      "prefill": 0.0,
+      "decode": 0.0,
+      "target_verify": 0.236,
+      "draft_prefill": 0.0,
+      "draft_decode": 0.0,
+      "draft_extend": 0.0
+    }
+  },
+  "max_total_num_tokens": 114884,
+  "model": "LiquidAI/LFM2.5-2.6B",
+  "revision": "7141b56cd4650af95c7c7b86983443aed050c96a",
+  "part": "dev_val",
+  "n_problems": 151,
+  "max_old_tokens": 0,
+  "decoding": "greedy (temperature 0)",
+  "reasoning": "always on (chat template ends with <think>)",
+  "prompt": "stock LCB (system=SYSTEM_MESSAGE_GENERIC, user=get_generic_question_template_answer)",
+  "prompt_ids": "chat template of the pinned tokenizer, sent as input_ids",
+  "sampling_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 0
+  },
+  "n": 1,
+  "batch": "batched requests in chunks of 32 (server max_running_requests)",
+  "seed": 0,
+  "server_random_seed": 33122314,
+  "prompt_variant": {
+    "name": "stock LCB",
+    "a1a_suffix": null,
+    "a1a_suffix_sha256": null,
+    "first_prompt_sha256": "2d2c89e707d313f77d8728a3fa49c4be3322b6c8f0b74505c88673cd3d44bd9f"
+  },
+  "max_new_tokens_rule": "auto = context - prompt - 64",
+  "context": 32768,
+  "thinking_budget_B": 8192,
+  "continuation_tokens": 4096,
+  "code_version": "b632133c2a88ec0338fa562dd299bac9382de745+dirty",
+  "started_utc": "2026-11-30T00:11:09Z",
+  "nfe_method": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens"
+}

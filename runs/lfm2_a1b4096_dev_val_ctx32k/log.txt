@@ -1,0 +1,20 @@
+[2026-11-30 01:38:08] start {"engine": "sglang", "part": "dev_val", "n_problems": 151, "max_old_tokens": 0, "decoding": "greedy (temperature 0)", "batch": "batched requests in chunks of 32 (server max_running_requests)"} spec=None
+[2026-11-30 02:15:55] start {"engine": "sglang", "part": "dev_val", "n_problems": 151, "max_old_tokens": 0, "decoding": "greedy (temperature 0)", "batch": "batched requests in chunks of 32 (server max_running_requests)"} spec=DSPARK
+[2026-11-30 02:18:35] 10/151 done (forced continuations so far: 5)
+[2026-11-30 02:21:33] 20/151 done (forced continuations so far: 10)
+[2026-11-30 02:24:33] 30/151 done (forced continuations so far: 16)
+[2026-11-30 02:28:10] 40/151 done (forced continuations so far: 22)
+[2026-11-30 02:31:33] 50/151 done (forced continuations so far: 27)
+[2026-11-30 02:34:46] 60/151 done (forced continuations so far: 34)
+[2026-11-30 02:38:23] 70/151 done (forced continuations so far: 39)
+[2026-11-30 02:41:54] 80/151 done (forced continuations so far: 47)
+[2026-11-30 02:45:24] 90/151 done (forced continuations so far: 53)
+[2026-11-30 02:49:09] 100/151 done (forced continuations so far: 61)
+[2026-11-30 02:52:41] 110/151 done (forced continuations so far: 67)
+[2026-11-30 02:57:17] 120/151 done (forced continuations so far: 75)
+[2026-11-30 03:01:31] 130/151 done (forced continuations so far: 82)
+[2026-11-30 03:05:33] 140/151 done (forced continuations so far: 89)
+[2026-11-30 03:10:26] 150/151 done (forced continuations so far: 98)
+[2026-11-30 03:11:06] generation done in 3311 s
+[2026-11-30 03:11:07] done: {"n": 151, "label": null, "out_tokens_mean": 4609.675, "out_tokens_median": 4715, "out_tokens_max": 8192, "out_tokens_total": 696061, "out_tokens_T0_total": 696206, "in_tokens_total": 80600, "truncated_share": 0.192, "finish_eos_share": 0.808, "syntax_ok_share": 0.993, "empty_code_share": 0.185, "no_think_end_share": 0.0, "tok_split": {"think_total": 519357, "prose_total": 134575, "code_total": 42274, "think_share": 0.7461371919989771, "prose_share": 0.19333794020926326, "code_share": 0.0607331828675935}, "wall_s_total": 3311.2, "wall_s_mean": 21.929, "elapsed_s": 3312.7, "retractions_total": 0, "forced_continuations": 99, "server_log": {"path": "runs/p0_t3/sglang_a0_ctx32k_a2.log", "retract_lines": 33, "preempt_lines": 2}}
+[2026-11-30 03:11:07] nfe: {"definition": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens", "drafter": "DSPARK", "batch": "batched requests in chunks of 32 (server max_running_requests)", "target_forwards_per_request_mean": 1090.87, "target_forwards_per_request_median": 1085, "target_forwards_total": 164722, "tokens_per_forward_tau_mean": 4.3007, "tokens_per_forward_tau_median": 4.2674, "tokens_per_forward_pooled": 4.2257, "engine_wall_s": 3311.2, "decode_tokens_per_s": 210.21, "target_forwards_per_s": 49.75, "spec_accept_rate_mean": 0.38690927915373124, "cross_check_first5": [{"question_id": "3420", "len_tokenize_text": 1283, "completion_tokens": 1284, "spec_verify_ct": 281, "verify_le_committed": true, "completion_minus_text_tokens": 1}, {"question_id": "3423", "len_tokenize_text": 8195, "completion_tokens": 8192, "spec_verify_ct": 1850, "verify_le_committed": true, "completion_minus_text_tokens": -3}, {"question_id": "3428", "len_tokenize_text": 1268, "completion_tokens": 1269, "spec_verify_ct": 283, "verify_le_committed": true, "completion_minus_text_tokens": 1}, {"question_id": "3446", "len_tokenize_text": 1627, "completion_tokens": 1628, "spec_verify_ct": 311, "verify_le_committed": true, "completion_minus_text_tokens": 1}, {"question_id": "3451", "len_tokenize_text": 4581, "completion_tokens": 4579, "spec_verify_ct": 963, "verify_le_committed": true, "completion_minus_text_tokens": -2}], "cross_check_ok": false, "completion_tokens_include_eos": true}

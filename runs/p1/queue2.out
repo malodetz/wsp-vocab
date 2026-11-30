@@ -1,0 +1,4 @@
+[2026-11-30T01:35:49Z] q2 start
+[2026-11-30T01:35:49Z] attempt q2_off_a1: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --context-length 32768 --mem-fraction-static 0.85
+[2026-11-30T01:36:25Z] READY after 36 s
+READY http://127.0.0.1:30000
