@@ -47,7 +47,7 @@ def test_static_allows_analysis():
 
 
 def test_dynamic_stubs_block_and_log():
-    pytest.importorskip("mlx.core", reason="dynamic stubs are installed on the MLX modules here; the torch stubs are tested by tests/test_guard_torch.py (v2 P0 kernel port)")
+    pytest.importorskip("mlx.core", reason="dynamic stubs are installed on the MLX modules here; the torch stubs are tested by tests/test_guard_torch.py")
     code = r'''
 import json, numpy as np, sys
 sys.path.insert(0, %r)

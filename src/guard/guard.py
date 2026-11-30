@@ -20,7 +20,7 @@ DENYLIST = json.loads((Path(__file__).parent / "denylist.json").read_text())
 ALLOW_CLOSED_FORM_FOR_EDITOR = bool(DENYLIST.get("ALLOW_CLOSED_FORM_FOR_EDITOR", False))
 GUARD_TRIGGERS: list[dict] = []
 
-ALIAS = {"np": "numpy", "numpy": "numpy", "mx": "mlx.core", "mlx": "mlx", "nn": "mlx.nn", "npl": "numpy.linalg"}
+ALIAS = {"np": "numpy", "numpy": "numpy", "mx": "mlx.core", "mlx": "mlx", "nn": "mlx.nn", "npl": "numpy.linalg", "th": "torch"}  # v2: `th` is the torch module in the kernel namespace
 ALLOWED_BUILTINS = [
     "len", "range", "enumerate", "zip", "map", "filter", "list", "tuple", "dict", "set", "frozenset", "int", "float", "str", "bool",
     "sum", "min", "max", "abs", "round", "sorted", "reversed", "any", "all", "print", "None", "True", "False", "NotImplemented",
