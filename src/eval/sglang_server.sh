@@ -51,7 +51,7 @@ case "$cmd" in
     # P47: stop only the server started under this attempt name (its jobwrap process group), never a foreign server
     PF="runs/p0_t3/sglang_${name}.pid"
     if [ -f "$PF" ]; then JPID=$(cat "$PF"); rm -f "$PF"
-      CHILD=$(pgrep -P "$JPID" | head -1)            # the python server (jobwrap starts it with setsid: it leads its own process group)
+      CHILD=$(pgrep -P "$JPID" -f "sglang.launch_server" | head -1)   # the python server (not jobwrap's sleep) (jobwrap starts it with setsid: it leads its own process group)
       CPGID=$(ps -o pgid= -p "$CHILD" 2>/dev/null | tr -d ' ')
       if [ -n "$CPGID" ] && [ "$CPGID" != "$PGID_OF_ME" ] && kill -0 "$CHILD" 2>/dev/null; then
         kill -TERM -- -"$CPGID" 2>/dev/null
