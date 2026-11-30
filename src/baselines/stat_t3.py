@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from src.model.base import t3_model_dir  # noqa: E402
 from src.tok.patch import TokenPatch  # noqa: E402
@@ -86,7 +86,7 @@ def main() -> None:
     def states(ids_list, layers=None):
         """final normed states (B, T, D) and per-layer residual states {L: (B, T, D)} for a batch of equal-length id lists."""
         x = torch.tensor(ids_list, dtype=torch.long, device=dev)
-        o = base.model.model(input_ids=x, output_hidden_states=True)
+        o = base.model.model(input_ids=x, output_hidden_states=True, use_cache=False)
         hs = {Lx: o.hidden_states[Lx].float() for Lx in (layers or [])}
         return o.last_hidden_state, hs
 
@@ -151,16 +151,18 @@ def main() -> None:
             def next_dist(h_last, top=256):
                 z = (h_last @ E0.T).float()  # (B, V)
                 v, ix = torch.topk(z, top, dim=-1)
-                lp = v - torch.logsumexp(z, dim=-1, keepdim=True)
+                lp = z - torch.logsumexp(z, dim=-1, keepdim=True)  # full (B, V) log-probs; ix = top-k support of p
                 return lp, ix
             lp_full, ix_full = next_dist(h_full[:, -1])
             def kl_for(e_row):
                 embs = torch.stack([base.E[torch.tensor(cx, device=dev)] for cx in ctxs])  # (B, len, D) original embeddings of the context
-                embs = torch.cat([embs, e_row[None, :].to(embs.dtype).expand(B, -1, -1)], dim=1).to(dev)
-                o = base.model.model(inputs_embeds=embs)
+                embs = torch.cat([embs, e_row[None, :].to(dev).to(embs.dtype).expand(B, -1, -1)], dim=1)
+                o = base.model.model(inputs_embeds=embs, use_cache=False)
                 lp, _ = next_dist(o.last_hidden_state[:, -1])
-                p = lp_full.exp()
-                return float((p * (lp_full - torch.gather(lp, 1, ix_full))).sum(-1).mean())
+                lp_p = torch.gather(lp_full, 1, ix_full)
+                p = lp_p.exp()
+                p = p / p.sum(-1, keepdim=True)  # KL restricted to the top-k support of p, renormalised
+                return float((p * (lp_p - torch.gather(lp, 1, ix_full))).sum(-1).mean())
             proxy["R1"].append(kl_for(E_r1[j]))
             for Lx in args.layers:
                 proxy[f"L{Lx}"].append(kl_for(E_L[Lx][j]))
