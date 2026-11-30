@@ -1,0 +1,116 @@
+{
+ "corpus": "data/corpus_v2/p2lite_select_t02_n2.jsonl",
+ "corpus_sha256": "757addc7107a81851140555463bebf8ab5c80e1b9761d1a7e67e6eb89a1905d9",
+ "params": {
+  "w_in": 0.25,
+  "min_df": 3,
+  "ngram": "2-4",
+  "boundary": "ids >= 124893"
+ },
+ "split": {
+  "select": 281,
+  "heldout": 71
+ },
+ "reservoir": [
+  125018,
+  127999
+ ],
+ "mask_token_excluded": 125017,
+ "sets": {
+  "TS3-64": {
+   "tokens_sha256": "7d031f2a99adb98172da85b70deb6a076fb2d62e1d1c54f75f21cdc4150f7317",
+   "selection_sha256": "e423ea870b58b60d96228cf554cd4eedf0de395ef2c981cac4af34a6141dfe21",
+   "patch_sha256": "f1bfedc465950e1106930d9e940ad3b29a137c72f176a10a3bffd3fb5e9aac53",
+   "n": 64,
+   "k_hist": {
+    "2": 56,
+    "3": 7,
+    "4": 1
+   },
+   "heldout_saving": {
+    "output": {
+     "old_tokens": 1540241,
+     "new_tokens": 1340799,
+     "saving": 0.12948752825044907
+    },
+    "input": {
+     "old_tokens": 33271,
+     "new_tokens": 30236,
+     "saving": 0.09122058248925491
+    }
+   }
+  },
+  "TS3-256": {
+   "tokens_sha256": "1d1277023e8f11e378454cb2dad440fb06db5c2918d9f81f9836b90007180a35",
+   "selection_sha256": "6e9f1f9571d65529d683d1d5330cf5af7f378ca8889891c91ab289c224eb1bba",
+   "patch_sha256": "878701488bb55cf2daf83ebfd5d267ec06424cd941e45ca3d6192c89cba678b2",
+   "n": 256,
+   "k_hist": {
+    "2": 213,
+    "3": 34,
+    "4": 9
+   },
+   "heldout_saving": {
+    "output": {
+     "old_tokens": 1540241,
+     "new_tokens": 1231307,
+     "saving": 0.20057510480502727
+    },
+    "input": {
+     "old_tokens": 33271,
+     "new_tokens": 28847,
+     "saving": 0.132968651378077
+    }
+   }
+  },
+  "TS3-1217": {
+   "tokens_sha256": "4c7cd482b6353e1b59c9c4ede99c06061927481b09881ab3c532584ac989d15c",
+   "selection_sha256": "4884f848e105d9d4456551e4ced665c162dfef7d433c19b5c0974a835002206e",
+   "patch_sha256": "a7cddb1931b71df709840a638a7e19067fb89a015d830b25933c473f620c14a2",
+   "n": 1217,
+   "k_hist": {
+    "2": 1065,
+    "3": 115,
+    "4": 37
+   },
+   "heldout_saving": {
+    "output": {
+     "old_tokens": 1540241,
+     "new_tokens": 1106382,
+     "saving": 0.2816825418879253
+    },
+    "input": {
+     "old_tokens": 33271,
+     "new_tokens": 27371,
+     "saving": 0.17733161011090737
+    }
+   }
+  },
+  "TS3-2982": {
+   "tokens_sha256": "bb5305ea5afc1a88a1424a3e9b6542bc31f99b006bc148037300f7087cadd5ea",
+   "selection_sha256": "00ab84fc24193c66fb917b026707f39320f4a9b80f31ebb80c26adb5a3bd79fd",
+   "patch_sha256": "61ef7f03facb61db948da8857cb4e187077923d4f83c45ede30f9f66dbd3139b",
+   "n": 2982,
+   "k_hist": {
+    "2": 2664,
+    "3": 243,
+    "4": 75
+   },
+   "heldout_saving": {
+    "output": {
+     "old_tokens": 1540241,
+     "new_tokens": 1035658,
+     "saving": 0.3276000314236538
+    },
+    "input": {
+     "old_tokens": 33271,
+     "new_tokens": 25480,
+     "saving": 0.23416789396170834
+    }
+   }
+  }
+ },
+ "gate_TS3-256_ge_5pct": true,
+ "created_utc": "2026-11-30T14:38:59Z",
+ "elapsed_s": 34.5
+}

@@ -47,13 +47,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sets", nargs="+", required=True)
     ap.add_argument("--out", default="runs/e2_tok_tests")
+    ap.add_argument("--tokenizer-dir", default=None, help="directory with tokenizer.json (default: tokenizer_dir() = the v1 reference; T3: the LFM2.5 snapshot)")
     args = ap.parse_args()
     from tokenizers import Tokenizer
 
     from src.model.base import tokenizer_dir
 
     # v2 P0': the same tokenizer.json through the HF tokenizers library on either backend (v1 loaded it through mlx_lm)
-    hf = Tokenizer.from_file(str(tokenizer_dir() / "tokenizer.json"))
+    hf = Tokenizer.from_file(str((Path(args.tokenizer_dir) if args.tokenizer_dir else tokenizer_dir()) / "tokenizer.json"))
     enc = lambda s: list(hf.encode(s, add_special_tokens=False)) if not hasattr(hf.encode(s), "ids") else list(hf.encode(s, add_special_tokens=False).ids)
     groups = texts()
     old = {g: [enc(t) for t in ts] for g, ts in groups.items()}
