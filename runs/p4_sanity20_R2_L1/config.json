@@ -1,0 +1,78 @@
+{
+  "run_id": "p4_sanity20_R2_L1",
+  "arm": "p4_sanity20_R2_L1",
+  "engine": "sglang",
+  "server": "http://127.0.0.1:30000",
+  "server_info": {
+    "speculative_algorithm": "DSPARK",
+    "speculative_draft_model_path": "/home/grey/wsp-vocab/models_v2/t3_export/R2_L1/drafter",
+    "speculative_draft_attention_backend": "flashinfer",
+    "attention_backend": "flashinfer",
+    "mem_fraction_static": 0.85,
+    "max_running_requests": 8,
+    "context_length": 32768,
+    "disable_radix_cache": true,
+    "random_seed": 46813998,
+    "dtype": "auto",
+    "cuda_graph_max_bs": null
+  },
+  "server_memory_usage": {
+    "weight": 5.602,
+    "kvcache": 1.753,
+    "startup_available": 0.87,
+    "token_capacity": 114884,
+    "token_capacity_swa": null,
+    "graph": {
+      "prefill": 0.0,
+      "decode": 0.0,
+      "target_verify": 0.209,
+      "draft_prefill": 0.0,
+      "draft_decode": 0.0,
+      "draft_extend": 0.0
+    }
+  },
+  "max_total_num_tokens": 114884,
+  "model": "LiquidAI/LFM2.5-2.6B",
+  "revision": "7141b56cd4650af95c7c7b86983443aed050c96a",
+  "part": "sanity-20",
+  "n_problems": 20,
+  "max_old_tokens": 2048,
+  "decoding": "greedy (temperature 0)",
+  "reasoning": "always on (chat template ends with <think>)",
+  "prompt": "stock LCB (system=SYSTEM_MESSAGE_GENERIC, user=get_generic_question_template_answer)",
+  "prompt_ids": "chat template of the pinned tokenizer, sent as input_ids",
+  "sampling_params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_new_tokens": 2048
+  },
+  "n": 1,
+  "batch": 1,
+  "seed": 0,
+  "server_random_seed": 46813998,
+  "prompt_variant": {
+    "name": "stock LCB",
+    "a1a_suffix": null,
+    "a1a_suffix_sha256": null,
+    "first_prompt_sha256": "a67c5e6f55a44703a49d2a58159acad6cc7fa8b109702001d916bdea5f0ed994"
+  },
+  "max_new_tokens_rule": "2048",
+  "context": 32768,
+  "thinking_budget_B": null,
+  "continuation_tokens": null,
+  "code_version": "1f675821a4926fef2f64ce4731990625271f8966+dirty",
+  "started_utc": "2026-11-30T16:48:17Z",
+  "encoding_policy": "D20: prompts = ORIGINAL token ids (no merges); only model-generated text uses merged ids; output ids decoded client-side with the patched decoder (src/tok/patch.py), never by SGLang's detokenizer (patched servers run with --skip-tokenizer-init)",
+  "patch": {
+    "file": "runs/p3/TS3-64/tokens.json",
+    "sha256": "7d031f2a99adb98172da85b70deb6a076fb2d62e1d1c54f75f21cdc4150f7317",
+    "m": 64,
+    "mode": "replace",
+    "reservoir": [
+      125018,
+      127999
+    ],
+    "disabled": []
+  },
+  "nfe_method": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens"
+}

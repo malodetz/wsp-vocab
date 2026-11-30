@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import math
 import sys
 import time
@@ -66,7 +67,7 @@ def kl(p_log, q_log) -> float:
 def docs_for(part: str, engine) -> list[dict]:
     """Prompt ids and answers of a part through the ORIGINAL engine (unpatched prompt_ids / old_encode; both backends — v1 used the mlx-lm tokenizer wrapper)."""
     probs = load_problems(part)
-    ans_path = ROOT / "runs" / f"m0_{part}" / "outputs.jsonl"
+    ans_path = Path(os.environ[f"WSP_{part.upper()}_ANSWERS"]) if os.environ.get(f"WSP_{part.upper()}_ANSWERS") else ROOT / "runs" / f"m0_{part}" / "outputs.jsonl"  # v2: T3 answers may live elsewhere
     answers = {}
     if ans_path.exists():
         for l in ans_path.read_text().splitlines():

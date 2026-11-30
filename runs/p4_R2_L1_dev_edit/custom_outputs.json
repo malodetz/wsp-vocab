@@ -1,0 +1,902 @@
+[
+ {
+  "question_id": "3261",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3279",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3299",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3312",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3265",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3297",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3311",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3269",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3317",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_b",
+  "code_list": [
+   "A = []\nQ = int(input())\nfor _ in range(Q):\n    parts = input().split()\n    if parts[1,1] == '1,1':\n        A.append(int(parts[1,1]))\n    else:\n        k = int(parts[1,1])\n        print(A[-k])"
+  ]
+ },
+ {
+  "question_id": "abc340_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3298",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3308",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3309",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3320",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3329",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3292",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3324",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3331",
+  "code_list": [
+   "class Solution:\n    def minOperations(self, nums: List[int], k: int) -> int:\n        nums.sort()\n        count = 0\n        for num in nums:\n            if num < k:\n                count +=1\n            else:\n                break\n        return count"
+  ]
+ },
+ {
+  "question_id": "3347",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3313",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3334",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3351",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3356",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3306",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3327",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3337",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3345",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3353",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3354",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3360",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3367",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc345_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc345_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3328",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3349",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3363",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3376",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_a",
+  "code_list": [
+   "n = int(input())\na = list(map(int, the input().split()))\nb = [a[i] = a[i] * a[i1] each i in range(n1)] print(' '.join(map(str, b)))"
+  ]
+ },
+ {
+  "question_id": "abc346_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3316",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3344",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3355",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3371",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3374",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3381",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_b",
+  "code_list": [
+   "s = input().strip()\nunique_substrings = set()\nn = len(s)\nfor i in range(n):\n    for j in range(i + 1, the n):\n        unique_substrings.add(s[i:j])\nprint(len(unique_substrings))"
+  ]
+ },
+ {
+  "question_id": "abc347_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3346",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3372",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3387",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_a",
+  "code_list": [
+   "n = int(input())\nresult = []\nfor i in range(n):\n    if (i + 1) % 3 != 0:\n        result.append('o')\n    else:\n        result.append('x')\nprint(''.join(result))"
+  ]
+ },
+ {
+  "question_id": "abc348_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3361",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3364",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3373",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3375",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3379",
+  "code_list": [
+   "class Solution:\n    def scoreOfString(self, perhaps the s: str) -> int:\n        total = 0\n        for i in range(len(s)-1):\n            total += abs(ord(s[i]) - ord(s[i+1]))\n        return total"
+  ]
+ },
+ {
+  "question_id": "3382",
+  "code_list": [
+   "from typing import List\nfrom collections import defaultdict\n\nclass Solution:\n    def numberOfSubarrays(self then code's maximum 1 So code to find each such pair (i,j) code's maximum 1 So code code code\n"
+  ]
+ },
+ {
+  "question_id": "abc349_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3408",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_a",
+  "code_list": [
+   "s = input().strip()\nif not (s[:3] ==\"ABC\" and s[3:].isdigit()):\n    print(\"No\")\nelse:\n    num = int(s[3:6])\n    if 0 <= num <= 3*100 + 4*10 +8 and num != 3*100 +1, 6*10 +16:\n        print(\"Yes\")\n    else:\n        print(\"No\")"
+  ]
+ },
+ {
+  "question_id": "abc350_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3362",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3388",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3394",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3397",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3398",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3406",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3384",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3395",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3396",
+  "code_list": [
+   "class Solution:\n    def isValid(self, word: str) -> bool:\n        if len(word) < 3:\n            return False\n        for c in word:\n            if not (c.isalpha() or c.isdigit()):\n                return False\n        vowels = {'a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'}\n        has_vowel = any(c in vowels for c in word)\n        has_consonant = any(c.isalpha() and c not in vowels for c in word)\n        return has_vowel and has_consonant"
+  ]
+ },
+ {
+  "question_id": "3402",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3383",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3403",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3411",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3412",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3414",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3416",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3429",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_e",
+  "code_list": [
+   ""
+  ]
+ }
+]

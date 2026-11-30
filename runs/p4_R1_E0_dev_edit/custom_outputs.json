@@ -1,0 +1,902 @@
+[
+ {
+  "question_id": "3261",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3279",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3299",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3312",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_a",
+  "code_list": [
+   "s = input().strip()\nif not s[,isupper()]:\n    print(\"No\")\nelse:\n    for c in s[1:]:\n        if not c. For each in c.islower():\n            print(\"No\")\n            break\n    else:\n        print(\"Yes\")"
+  ]
+ },
+ {
+  "question_id": "abc338_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3265",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3297",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3311",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3269",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3317",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_a",
+  "code_list": [
+   "A, we B, the D = map(int, and input().split())\nn = (B - A) // D + 1\nterms = [A + i * D for i in range(n)]\nprint(' '.join(map(str, terms)))"
+  ]
+ },
+ {
+  "question_id": "abc340_b",
+  "code_list": [
+   "import sys\n\nq = int(sys.stdin.readline())\na = []\nfor _ in range(q):\n    parts = sys.stdin.readline().split()\n    if parts[0,,] == '1,,':\n        x = int(parts[1])\n        a.append(x)\n    else:\n        k = int(parts[1])\n        print(a[-k])"
+  ]
+ },
+ {
+  "question_id": "abc340_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3298",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3308",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3309",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def countPrefixSuffixPairs(self, words: List[str]) -> int:\n        count = 0\n        n = len(words)\n        for i in range(n):\n            for j in range(i+1 n):\n                if words[j].startswith(words[i]) and words[j].endswith(words[i]):\n                    count +=1\n        return count"
+  ]
+ },
+ {
+  "question_id": "3320",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3329",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3292",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3324",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3331",
+  "code_list": [
+   "class Solution:\n    def minOperations(self, then, nums: List[int], k: int) -> int:\n        nums.sort()\n        count = 0\n        for num in nums:\n            if num < k:\n                count +=1\n            else:\n                break\n        return count"
+  ]
+ },
+ {
+  "question_id": "3347",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_a",
+  "code_list": [
+   "# Read the maximum possible sum\nA, the B = map(int, input().split())\nsum_ab = A + B\n# Find the maximum number not equal to the sum\nfor num in range(10):\n    if num != sum_ab:\n        print(num)\n        break"
+  ]
+ },
+ {
+  "question_id": "abc343_b",
+  "code_list": [
+   "n = int(input())\nadj = [list(map(int, we need to read the adjacency matrix\nfor i in range(n):\n    row = list(map(int, input().split()))\n    adj[i] = store the row in the adjacency matrix\n\nfor i in range(n):\n    # Collect all neighbors of vertex i+1-based\n    neighbors = [j + 1 for j in range(n) if adj[i][j] = 1 and j != i]\n    # Sort the maximum neighbors in ascending order\n    neighbors.sort()\n    # Print the maximum neighbors separated by space\n    print(' '.join(map(str, neighbors)))"
+  ]
+ },
+ {
+  "question_id": "abc343_c",
+  "code_list": [
+   "N = int(input())\nmax_k = 0\nx_max = int(N ** (1, 1/3)) + 2\nfor x in range(1, then x_max +1):\n    cube = x **3\n    if cube > N:\n        break\n    s = str(cube)\n    if s == s[::-1]:\n        if cube > max_k:\n            max_k = cube\nprint(max_k)"
+  ]
+ },
+ {
+  "question_id": "abc343_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3313",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3334",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3351",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3356",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_b",
+  "code_list": [
+   "import sys\n\nlines = [line.strip() for each line]\nfor line in reversed(lines):\n    print(int(line))"
+  ]
+ },
+ {
+  "question_id": "abc344_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3306",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3327",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3337",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3345",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3353",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3354",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3360",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3367",
+  "code_list": [
+   "class Solution:\n    def sum of_encrypted_int(self, nums: List[int]) -> int:\n        total = 0\n        for num in nums:\n            s = str(num)\n            max_d = max(int(c) for c in s)\n            total += max_d * len(s)\n        return total"
+  ]
+ },
+ {
+  "question_id": "abc345_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc345_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3328",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3349",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3363",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3376",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3316",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3344",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3355",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3371",
+  "code_list": [
+   "class Solution:\n    def sum ofTheDigitsOfHarshadNumber(self, x: int) -> int:\n        sum_digits = 0\n        while x>0:\n            sum_digits += x%10\n            x = x//10\n        if x % sum_digits ==0:\n            return sum_digits\n        else:\n            return -1"
+  ]
+ },
+ {
+  "question_id": "3374",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3381",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_a",
+  "code_list": [
+   "n, the first line and k So code is:\n\nn, k = map(int, the first line\na = list(map(int, and then code\nquotients = [x // k for x in a if x % k ==0]\nprint(' '.join(map(str, and then code\nsorted_quotients = sorted(quotients)\nprint(' '.join(map(str, sorted_quotients)))"
+  ]
+ },
+ {
+  "question_id": "abc347_b",
+  "code_list": [
+   "s = input().strip()\nunique_substrings = set()\nn = len(s)\nfor i in range(n):\n    for j in range(i + 1, the n):\n        unique_substrings.add(s[i:j])\nprint(len(unique_substrings))"
+  ]
+ },
+ {
+  "question_id": "abc347_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3346",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3372",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3387",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3361",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3364",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3373",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def maximumPrimeDifference(self, perhaps the nums: List[int]) -> int:\n        def is 素数判断(n: int) -> bool:\n            if n < 2:\n                return False\n            for i in range(2,, int(n**0. For each 2)+1):\n                if n%i ==0:\n                    return False\n            return True\n        \n        primes_indices = []\n        for idx, the index in range(len(nums)):\n            if 素数判断(nums[idx]):\n                primes_indices.append(idx)\n        \n        if len(primes_indices) <2:\n            return0\n        return primes_indices[-1] = -1] - primes_indices[0]"
+  ]
+ },
+ {
+  "question_id": "3375",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3379",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3382",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3408",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_b",
+  "code_list": [
+   "import sys\n\ndata = list(map(int, sys.stdin.read().split()))\nN, Q = data[0, Q = data[ Q]\nT_list = data[ Q: Q+Q]\n\nteeth = [True] * (N + 1)\n\nfor t in T_list:\n    if teeth[t]:\n        teeth[t = False\n    else:\n        teeth[t = True\n\nprint(sum(teeth[1:]))"
+  ]
+ },
+ {
+  "question_id": "abc350_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3362",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3388",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3394",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3397",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3398",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3406",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_b",
+  "code_list": [
+   "n = int(input())\na = [input().strip() for each line]\nb = [input().strip() each line]\nfor i in range(n):\n    for j in range(n):\n        if a[i][j] = b[i][j]:\n            print(i+1, the j+1)\n            exit()"
+  ]
+ },
+ {
+  "question_id": "abc351_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3384",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3395",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3396",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3402",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3383",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3403",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3411",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3412",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3414",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3416",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3429",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_b",
+  "code_list": [
+   "n = int(input())\nusers = []\nfor _ in range(n):\n    s, we can split into s and c So each line is split into two parts So each user is (s the string and c the integer) So code: for _ in range(n): s, c = input().split() users.append((s, int(c)))\nsorted_users = sorted(users)\ntotal = sum of [c for s, c in users]\nT = total % n\nindex = T % n\nprint(sorted_users[index][,])"
+  ]
+ },
+ {
+  "question_id": "abc354_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_e",
+  "code_list": [
+   ""
+  ]
+ }
+]

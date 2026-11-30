@@ -45,7 +45,7 @@ def main() -> int:
     r = call(2, "exec", {"code": "print(describe_namespace()['examples']['patched_forward'])\nprint(start_rows['init'], start_rows['E_in_new'].shape, start_rows['E_in_new'].dtype)\nprint(len(baseline_probe['tokens']), (baseline_probe.get('overall') or {}).get('emit_recall', baseline_probe.get('note')))\nprint(check_durations)"})
     expect(r["ok"] and "fwd_patched('p1'" in r["stdout"] and "(8, 2048) float32" in r["stdout"], f"describe_namespace/start_rows/baseline_probe [{r['_dt']}s] {r.get('error') or r['stdout'][:160]!r}")
     r = call(3, "exec", {"code": "P = seq_positions(); e = P[sorted(P)[0]][0]; t = get_text(e[0], e[1]); print(e[0], e[1], repr(t[e[2]:e[3]]), repr(tok.decode([sorted(P)[0]])))"})
-    expect(r["ok"] and "answer" in r["stdout"], f"seq_positions/get_text round trip {r.get('error') or r['stdout'][:120]!r}")
+    expect(r["ok"] and any(k in r["stdout"] for k in ("answer", "aux", "prompt")), f"seq_positions/get_text round trip {r.get('error') or r['stdout'][:120]!r}")
     r = call(4, "exec", {"code": "import numpy as np\np0 = write_patch('p0')\nr = fwd_patched('p0', data.select_answer_list[:2], layers=[0, 29])\nprint(p0)\nprint({k: [x.shape for x in v] for k, v in r['hidden'].items()}, r['logits'][0].shape, r['logits'][0].dtype, r['hidden'][29][0].dtype)\nprint('forwards_left', 299)"})
     expect(r["ok"] and "(128008,)" in r["stdout"].replace(",", "") or r["ok"] and "128008" in r["stdout"], f"fwd_patched on SELECT texts [{r['_dt']}s] {r.get('error') or r['stdout'][:200]!r}")
     expect(r.get("forwards_left") == 299, f"forward budget decremented: forwards_left={r.get('forwards_left')}")

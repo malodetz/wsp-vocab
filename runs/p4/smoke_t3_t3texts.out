@@ -1,0 +1,16 @@
+ready: {'checks_left': 2, 'forwards_left': 300, 'minutes_left': 29.8, 'scope': 'S2'} | durations: {'mini_min': 4.8, 'mini_note': '15 problems x 1024 tokens, measured 199 s generation + ~90 s evaluation', 'probe_min': 5, 'probe_note': 'measured: DEV-EDIT probes incl. drift + emit_fp (A18f)'} | baseline tokens: 7
+ok   state fields {'id': 1, 'ok': True, 'n_exec': 0, 'submitted': None, 'auto_submitted': None, 'minutes_left': 29.8, 'checks_left': 2, 'forwards_left': 300, 'rss_gb': 2.3, '_dt': 0.0}
+ok   describe_namespace/start_rows/baseline_probe [0.0s] "r = fwd_patched('p1', data.select_answer_list[:8], layers=[0, 31]); print([x.shape for x in r['hidden'][31]]); print(r['logits'][0].shape)\nkernel:smoke-t3-s1 (8"
+ok   seq_positions/get_text round trip "aux 299 ' = int(next' ' = int(next'\n"
+ok   fwd_patched on SELECT texts [1.0s] "{'patch_dir': '/home/grey/wsp-vocab/sessions/smoke-t3-v2/sandbox/p0', 'scope': 'S1', 'n_changed': 32776, 'body_values_changed': 0, 'disabled_ids': []}\n{0: [(1514, 2048), (4096, 2048)], 29: [(1514, 204"
+ok   forward budget decremented: forwards_left=299
+ok   non-SELECT text refused by fwd_patched: 'refused: GuardViolation\n'
+ok   write_patch with disabled token 'S1 [128003] 32776\n'
+ok   body edit above 0.02% refused: 'refused: S2 body edits change 2000000 values > 0.02% limit (539439)\n'
+ok   S2 body edit within limit + patched forward [0.0s] 'S2 3\n(220, 2048)\n'
+ok   probe check charged with drift/control-NLL/side-effect fields [323.9s] {'n_probes': 362, 'emit_recall': 0.0, 'KL_in_first_mean': 8.031655745035376, 'drift_old_KL_mean': 0.00025110754539635404, 'control_nll_delta': 9.995406701879261e-06, 'side_effects': False}
+ok   disabled token reported in the check result
+ok   check result carries elapsed_s (exec results too, see above)
+ok   submit with disabled ids {'id': 11, 'ok': True, 'patch_dir': '/home/grey/wsp-vocab/sessions/smoke-t3-v2/patch', 'notes': None, 'checks_used': 1, 'disabled_ids': [128003], 'body_values_changed': 0, 'minutes_left': 24.4, 'checks_left': 1, 'forwards_left': 297, 'rss_gb': 3.0, '_dt': 0.8}
+kernel exit 0
+SMOKE PASSED

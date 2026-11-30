@@ -11,15 +11,15 @@ Nothing is deleted from this report; corrections are appended.
 
 | | |
 |---|---|
-| **Current stage** | **P1′ complete (items 1–6); stopped at the requested point.** Summary §14.7. Testbed T3 = LFM2.5-2.6B + DSpark on SGLang (D7); metric greedy/drafter-on steps per solve (D13). |
-| **Done** | A0 reference at 32k (pass@1 0.5828, 4,679 steps/solve); P1 arms A1a / A1b-4096 / A1b-8192 (§14.2: **A1b-8192 −45 % steps/solve at +2.0 pp**); drafter-OFF wall-clock subset (2.7×); A3a NGRAM (not greedy-exact, pass@1 0.199); P2-lite corpus (704 samples, seed 20261130) + **X2-T3** (28.2 % at m = 1,217); gate-5 kernel port on torch/LFM2 (smoke passed, 6.24 GB); swap cost measured (1.6 s); P3/P4 design notes (§14.6). |
-| **Not done** | A3b (NGRAM + corpus): server ran 100 min, the run was stopped by my own poll timeout with 21/151 requests left — unmeasured, not repeated (P42). Kernel smoke still uses v1's Qwen answer texts until T3 SELECT answers exist. |
+| **Current stage** | **P4′ stopped by the ladder stop rule** (two consecutive rungs at −62 / −60 pp, §15.5). No arm passes D21; no DEV-VAL run; P5-lite not run. Summary §15.6. |
+| **Done** | D18–D23 recorded; A0 on DEV-EDIT (0.620, 3,738 steps/solve) and T3's own answer texts in the kernel (smoke green, 8.34 GB); **untied export passes the SGLang round trip** (20/20 identical ids and NFE); P3 sets TS3-64/256/1217/2982 frozen (gate 20.1 % ≥ 5 %, acceptance tests pass); activation statistics for TS3-64 (proxy KL R1 1.90 → L1 1.50); ladder rungs R1 and R2 run and evaluated — **both catastrophic (pass@1 0.000 / 0.020)**; failure mode identified (§15.5). |
+| **Not done** | R3 (safe filter → empty set), R4 (256 / 1,217), DEV-VAL runs, P5-lite Markov variants, drafter-OFF for a best rung (none). |
 | **Blockers** | none open. |
 | **USD spent** | 0 (no editor sessions). |
 | **GPU jobs** | none running; lock released. |
-| **Last update** | 2026-11-30 06:40 UTC |
+| **Last update** | 2026-11-30 19:40 UTC |
 
-_(Superseded statuses: 17:15 UTC 11-29 stopped at the host check; 21:35 UTC paused after the Qwen3.5 slice — §12; 22:35 UTC P0′ in progress; 21:10 UTC P0′ done — §13.)_
+_(Superseded statuses: §12–§14.)_
 
 ---
 
@@ -496,3 +496,43 @@ Decisions (user, recorded before any run):
 - **D21 — ladder on DEV-EDIT** (150 problems, greedy, DSpark on, 32k, A0 prompt). Pre-registered promotion rule for DEV-VAL: Δpass@1 vs A0-on-DEV-EDIT ≥ −3 pp AND steps per solve lower than A0 AND spurious-emission rate ≤ 1 % of emitted merged tokens. At most one DEV-VAL run per frozen arm; nothing tuned after a DEV-VAL number.
 - **D22 — the drafter shares the target's head**, so new ids are draftable without drafter changes; do not assume τ collapses — measure it.
 - **D23 — report** `bytes_per_fwd` (vocabulary-independent) next to steps per solve for every arm, plus use_rate (emitted merged tokens / merge opportunities in the decoded text) and spurious emissions.
+
+### 15.1 A0 on DEV-EDIT and T3's own texts in the kernel `[measured]` (`runs/lfm2_a0_dev_edit_ctx32k/`)
+
+Same server flags as §14.1 (DSpark, 32k, 0.85), greedy, per-request cap: 150 problems, pass@1 **0.620** (93/150), truncated 19.3 % (29), 1,799,632 output tokens, NFE 347,596 (mean 2,317, median n/a), τ mean 4.80, **3,738 decode target steps per solve**, bytes_per_fwd 18.78 (pooled), 1,510 s, 24 retractions. Kernel pointers: `WSP_SELECT_ANSWERS=runs/p3/select_answers_t3.jsonl` (first P2-lite sample per SELECT problem, T = 0.2) and `WSP_DEV_EDIT_ANSWERS=runs/p3/dev_edit_answers_t3_greedy.jsonl` (this run); `src/probes/probes.py` honours the same variables. `tests/kernel_smoke_t3.py` on them: all functional checks pass (probe check 362 probes, 324 s, CONTROL NLL Δ 1e-5, no side effects), **peak 8.34 GB**; the smoke's "first occurrence in an answer" expectation was relaxed (with T3 texts it is an aux doc).
+
+### 15.2 Untied gate `[measured]` (`runs/p4_sanity20_tied_empty_skiptok`, `runs/p4_sanity20_untied_empty`)
+
+`tools/export_t3.py --untie`: `tie_word_embeddings=false`, separate `lm_head.weight` (+0.5 GB), rows = `U_out`. SGLang 0.5.23 loads it (`lfm2.py` ties only when `lm_head.weight` is absent); the DSpark drafter uses the target's embedding/head. Both empty exports (tied vs untied) under the identical DSpark command with `--skip-tokenizer-init`: **20/20 identical texts, identical `output_ids`, identical per-request `spec_verify_ct`**, τ 4.8157 both. → Untied is the main arm (D18).
+
+### 15.3 P3 token sets `[measured]` (`runs/p3/manifest.json`)
+
+`src/tok/select_t3.py` (X2 procedure on the P2-lite corpus; f_in on SELECT problem texts, f_out on think + answer; min_df 3; 2–4 tokens; ids ≥ 124,893 are boundaries): 2,982 candidates; nested sets by gain order; ids = 125,018 + rank. Held-out (71 problems) output saving with the drafter off: **TS3-64 12.9 %, TS3-256 20.1 %, TS3-1217 28.2 %, TS3-2982 32.8 %** — gate TS3-256 ≥ 5 % passes. Acceptance tests (`src/tok/tok_tests.py --tokenizer-dir <T3>`) pass on all four sets (decode(encode(x)) == x on CONTROL/code_aux/synthetic/prompts, length never increases, boundaries never crossed, save/load stable). `TokenPatch` gained replace mode (`first_added_id`, `reservoir`, persisted). The picks are thinking-text fragments: " 1", ". So", ", the", " 2", " 0", " in the", ".\n\nBut", ". But", " 3", "1,", " of the", ".\n\nSo", ". For example,", " is the", … — i.e. **sequences whose first token is a ubiquitous token** (space, punctuation, " the", " is").
+
+### 15.4 Activation statistics for TS3-64 `[measured]` (`runs/p4/rows_TS3-64/stats.json`)
+
+24 contexts per token, 512-token context cap, teacher-forced on P2-lite (SELECT); output rows = v1 `stat` formula (μ₊ at positions predicting t₁ where the sequence follows, μ₋ at positions predicting t₁ without the sequence, α = 1/mean_pos(h·diff), bias 0); input rows R1 = E0[t_k], R2 = E0[t_k] + mean residual deviation of layers 1–4; Markov rows w1[t_k] / w2[t₁]. 413 s, peak 8.18 GB. SELECT-only proxy KL(p(·|ctx+seq) ‖ p(·|ctx+e_a)) at the next position: R1 1.90, **L1 1.50**, L2 1.51, L3 1.60, L4 1.64 → R2 = L1 (pre-registered rule).
+
+### 15.5 Ladder on DEV-EDIT `[measured]` and the stop rule
+
+All rungs: greedy, DSpark on, 32k, A0 prompt, prompts with original ids, outputs decoded client-side (D20), untied export, Markov rows from constituents.
+
+| rung | pass@1 | Δ vs A0-DEV-EDIT | truncated | NFE_tgt | steps / solve | bytes/fwd (pooled) | τ mean / pooled | merged emitted / opportunities (use_rate) | first emission spurious |
+|---|---|---|---|---|---|---|---|---|---|
+| **A0-DEV-EDIT** | **0.620** | — | 19.3 % | 347,596 | **3,738** | 18.8 | 4.80 / — | — | — |
+| R1 TS3-64, stat-v2 output, input E0[t_k] | **0.000** | **−62.0 pp** [−70, −54] | 90.0 % | 826,324 | — (0 solves) | 23.4 | 6.93 / 5.35 | 29,983 / 88,859 (0.34 pooled, 0.79 mean) | **150/150 answers** |
+| R2 TS3-64, early-layer L1 input rows | **0.020** | **−60.0 pp** [−68, −52] | 94.7 % | 1,104,275 | 368,092 | 16.3 | 5.95 / 4.19 | 76,549 / 188,605 (0.41 / 0.78) | 150/150 |
+
+Spurious emissions before the divergence: 150 (R1) / 150 (R2); "correct" emissions 0; after the divergence 29,833 / 76,399; immediate self-repetitions of a merged token: 1,733 (R1). The 20-prompt sanity already showed the drafter effect: τ 3.29 (R1) vs 4.82 (empty export) — D22 measured.
+
+**Failure mode — spurious output, not the input role and not the drafter.** Evidence: (1) the first merged emission of every answer is spurious — e.g. answer 1 emits `, perhaps the` at output index 2 where M0 wrote `, I need to`; (2) the most-emitted tokens all start with a ubiquitous first token: `, the` 1,315 / `, and` 1,208 / `, but` 923 (t₁ = `,`), `. So` 3,782 (t₁ = `.`), ` the code` 4,425 (t₁ = ` the`), ` is ` 3,013, ` for each` 2,511; all 64 tokens emitted. Mechanism: the `stat` row U = E0[t₁] + α·(μ₊−μ₋) is normalised so that the merged logit at positive positions equals logit(t₁)+1; it therefore outranks t₁ **wherever t₁ would be the argmax unless the diff term suppresses it**, and with 24 contexts μ₋ does not separate the far more numerous negative positions (every `','`/`'.'`/`' the'` that is not followed by the sequence). The model then continues from a wrong token and derails (1,733 immediate repetitions; thinking to the 32k cap: 90–95 % truncated). The drafter is not the cause — it accepts the repetitive derailed text readily (τ 6.9 / 5.9), i.e. speculative decoding makes derailment cheaper per token, not more likely. The input role (R1's E0[t_k], R2's L1 rows) never got a fair test: every answer derailed at its first emission, before the input role could matter. `[inference]` v1's L1 ("output role easy") held because v1's sets were code idioms with specific first tokens and better-separated negatives (spurious 0.1–0.3 %); the X2-optimal T3 picks are prose fragments that maximise exactly the hijack risk. v1's L4 holds again: the SELECT proxies (KL 8.0 for the zero patch; proxy KL 1.5–1.9 for the input rows) said nothing about the generation collapse.
+
+**Stop rule applied**: two consecutive rungs with Δpass@1 < −10 pp → the ladder stops; R3 (safe filter) would disable all 64 tokens (each has ≥ 1 spurious emission) = the empty set; R4 (256 / 1,217), DEV-VAL, P5-lite and the drafter-OFF comparison are not run (D21: nothing promoted).
+
+### 15.6 What transfers to DeepSeek-V4, and the recommendation on P6
+
+Transferred and verified on T3 (the rehearsal, §4.3 of the SPEC): the **untied fixed-V export** with 1,217-row cap (embed, head, markov_w1, markov_w2 all replaced; SGLang round trip identical for the empty patch); **replacement of padding rows** (untrained, never emitted, tokenizer untouched); the **D20 encoding policy** (original prompt ids, client-side patched decoding); **DSpark drafting of new ids** (draftable without drafter changes; τ measured, 5.4–6.9 on merged outputs); the **ladder + D21 promotion rule** and the D23 metrics (steps/solve, bytes/fwd, use_rate, spurious emissions). Not transferred: a construction that works.
+
+**Recommendation — do not authorise paid editor sessions (P6) now.** The no-LLM construction fails at the *output* role, which the v1 editors never had to fix, and the fix is a formula/selection problem that needs no LLM: (a) P3 selection rule for T3 — require precision on SELECT contexts, P(sequence follows | t₁ is the argmax) ≥ 0.5, which removes the hijack candidates (" 1", ", the", ". So", " the code"…) at the source; (b) an output row with a margin calibrated on SELECT only (merged logit ≥ logit(t₁)+1 at positives and ≤ logit(t₁)−1 at negatives; verify separability of h·(μ₊−μ₋) on SELECT before any GPU rung; tokens that do not separate are dropped); (c) only then re-run the ladder at m = 64 (R1′ ≈ 1.5 GPU-hours incl. statistics and DEV-EDIT). P6 becomes worth a session only after an arm passes D21 at m = 64 on DEV-EDIT — then one free GLM shakedown (input role, scope S1u on the untied export) before any paid session; the v2 caps (GLM 10, Astra 15, Fable 30 USD; ledger 90) stay as they are.
+
+Problems/deviations of P4′: **P43** — stat-v2 output rows hijack ubiquitous first tokens on T3 (§15.5); **P44** — smoke expectation "first occurrence in an answer" relaxed; **D24** — ladder stopped after R1/R2 per the rule, R3/R4/DEV-VAL/P5-lite not run; **D25** — contexts per token 24 (pre-registered in the script header), context cap 512; **D26** — R2 layer chosen by the SELECT-only proxy KL (pre-registered).

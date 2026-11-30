@@ -37,3 +37,5 @@ runs/*/hf_modules_cache/
 runs/*/hf_datasets_cache/
 runs/p0_t3/*.log
 runs/p2lite_select_t02_n2/outputs.jsonl
+runs/p4_R*/outputs.jsonl
+runs/p3/dev_edit_answers_t3_greedy.jsonl

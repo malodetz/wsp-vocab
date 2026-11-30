@@ -1,0 +1,107 @@
+{
+  "n": 150,
+  "label": null,
+  "out_tokens_mean": 30856.78,
+  "out_tokens_median": 32144.5,
+  "out_tokens_max": 32462,
+  "out_tokens_total": 4628517,
+  "out_tokens_T0_total": 4348439,
+  "in_tokens_total": 83289,
+  "truncated_share": 0.9466666666666667,
+  "finish_eos_share": 0.05333333333333334,
+  "syntax_ok_share": 0.9666666666666667,
+  "empty_code_share": 0.94,
+  "no_think_end_share": 0.9266666666666666,
+  "tok_split": {
+    "think_total": 4258378,
+    "prose_total": 77325,
+    "code_total": 12736,
+    "think_share": 0.9200307571518048,
+    "prose_share": 0.016706214971231606,
+    "code_share": 0.00275163729548795
+  },
+  "wall_s_total": 6219.5,
+  "wall_s_mean": 41.463,
+  "elapsed_s": 6230.4,
+  "nfe": {
+    "definition": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens",
+    "drafter": "DSPARK",
+    "batch": "batched requests in chunks of 32 (server max_running_requests)",
+    "target_forwards_per_request_mean": 7361.83,
+    "target_forwards_per_request_median": 5378.5,
+    "target_forwards_total": 1104275,
+    "tokens_per_forward_tau_mean": 5.9488,
+    "tokens_per_forward_tau_median": 5.6488,
+    "tokens_per_forward_pooled": 4.1915,
+    "engine_wall_s": 6219.5,
+    "decode_tokens_per_s": 744.2,
+    "target_forwards_per_s": 177.55,
+    "spec_accept_rate_mean": 0.5499013360902204,
+    "cross_check_first5": [
+      {
+        "question_id": "3261",
+        "len_tokenize_text": 32171,
+        "completion_tokens": 31997,
+        "spec_verify_ct": 5309,
+        "verify_le_committed": true,
+        "completion_minus_text_tokens": -174
+      },
+      {
+        "question_id": "3279",
+        "len_tokenize_text": 32396,
+        "completion_tokens": 32288,
+        "spec_verify_ct": 7743,
+        "verify_le_committed": true,
+        "completion_minus_text_tokens": -108
+      },
+      {
+        "question_id": "3299",
+        "len_tokenize_text": 32545,
+        "completion_tokens": 32250,
+        "spec_verify_ct": 3450,
+        "verify_le_committed": true,
+        "completion_minus_text_tokens": -295
+      },
+      {
+        "question_id": "3312",
+        "len_tokenize_text": 32390,
+        "completion_tokens": 32228,
+        "spec_verify_ct": 3374,
+        "verify_le_committed": true,
+        "completion_minus_text_tokens": -162
+      },
+      {
+        "question_id": "abc338_a",
+        "len_tokenize_text": 11897,
+        "completion_tokens": 32334,
+        "spec_verify_ct": 23718,
+        "verify_le_committed": true,
+        "completion_minus_text_tokens": 20437
+      }
+    ],
+    "cross_check_ok": false,
+    "completion_tokens_include_eos": true
+  },
+  "retractions_total": 148,
+  "bytes_per_fwd_mean": 25.658,
+  "bytes_per_fwd_pooled": 16.336,
+  "merged_tokens": {
+    "emitted": 76549,
+    "opportunities": 188605,
+    "use_rate_pooled": 0.4058694096126826,
+    "use_rate_mean": 0.7752705455610724,
+    "spurious_emissions": 150,
+    "correct_emissions": 0,
+    "after_divergence": 76399,
+    "false_emission_rate": 0.001959529190453174,
+    "spurious_rate_of_emitted": 0.001959529190453174,
+    "answers_with_spurious": 150,
+    "m0_run": "lfm2_a0_dev_edit_ctx32k"
+  },
+  "forced_continuations": 0,
+  "server_log": {
+    "path": "runs/p0_t3/sglang_p4_R2_L1.log",
+    "retract_lines": 150,
+    "preempt_lines": 2
+  }
+}

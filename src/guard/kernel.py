@@ -135,7 +135,8 @@ class Data:
         def with_answers(part):
             probs = load_problems(part)
             ans = {}
-            p = Path(os.environ["WSP_SELECT_ANSWERS"]) if (part == "select" and os.environ.get("WSP_SELECT_ANSWERS")) else ROOT / "runs" / f"m0_{part}" / "outputs.jsonl"  # v2: T3 answers may live elsewhere
+            env_key = "WSP_SELECT_ANSWERS" if part == "select" else f"WSP_{part.upper()}_ANSWERS"
+            p = Path(os.environ[env_key]) if os.environ.get(env_key) else ROOT / "runs" / f"m0_{part}" / "outputs.jsonl"  # v2: T3 answers live elsewhere (WSP_SELECT_ANSWERS / WSP_DEV_EDIT_ANSWERS)
             if p.exists():
                 for l in p.read_text().splitlines():
                     if l.strip():

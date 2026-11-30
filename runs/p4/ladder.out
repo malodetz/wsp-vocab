@@ -1,0 +1,17 @@
+[2026-11-30T15:16:49Z] rung R1_E0 start
+{"out": "/home/grey/wsp-vocab/models_v2/t3_export/R1_E0", "m": 64, "n_changed": 425984, "tensors": ["model.embed_tokens.weight", "lm_head.weight", "markov_head.markov_w1.weight", "markov_head.markov_w2.weight"]}
+[2026-11-30T15:17:04Z] attempt p4_R1_E0: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --skip-tokenizer-init --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/R1_E0/target --speculative-draft-model-path /home/grey/wsp-vocab/models_v2/t3_export/R1_E0/drafter
+[2026-11-30T15:17:25Z] READY after 21 s
+READY http://127.0.0.1:30000
+[2026-11-30T16:46:32Z] stopped p4_R1_E0
+STOPPED
+[2026-11-30T16:47:38Z] rung R1_E0 done
+[2026-11-30T16:47:38Z] rung R2_L1 start
+{"out": "/home/grey/wsp-vocab/models_v2/t3_export/R2_L1", "m": 64, "n_changed": 294912, "tensors": ["model.embed_tokens.weight", "lm_head.weight", "markov_head.markov_w1.weight", "markov_head.markov_w2.weight"]}
+[2026-11-30T16:47:49Z] attempt p4_R2_L1: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --skip-tokenizer-init --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/R2_L1/target --speculative-draft-model-path /home/grey/wsp-vocab/models_v2/t3_export/R2_L1/drafter
+[2026-11-30T16:48:15Z] READY after 26 s
+READY http://127.0.0.1:30000
+[2026-11-30T18:34:35Z] stopped p4_R2_L1
+STOPPED
+[2026-11-30T18:35:43Z] rung R2_L1 done
+[2026-11-30T18:35:43Z] ladder r1r2 done
