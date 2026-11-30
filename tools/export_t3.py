@@ -87,10 +87,12 @@ def export(out: Path, rows: dict | None, untie: bool = False, markov: bool = Tru
         act = ~np.isin(ids, disabled) if disabled.size else np.ones(ids.size, dtype=bool)  # ids whose OUTPUT row is written
     # ---- target
     tgt = out / "target"
+    if tgt.exists():  # P46: a previous export's files are read-only copies (HF cache mode) and cannot be overwritten in place
+        shutil.rmtree(tgt)
     tgt.mkdir(parents=True, exist_ok=True)
     for f in TARGET_COPY:
         if (src_t / f).exists():
-            shutil.copy2(src_t / f, tgt / f)
+            shutil.copyfile(src_t / f, tgt / f)  # plain copy: writable, unlike the cache's read-only files
     if untie:  # D18: separate output matrix
         cfg = json.loads((tgt / "config.json").read_text())
         cfg["tie_word_embeddings"] = False
@@ -129,8 +131,10 @@ def export(out: Path, rows: dict | None, untie: bool = False, markov: bool = Tru
         (tgt / "model.safetensors.index.json").write_text(json.dumps({"metadata": {"total_size": sum(v.numel() * v.element_size() for v in allsd.values())}, "weight_map": index}, indent=1))
     # ---- drafter
     dr = out / "drafter"
+    if dr.exists():
+        shutil.rmtree(dr)
     dr.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(src_d / "config.json", dr / "config.json")
+    shutil.copyfile(src_d / "config.json", dr / "config.json")
     sd = {}
     with safe_open(str(src_d / "model.safetensors"), framework="pt", device="cpu") as f:
         for k in f.keys():
