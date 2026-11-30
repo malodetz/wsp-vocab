@@ -1,0 +1,13 @@
+{
+ "run_a": "p4_sanity20_tied_empty_skiptok",
+ "run_b": "p4_sanity20_untied_empty",
+ "n_common": 20,
+ "n_a": 20,
+ "n_b": 20,
+ "identical_text": 20,
+ "identical_nfe": 20,
+ "identical_completion_tokens": 20,
+ "identical_finish": 20,
+ "passed": true,
+ "mismatches": []
+}

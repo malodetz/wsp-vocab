@@ -133,6 +133,8 @@ def main() -> None:
     ap.add_argument("--continuation-tokens", type=int, default=4096)
     ap.add_argument("--corpus", default=None, help="P2-lite: write samples to data/corpus_v2/<name>.jsonl + .manifest.json (gitignored)")
     ap.add_argument("--server-log", default=None, help="server log path, to count retractions/preemptions during the run")
+    ap.add_argument("--patch", default=None, help="D20: tokens.json of a (replace-mode) token set; outputs are decoded client-side with the patched decoder (server must run with --skip-tokenizer-init)")
+    ap.add_argument("--m0-run", default=None, help="run id of the stock-prompt M0 on the same part, for spurious-emission classification (default: lfm2_a0_<part>_ctx32k)")
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--n", type=int, default=1, help="samples per problem (sampled smoke: 2)")
     ap.add_argument("--top-p", type=float, default=1.0)
@@ -156,6 +158,15 @@ def main() -> None:
 
     snap = snapshot_download(TARGET_REPO, revision=TARGET_REV, local_files_only=True)
     tok = AutoTokenizer.from_pretrained(snap)
+    patch, ptok = None, None
+    if args.patch:  # D20: original prompt ids, merged output ids decoded here (never by SGLang's detokenizer)
+        import hashlib as _hl
+        from tokenizers import Tokenizer as _Tok
+        from src.tok.patch import PatchedTokenizer, TokenPatch
+
+        patch = TokenPatch.load(args.patch)
+        ptok = PatchedTokenizer(_Tok.from_file(str(Path(snap) / "tokenizer.json")), patch)
+        assert patch.mode == "replace", f"ladder arms use replace-mode patches (got {patch.mode})"
     try:
         server = get(f"{args.url}/get_server_info")
     except Exception as e:  # noqa: BLE001
@@ -189,6 +200,8 @@ def main() -> None:
                            "first_prompt_sha256": hashlib.sha256(tok.decode(prompts[0]["prompt_token_ids"]).encode()).hexdigest()},
         "max_new_tokens_rule": "auto = context - prompt - 64" if args.max_new_tokens == 0 else str(args.max_new_tokens), "context": args.context, "thinking_budget_B": args.budget or None, "continuation_tokens": args.continuation_tokens if args.budget else None,
         "code_version": git_commit(), "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "encoding_policy": "D20: prompts = ORIGINAL token ids (no merges); only model-generated text uses merged ids; output ids decoded client-side with the patched decoder (src/tok/patch.py), never by SGLang's detokenizer (patched servers run with --skip-tokenizer-init)",
+        "patch": ({"file": args.patch, "sha256": hashlib.sha256((ROOT / args.patch).read_bytes()).hexdigest() if (ROOT / args.patch).exists() else None, "m": patch.m, "mode": patch.mode, "reservoir": list(patch.reservoir) if patch.reservoir else None, "disabled": sorted(patch.disabled)} if patch else None),
         "nfe_method": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens",
     }
     (rdir / "config.json").write_text(json.dumps(cfg, indent=2))
@@ -247,9 +260,27 @@ def main() -> None:
     t_gen = time.time() - t0
     say(f"generation done in {t_gen:.0f} s")
     rows = []
+    m0_texts = {}
+    if args.patch:
+        m0_id = args.m0_run or f"lfm2_a0_{args.part}_ctx32k"
+        mp = ROOT / "runs" / m0_id / "outputs.jsonl"
+        if mp.exists():
+            for l in mp.read_text().splitlines():
+                if l.strip():
+                    rr = json.loads(l); m0_texts[rr["question_id"]] = rr["text"]
     for p, r, _ in recs:
         mi = r["meta_info"]
-        text = r["text"]
+        ids_out = r.get("output_ids")
+        if patch is not None and ids_out is not None:
+            text = ptok.decode(list(ids_out))  # client-side patched decoding (D20)
+        elif ids_out is not None and not r.get("text"):
+            text = tok.decode(list(ids_out), skip_special_tokens=False)
+        else:
+            text = r["text"]
+        n_merged = int(sum(1 for t in (ids_out or []) if t in patch.seq_of)) if patch else 0
+        opportunities = 0
+        if patch and ids_out is not None:
+            opportunities = int(sum(1 for t in patch.replace(patch.expand(list(ids_out))) if t in patch.seq_of))  # re-encode of the decoded text = merge opportunities
         finish = "eos" if mi["finish_reason"]["type"] == "stop" else "length"
         n_tok = int(mi["completion_tokens"])
         verify = mi.get("spec_verify_ct")
@@ -262,7 +293,9 @@ def main() -> None:
         rows.append({
             "question_id": p["question_id"], "prompt_tokens": int(mi["prompt_tokens"]), "in_tokens": int(mi["prompt_tokens"]), "out_tokens": n_tok,
             "out_tokens_T0": len(tok.encode(text, add_special_tokens=False)), "finish": finish, "truncated": finish == "length", "stop_reason": mi["finish_reason"],
-            "text": text, "code": code, "syntax_ok": syntax_ok, "n_gen_ids_ge_used": None,
+            "text": text, "code": code, "syntax_ok": syntax_ok, "n_gen_ids_ge_used": None, "gen_ids": list(ids_out) if ids_out is not None else None,
+            "n_merged_emitted": n_merged, "merge_opportunities": opportunities, "use_rate": (n_merged / opportunities) if opportunities else None,
+            "bytes": len(text.encode("utf-8")), "bytes_per_fwd": (len(text.encode("utf-8")) / int(mi["spec_verify_ct"] if mi.get("spec_verify_ct") is not None else mi["completion_tokens"])),
             "nfe": {"spec_verify_ct": verify, "completion_tokens": n_tok, "nfe_tgt": int(verify) if verify is not None else n_tok, "tau": (n_tok / verify) if verify else None,
                     "spec_num_correct_drafts": mi.get("spec_num_correct_drafts"), "spec_num_proposed_drafts": mi.get("spec_num_proposed_drafts"), "spec_accept_rate": mi.get("spec_accept_rate"),
                     "reasoning_tokens": mi.get("reasoning_tokens"), "num_retractions": mi.get("num_retractions"), "e2e_latency_s": mi.get("e2e_latency"), "phases": mi.get("_phases")},
@@ -302,6 +335,27 @@ def main() -> None:
         },
     }
     metrics["retractions_total"] = sum(int(r["nfe"]["num_retractions"] or 0) for r in rows)
+    metrics["bytes_per_fwd_mean"] = round(statistics.mean(r["bytes_per_fwd"] for r in rows), 3)
+    metrics["bytes_per_fwd_pooled"] = round(sum(r["bytes"] for r in rows) / max(sum(r["nfe"]["nfe_tgt"] for r in rows), 1), 3)
+    if patch is not None:  # D23: use_rate and spurious emissions (v1 rule: an emission before the first divergence from M0 is spurious if M0's text does not contain the sequence there)
+        from src.eval.emissions import classify, first_divergence, spans_from_gen_ids, summarize
+
+        per_answer = []
+        for r in rows:
+            if r["question_id"] in m0_texts and r.get("gen_ids"):
+                spans, em = spans_from_gen_ids(r["gen_ids"], patch, ptok.hf)
+                em = classify(em, m0_texts[r["question_id"]], first_divergence(r["text"], m0_texts[r["question_id"]]))
+                r["n_spurious_emissions"] = sum(1 for e in em if e["cls"] == "spurious"); r["n_correct_emissions"] = sum(1 for e in em if e["cls"] == "correct")
+                per_answer.append({"broken": False, "passes": False, "emissions": em})
+        toktext = {nid: ptok.hf.decode(patch.expand([nid]), skip_special_tokens=False) for nid in patch.seq_of}
+        per, tot = summarize(per_answer, patch, toktext) if per_answer else ({}, {})
+        tot["answers_with_spurious"] = sum(1 for r in rows if r.get("n_spurious_emissions"))
+        emitted = sum(r["n_merged_emitted"] for r in rows); opp = sum(r["merge_opportunities"] for r in rows)
+        metrics["merged_tokens"] = {"emitted": emitted, "opportunities": opp, "use_rate_pooled": (emitted / opp) if opp else None, "use_rate_mean": (statistics.mean([r["use_rate"] for r in rows if r["use_rate"] is not None]) if any(r["use_rate"] is not None for r in rows) else None),
+                                    "spurious_emissions": tot.get("spurious"), "correct_emissions": tot.get("correct"), "after_divergence": tot.get("after"), "false_emission_rate": tot.get("false_emission_rate"), "spurious_rate_of_emitted": (tot.get("spurious", 0) / emitted) if emitted else None, "answers_with_spurious": tot.get("answers_with_spurious"), "m0_run": args.m0_run or f"lfm2_a0_{args.part}_ctx32k"}
+        with (rdir / "outputs.jsonl").open("w") as f:
+            for r in rows:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
     metrics["forced_continuations"] = sum(1 for r in rows if len(r["nfe"].get("phases") or []) > 1)
     if args.server_log and Path(args.server_log).exists():
         sl = Path(args.server_log).read_text(errors="ignore")
