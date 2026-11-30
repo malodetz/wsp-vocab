@@ -482,3 +482,17 @@ Drafter-OFF on all of DEV-VAL was not rerun (D13: NFE_off = engine token count =
 Entry gate for P4 (SPEC §8 P3): held-out saving of TS3-1217 ≥ 5 % with the drafter off — X2-T3 gives 28 %, so the gate is expected to pass; the decision that matters is P5's τ.
 
 **Problems / deviations of P1′:** P40 — the RAM watchdog killed the DSpark server when the LCB evaluator (8 workers, ~20 GB) ran beside it → evaluations only in server-free windows (rule adopted); P41 — SGLang ngram external-corpus format: one JSON string per line, `--speculative-ngram-external-sam-budget ≤ num_draft_tokens − 1`; P42 — A3b stopped by my own poll timeout (unmeasured); D13–D15 as recorded at the top of §14; D16 — A3a uses `--speculative-num-steps 3 --speculative-num-draft-tokens 4` (SGLang defaults otherwise); D17 — the kernel smoke's provisional token set is the v1 TS-std-8 strings re-tokenized (not a selected set).
+
+
+---
+
+## 15. P3′/P4′ on T3 — token sets and no-LLM constructions as a DEV-EDIT ladder (2026-11-30)
+
+Decisions (user, recorded before any run):
+
+- **D18 — main arm is UNTIED (scope S1u)**: export `lm_head.weight` as a copy of `embed_tokens`, `tie_word_embeddings=false`. stat-v2 needs different input and output rows, which a tied row cannot hold; DeepSeek-V4 is untied. The tied shared-row arm stays a secondary comparison. The §14.6 P4-a "tied + stat-v2 output formula + input E0[t_k]" is contradictory and is **not** run.
+- **D19 — dropped**: A-ADD (on T3 the reservoir rows are untrained padding, so replacement already is add-rows without a shape change) and A3/A3b (NGRAM is not greedy-exact on this hybrid model — likely conv-state rollback on rejected drafts `[inference]`). A-REPLACE-RARE deferred: DeepSeek's 1,217 placeholders equal our cap, so rare-token replacement only matters for m > 1,217.
+- **D20 — encoding policy**: prompts are sent with ORIGINAL token ids (no merges); only model-generated text uses merged ids; output ids are decoded client-side with the patched decoder (`src/tok/patch.py`), never by SGLang's detokenizer (patched servers run with `--skip-tokenizer-init`). Recorded in every run config.
+- **D21 — ladder on DEV-EDIT** (150 problems, greedy, DSpark on, 32k, A0 prompt). Pre-registered promotion rule for DEV-VAL: Δpass@1 vs A0-on-DEV-EDIT ≥ −3 pp AND steps per solve lower than A0 AND spurious-emission rate ≤ 1 % of emitted merged tokens. At most one DEV-VAL run per frozen arm; nothing tuned after a DEV-VAL number.
+- **D22 — the drafter shares the target's head**, so new ids are draftable without drafter changes; do not assume τ collapses — measure it.
+- **D23 — report** `bytes_per_fwd` (vocabulary-independent) next to steps per solve for every arm, plus use_rate (emitted merged tokens / merge opportunities in the decoded text) and spurious emissions.
