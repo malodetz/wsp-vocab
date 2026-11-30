@@ -369,9 +369,9 @@ def evaluate(out: Path, constructions: list[str], min_fit_pos: int = MIN_FIT_POS
             rec["constructions"].update(res_own)
             if use_x:
                 inv_rows = int((AX == t1).sum())  # store-sample rows whose argmax IS t1 duplicate the own positions -> invalidated (y = -1)
-                y_x = torch.from_numpy(np.where(AX == t1, -1, 0)).long().cuda()
+                y_x = torch.from_numpy(np.where(AX == t1, -1, 0)).long().cuda(); ok_x = y_x == 0
                 blocks_ext = [(HX, ZX, y_x, SX, DX), (HO_all, ZO_t, torch.zeros(st.no, dtype=torch.long, device=dev), SO, DO_t)]
-                rec["n_neg_ext_fit"] = int(((SX == 0) & (AX != t1)).sum() + int((SO == 0).sum())); rec["n_neg_ext_hold"] = int(((SX == 1) & (AX != t1)).sum() + int((SO == 1).sum()))
+                rec["n_neg_ext_fit"] = int(((SX == 0) & ok_x).sum() + int((SO == 0).sum())); rec["n_neg_ext_hold"] = int(((SX == 1) & ok_x).sum() + int((SO == 1).sum()))
                 res_x = gate_arms(blocks_own, blocks_ext, dc, len(rows_a), E0, t1, D, dev, j, [n for n in constructions if n.endswith("X")], c, hc_mean, cv_c, use_c)
                 bx = res_x.pop("_best")
                 rec["constructions"].update(res_x)
@@ -392,6 +392,17 @@ def evaluate(out: Path, constructions: list[str], min_fit_pos: int = MIN_FIT_POS
         torch.cuda.empty_cache()
     per_token.sort(key=lambda r: r["new_id"])
     kept = [r for r in per_token if r.get("status") == "kept"]
+    (out / "per_token.json").write_text(json.dumps(per_token, indent=0, ensure_ascii=False, default=float))  # P50: results on disk before any summary code
+    np.savez(out / "U_keep.npz", ids=np.array(sorted(U_keep), dtype=np.int64), U=np.stack([U_keep[a] for a in sorted(U_keep)]) if U_keep else np.zeros((0, D)))
+    return summarize(st, out, per_token, kept, U_keep, constructions, min_fit_pos, min_fit_neg, cv_c, use_c, t0, xs_n if use_x else 0, c)
+
+
+def summarize(st, out: Path, per_token, kept, U_keep, constructions, min_fit_pos, min_fit_neg, cv_c, use_c, t0, xs_n, c=None):
+    gen_hold = st.out_json["split"]["gen_tokens_HOLD"]
+    if cv_c is None:  # summarize path: recompute the near-constant-direction CV from a stride sample
+        samp = np.arange(0, st.n, max(1, st.n // 50_000))
+        Hs = st.rows(samp).float(); cc = Hs.mean(0); hc = Hs @ cc
+        cv_c = float(hc.std() / float(hc.mean())) if float(hc.mean()) != 0 else float("inf"); del Hs
 
     def potential(rows):
         emitted = sum((r["hold"]["recall"] or 0) * r["n_pos_hold"] for r in rows)
@@ -402,12 +413,12 @@ def evaluate(out: Path, constructions: list[str], min_fit_pos: int = MIN_FIT_POS
     summary = {"n_candidates": len(per_token), "status_counts": {s: sum(1 for r in per_token if r.get("status") == s) for s in sorted({str(r.get("status")) for r in per_token})},
                "kept": len(kept), "potential_all_kept": potential(kept), "potential_kept_within_cap_1217": potential([r for r in kept if r["new_id"] <= cap]),
                "construction_chosen_counts": {n: sum(1 for r in kept if r.get("chosen") == n) for n in constructions},
-               "per_construction_pass_counts": {n: {"pass_fit": sum(1 for r in per_token if (r.get("constructions") or {}).get(n, {}).get("point") is not None), "pass_hold": sum(1 for r in per_token if (r.get("constructions") or {}).get(n, {}).get("hold", {}).get("keep"))} for n in constructions},
-               "near_constant_direction": {"CV_h_c": round(cv_c, 4), "used_for_R1c": use_c}, "rules": {"precision_min": PRECISION_MIN, "recall_min": RECALL_MIN, "min_tp_fit": MIN_TP_FIT, "min_fit_pos": min_fit_pos, "min_fit_neg": min_fit_neg, "chosen_on": "FIT (max FIT recall; ties R1v1 < R1lda < R1c; X arms preferred over own-t1 arms when both pass FIT)", "fit_neg_cap": FIT_NEG_CAP, "extended_negative_sample": int(min(xs_n, st.n)) if use_x else 0},
+               "per_construction_pass_counts": {n: {"pass_fit": sum(1 for r in per_token if ((r.get("constructions") or {}).get(n) or {}).get("point") is not None), "pass_hold": sum(1 for r in per_token if ((r.get("constructions") or {}).get(n) or {}).get("hold") and r["constructions"][n]["hold"].get("keep"))} for n in constructions},
+               "near_constant_direction": {"CV_h_c": round(cv_c, 4), "used_for_R1c": use_c}, "rules": {"precision_min": PRECISION_MIN, "recall_min": RECALL_MIN, "min_tp_fit": MIN_TP_FIT, "min_fit_pos": min_fit_pos, "min_fit_neg": min_fit_neg, "chosen_on": "FIT (max FIT recall; ties R1v1 < R1lda < R1c; X arms preferred over own-t1 arms when both pass FIT)", "fit_neg_cap": FIT_NEG_CAP, "extended_negative_sample": int(min(xs_n, st.n)) if xs_n else 0},
                "tokens_sha256": st.out_json.get("tokens_sha256"), "eval_split": "HOLD", "elapsed_s": round(time.time() - t0, 1)}
+    summary["joint"] = joint_check(st, kept, U_keep) if kept else {"note": "no kept tokens"}
+    ids_k = np.array([r["new_id"] for r in kept], dtype=np.int64)
     if kept:
-        summary["joint"] = joint_check(st, kept, U_keep)
-        ids_k = np.array([r["new_id"] for r in kept], dtype=np.int64)
         np.savez(out / "rows_U_kept.npz", ids=ids_k, U_out=np.stack([U_keep[int(a)] for a in ids_k]).astype(np.float32))
     gate = {"summary": summary, "per_token": per_token, "store": {k: st.out_json[k] for k in ("corpus", "corpus_sha256", "tokens", "tokens_sha256", "split", "candidate_positions", "pairs", "near_tie_positions_excluded", "reservoir_argmax_positions")}}
     (out / "output_gate.json").write_text(json.dumps(gate, indent=1, ensure_ascii=False, default=float))
@@ -430,12 +441,13 @@ def gate_arms(blocks_own, blocks_ext, dc, n_own_rows, E0, t1, D, dev, j, names, 
     else:
         ext_H = torch.zeros((0, D), dtype=torch.bfloat16, device=dev); ext_z = torch.zeros((0,), device=dev); ext_y = torch.zeros((0,), dtype=torch.long, device=dev); ext_spl = ext_y; dc_ext = dc_np
     y = torch.cat([own_y, ext_y]); fit = torch.cat([own_spl == 0, ext_spl == 0])
-    fit_rows = fit & (y >= 0)  # invalidated rows (y = -1) are neither fitted nor evaluated
-    n_nf = int(((y == 0) & fit_rows).sum())
-    if n_nf > FIT_NEG_CAP:  # bound the fitting set: keep every positive, subsample the FIT negatives (seeded)
-        neg_fit = np.nonzero((fit.cpu().numpy()) & (y.cpu().numpy() == 0))[0]
+    eval_fit = fit & (y >= 0)  # every FIT row is EVALUATED (precision over all FIT negatives); invalidated rows (y = -1) never are
+    fit_rows = eval_fit.clone()
+    n_nf = int(((y == 0) & eval_fit).sum())
+    if n_nf > FIT_NEG_CAP:  # bound the FITTING set only: keep every positive, subsample the FIT negatives (seeded) — P51
+        neg_fit = np.nonzero(eval_fit.cpu().numpy() & (y.cpu().numpy() == 0))[0]
         keep = np.sort(np.random.default_rng(j).choice(neg_fit, FIT_NEG_CAP, replace=False))
-        fit_rows = torch.zeros_like(fit); fit_rows[torch.from_numpy(keep).cuda()] = True
+        fit_rows = (y == 1) & eval_fit; fit_rows[torch.from_numpy(keep).cuda()] = True
     fi = fit_rows.nonzero().flatten()
     Hf = torch.cat([own_H[fi[fi < n_own]], ext_H[fi[fi >= n_own] - n_own]]); yf = y[fi]
     pos_f = yf == 1
@@ -452,12 +464,12 @@ def gate_arms(blocks_own, blocks_ext, dc, n_own_rows, E0, t1, D, dev, j, names, 
         if "R1lda" in names:
             ws["R1lda"] = w_lda
     del Hf
-    blocks = [(own_H, own_z, own_y, fit_rows[:n_own])] + ([(ext_H, ext_z, ext_y, fit_rows[n_own:])] if ext_H.shape[0] else [])
+    blocks = [(own_H, own_z, own_y, eval_fit[:n_own])] + ([(ext_H, ext_z, ext_y, eval_fit[n_own:])] if ext_H.shape[0] else [])
     out = {}
     best = (None, None, None)
     for name in list(ws) + (["R1c"] if use_c else []):
         if name == "R1c":
-            base_w = w_lda; r0 = (own_H @ base_w.to(torch.bfloat16)).float(); sd = float(r0[(own_y == 1) & fit[:n_own]].std()) or 1.0
+            base_w = w_lda; r0 = (own_H @ base_w.to(torch.bfloat16)).float(); sd = float(r0[(own_y == 1) & eval_fit[:n_own]].std()) or 1.0
             res = {}
             for phi in R1C_PHI:
                 pt, hd, inf = sweep_fit(blocks, E0, t1, shift_w(base_w, phi, sd, c, hc_mean))
@@ -550,7 +562,7 @@ def relayout(out: Path, chunk: int = 65536) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["build", "evaluate", "relayout"])
+    ap.add_argument("cmd", choices=["build", "evaluate", "relayout", "summarize"])
     ap.add_argument("--corpus", default="runs/p5_select_greedy")
     ap.add_argument("--tokens", default="runs/p3/TS3-2982/tokens.json")
     ap.add_argument("--out", default="runs/p5/output_gate")
@@ -568,6 +580,16 @@ def main() -> None:
         build(ROOT / args.corpus, ROOT / args.tokens, out, ROOT / args.split, args.limit_docs, args.longest)
     elif args.cmd == "relayout":
         relayout(out)
+    elif args.cmd == "summarize":  # P50: rebuild output_gate.json from per_token.json + U_keep.npz (no model needed except the joint check)
+        import torch
+
+        torch.backends.cuda.matmul.allow_tf32 = True
+        st = Store(out)
+        per_token = json.loads((out / "per_token.json").read_text())
+        kept = [r for r in per_token if r.get("status") == "kept"]
+        uk = np.load(out / "U_keep.npz")
+        U_keep = {int(a): uk["U"][i] for i, a in enumerate(uk["ids"])}
+        summarize(st, out, per_token, kept, U_keep, [n for n in ("R1v1", "R1lda", "R1c", "R1v1X", "R1ldaX") if any(n in (r.get("constructions") or {}) for r in per_token)], args.min_fit_pos, args.min_fit_neg, None, False, 0.0, 0)
     else:
         evaluate(out, [c for c in args.constructions.split(",") if c], args.min_fit_pos, args.min_fit_neg, args.limit, args.xs_n)
 
