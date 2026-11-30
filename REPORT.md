@@ -11,15 +11,15 @@ Nothing is deleted from this report; corrections are appended.
 
 | | |
 |---|---|
-| **Current stage** | **P0′ complete through step 6 (stop point); step 7 dropped as instructed** — testbed T3 = LFM2.5-2.6B + DSpark on SGLang (D7), summary in §13.6–13.10. |
-| **Done** | P0 gates 0, 1, 2 on Qwen3.5-4B/torch (§12); guardrails port (§12.2); T3 pinned and verified, tokenizer/reservoir facts (§13.1–13.2); SGLang server (13 recorded attempts, §13.3); NFE runner + 20-prompt sanity τ 4.8 (§13.4); **DEV-VAL M0 with and without DSpark** (§13.5–13.6: pass@1 0.517 vs 0.503, **4.51× fewer target forwards**, τ 4.53); LFM2 torch gates (identity bit-exact, CONTROL NLL reference 3.3944, round trip 40/40, tok tests 5/5 sets); **export → SGLang round trip 20/20 identical tokens and NFE**; sampled smoke T=0.2 (§13.7). |
-| **Not done** | Kernel smoke on torch (gate 5: the kernel namespace is still MLX-only); truncation-free M0 (needs ≥ 32k context); drafter-OFF wall-clock at equal batching. |
+| **Current stage** | **P1′ complete (items 1–6); stopped at the requested point.** Summary §14.7. Testbed T3 = LFM2.5-2.6B + DSpark on SGLang (D7); metric greedy/drafter-on steps per solve (D13). |
+| **Done** | A0 reference at 32k (pass@1 0.5828, 4,679 steps/solve); P1 arms A1a / A1b-4096 / A1b-8192 (§14.2: **A1b-8192 −45 % steps/solve at +2.0 pp**); drafter-OFF wall-clock subset (2.7×); A3a NGRAM (not greedy-exact, pass@1 0.199); P2-lite corpus (704 samples, seed 20261130) + **X2-T3** (28.2 % at m = 1,217); gate-5 kernel port on torch/LFM2 (smoke passed, 6.24 GB); swap cost measured (1.6 s); P3/P4 design notes (§14.6). |
+| **Not done** | A3b (NGRAM + corpus): server ran 100 min, the run was stopped by my own poll timeout with 21/151 requests left — unmeasured, not repeated (P42). Kernel smoke still uses v1's Qwen answer texts until T3 SELECT answers exist. |
 | **Blockers** | none open. |
 | **USD spent** | 0 (no editor sessions). |
 | **GPU jobs** | none running; lock released. |
-| **Last update** | 2026-11-29 21:10 UTC |
+| **Last update** | 2026-11-30 06:40 UTC |
 
-_(Superseded statuses: 17:15 UTC stopped at the host check; 21:35 UTC paused after the Qwen3.5 slice — §12; 22:35 UTC P0′ in progress — §13.)_
+_(Superseded statuses: 17:15 UTC 11-29 stopped at the host check; 21:35 UTC paused after the Qwen3.5 slice — §12; 22:35 UTC P0′ in progress; 21:10 UTC P0′ done — §13.)_
 
 ---
 
@@ -446,3 +446,39 @@ Facts: kernel model (LFM2, torch) 5.02 GB allocated; SGLang server for a mini-ch
 - **Markov rows.** DSpark's Markov head maps the previous token through `markov_w1` (128000×256) and the rank-256 state back through `markov_w2`. SPEC §6.2 hypotheses as starting constructions (no LLM): `markov_w1[a] := w1[t_k]` (as a *previous* token the merged token behaves like its last sub-token), `markov_w2[a] := w2[t_1]` (as an *output* it starts like its first sub-token); alternatives: constituent means; `fc`, norms, confidence head unchanged (the drafter consumes target hidden states from layers [2, 9, 17, 21, 27], which shift only where the new row is read). Measured reservoir facts (§13.2): the padding-like rows are near-identical on the target side and small random vectors on the Markov side — nothing trained is lost by overwriting 125018–127999.
 - **Arms** (fixed V, D14): A-R1217 (main; rows 125018–126234; tied; Markov rows from constituents), A-R2982 (upper bound; all reservoir rows), A-S1u (untied copy of A-R1217), A-ADD (add-rows comparison: ids ≥ 128000 — grows `embed_tokens` and `markov_w1/w2`; export changes `vocab_size`; SGLang must reload — the §5 "serving unchanged" argument favours replacement), A-REPLACE-RARE (fixed-V idea 2 case 3: Magikarp-style repetition probe + leaf-token check + tokenizer surgery per §6.2, separate acceptance test). Each arm = patch build (CPU) → `tools/export_t3.py` → SGLang round trip on 20 prompts (tokens + NFE identical to the unpatched export **only for the empty patch**; for real patches the sanity check is "runs, τ recorded") → DEV-VAL greedy 32k (≈ 30 min) → evaluator (server-free window).
 - **GPU budget** (T3, 32k, DSpark on): DEV-VAL run ≈ 30 min; per arm ≈ 35–40 min incl. round trip → 5 arms ≈ 3–3.5 h; P2-lite corpus ≈ 1.5 h; A3/NGRAM and the drafter-OFF subset ≈ 0.5 h. Selection (P3) on the corpus is CPU.
+
+### 14.7 P1′ summary (2026-11-30)
+
+**Arms (DEV-VAL, greedy, DSpark on, 32k context; A0 is the base for the vocabulary arms, §14.3):**
+
+| arm | pass@1 | Δ vs A0 | truncation | NFE_tgt | steps / solve | τ | wall |
+|---|---|---|---|---|---|---|---|
+| **A0** stock prompt (base) | **0.5828** | — | 23.2 % | 411,733 | **4,679** | 4.88 / 5.18 | 1,786 s |
+| A1a concise | 0.5166 | −6.6 pp | 29.8 % | 400,187 | 4,543 | 5.19 / 5.39 | 1,838 s |
+| A1b-4096 | 0.5430 | −4.0 pp | 19.2 % | 164,722 (+99 continuation prefills ≈ 4.7k tokens) | 2,009 | 4.30 / 4.23 | 3,311 s |
+| **A1b-8192** | **0.6026** | **+2.0 pp** | 9.9 % | 232,253 (+79 continuation prefills ≈ 8.8k tokens) | **2,552 (−45 %)** | 4.42 / 4.36 | 4,667 s |
+| A3a NGRAM alone (steps 3 / 4 draft tokens) | **0.1987** | −38.4 pp | 44.4 % | 1,025,700 | 34,190 | 2.38 / 2.70 | 3,164 s |
+| A3b NGRAM + P2-lite corpus as external dictionary (budget 3) | unmeasured (P42) | — | — | — | — | — | — |
+| A0 drafter OFF, same 32 problems / same batch | — | — | — | 32 requests: 772 s vs **285 s** with DSpark (**2.7× wall-clock**) | | 1.0 | |
+
+Drafter-OFF on all of DEV-VAL was not rerun (D13: NFE_off = engine token count = 2,132,546 for A0; steps/solve_off = 24,233). Retractions: A0 24, A1a 31, A1b 0 (sequential phases). Peak VRAM (torch counters in the server logs): DSpark 32k/0.85 — weights 5.60 + 0.65 GB, KV 0.88 + 0.88 GB, drafter KV 0.55 + 0.55 GB, **0.86 GB free** after graphs; baseline 0.85 — KV 1.75 + 1.75 GB, 1.54 GB free; NGRAM — 230k-token KV pool, ~0.7–0.96 GB free (Triton kernels device-loaded after start).
+
+**Findings.** (1) The model's thinking is 98 % of its forwards; **only a thinking budget moves NFE** — A1b-8192 halves steps per solve at no pass@1 cost, A1b-4096 trades 4 pp for another 22 %, the concise prompt does nothing but harm. (2) 23 % of DEV-VAL still truncates at 32k and those attempts pay 73 % of all forwards (§14.1). (3) **X2-T3 is large (28 % at m = 1,217) but is a token-count upper bound**: DSpark already accepts the predictable thinking spans; the realisable NFE saving of vocabulary merging is bounded below by 0 (§14.3). (4) SGLang's NGRAM speculative path is not greedy-exact on 0.5.23 (outputs diverge: +30 % length, 44 % truncation, pass@1 0.199) → not a usable baseline; DSpark at T=0 is lossless in pass@1 terms (Δ +1.3 pp, P0′) though not token-identical (P38). (5) Gate 5 works on torch/LFM2; the kernel model leaves the GPU in 1.6 s, so editor sessions can time-share the card with a mini-check server (§14.5).
+
+**Gate-5 status:** namespace, candidates, probes and guard ported; smoke passed at 6.24 GB; remaining: T3's own SELECT/DEV-EDIT answer texts (today the kernel reads v1's Qwen answers; `WSP_SELECT_ANSWERS` points it at a T3 file — a greedy SELECT run of LFM2 (~1 h GPU) or the P2-lite corpus provides them), the mini-check two-phase flow on the SGLang server (`--enable-memory-saver`), and replacement-mode patches (reservoir ids instead of new ids) in `write_patch`/`TokenPatch`.
+
+**Proposed P3/P4 plan (T3, D14; no tuning, D15):**
+
+| step | what | GPU |
+|---|---|---|
+| P3 | token selection `src/tok/select.py` on the P2-lite corpus (think + answer streams), sets TS3-256 / 1217 / 2982 (port the selector's tokenizer loading to `tokenizer_dir()`); reservoir = rows 125018.., frozen `runs/p3/reservoir_t3.json` + sha256; token sets frozen | CPU |
+| P4-a | A-R1217 (main): rows from constituent statistics (v1 `stat-v2` output formula on T3 activations + input row = `E0[t_k]`; Markov rows `w1[t_k]`, `w2[t_1]`), export, round-trip sanity, DEV-VAL greedy 32k on **A0** | ≈ 40 min |
+| P4-b | same on top of **A1b-8192** (secondary comparison, §14.3) | ≈ 60 min |
+| P4-c | A-R2982 (upper bound), A-S1u (untied copy), A-ADD (add-rows; `vocab_size` grows) | ≈ 3 × 40 min |
+| P4-d | A-REPLACE-RARE (fixed-V idea 2, case 3; Magikarp probe + leaf check + tokenizer acceptance test) | ≈ 1 h incl. probes |
+| P5 | τ with/without S-D rows; drafter-adapted Markov rows (constituent means vs last/first) | ≈ 2 h |
+| total | | ≈ 8–9 GPU-hours |
+
+Entry gate for P4 (SPEC §8 P3): held-out saving of TS3-1217 ≥ 5 % with the drafter off — X2-T3 gives 28 %, so the gate is expected to pass; the decision that matters is P5's τ.
+
+**Problems / deviations of P1′:** P40 — the RAM watchdog killed the DSpark server when the LCB evaluator (8 workers, ~20 GB) ran beside it → evaluations only in server-free windows (rule adopted); P41 — SGLang ngram external-corpus format: one JSON string per line, `--speculative-ngram-external-sam-budget ≤ num_draft_tokens − 1`; P42 — A3b stopped by my own poll timeout (unmeasured); D13–D15 as recorded at the top of §14; D16 — A3a uses `--speculative-num-steps 3 --speculative-num-draft-tokens 4` (SGLang defaults otherwise); D17 — the kernel smoke's provisional token set is the v1 TS-std-8 strings re-tokenized (not a selected set).

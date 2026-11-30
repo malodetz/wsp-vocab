@@ -1,0 +1,4 @@
+[2026-11-30 07:45:35] start {"engine": "sglang", "part": "dev_val", "n_problems": 151, "max_old_tokens": 0, "decoding": "greedy (temperature 0)", "batch": "batched requests in chunks of 32 (server max_running_requests)"} spec=NGRAM
+[2026-11-30 08:10:23] chunk 1: 32 requests in 1488 s
+[2026-11-30 08:40:19] chunk 2: 32 requests in 1796 s
+[2026-11-30 09:15:22] chunk 3: 32 requests in 2103 s

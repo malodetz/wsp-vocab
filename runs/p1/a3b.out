@@ -1,0 +1,39 @@
+[2026-11-30 07:45:35] start {"engine": "sglang", "part": "dev_val", "n_problems": 151, "max_old_tokens": 0, "decoding": "greedy (temperature 0)", "batch": "batched requests in chunks of 32 (server max_running_requests)"} spec=NGRAM
+[2026-11-30 08:10:23] chunk 1: 32 requests in 1488 s
+[2026-11-30 08:40:19] chunk 2: 32 requests in 1796 s
+[2026-11-30 09:15:22] chunk 3: 32 requests in 2103 s
+Traceback (most recent call last):
+  File "/home/grey/wsp-vocab/src/eval/sglang_run.py", line 333, in <module>
+    main()
+  File "/home/grey/wsp-vocab/src/eval/sglang_run.py", line 242, in main
+    out = post(f"{args.url}/generate", {"input_ids": [p["prompt_token_ids"] for p in chunk], "sampling_params": [{**sp, "max_new_tokens": per_req_cap(len(p["prompt_token_ids"]))} for p in chunk]})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/src/eval/sglang_run.py", line 88, in post
+    return json.loads(urllib.request.urlopen(req, timeout=timeout).read())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 515, in open
+    response = self._open(req, data)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 532, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1373, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/urllib/request.py", line 1348, in do_open
+    r = h.getresponse()
+        ^^^^^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/http/client.py", line 1430, in getresponse
+    response.begin()
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/http/client.py", line 331, in begin
+    version, status, reason = self._read_status()
+                              ^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/http/client.py", line 300, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+http.client.RemoteDisconnected: Remote end closed connection without response
