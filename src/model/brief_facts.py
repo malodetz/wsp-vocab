@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -26,7 +27,7 @@ def main() -> None:
     assert facts["3.4.1"]["embedding_rows_V"] == V and facts["3.4.1"]["hidden_d"] == D and facts["3.4.2"]["logits_equals_h_dot_Et_max_abs_diff_bf16"] == 0.0
     print(json.dumps({
         "model": "Qwen/Qwen3.5-4B (text backbone, bf16, MLX)", "n_params": f"{n_params:,}", "d": D, "V": V, "tied": "tied (logits = h @ E^T, no bias; verified numerically)",
-        "m": patch.m, "k_by_token": {str(i): len(s) for i, s in patch.seq_of.items()}, "token_texts": json.dumps(texts, ensure_ascii=False), "environment": describe_environment(),
+        "m": patch.m, "k_by_token": {str(i): len(s) for i, s in patch.seq_of.items()}, "token_texts": json.dumps(texts, ensure_ascii=False), "environment": describe_environment(os.environ.get("WSP_KERNEL_MODEL", "qwen35")),
     }, ensure_ascii=False))
 
 

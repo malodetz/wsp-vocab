@@ -40,47 +40,75 @@
     "cross_check_first5": [
       {
         "question_id": "3261",
+        "len_gen_ids": null,
         "len_tokenize_text": 18009,
+        "out_tokens_expanded": null,
         "completion_tokens": 18010,
         "spec_verify_ct": 3878,
         "verify_le_committed": true,
-        "completion_minus_text_tokens": 1
+        "completion_minus_gen_ids": 1,
+        "completion_minus_text_tokens": 1,
+        "canonical_reencode_gap": null
       },
       {
         "question_id": "3279",
+        "len_gen_ids": null,
         "len_tokenize_text": 3006,
+        "out_tokens_expanded": null,
         "completion_tokens": 3007,
         "spec_verify_ct": 624,
         "verify_le_committed": true,
-        "completion_minus_text_tokens": 1
+        "completion_minus_gen_ids": 1,
+        "completion_minus_text_tokens": 1,
+        "canonical_reencode_gap": null
       },
       {
         "question_id": "3299",
+        "len_gen_ids": null,
         "len_tokenize_text": 32250,
+        "out_tokens_expanded": null,
         "completion_tokens": 32250,
         "spec_verify_ct": 6382,
         "verify_le_committed": true,
-        "completion_minus_text_tokens": 0
+        "completion_minus_gen_ids": 0,
+        "completion_minus_text_tokens": 0,
+        "canonical_reencode_gap": null
       },
       {
         "question_id": "3312",
+        "len_gen_ids": null,
         "len_tokenize_text": 803,
+        "out_tokens_expanded": null,
         "completion_tokens": 804,
         "spec_verify_ct": 173,
         "verify_le_committed": true,
-        "completion_minus_text_tokens": 1
+        "completion_minus_gen_ids": 1,
+        "completion_minus_text_tokens": 1,
+        "canonical_reencode_gap": null
       },
       {
         "question_id": "abc338_a",
+        "len_gen_ids": null,
         "len_tokenize_text": 1721,
+        "out_tokens_expanded": null,
         "completion_tokens": 1722,
         "spec_verify_ct": 362,
         "verify_le_committed": true,
-        "completion_minus_text_tokens": 1
+        "completion_minus_gen_ids": 1,
+        "completion_minus_text_tokens": 1,
+        "canonical_reencode_gap": null
       }
     ],
-    "cross_check_ok": true,
-    "completion_tokens_include_eos": true
+    "cross_check_ok": false,
+    "completion_tokens_include_eos": true,
+    "cross_check_rule": "P5' step 0c (patch-aware, recomputed): completion_tokens == len(output_ids) [+1 at EOS] for every request and spec_verify_ct <= completion_tokens",
+    "canonical_reencode_gap_first5": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
   },
   "retractions_total": 8,
   "forced_continuations": 0,

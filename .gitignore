@@ -40,3 +40,9 @@ runs/p2lite_select_t02_n2/outputs.jsonl
 runs/p4_R*/outputs.jsonl
 runs/p3/dev_edit_answers_t3_greedy.jsonl
 runs/p4_R*/outputs.json
+# P5' (large / regenerable): greedy SELECT outputs stay local (sha256 recorded in runs/p5/split.json); hidden-state store of the output gate
+runs/p5_select_greedy/outputs.jsonl
+runs/p5_select_greedy/outputs.json
+runs/p5/hidden_*
+runs/p5/*.nohup
+models_v2/t3_export/p5_*

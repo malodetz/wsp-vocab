@@ -119,6 +119,21 @@ def extract_code_thinking(text: str) -> str:
     return extract_code_openai_chat(answer)
 
 
+def cross_check_row(r: dict) -> dict:
+    """P5' step 0c (patch-aware): the engine's committed-token count vs the returned output ids (the real check) and vs the
+    BPE-canonical re-encoding of the decoded text (informational)."""
+    g = r.get("gen_ids")
+    n_g = len(g) if g else None
+    base_len = n_g if n_g is not None else r["out_tokens_T0"]
+    return {"question_id": r["question_id"], "len_gen_ids": n_g, "len_tokenize_text": r["out_tokens_T0"], "out_tokens_expanded": r.get("out_tokens_expanded"), "completion_tokens": r["out_tokens"], "spec_verify_ct": r["nfe"]["spec_verify_ct"],
+            "verify_le_committed": (r["nfe"]["spec_verify_ct"] is None) or (r["nfe"]["spec_verify_ct"] <= r["out_tokens"]), "completion_minus_gen_ids": (r["out_tokens"] - base_len) if base_len is not None else None,
+            "completion_minus_text_tokens": r["out_tokens"] - r["out_tokens_T0"], "canonical_reencode_gap": (r["out_tokens_expanded"] - r["out_tokens_T0"]) if r.get("out_tokens_expanded") is not None else None}
+
+
+def cross_check_ok(xc: list[dict]) -> bool:
+    return all(((x["completion_minus_gen_ids"] in (0, 1)) if x["completion_minus_gen_ids"] is not None else True) and x["verify_le_committed"] for x in xc)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-id", required=True)
@@ -135,6 +150,7 @@ def main() -> None:
     ap.add_argument("--server-log", default=None, help="server log path, to count retractions/preemptions during the run")
     ap.add_argument("--patch", default=None, help="D20: tokens.json of a (replace-mode) token set; outputs are decoded client-side with the patched decoder (server must run with --skip-tokenizer-init)")
     ap.add_argument("--m0-run", default=None, help="run id of the stock-prompt M0 on the same part, for spurious-emission classification (default: lfm2_a0_<part>_ctx32k)")
+    ap.add_argument("--output-gate", default=None, help="P5' D21 (ii): output-gate result (runs/p5/output_gate.json or a directory holding one) of the exported patch, for the offline teacher-forced false-emission rate")
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--n", type=int, default=1, help="samples per problem (sampled smoke: 2)")
     ap.add_argument("--top-p", type=float, default=1.0)
@@ -278,9 +294,10 @@ def main() -> None:
         else:
             text = r["text"]
         n_merged = int(sum(1 for t in (ids_out or []) if t in patch.seq_of)) if patch else 0
+        n_expanded = len(patch.expand(list(ids_out))) if (patch and ids_out is not None) else n_tok
         opportunities = 0
         if patch and ids_out is not None:
-            opportunities = int(sum(1 for t in patch.replace(patch.expand(list(ids_out))) if t in patch.seq_of))  # re-encode of the decoded text = merge opportunities
+            opportunities = int(sum(1 for t in patch.replace(patch.expand(list(ids_out))) if t in patch.seq_of))  # re-encode of the expanded ids = merge opportunities
         finish = "eos" if mi["finish_reason"]["type"] == "stop" else "length"
         n_tok = int(mi["completion_tokens"])
         verify = mi.get("spec_verify_ct")
@@ -292,7 +309,7 @@ def main() -> None:
             syntax_ok = False
         rows.append({
             "question_id": p["question_id"], "prompt_tokens": int(mi["prompt_tokens"]), "in_tokens": int(mi["prompt_tokens"]), "out_tokens": n_tok,
-            "out_tokens_T0": len(tok.encode(text, add_special_tokens=False)), "finish": finish, "truncated": finish == "length", "stop_reason": mi["finish_reason"],
+            "out_tokens_T0": len(tok.encode(text, add_special_tokens=False)), "out_tokens_expanded": n_expanded, "finish": finish, "truncated": finish == "length", "stop_reason": mi["finish_reason"],
             "text": text, "code": code, "syntax_ok": syntax_ok, "n_gen_ids_ge_used": None, "gen_ids": list(ids_out) if ids_out is not None else None,
             "n_merged_emitted": n_merged, "merge_opportunities": opportunities, "use_rate": (n_merged / opportunities) if opportunities else None,
             "bytes": len(text.encode("utf-8")), "bytes_per_fwd": (len(text.encode("utf-8")) / int(mi["spec_verify_ct"] if mi.get("spec_verify_ct") is not None else mi["completion_tokens"])),
@@ -312,9 +329,13 @@ def main() -> None:
     nfe = [r["nfe"]["nfe_tgt"] for r in rows]
     taus = [r["nfe"]["tau"] for r in rows if r["nfe"]["tau"] is not None]
     tot_tok, tot_nfe = sum(steps), sum(nfe)
-    # cross-check on the first 5 prompts: tokenised text length vs completion_tokens (the engine counts the EOS token as
-    # committed, so completion == len(text tokens) [+ 1 at EOS]); verify count <= committed tokens
-    xc = [{"question_id": r["question_id"], "len_tokenize_text": r["out_tokens_T0"], "completion_tokens": r["out_tokens"], "spec_verify_ct": r["nfe"]["spec_verify_ct"], "verify_le_committed": (r["nfe"]["spec_verify_ct"] is None) or (r["nfe"]["spec_verify_ct"] <= r["out_tokens"]), "completion_minus_text_tokens": r["out_tokens"] - r["out_tokens_T0"]} for r in rows[:5]]
+    # cross-check on the first 5 prompts (P5' step 0c, patch-aware): the engine's committed-token count must equal the number of
+    # returned output ids [+ 1 at EOS]; spec_verify_ct <= committed. For patched runs the text-level comparison
+    # (len(tokenize(text)) vs completion_tokens) is NOT a check any more: the decoded text re-encoded by the ORIGINAL tokenizer is the
+    # BPE-canonical segmentation, which can be far shorter than the ids the model actually committed (P4' R1 3312: +8,317, abc338_a:
+    # +11,616 — loops of '2' / ' code' / ',' / ' and' re-encode into longer merges). It is reported as canonical_reencode_gap.
+    xc = [cross_check_row(r) for r in rows[:5]]
+    xc_all_ok = cross_check_ok([cross_check_row(r) for r in rows])
     metrics = {
         "n": len(rows), "label": None, "out_tokens_mean": statistics.mean(steps), "out_tokens_median": statistics.median(steps), "out_tokens_max": max(steps), "out_tokens_total": tot_tok,
         "out_tokens_T0_total": sum(r["out_tokens_T0"] for r in rows), "in_tokens_total": sum(r["in_tokens"] for r in rows),
@@ -331,14 +352,14 @@ def main() -> None:
             "tokens_per_forward_pooled": round(tot_tok / tot_nfe, 4) if tot_nfe else None,
             "engine_wall_s": round(t_gen, 1), "decode_tokens_per_s": round(tot_tok / t_gen, 2), "target_forwards_per_s": round(tot_nfe / t_gen, 2),
             "spec_accept_rate_mean": (statistics.mean([r["nfe"]["spec_accept_rate"] for r in rows if r["nfe"]["spec_accept_rate"] is not None]) if any(r["nfe"]["spec_accept_rate"] is not None for r in rows) else None),
-            "cross_check_first5": xc, "cross_check_ok": all(x["completion_minus_text_tokens"] in (0, 1) and x["verify_le_committed"] for x in xc), "completion_tokens_include_eos": True,
+            "cross_check_first5": xc, "cross_check_ok": xc_all_ok, "cross_check_rule": "P5' step 0c (patch-aware): completion_tokens == len(output_ids) [+1 at EOS] for every request and spec_verify_ct <= completion_tokens; the text-level completion_minus_text_tokens is informational (canonical BPE re-encoding of the decoded text, see canonical_reencode_gap)", "completion_tokens_include_eos": True,
         },
     }
     metrics["retractions_total"] = sum(int(r["nfe"]["num_retractions"] or 0) for r in rows)
     metrics["bytes_per_fwd_mean"] = round(statistics.mean(r["bytes_per_fwd"] for r in rows), 3)
     metrics["bytes_per_fwd_pooled"] = round(sum(r["bytes"] for r in rows) / max(sum(r["nfe"]["nfe_tgt"] for r in rows), 1), 3)
-    if patch is not None:  # D23: use_rate and spurious emissions (v1 rule: an emission before the first divergence from M0 is spurious if M0's text does not contain the sequence there)
-        from src.eval.emissions import classify, first_divergence, spans_from_gen_ids, summarize
+    if patch is not None:  # D23: use_rate and emissions (v1 rule: an emission before the first divergence from M0 is spurious if M0's text does not contain the sequence there); D21 (P5' fix): first-emission precision + offline false-emission rate
+        from src.eval.emissions import classify, first_divergence, offline_false_emission, spans_from_gen_ids, summarize
 
         per_answer = []
         for r in rows:
@@ -351,8 +372,20 @@ def main() -> None:
         per, tot = summarize(per_answer, patch, toktext) if per_answer else ({}, {})
         tot["answers_with_spurious"] = sum(1 for r in rows if r.get("n_spurious_emissions"))
         emitted = sum(r["n_merged_emitted"] for r in rows); opp = sum(r["merge_opportunities"] for r in rows)
+        fe = tot.get("first_emission") or {}
         metrics["merged_tokens"] = {"emitted": emitted, "opportunities": opp, "use_rate_pooled": (emitted / opp) if opp else None, "use_rate_mean": (statistics.mean([r["use_rate"] for r in rows if r["use_rate"] is not None]) if any(r["use_rate"] is not None for r in rows) else None),
-                                    "spurious_emissions": tot.get("spurious"), "correct_emissions": tot.get("correct"), "after_divergence": tot.get("after"), "false_emission_rate": tot.get("false_emission_rate"), "spurious_rate_of_emitted": (tot.get("spurious", 0) / emitted) if emitted else None, "answers_with_spurious": tot.get("answers_with_spurious"), "m0_run": args.m0_run or f"lfm2_a0_{args.part}_ctx32k"}
+                                    "spurious_emissions": tot.get("spurious"), "correct_emissions": tot.get("correct"), "after_divergence": tot.get("after"),
+                                    "first_emission_precision": fe.get("first_emission_precision"), "answers_with_emission": fe.get("n_answers_with_emission"), "first_correct": fe.get("first_correct"), "first_spurious": fe.get("first_spurious"), "per_token_first_spurious": fe.get("per_token_first_spurious"),
+                                    "false_emission_rate": tot.get("false_emission_rate"),
+                                    "spurious_rate_of_emitted": (tot.get("spurious", 0) / emitted) if emitted else None, "spurious_rate_of_emitted_note": "LEGACY (P4' D21): spurious / all emitted merged tokens; every emission after the first divergence is counted in the denominator, so a hijacked arm passed at 0.5 %. Not a criterion any more.",
+                                    "answers_with_spurious": tot.get("answers_with_spurious"), "m0_run": args.m0_run or f"lfm2_a0_{args.part}_ctx32k"}
+        if args.output_gate:  # (ii) offline teacher-forced false-emission rate of the exported rows (must match the patch)
+            og = offline_false_emission(ROOT / args.output_gate, tokens_sha256=(cfg["patch"] or {}).get("sha256"))
+            metrics["merged_tokens"]["offline_false_emission"] = og
+        off = (metrics["merged_tokens"].get("offline_false_emission") or {}).get("false_emission_rate")
+        metrics["d21"] = {"rule": "D21 (P5' corrected, D27): pass@1 vs A0 >= -3 pp AND steps per solve < A0 AND first-emission precision >= 0.99 AND offline teacher-forced false-emission rate <= 0.01 (when an output gate is given); legacy spurious_rate_of_emitted is reported only",
+                          "first_emission_precision": fe.get("first_emission_precision"), "first_emission_ok": (fe.get("first_emission_precision") is not None and fe["first_emission_precision"] >= 0.99),
+                          "offline_false_emission_rate": off, "offline_false_emission_ok": (off is not None and off <= 0.01) if off is not None else None, "pass_at_1_and_steps": "see metrics_eval.json (src/eval/metrics.py vs the A0 run)"}
         with (rdir / "outputs.jsonl").open("w") as f:
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")

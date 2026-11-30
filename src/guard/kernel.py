@@ -12,6 +12,9 @@ JSON-RPC over stdin/stdout. Every result carries minutes_left / checks_left / fo
 Auto-submit (A18d): on time-out or an ABORT file the last patch that passed a probe check is submitted
 (auto_submitted flag), the editor's last message (last_message.md) becomes NOTES.md.
 DEV-VAL and TEST are not present in this process in any form.
+P5' (step 0a / kernel tools): the brief is generated per model + backend (environment_doc(): T3 = LFM2.5-2.6B on torch —
+D=2048, 30 layers, V=128,000, untied S1u rows, no exportable bias, reservoir ids in replace mode); the offline gates of
+P5' steps 2/3 are exposed as namespace tools check_output_precision(patch) and check_input_agreement(patch).
 """
 from __future__ import annotations
 
@@ -157,33 +160,64 @@ class Data:
         }
 
 
-ENVIRONMENT_DOC = {
-    "objects": {
-        "base": "the ORIGINAL model (read-only): base.model (mlx-lm model), base.tok (mlx-lm tokenizer wrapper), base.old_encode(text) -> old-token ids, base.old_decode(ids) -> text, base.prompt_ids(messages) -> chat-templated ids (enable_thinking=False), base.generate(prompt_ids, max_old_tokens) -> greedy generation dict (forward passes of the original model are unlimited; session time is the limit)",
-        "tok": "the PATCHED tokenizer for this session's token set: tok.encode(text) -> ids where each new token replaces its sequence (disabled tokens are never produced), tok.decode(ids), tok.patch (TokenPatch: seq_of {new_id: tuple(old ids)}, id_of, new_ids, m, replace(old_ids), expand(ids), disabled)",
-        "data": "SELECT (visible): data.select (list of problem dicts), data.select_prompts (problem texts), data.select_answer_list (the original model's answers on SELECT), data.code_aux (Python stdlib sources). DEV-EDIT (visible): data.dev_edit (problems), data.dev_edit_answers (original model's answers). No other data exists in the kernel.",
-        "start_rows": "the starting state of the new rows for this session: {'init': label, 'E_in_new': (m x 2560) float32, 'U_new': (m x 2560) float32, 'b': (m,) float32} (S0 start: 'E_new' instead)",
-        "baseline_probe": "dict: per-token DEV-EDIT probe metrics of the START patch (free of charge): keys 'tokens' {new_id: {text, n_probes, calib_out, emit_recall, KL_in_first, KL_in_next8, top1_in_first}}, 'overall' {...}, 'drift_old'",
-        "acts(texts, layers=None, max_tokens=2048, positions=None) / hidden_states(...)": "per-layer hidden states of the ORIGINAL model, teacher-forced on tok.encode(text): float32 numpy copies, ONLY the requested layers and positions (one (n_pos x 2560) array per text; all positions if positions=None): keys 'embed', 0..31, 'final'; 'final' is the normalised state the output matrix multiplies. Example: H = hidden_states(texts, layers=[0, 31], positions=[-1])",
-        "free_memory()": f"releases cached memory and runs the garbage collector; returns rss_gb and the backend's counters before and after (MLX backend: MLX active/cache GB; CUDA backend: VRAM allocated/reserved GB via gc + torch.cuda.empty_cache()). Every tool result carries rss_gb (process memory): wsp_python warns above {MEM_WARN_GB:.1f} GB, refuses new calls above {MEM_REFUSE_GB:.1f} GB, the watchdog aborts the whole session at {WATCHDOG_ABORT_GB:.1f} GB process-tree RSS (defaults 0.70/0.80/0.90 of MemTotal = {MEM_TOTAL_GB:.1f} GB on this host; env-configurable, see src/guard/meminfo.py).",
-        "logits(texts, ids=None, top_k=None, positions=None, max_tokens=2048)": "ORIGINAL-model logits (float32 numpy), one array per text: (T x V), or (T x len(ids)), or top-k values",
-        "fwd_patched(patch, texts, layers=None, positions=None)": "A20: forward passes of the PATCHED model (your candidate rows / body deltas) on SELECT texts ONLY. patch = a patch directory written with write_patch() or a dict {'E_in_new':..., 'U_new':..., 'b':..., 'body_deltas':..., 'disabled': [...]} (any subset; missing pieces come from the start rows). texts: 1..64 strings that must be (slices of) SELECT texts. Returns {'hidden': {layer: [float32 (T x 2560) per text]}, 'logits': [float32 (n_pos x V+m) per text]} with logits at the last position of each text unless positions=[...] (negative indices allowed). Budget: 300 calls per session; every call is logged. Example: r = fwd_patched('p1', data.select_answer_list[:8], layers=[0, 31]); print([x.shape for x in r['hidden'][31]]); print(r['logits'][0][0, -8:])",
-        "seq_positions(new_id=None, limit=2000)": "positions where the new tokens' sequences occur (token level) in SELECT texts: {new_id: [[kind, doc_index, char_start, char_end], ...]} with kind in {'prompt', 'answer', 'aux'}; use get_text(kind, doc_index) to fetch the text. Example: P = seq_positions(); t = get_text(*P[248321][0][:2]); print(t[P[248321][0][2]:P[248321][0][3]])",
-        "get_text(kind, doc_index)": "SELECT text by kind ('prompt' = data.select_prompts, 'answer' = data.select_answer_list, 'aux' = data.code_aux)",
-        "E": "the original embedding matrix (also the tied output matrix), shape (V=248320, D=2560), read-only",
-        "V, D": "248320, 2560",
-        "write_patch(out_dir, E_in_new=None, U_new=None, b=None, E_new=None, body_deltas=None, disabled=None)": "one-call patch builder: writes a patch directory inside your sandbox. S1: E_in_new (m x 2560) input rows and/or U_new output rows, b (m,) bias; S2 additionally body_deltas=[{'tensor': mlx path, 'indices': flat indices, 'values': values}] (<= 0.02% of all parameters); disabled=[new_ids] turns tokens off (masked on output, never produced). Missing pieces default to the start rows. Returns the patch directory path. Example: p = write_patch('p1', E_in_new=start_rows['E_in_new'] + delta, b=start_rows['b'] - 1.0)",
-        "check_durations": "measured durations of the checks (one source of truth): {'probe_min': ..., 'mini_min': ...}",
-        "np, mx, nn, rng": "numpy, mlx.core, mlx.nn, and a seeded numpy generator (np.random.default_rng(seed) is allowed)",
-        "memory": "hidden-state helpers return float32 copies of only what you ask for (layers=, positions=); keep RSS low: del large arrays, call free_memory()",
-        "builtins": "len range enumerate zip map filter list tuple dict set frozenset int float str bool sum min max abs round sorted reversed any all print Exception ValueError TypeError RuntimeError AssertionError ArithmeticError IndexError KeyError iter next slice divmod pow complex callable repr hasattr isinstance type dir help getattr vars object super classmethod staticmethod property issubclass id hash format",
-    },
-    "rules": "Blocked (statically and dynamically): autograd, optimisers, lstsq/solve/pinv/inv, sklearn, scipy.optimize, files, network, processes. Allowed: SVD/QR/eigh/det/matrix_rank/norm of numpy.linalg, classes and functions, attribute assignment on your own objects, seeded numpy.random. The patched model runs on DEV-EDIT ONLY through wsp_check; patched forward passes on SELECT through fwd_patched (budgeted).",
+MODEL_FACTS = {  # brief facts per base model (P5' step 0a: the brief must describe the model the session actually runs on)
+    "lfm2": {"name": "LiquidAI/LFM2.5-2.6B @7141b56 (T3 testbed, D7)", "V": 128_000, "D": 2048, "n_layers": 30, "tied": True, "bias": False,
+             "layers_doc": "keys 'embed', 0..29, 'final'", "reservoir": "125018..127999 (2,982 untrained padding rows; the session's new ids are reservoir ids = replace mode)",
+             "extra": "untied scope S1u (D18): the export writes a SEPARATE lm_head.weight, so U_new and E_in_new are independent rows although base.E is tied"},
+    "qwen35": {"name": "Qwen/Qwen3.5-4B @851bf6e (v1 continuity reference)", "V": 248_320, "D": 2560, "n_layers": 32, "tied": True, "bias": True,
+               "layers_doc": "keys 'embed', 0..31, 'final'", "reservoir": "v1 add-rows mode: new ids V, V+1, ...", "extra": "bias b is exportable on the v1 harness"},
 }
 
 
-def describe_environment() -> dict:
-    return ENVIRONMENT_DOC
+def environment_doc(model: str = "lfm2", backend: str | None = None) -> dict:
+    """The kernel brief (objects / rules) for one model + backend. P5' step 0a: T3-aware — D=2048, 30 layers, V=128,000,
+    untied S1u rows, NO exportable bias (b must be all zero; tools/export_t3.py refuses non-zero b), torch backend
+    (no mlx text). The v1 Qwen/mlx wording survives only for model='qwen35'."""
+    f = MODEL_FACTS[model if model in MODEL_FACTS else "qwen35"]
+    if backend is None:
+        from src.backend import current_backend
+
+        backend = current_backend()
+    D, V, n = f["D"], f["V"], f["n_layers"]
+    torch = backend == "torch"
+    bias_doc = ("b (m,) bias — NOT exportable on this model (the head has no bias): omit it or keep it all-zero; tools/export_t3.py refuses non-zero b" if not f["bias"]
+                else "b (m,) bias")
+    tensor_path = (f"torch parameter path, short form accepted, e.g. '{'model.layers.0.ffn_norm.weight' if model == 'lfm2' else 'layers.0.input_layernorm.weight'}'" if torch else "mlx path")
+    mods = ("numpy, torch (module `th`), and a seeded numpy generator (np.random.default_rng(seed) is allowed)" if torch
+            else "numpy, mlx.core, mlx.nn, and a seeded numpy generator (np.random.default_rng(seed) is allowed)")
+    return {
+        "model": f["name"], "backend": backend, "V": V, "D": D, "n_layers": n, "tied": f["tied"], "reservoir": f["reservoir"], "note": f["extra"],
+        "objects": {
+            "base": f"the ORIGINAL model (read-only): base.model ({'HF Lfm2ForCausalLM on torch' if torch else 'mlx-lm model'}), base.hf (tokenizers.Tokenizer), base.old_encode(text) -> old-token ids, base.old_decode(ids) -> text, base.prompt_ids(messages) -> chat-templated ids ({'the LFM2.5 template ends with <think>: the model always thinks' if model == 'lfm2' else 'enable_thinking=False'}), base.logits(ids) / base.hidden(ids), base.generate(prompt_ids, max_old_tokens) -> greedy generation dict (forward passes of the original model are unlimited; session time is the limit)",
+            "tok": "the PATCHED tokenizer for this session's token set: tok.encode(text) -> ids where each new token replaces its sequence (disabled tokens are never produced), tok.decode(ids), tok.patch (TokenPatch: seq_of {new_id: tuple(old ids)}, id_of, new_ids, m, replace(old_ids), expand(ids), disabled)",
+            "data": "SELECT (visible): data.select (list of problem dicts), data.select_prompts (problem texts), data.select_answer_list (the original model's answers on SELECT), data.code_aux (Python stdlib sources). DEV-EDIT (visible): data.dev_edit (problems), data.dev_edit_answers (original model's answers). No other data exists in the kernel.",
+            "start_rows": f"the starting state of the new rows for this session: {{'init': label, 'E_in_new': (m x {D}) float32, 'U_new': (m x {D}) float32, 'b': (m,) float32 (all zero on a model without head bias)}} (S0 start: 'E_new' instead)",
+            "baseline_probe": "dict: per-token DEV-EDIT probe metrics of the START patch (free of charge): keys 'tokens' {new_id: {text, n_probes, calib_out, emit_recall, KL_in_first, KL_in_next8, top1_in_first}}, 'overall' {...}, 'drift_old'",
+            "acts(texts, layers=None, max_tokens=2048, positions=None) / hidden_states(...)": f"per-layer hidden states of the ORIGINAL model, teacher-forced on tok.encode(text): float32 numpy copies, ONLY the requested layers and positions (one (n_pos x {D}) array per text; all positions if positions=None): {f['layers_doc']}; 'final' is the normalised state the output matrix multiplies. Example: H = hidden_states(texts, layers=[0, {n - 1}], positions=[-1])",
+            "free_memory()": f"releases cached memory and runs the garbage collector; returns rss_gb and the backend's counters before and after (torch: VRAM allocated/reserved GB via gc + torch.cuda.empty_cache(); mlx: MLX active/cache GB). Every tool result carries rss_gb (process memory): wsp_python warns above {MEM_WARN_GB:.1f} GB, refuses new calls above {MEM_REFUSE_GB:.1f} GB, the watchdog aborts the whole session at {WATCHDOG_ABORT_GB:.1f} GB process-tree RSS (defaults 0.70/0.80/0.90 of MemTotal = {MEM_TOTAL_GB:.1f} GB on this host; env-configurable, see src/guard/meminfo.py).",
+            "logits(texts, ids=None, top_k=None, positions=None, max_tokens=2048)": "ORIGINAL-model logits (float32 numpy), one array per text: (T x V), or (T x len(ids)), or top-k values",
+            "fwd_patched(patch, texts, layers=None, positions=None)": f"A20: forward passes of the PATCHED model (your candidate rows / body deltas) on SELECT texts ONLY. patch = a patch directory written with write_patch() or a dict {{'E_in_new':..., 'U_new':..., 'b':..., 'body_deltas':..., 'disabled': [...]}} (any subset; missing pieces come from the start rows). texts: 1..64 strings that must be (slices of) SELECT texts. Returns {{'hidden': {{layer: [float32 (T x {D}) per text]}}, 'logits': [float32 (n_pos x V) per text]}} with logits at the last position of each text unless positions=[...] (negative indices allowed); the new rows sit at their reservoir ids inside the V columns. Budget: 300 calls per session; every call is logged. Example: r = fwd_patched('p1', data.select_answer_list[:8], layers=[0, {n - 1}]); print([x.shape for x in r['hidden'][{n - 1}]]); print(r['logits'][0][0, -8:])",
+            "seq_positions(new_id=None, limit=2000)": "positions where the new tokens' sequences occur (token level) in SELECT texts: {new_id: [[kind, doc_index, char_start, char_end], ...]} with kind in {'prompt', 'answer', 'aux'}; use get_text(kind, doc_index) to fetch the text. Example: P = seq_positions(); t = get_text(*P[sorted(P)[0]][0][:2]); print(t[P[sorted(P)[0]][0][2]:P[sorted(P)[0]][0][3]])",
+            "get_text(kind, doc_index)": "SELECT text by kind ('prompt' = data.select_prompts, 'answer' = data.select_answer_list, 'aux' = data.code_aux)",
+            "E": f"the original embedding matrix (tied: also the base model's output matrix), shape (V={V}, D={D}), read-only; new ids are reservoir rows inside V ({f['reservoir']})",
+            "V, D": f"{V}, {D}",
+            "write_patch(out_dir, E_in_new=None, U_new=None, b=None, E_new=None, body_deltas=None, disabled=None)": f"one-call patch builder: writes a patch directory inside your sandbox. S1/S1u: E_in_new (m x {D}) input rows and/or U_new output rows, {bias_doc}; S2 additionally body_deltas=[{{'tensor': '{tensor_path}', 'indices': flat indices, 'values': values}}] (<= 0.02% of all parameters); disabled=[new_ids] turns tokens off (output row = original reservoir row, never emitted). Missing pieces default to the start rows. Returns the patch directory path. Example: p = write_patch('p1', E_in_new=start_rows['E_in_new'] + delta, disabled=[])",
+            "check_output_precision(patch)": "P5' offline OUTPUT-role gate of a candidate patch on the stored teacher-forced states of the greedy SELECT texts (FIT split; no forward, no check budget): per token precision/recall of 'merged row beats every base logit' at positions where the base argmax is t1, against the greedy continuation; overall false-emission rate",
+            "check_input_agreement(patch, variant='E_in_new')": "P5' offline INPUT-role gate of a candidate patch: patched forward of HOLD SELECT texts re-encoded with the merges vs the original encoding — argmax agreement and KL at the position after each merged token and over the next 16 positions, per token and overall (charges forward budget)",
+            "check_durations": "measured durations of the checks (one source of truth): {'probe_min': ..., 'mini_min': ...}",
+            ("np, th, rng" if torch else "np, mx, nn, rng"): mods,
+            "memory": "hidden-state helpers return float32 copies of only what you ask for (layers=, positions=); keep RSS low: del large arrays, call free_memory()",
+            "builtins": "len range enumerate zip map filter list tuple dict set frozenset int float str bool sum min max abs round sorted reversed any all print Exception ValueError TypeError RuntimeError AssertionError ArithmeticError IndexError KeyError iter next slice divmod pow complex callable repr hasattr isinstance type dir help getattr vars object super classmethod staticmethod property issubclass id hash format",
+        },
+        "rules": "Blocked (statically and dynamically): autograd, optimisers, lstsq/solve/pinv/inv, sklearn, scipy.optimize, files, network, processes. Allowed: SVD/QR/eigh/det/matrix_rank/norm of numpy.linalg, classes and functions, attribute assignment on your own objects, seeded numpy.random. The patched model runs on DEV-EDIT ONLY through wsp_check; patched forward passes on SELECT through fwd_patched (budgeted).",
+    }
+
+
+ENVIRONMENT_DOC = environment_doc("lfm2")  # default brief: the T3 testbed on the active backend (P5' step 0a)
+
+
+def describe_environment(model: str = "lfm2", backend: str | None = None) -> dict:
+    return environment_doc(model, backend)
 
 
 class DrafterView:
@@ -640,14 +674,17 @@ class Kernel:
             return kernel._select_kinds[kind][doc_index]
 
         def describe_namespace():
-            return {"objects": list(ENVIRONMENT_DOC["objects"].keys()), "builtins": sorted(guard.ALLOWED_BUILTINS), "examples": {
+            doc = environment_doc(kernel.model_name, kernel.backend)  # P5' step 0a: the brief describes the session's model/backend
+            last = doc["n_layers"] - 1
+            return {"model": doc["model"], "backend": doc["backend"], "V": doc["V"], "D": doc["D"], "objects": list(doc["objects"].keys()), "builtins": sorted(guard.ALLOWED_BUILTINS), "examples": {
                 "inspect": "print(describe_namespace()); print({i: tok.decode([i]) for i in tok.patch.seq_of}); print(start_rows['init'], start_rows['E_in_new'].shape)",
                 "baseline": "import json; print(json.dumps(baseline_probe['overall'], indent=1)); [print(k, v) for k, v in baseline_probe['tokens'].items()]",
                 "positions": "P = seq_positions(); e = P[sorted(P)[0]][0]; t = get_text(e[0], e[1]); print(repr(t[max(0, e[2]-80):e[3]+40]))",
-                "layers": "H = hidden_states([get_text('answer', 0)[:1500]], layers=[0, 1, 31]); print({k: v[0].shape for k, v in H.items()})",
-                "patched_forward": "r = fwd_patched('p1', data.select_answer_list[:8], layers=[0, 31]); print([x.shape for x in r['hidden'][31]]); print(r['logits'][0].shape)",
+                "layers": f"H = hidden_states([get_text('answer', 0)[:1500]], layers=[0, 1, {last}]); print({{k: v[0].shape for k, v in H.items()}})",
+                "patched_forward": f"r = fwd_patched('p1', data.select_answer_list[:8], layers=[0, {last}]); print([x.shape for x in r['hidden'][{last}]]); print(r['logits'][0].shape)",
                 "patch": "import numpy as np; p = write_patch('p1', E_in_new=start_rows['E_in_new'] + 0.1 * np.sign(start_rows['E_in_new']), disabled=[]); print(p)",
-                "body_edit": "bd = [{'tensor': 'layers.0.input_layernorm.weight', 'indices': [0, 1, 2], 'values': [1.0, 1.0, 1.0]}]\np = write_patch('p2', body_deltas=bd)\nr = fwd_patched('p2', [get_text('prompt', 0)[:800]], layers=[0])  # S2 (<= 0.02% of all values)",
+                "gates": "r = check_output_precision('p1'); print(r['overall']); q = check_input_agreement('p1'); print(q['overall'])",
+                "body_edit": "bd = [{'tensor': 'layers.0.ffn_norm.weight', 'indices': [0, 1, 2], 'values': [1.0, 1.0, 1.0]}]\np = write_patch('p2', body_deltas=bd)\nr = fwd_patched('p2', [get_text('prompt', 0)[:800]], layers=[0])  # S2 (<= 0.02% of all values)",
             }}
 
         def safe_import(name, globals=None, locals=None, fromlist=(), level=0):
@@ -1325,7 +1362,7 @@ def main() -> None:
     ap.add_argument("--model", default="qwen35", choices=["qwen35", "lfm2"], help="base model of the session (T3 testbed = lfm2)")
     args = ap.parse_args()
     k = Kernel(args)
-    rpc_out.write(json.dumps({"id": 0, "ok": True, "result": {"ready": True, "session": k.session_id, "scope": k.scope, "checks_left": k.checks_left, "forwards_left": k.fwd.left, "minutes_left": k.state()["minutes_left"], "stubbed": len(k.stubbed), "backend": k.backend, "model": k.model_name, "V": k.V, "D": k.D, "drafter": (k.drafter.describe() if k.drafter else None), "mlx_cache_limit_gb": MLX_CACHE_GB, "mlx_memory_limit_gb": KERNEL_BUDGET_GB, "backend": k.backend, "memory_thresholds": {"mem_total_gb": round(MEM_TOTAL_GB, 2), "warn_gb": round(MEM_WARN_GB, 2), "refuse_gb": round(MEM_REFUSE_GB, 2), "abort_gb": round(WATCHDOG_ABORT_GB, 2), "free_floor_gb": round(MEM_FREE_FLOOR_GB, 2), "source": _TH["source"]}, "data": k.data.describe(), "durations": k.durations, "namespace": k.ns["describe_namespace"]()}}, default=str) + "\n")
+    rpc_out.write(json.dumps({"id": 0, "ok": True, "result": {"ready": True, "session": k.session_id, "scope": k.scope, "checks_left": k.checks_left, "forwards_left": k.fwd.left, "minutes_left": k.state()["minutes_left"], "stubbed": len(k.stubbed), "backend": k.backend, "model": k.model_name, "V": k.V, "D": k.D, "n_layers": environment_doc(k.model_name, k.backend)["n_layers"], "head_bias": False, "drafter": (k.drafter.describe() if k.drafter else None), "mlx_cache_limit_gb": MLX_CACHE_GB, "mlx_memory_limit_gb": KERNEL_BUDGET_GB, "backend": k.backend, "memory_thresholds": {"mem_total_gb": round(MEM_TOTAL_GB, 2), "warn_gb": round(MEM_WARN_GB, 2), "refuse_gb": round(MEM_REFUSE_GB, 2), "abort_gb": round(WATCHDOG_ABORT_GB, 2), "free_floor_gb": round(MEM_FREE_FLOOR_GB, 2), "source": _TH["source"]}, "data": k.data.describe(), "durations": k.durations, "namespace": k.ns["describe_namespace"]()}}, default=str) + "\n")
     rpc_out.flush()
     for line in sys.stdin:
         line = line.strip()

@@ -60,3 +60,47 @@ def test_text_reconstruction_mode(patch):
     hf2.encode = lambda s, add_special_tokens=False: Enc(s)
     spans, em = EM.spans_from_text("ywxxy", hf2, p2)
     assert [e["new_id"] for e in em] == [V] and spans[1] == (1, 3)
+
+
+# ------------------------------------------------------------------ P5' step 0b/0c: D21 fix and patch-aware cross-check
+def test_first_emission_precision(patch):
+    """An arm whose first emission is spurious in every answer must score 0, whatever happens after the divergence."""
+    hf = FakeHF(patch)
+    gen = [3, V, 2, V + 1]  # 'y' 'wx' 'x' 'xy'
+    def pa(m0):
+        em = EM.classify(EM.spans_from_gen_ids(gen, patch, hf)[1], m0, EM.first_divergence("ywxxxy", m0))
+        return {"broken": True, "passes": False, "emissions": em}
+    hijacked = [pa("yz")] * 10            # first emission spurious everywhere, second 'after'
+    per, tot = EM.summarize(hijacked, patch, {V: "wx", V + 1: "xy"})
+    assert tot["first_emission"]["first_emission_precision"] == 0.0 and tot["first_emission"]["first_spurious"] == 10
+    assert tot["false_emission_rate"] == 0.5 and per[V].get("first_spurious") == 10  # legacy field still there
+    mixed = hijacked + [pa("ywxz")] * 30  # 30 answers whose first emission is correct, divergence later
+    _, tot = EM.summarize(mixed, patch, {})
+    assert abs(tot["first_emission"]["first_emission_precision"] - 0.75) < 1e-9
+    assert tot["first_emission"]["n_answers_with_emission"] == 40
+    clean = [{"broken": False, "passes": True, "emissions": []}]
+    assert EM.summarize(clean, patch, {})[1]["first_emission"]["first_emission_precision"] is None
+
+
+def test_offline_false_emission_gate_file(tmp_path):
+    gate = {"tokens_sha256": "abc", "eval_split": "HOLD", "per_token": {"125018": {"hold": {"fp": 0, "n_neg": 500, "tp": 40, "n_pos": 100}}, "125019": {"hold": {"fp": 9, "n_neg": 900, "tp": 10, "n_pos": 50}}}}
+    (tmp_path / "output_gate.json").write_text(__import__("json").dumps(gate))
+    r = EM.offline_false_emission(tmp_path, tokens_sha256="abc")
+    assert r["false_positives"] == 9 and r["negatives"] == 1400 and abs(r["false_emission_rate"] - 9 / 1400) < 1e-12
+    assert r["per_token"]["125018"]["rate"] == 0.0 and abs(r["per_token"]["125019"]["rate"] - 0.01) < 1e-12
+    bad = EM.offline_false_emission(tmp_path / "output_gate.json", tokens_sha256="other")
+    assert "error" in bad
+
+
+def test_cross_check_patch_aware():
+    from src.eval.sglang_run import cross_check_ok, cross_check_row
+    # P4' R1 3312 pattern: 32,228 committed ids == 32,228 returned ids; the text re-encodes to 23,911 canonical tokens; 32,718 expanded
+    r = {"question_id": "3312", "out_tokens": 32228, "out_tokens_T0": 23911, "out_tokens_expanded": 32718, "gen_ids": [1] * 32228, "nfe": {"spec_verify_ct": 10275}}
+    x = cross_check_row(r)
+    assert x["completion_minus_gen_ids"] == 0 and x["completion_minus_text_tokens"] == 8317 and x["canonical_reencode_gap"] == 8807 and cross_check_ok([x])
+    # a real mismatch (engine count != returned ids) fails; EOS (+1) passes; verify > committed fails
+    assert not cross_check_ok([cross_check_row({**r, "gen_ids": [1] * 32000})])
+    assert cross_check_ok([cross_check_row({**r, "out_tokens": 32229})])
+    assert not cross_check_ok([cross_check_row({**r, "nfe": {"spec_verify_ct": 40000}})])
+    # no gen_ids (older runs): falls back to the text length as before
+    assert cross_check_ok([cross_check_row({**r, "gen_ids": None, "out_tokens_T0": 32228})])

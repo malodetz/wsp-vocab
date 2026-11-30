@@ -40,47 +40,75 @@
     "cross_check_first5": [
       {
         "question_id": "3261",
+        "len_gen_ids": 31997,
         "len_tokenize_text": 32067,
+        "out_tokens_expanded": null,
         "completion_tokens": 31997,
         "spec_verify_ct": 3346,
         "verify_le_committed": true,
-        "completion_minus_text_tokens": -70
+        "completion_minus_gen_ids": 0,
+        "completion_minus_text_tokens": -70,
+        "canonical_reencode_gap": null
       },
       {
         "question_id": "3279",
+        "len_gen_ids": 32288,
         "len_tokenize_text": 32364,
+        "out_tokens_expanded": null,
         "completion_tokens": 32288,
         "spec_verify_ct": 17610,
         "verify_le_committed": true,
-        "completion_minus_text_tokens": -76
+        "completion_minus_gen_ids": 0,
+        "completion_minus_text_tokens": -76,
+        "canonical_reencode_gap": null
       },
       {
         "question_id": "3299",
+        "len_gen_ids": 32250,
         "len_tokenize_text": 32460,
+        "out_tokens_expanded": null,
         "completion_tokens": 32250,
         "spec_verify_ct": 3766,
         "verify_le_committed": true,
-        "completion_minus_text_tokens": -210
+        "completion_minus_gen_ids": 0,
+        "completion_minus_text_tokens": -210,
+        "canonical_reencode_gap": null
       },
       {
         "question_id": "3312",
+        "len_gen_ids": 32228,
         "len_tokenize_text": 23911,
+        "out_tokens_expanded": null,
         "completion_tokens": 32228,
         "spec_verify_ct": 10275,
         "verify_le_committed": true,
-        "completion_minus_text_tokens": 8317
+        "completion_minus_gen_ids": 0,
+        "completion_minus_text_tokens": 8317,
+        "canonical_reencode_gap": null
       },
       {
         "question_id": "abc338_a",
+        "len_gen_ids": 32334,
         "len_tokenize_text": 20718,
+        "out_tokens_expanded": null,
         "completion_tokens": 32334,
         "spec_verify_ct": 24178,
         "verify_le_committed": true,
-        "completion_minus_text_tokens": 11616
+        "completion_minus_gen_ids": 0,
+        "completion_minus_text_tokens": 11616,
+        "canonical_reencode_gap": null
       }
     ],
-    "cross_check_ok": false,
-    "completion_tokens_include_eos": true
+    "cross_check_ok": true,
+    "completion_tokens_include_eos": true,
+    "cross_check_rule": "P5' step 0c (patch-aware, recomputed): completion_tokens == len(output_ids) [+1 at EOS] for every request and spec_verify_ct <= completion_tokens",
+    "canonical_reencode_gap_first5": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
   },
   "retractions_total": 141,
   "bytes_per_fwd_mean": 31.843,
@@ -96,12 +124,27 @@
     "false_emission_rate": 0.00500283493979922,
     "spurious_rate_of_emitted": 0.00500283493979922,
     "answers_with_spurious": 150,
-    "m0_run": "lfm2_a0_dev_edit_ctx32k"
+    "m0_run": "lfm2_a0_dev_edit_ctx32k",
+    "first_emission_precision": 0.0,
+    "answers_with_emission": 150,
+    "first_correct": 0,
+    "first_spurious": 150,
+    "per_token_first_spurious": {
+      "125049": 150
+    },
+    "spurious_rate_of_emitted_note": "LEGACY (P4' D21): spurious / all emitted merged tokens (the 'after' sink is in the denominator); not a criterion since P5'"
   },
   "forced_continuations": 0,
   "server_log": {
     "path": "runs/p0_t3/sglang_p4_R1_E0.log",
     "retract_lines": 143,
     "preempt_lines": 2
+  },
+  "d21": {
+    "rule": "D21 (P5' corrected, D27): pass@1 vs A0 >= -3 pp AND steps per solve < A0 AND first-emission precision >= 0.99 AND offline teacher-forced false-emission rate <= 0.01 (when an output gate is given); legacy spurious_rate_of_emitted is reported only",
+    "first_emission_precision": 0.0,
+    "first_emission_ok": false,
+    "offline_false_emission_rate": null,
+    "offline_false_emission_ok": null
   }
 }
