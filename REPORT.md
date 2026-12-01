@@ -709,3 +709,11 @@ What P5b′ established `[measured]`: (1) the P5′ input-role "drift" was the a
 Transfer note input `[inference]`: for a production model at T = 0.2 the relevant output-role gate is the plausibility of a false emission, but it must be evaluated on **all** positions (or a stratified sample of the frequent near-tie contexts), never on a random sample; the selection objective for a block drafter is rounds saved (≈ a third of tokens saved at block 9–10), which changes which tokens are worth building; and the input role at j = 0 is where the next effort would have to go if the row-construction problem were solved.
 
 Problems of P5b′: **P54** (input-gate alignment, §17 header), **P55** (input-gate summary crashed after writing the result file; same line as P53 — fixed, unit-tested), **P56** (torch guard test leaked its stubs into the pytest session; restored after the test), **P57** (streaming rounds: no `index` in batched stream chunks, the prefill token is its own event, the scheduler record has a post-stop entry and pre-trim final lengths, retractions leave zero-length events), **P58** (greedy texts not reproducible across batch compositions), **P59** (plausibility ladder's FIT-positive mask included the extended negatives → α 17× off → 0 kept; found by inspecting the result, not by the smoke, which had no kept token on 3 docs), **P60** (first rounds-aware greedy implementation projected > 2 h; vectorised), plus a CLI slip in the step-4 smoke (`--out` vs `--plaus`).
+
+### 17.7 Orchestrator note (2026-12-01, appended)
+
+(b2) in §17.4 is an oracle: `sampling_semantics()` uses the base model's true continuation log-prob, not `w_hat`, and
+counts P_T(t1)·q as the emission probability although t1 alone stays available (a calibrated row takes a share
+q/(1+q) ≤ 0.5 of the t1 mass). Read "872 tokens, recall 0.95" as the set of a perfectly calibrated row, with about
+half that recall. On A0 DEV (32k, DSpark) 52–53 % of all generated tokens sit in truncated answers, 80 % of which are
+degenerate loops (8-gram repetition > 0.5) — see docs/reviews/2026-12-01-p5b-review.md; next phase P7′ targets them.
