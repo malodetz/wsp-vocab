@@ -200,21 +200,22 @@ def ridge_no_intercept(X: torch.Tensor, y: torch.Tensor, folds: torch.Tensor, de
 
 # ---------------------------------------------------------------------------------------------- gate
 @torch.inference_mode()
-def gate(store_dir: Path, plaus: Path, out: Path, t_prod: float = T_PROD, limit: int = 0, xs_n: int = XS_N, arms: tuple[str, ...] = ("R1ldaX", "cal")) -> dict:
+def gate(store_dir: Path, plaus: Path, out: Path, t_prod: float = T_PROD, limit: int = 0, xs_n: int = XS_N, arms: tuple[str, ...] = ("R1ldaX", "cal"), refit_dir: Path | None = None, allow_partial: bool = False) -> dict:
+    refit_dir = refit_dir or plaus / "refit"
     out.mkdir(parents=True, exist_ok=True)
     torch.backends.cuda.matmul.allow_tf32 = True
     st = Store(store_dir)
     base = engine()
     E0, D, dev = base.E, st.D, base.device
     bj = json.loads((plaus / "build.json").read_text())
-    assert abs(bj["T"] - t_prod) < 1e-9 and bj["docs_done"] == st.out_json["n_docs"], f"build is partial: {bj}"
+    assert abs(bj["T"] - t_prod) < 1e-9 and (allow_partial or bj["docs_done"] == st.out_json["n_docs"]), f"build is partial: {bj}"
     lse = torch.from_numpy(np.load(plaus / "lse_T.npy")).cuda()
     lse_o = torch.from_numpy(np.load(plaus / "lse_T_other.npy")).cuda()
     cont = np.load(plaus / "cont.npy")
     W = {}
     for arm in arms:
         if arm != "cal":
-            wz = np.load(plaus / "refit" / f"rows_w_{arm}.npz")
+            wz = np.load(refit_dir / f"rows_w_{arm}.npz")
             assert list(wz["cands"]) == list(st.cands), "rows_w cands != store cands"
             W[arm] = wz["w"]
     cand, pidx, label = st.pairs["cand"], st.pairs["pidx"], st.pairs["label"]
@@ -495,11 +496,13 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--T", type=float, default=T_PROD)
     ap.add_argument("--arms", default="R1ldaX,cal")
+    ap.add_argument("--refit-dir", default=None)
+    ap.add_argument("--allow-partial", action="store_true", help="smoke only: run the gate on a --limit-docs build")
     args = ap.parse_args()
     if args.cmd == "build":
         build(ROOT / args.store, ROOT / args.plaus, args.limit_docs, args.T)
     else:
-        gate(ROOT / args.store, ROOT / args.plaus, ROOT / args.out, args.T, args.limit, XS_N, tuple(a for a in args.arms.split(",") if a))
+        gate(ROOT / args.store, ROOT / args.plaus, ROOT / args.out, args.T, args.limit, XS_N, tuple(a for a in args.arms.split(",") if a), (ROOT / args.refit_dir) if args.refit_dir else None, args.allow_partial)
 
 
 if __name__ == "__main__":
