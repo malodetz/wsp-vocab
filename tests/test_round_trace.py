@@ -66,3 +66,19 @@ def test_analyze_synthetic(tmp_path):
     assert s["scheduler_record"]["cap_hits_all_drafts_accepted"] == 1 and s["scheduler_record"]["rejections"] == 4   # verify_len 10: a 9-token round rejected one draft
     rows = [json.loads(l) for l in (d / "rounds.jsonl").read_text().splitlines()]
     assert rows[0]["rounds"] == [10, 7, 1] and rows[1]["rounds"] == [9, 9] and rows[0]["gen_ids"][-1] == T3_EOS_ID and rows[0]["eos_appended"]  # the EOS-only final round
+
+
+def test_analyze_delta_records(tmp_path):
+    import json as _json
+    d = tmp_path / "syn2"
+    _write_run(d)
+    # rewrite the events in the delta format that run() writes (n_new / new_ids), dropping the empty EOS-only event's ids
+    evs = [_json.loads(l) for l in (d / "stream_events.jsonl").read_text().splitlines()]
+    out, last = [], {}
+    for e in evs:
+        rid = e["meta_info"]["id"]; ids = e["output_ids"]; prev = last.get(rid, 0)
+        out.append({"id": rid, "index": e["meta_info"]["index"], "n_new": len(ids) - prev, "new_ids": ids[prev:], "completion_tokens": e["meta_info"]["completion_tokens"], "finish_reason": e["meta_info"].get("finish_reason")})
+        last[rid] = len(ids)
+    (d / "stream_events.jsonl").write_text("".join(_json.dumps(o) + "\n" for o in out))
+    s = analyze("syn2", rdir=d, corpus_rows={})
+    assert s["validation"]["rounds_eq_spec_verify_ct"] == 2 and s["validation"]["sum_eq_completion_tokens"] == 2 and s["accepted_length_histogram"] == {"1": 1, "7": 1, "9": 2, "10": 1}

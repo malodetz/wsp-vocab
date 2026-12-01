@@ -75,7 +75,7 @@ def run(run_id: str, split: Path, part: str, smoke: int, chunk: int, context: in
 
     server = get(f"{url}/server_info")
     si = server.get("server_args", server)
-    info = {k: si.get(k) for k in ("speculative_algorithm", "speculative_num_draft_tokens", "speculative_num_steps", "stream_interval", "mem_fraction_static", "max_running_requests", "context_length", "disable_radix_cache", "random_seed") if k in si}
+    info = {k: si.get(k) for k in ("speculative_algorithm", "speculative_num_draft_tokens", "speculative_num_steps", "stream_interval", "incremental_streaming_output", "mem_fraction_static", "max_running_requests", "context_length", "disable_radix_cache", "random_seed") if k in si}
     info["dspark_debug_dump_env"] = __import__("os").environ.get("SGLANG_DSPARK_DEBUG_DUMP")
     cfg = {"run_id": run_id, "engine": "sglang", "server": url, "server_info": info, "model": TARGET_REPO, "revision": TARGET_REV, "part": part, "split": str(split), "smoke": smoke,
            "n_problems": None, "max_new_tokens_rule": f"auto = {context} - prompt - 64", "decoding": "greedy (temperature 0), stream_interval 1 (server flag and per-request)",
@@ -88,6 +88,8 @@ def run(run_id: str, split: Path, part: str, smoke: int, chunk: int, context: in
     final: dict[str, dict] = {}
     qid_of_rid: dict[str, str] = {}
     n_events = 0
+    incremental = bool(info.get("incremental_streaming_output"))
+    last_len: dict[str, int] = {}
     with (rdir / "stream_events.jsonl").open("w") as fe:
         for c0 in range(0, len(prompts), chunk):
             pc = prompts[c0 : c0 + chunk]
@@ -109,12 +111,22 @@ def run(run_id: str, split: Path, part: str, smoke: int, chunk: int, context: in
                         ev = json.loads(data)
                         if "error" in ev:
                             raise RuntimeError(f"stream error: {ev['error']}")
-                        ev["_t"] = time.time()
-                        fe.write(json.dumps(ev, ensure_ascii=False) + "\n")
-                        n_events += 1
                         mi = ev["meta_info"]
                         rid = mi["id"]
                         idx = mi.get("index")
+                        ids_now = ev.get("output_ids") or []
+                        if mi.get("finish_reason") is not None:
+                            final[rid] = ev
+                        # on disk: only the NEW ids of this round (cumulative mode: slice; incremental mode: as is)
+                        if incremental:
+                            new_ids = ids_now
+                        else:
+                            prev = last_len.get(rid, 0)
+                            new_ids = ids_now[prev:]
+                            last_len[rid] = len(ids_now)
+                        rec = {"id": rid, "index": idx, "n_new": len(new_ids), "new_ids": new_ids, "completion_tokens": mi.get("completion_tokens"), "finish_reason": mi.get("finish_reason"), "spec_verify_ct": mi.get("spec_verify_ct"), "_t": time.time()}
+                        fe.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                        n_events += 1
                         if idx is not None and rid not in qid_of_rid:
                             qid_of_rid[rid] = pc[idx]["question_id"]
                         if mi.get("finish_reason") is not None:
@@ -174,7 +186,7 @@ def analyze(run_id: str, corpus: str = "p5_select_greedy", split: str = "runs/p5
         if not l.strip():
             continue
         ev = json.loads(l)
-        events.setdefault(ev["meta_info"]["id"], []).append(ev)
+        events.setdefault(ev.get("id") or ev["meta_info"]["id"], []).append(ev)
     # scheduler record
     sched: dict[str, list[dict]] = {}
     sched_meta = None
@@ -195,11 +207,15 @@ def analyze(run_id: str, corpus: str = "p5_select_greedy", split: str = "runs/p5
     for r in raw:
         rid, mi, ids = r["rid"], r["response"]["meta_info"], [int(t) for t in r["response"]["output_ids"]]
         evs = events.get(rid, [])
-        # round lengths from the stream: cumulative output_ids per event (non-incremental mode) -> deltas
-        lens = [len(e["output_ids"]) for e in evs]
-        deltas = [b - a for a, b in zip([0] + lens[:-1], lens)]
-        if any(d < 0 for d in deltas):  # incremental mode: the events carry deltas already
-            deltas = lens
+        # round lengths from the stream: records written by run() carry n_new / new_ids per round (delta mode); the raw SSE
+        # format (cumulative output_ids per event) is still accepted
+        if evs and "n_new" in evs[0]:
+            deltas = [int(e["n_new"]) for e in evs]
+        else:
+            lens = [len(e.get("output_ids") or []) for e in evs]
+            deltas = [b - a for a, b in zip([0] + lens[:-1], lens)]
+            if any(d < 0 for d in deltas):
+                deltas = lens
         completion, verify = int(mi["completion_tokens"]), mi.get("spec_verify_ct")
         finish = "eos" if mi["finish_reason"]["type"] == "stop" else "length"
         nonzero = [d for d in deltas if d > 0]
