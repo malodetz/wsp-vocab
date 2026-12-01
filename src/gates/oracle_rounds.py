@@ -258,7 +258,8 @@ def main() -> None:
         if p.suffix == ".npz":
             ids = [int(a) for a in np.load(p)["ids"]]
         elif p.suffix == ".json":
-            ids = sorted(int(a) for a in json.loads(p.read_text()).get("seq_of", json.loads(p.read_text())).keys()) if "seq_of" in p.read_text() else [int(x) for x in json.loads(p.read_text())]
+            txt = p.read_text()
+            ids = sorted(int(a) for a in TokenPatch.load(p).seq_of) if '"tokens"' in txt else [int(x) for x in json.loads(txt)]  # TokenPatch file or a bare id list
         else:
             ids = [int(x) for x in p.read_text().split()]
         sets[name] = {a: seqs_all[a] for a in ids}
