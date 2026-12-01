@@ -51,14 +51,21 @@ def build(store_dir: Path, out: Path, limit_docs: int = 0, t_prod: float = T_PRO
     st = Store(store_dir)
     base = engine()
     E, dev, D = base.E, base.device, st.D
+    torch.backends.cuda.matmul.allow_tf32 = False  # plausibility arithmetic: the head's own bf16 GEMM, fp32 reductions, no TF32
     t0 = time.time()
-    # (a) tempered log-normalisers from the stored rows
+    # (a) tempered log-normalisers from the stored rows — the head's own bf16 GEMM (full row), fp32 logsumexp; also the bf16 logit
+    # of the position's own argmax (= t1 for every own-t1 pair), so that log P_T(t1 | h) uses the same arithmetic as the normaliser
     lse = np.empty(st.n, dtype=np.float32)
     lse_o = np.empty(st.no, dtype=np.float32)
+    lam = np.empty(st.n, dtype=np.float32)
+    AM_t = torch.from_numpy(st.pos["AM"].astype(np.int64)).cuda()
     for a in range(0, st.n, LOGIT_CHUNK):
         b = min(a + LOGIT_CHUNK, st.n)
         Hb = st.rows(np.arange(a, b))
-        lse[a:b] = torch.logsumexp((Hb @ E.T).float() / t_prod, dim=-1).cpu().numpy()
+        z = (Hb @ E.T).float()
+        lse[a:b] = torch.logsumexp(z / t_prod, dim=-1).cpu().numpy()
+        lam[a:b] = z.gather(1, AM_t[a:b, None])[:, 0].cpu().numpy()
+        del z
         if (a // LOGIT_CHUNK) % 100 == 0:
             print(f"[{time.time() - t0:.0f}s] lse {b}/{st.n}", flush=True)
     for a in range(0, st.no, LOGIT_CHUNK):
@@ -67,6 +74,7 @@ def build(store_dir: Path, out: Path, limit_docs: int = 0, t_prod: float = T_PRO
         lse_o[a:b] = torch.logsumexp((Hb @ E.T).float() / t_prod, dim=-1).cpu().numpy()
     np.save(out / "lse_T.npy", lse)
     np.save(out / "lse_T_other.npy", lse_o)
+    np.save(out / "logit_argmax.npy", lam)
     print(f"[{time.time() - t0:.0f}s] lse done (n={st.n}, other={st.no})", flush=True)
     # (b) continuation log-probs per pair: one forward per doc
     docs = load_select_greedy(ROOT / st.out_json["corpus"])
@@ -112,7 +120,7 @@ def build(store_dir: Path, out: Path, limit_docs: int = 0, t_prod: float = T_PRO
             if not sel.any():
                 continue
             hn = h[torch.from_numpy(need[a:b]).to(dev)]                     # (c, D)
-            z = (hn @ E.T).float() / t_prod                                 # (c, V) tempered logits
+            z = (hn @ E.T).float() / t_prod                                 # (c, V) tempered logits (the head's bf16 GEMM)
             lse_c = torch.logsumexp(z, dim=-1)
             r = torch.from_numpy(npi[sel] - a).to(dev); tk = torch.from_numpy(rows_tok[sel]).to(dev)
             vals = (z[r, tk] - lse_c[r]).cpu().numpy()
@@ -174,9 +182,10 @@ def choose_point(points: list[dict] | None, key: str) -> dict | None:
 def ridge_no_intercept(X: torch.Tensor, y: torch.Tensor, folds: torch.Tensor, dev) -> tuple[torch.Tensor, dict]:
     """w = (X'X + lam I)^-1 X'y, no intercept; lam in LDA_LAMBDA_SCALE x tr(X'X/n)/D by 3-fold document-blocked CV (held-out MSE)."""
     n, D = X.shape
+    tf32_prev = torch.backends.cuda.matmul.allow_tf32
+    torch.backends.cuda.matmul.allow_tf32 = True  # P49 convention: TF32 for the covariance-type products, fp32 solve
     XtX = X.T @ X
-    tr = float(torch.diagonal(XtX).mean()) * n / max(n, 1) / D * D / D  # tr(XtX)/D
-    tr = float(torch.diagonal(XtX).sum()) / D
+    tr = float(torch.diagonal(XtX).sum()) / D  # tr(X'X)/D: the same scale convention as the LDA's tr(Sigma)/D
     Xty = X.T @ y
     eye = torch.eye(D, device=dev)
     best = None
@@ -195,6 +204,7 @@ def ridge_no_intercept(X: torch.Tensor, y: torch.Tensor, folds: torch.Tensor, de
                 best = (m, lam_scale)
     lam = best[1] * tr
     w = torch.linalg.solve(XtX + lam * eye, Xty)
+    torch.backends.cuda.matmul.allow_tf32 = tf32_prev
     return w, {"lambda_scale": best[1], "lambda": lam, "cv_mse": best[0], "folds": CV_FOLDS}
 
 
@@ -203,7 +213,7 @@ def ridge_no_intercept(X: torch.Tensor, y: torch.Tensor, folds: torch.Tensor, de
 def gate(store_dir: Path, plaus: Path, out: Path, t_prod: float = T_PROD, limit: int = 0, xs_n: int = XS_N, arms: tuple[str, ...] = ("R1ldaX", "cal"), refit_dir: Path | None = None, allow_partial: bool = False) -> dict:
     refit_dir = refit_dir or plaus / "refit"
     out.mkdir(parents=True, exist_ok=True)
-    torch.backends.cuda.matmul.allow_tf32 = True
+    torch.backends.cuda.matmul.allow_tf32 = False
     st = Store(store_dir)
     base = engine()
     E0, D, dev = base.E, st.D, base.device
@@ -211,6 +221,7 @@ def gate(store_dir: Path, plaus: Path, out: Path, t_prod: float = T_PROD, limit:
     assert abs(bj["T"] - t_prod) < 1e-9 and (allow_partial or bj["docs_done"] == st.out_json["n_docs"]), f"build is partial: {bj}"
     lse = torch.from_numpy(np.load(plaus / "lse_T.npy")).cuda()
     lse_o = torch.from_numpy(np.load(plaus / "lse_T_other.npy")).cuda()
+    lam = torch.from_numpy(np.load(plaus / "logit_argmax.npy")).cuda()   # bf16 logit of the position's argmax (= t1 at own-t1 positions)
     cont = np.load(plaus / "cont.npy")
     W = {}
     for arm in arms:
@@ -250,7 +261,7 @@ def gate(store_dir: Path, plaus: Path, out: Path, t_prod: float = T_PROD, limit:
         Hb, z, spl = st.rows(uniq[rows_a]), Z[uniq][rows_a], SPL[uniq][rows_a]
         y = torch.from_numpy(lab_g.astype(np.int64)).cuda()
         lse_own = lse[uniq][rows_a]
-        logp_t1_own = ((Hb @ E0[t1]).float() / t_prod) - lse_own
+        logp_t1_own = (lam[uniq][rows_a] / t_prod) - lse_own            # own-t1: the head's own logit of t1 (build a), same GEMM as the normaliser
         ct = torch.from_numpy(np.nan_to_num(cg, nan=0.0)).cuda(); has_cont = torch.from_numpy(~np.isnan(cg)).cuda()
         logp_seq = logp_t1_own + ct
         n_pf, n_nf, n_ph, n_nh = int(((y == 1) & (spl == 0)).sum()), int(((y == 0) & (spl == 0)).sum()), int(((y == 1) & (spl == 1)).sum()), int(((y == 0) & (spl == 1)).sum())
@@ -450,7 +461,10 @@ def joint_check_harmful(st: Store, kept: list[dict], U_keep: dict, out: Path, t_
     for a0 in range(0, st.n, CH):
         b0 = min(a0 + CH, st.n)
         Hb = st.rows(np.arange(a0, b0)); z = torch.from_numpy(st.pos["Z"][a0:b0]).cuda()
-        logit_t1 = (Hb @ t1_rows.T).float()                      # (c, n_kept) logit of each row's t1 at each position
+        logit_t1 = (Hb @ t1_rows.T).float()                      # (c, n_kept) logit of each row's t1 at each position (bf16 GEMM; bound only off-t1)
+        am_c = torch.from_numpy(st.pos["AM"][a0:b0].astype(np.int64)).cuda()
+        own = am_c[:, None] == torch.from_numpy(t1_k.astype(np.int64)).cuda()[None, :]
+        logit_t1 = torch.where(own, torch.from_numpy(st.pos["Z"][a0:b0]).cuda()[:, None].expand_as(logit_t1), logit_t1)  # where t1_row IS the argmax its logit is the stored max logit
         logp_t1 = logit_t1 / t_prod - lse[a0:b0][:, None]        # log P_T(t1_row | h)
         win = ((Hb @ Uk.T).float() > z[:, None]).cpu().numpy()
         am_chunk = st.pos["AM"][a0:b0]
