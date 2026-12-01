@@ -612,3 +612,13 @@ Transfer to DeepSeek-V4 `[inference]`: the procedure (greedy own-text corpus →
 - **P53** — a `KeyError` in the input gate's summary lost a 55-min run; accumulators are now written (`acc.json`) before aggregation.
 - D27–D35 as above.
 
+
+## 17. P5b′ — scoping the D32 stop: plausibility instead of greedy equivalence, the NFE ceiling under DSpark (2026-12-01)
+
+Trigger: the P5′ review (`docs/reviews/2026-12-01-p5-review.md`). **P54**: `src/gates/input_gate.py` compared original position `i + k − 1 + j` with merged position `m + j`; when another merge falls inside the 16-position window the two positions refer to different text. Re-computed on the A0 DEV-EDIT texts with the 165 kept tokens (26,060 occurrences, same 400/doc cap): misaligned share by j = 0.000, 0.026, 0.038, 0.053, 0.069, 0.095, 0.114, 0.139, 0.157, 0.176, 0.189, 0.205, 0.222, 0.238, 0.252, 0.268, 0.280 (mean over j = 1..16: 0.157). The §16.4 drift (agreement 0.90 → 0.71, KL 0.51 → 5.4 at j = 16) is mostly this bug; j = 0 is unaffected. Fix (a28dd11): `aligned_pairs()` maps every merged index to the original index of its last constituent; `tests/test_input_gate_align.py`. **D32 is re-labelled as scoped**: "greedy-equivalent linear rows at a 0.99 bar" — a sufficient condition for *no change*, not a necessary condition for *no loss*; the §16.5 sentence "the vocabulary direction on T3 is stopped" is read as that scoped statement.
+
+Decisions D36–D39 (SPEC §8, amendment 2026-12-01 (b)) were written **before** any Step 2–4 number was viewed. Process rule: every job > 10 min smoke-tested end-to-end on 2–3 documents first; raw results on disk before aggregation.
+
+### 17.0 Step 0 — tests `[measured]`
+
+`.venv/bin/python -m pytest -q` → **54 passed, 10 skipped, 8 deselected (heavy), 3 warnings in 3.6 s** (`runs/p5b/step0_pytest.out`), including the two P54 alignment tests. GPU idle, no lock, 86 GB free on the repo disk.

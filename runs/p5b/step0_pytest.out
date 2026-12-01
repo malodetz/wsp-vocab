@@ -1,0 +1,19 @@
+=============================== warnings summary ===============================
+tests/test_memory.py:27
+  /home/grey/wsp-vocab/tests/test_memory.py:27: PytestUnknownMarkWarning: Unknown pytest.mark.order - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.order(1)
+
+tests/test_memory.py:57
+  /home/grey/wsp-vocab/tests/test_memory.py:57: PytestUnknownMarkWarning: Unknown pytest.mark.order - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.order(2)
+
+tests/test_memory.py:91
+  /home/grey/wsp-vocab/tests/test_memory.py:91: PytestUnknownMarkWarning: Unknown pytest.mark.order - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.order(3)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+54 passed, 10 skipped, 8 deselected, 3 warnings in 3.64s
+
+real	0m4.836s
+user	0m4.391s
+sys	0m0.231s
