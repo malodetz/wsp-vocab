@@ -1,0 +1,23 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[294s] 10/106 HOLD docs, occurrences 2261, peak VRAM 7.91 GB
+[454s] 20/106 HOLD docs, occurrences 3538, peak VRAM 7.91 GB
+[897s] 30/106 HOLD docs, occurrences 5511, peak VRAM 7.97 GB
+[1069s] 40/106 HOLD docs, occurrences 7080, peak VRAM 7.97 GB
+[1629s] 50/106 HOLD docs, occurrences 8964, peak VRAM 7.97 GB
+[1659s] 60/106 HOLD docs, occurrences 9849, peak VRAM 7.97 GB
+[1954s] 70/106 HOLD docs, occurrences 11817, peak VRAM 7.97 GB
+[2534s] 80/106 HOLD docs, occurrences 13897, peak VRAM 7.97 GB
+[2936s] 90/106 HOLD docs, occurrences 15713, peak VRAM 7.98 GB
+[3361s] 100/106 HOLD docs, occurrences 17943, peak VRAM 7.98 GB
+Traceback (most recent call last):
+  File "/home/grey/wsp-vocab/src/gates/input_gate.py", line 276, in <module>
+    main()
+  File "/home/grey/wsp-vocab/src/gates/input_gate.py", line 272, in main
+    run(ROOT / args.out, ROOT / args.kept_rows, ROOT / args.tokens, [v for v in args.variants.split(",") if v], args.after, args.occ_per_doc, args.l1_ctx, args.l1_occ, Path(args.corpus), Path(args.split), args.limit_docs)
+  File "/home/grey/wsp-vocab/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/src/gates/input_gate.py", line 254, in run
+    print(json.dumps({v: {k: summary_var[v][k] for k in ("agree0", "agree_next16", "kl0", "kept", "fails_input", "input_untested")} for v in variants} | {"chosen": chosen, "surviving": len(surviving), "elapsed_s": res["elapsed_s"]}, default=float))
+                             ~~~~~~~~~~~~~~^^^
+KeyError: 'kl0'

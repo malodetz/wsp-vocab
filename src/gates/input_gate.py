@@ -36,7 +36,7 @@ from src.tok.patch import TokenPatch  # noqa: E402
 
 AGREE_MIN, KL_MAX, MIN_OCC = 0.90, 0.10, 3
 FIRST_ADDED_T3 = 124_893
-LOGIT_ROWS = 2048
+LOGIT_ROWS = 1024
 
 
 def kept_patch(kept_rows: Path, tokens: Path, out: Path) -> TokenPatch:
@@ -89,8 +89,7 @@ def l1_rows(base, patch: TokenPatch, fit_docs: list[dict], ctx: int, occ_cap: in
         ctxs = [c[-n_ctx:] for c in ctxs]
         full = torch.tensor([c + list(seq) for c in ctxs], device=base.device)
         lone = torch.tensor([c + [tk] for c in ctxs], device=base.device)
-        h_full = base.model.model(input_ids=full, output_hidden_states=True, use_cache=False).hidden_states[2][:, -1]  # after decoder layer 1
-        h_lone = base.model.model(input_ids=lone, output_hidden_states=True, use_cache=False).hidden_states[2][:, -1]
+        h_full, h_lone = layer1_last(base, full), layer1_last(base, lone)  # after the FIRST decoder layer (stat_t3's 'L1': hidden_states[1])
         dev = (h_full.float() - h_lone.float()).mean(0)
         rows[j] = (E0[tk].float() + dev).cpu().numpy()
         stats[str(a)] = {"n_occ": len(lst), "ctx": n_ctx, "dev_norm": float(dev.norm())}
@@ -98,18 +97,33 @@ def l1_rows(base, patch: TokenPatch, fit_docs: list[dict], ctx: int, occ_cap: in
 
 
 @torch.inference_mode()
-def doc_positions(base, ids, rows_needed: list[int], E):
-    """final hidden state of a doc at the requested rows (one forward, full context) -> (h_rows bf16, argmax, log-probs fp32)."""
+def layer1_last(base, ids_batch: "torch.Tensor", bs: int = 16):
+    """Last-position output of the first decoder layer for a batch of id rows (forward hook on layers[0]; P52: output_hidden_states
+    on a 64 x 516 batch pushed VRAM past 8 GB and the forward slowed 5-20x; batches of 16)."""
+    store = {}
+    hook = base.model.model.layers[0].register_forward_hook(lambda m, i, out: store.__setitem__("h", out[0] if isinstance(out, tuple) else out))
+    try:
+        outs = []
+        for a in range(0, ids_batch.shape[0], bs):
+            base.model.model(input_ids=ids_batch[a:a + bs], use_cache=False)
+            outs.append(store["h"][:, -1])
+    finally:
+        hook.remove()
+    return torch.cat(outs)
+
+
+@torch.inference_mode()
+def doc_hidden(base, ids, rows_needed: list[int]):
+    """final hidden state of a doc at the requested rows (one forward, full context); log-probs are computed per chunk later (P52:
+    a (rows x 128k) fp32 log-prob buffer per doc overfilled the GPU)."""
     x = torch.tensor([ids], dtype=torch.long, device=base.device)
     h = base.model.model(input_ids=x, use_cache=False).last_hidden_state[0]
-    hr = h[rows_needed]
-    am = torch.empty(len(rows_needed), dtype=torch.long, device=base.device)
-    lp = torch.empty((len(rows_needed), E.shape[0]), dtype=torch.float32, device=base.device)
-    for a in range(0, len(rows_needed), LOGIT_ROWS):
-        z = (hr[a:a + LOGIT_ROWS] @ E.T).float()
-        lp[a:a + LOGIT_ROWS] = z - torch.logsumexp(z, dim=-1, keepdim=True)
-        am[a:a + LOGIT_ROWS] = z.argmax(-1)
-    return hr, am, lp
+    return h[rows_needed]
+
+
+def logprobs(hr, E):
+    z = (hr @ E.T).float()
+    return z - torch.logsumexp(z, dim=-1, keepdim=True)
 
 
 @torch.inference_mode()
@@ -140,7 +154,7 @@ def run(out: Path, kept_rows: Path, tokens: Path, variants: list[str], after: in
         E_in["L1"] = rows_l1
     row_of = {a: i for i, a in enumerate(ids_new)}
     t0 = time.time()
-    acc = {v: {a: {"n": 0, "agree": [0] * (after + 1), "kl": [[] for _ in range(after + 1)]} for a in ids_new} for v in variants}
+    acc = {v: {a: {"n": 0, "cnt": [0] * (after + 1), "agree": [0] * (after + 1), "kl": [[] for _ in range(after + 1)]} for a in ids_new} for v in variants}
     n_occ_total = 0
     for di, d in enumerate(hold_docs):
         gen = d["ids"][d["prompt_len"]:]
@@ -165,7 +179,8 @@ def run(out: Path, kept_rows: Path, tokens: Path, variants: list[str], after: in
                     pos_o.append(po); pos_m.append(pm); tok_list.append((a, j))
         if not pos_o:
             continue
-        h_o, am_o, lp_o = doc_positions(base, d["ids"], pos_o, E)
+        h_o = doc_hidden(base, d["ids"], pos_o)
+        am_o = torch.cat([logprobs(h_o[a0:a0 + LOGIT_ROWS], E).argmax(-1) for a0 in range(0, len(pos_o), LOGIT_ROWS)])
         emb = E[torch.tensor(ids_m, device=base.device)].clone()
         for v in variants:
             rows_v = torch.from_numpy(E_in[v]).to(torch.bfloat16).to(base.device)
@@ -175,31 +190,34 @@ def run(out: Path, kept_rows: Path, tokens: Path, variants: list[str], after: in
             hr = h[pos_m]
             am = torch.empty(len(pos_m), dtype=torch.long, device=base.device); kl = torch.empty(len(pos_m), device=base.device)
             for a0 in range(0, len(pos_m), LOGIT_ROWS):
-                z = (hr[a0:a0 + LOGIT_ROWS] @ E.T).float()
-                lpm = z - torch.logsumexp(z, dim=-1, keepdim=True)
-                am[a0:a0 + LOGIT_ROWS] = z.argmax(-1)
-                lpo = lp_o[a0:a0 + len(lpm)]
+                lpm = logprobs(hr[a0:a0 + LOGIT_ROWS], E)
+                am[a0:a0 + LOGIT_ROWS] = lpm.argmax(-1)
+                lpo = logprobs(h_o[a0:a0 + len(lpm)], E)  # recomputed per variant (cheap: a (1024 x 128k) matmul)
                 kl[a0:a0 + len(lpm)] = (lpo.exp() * (lpo - lpm)).sum(-1)
+                del lpo
             agree = (am == am_o)
             for q, (a, j) in enumerate(tok_list):
-                rec = acc[v][a]; rec["n"] += 1 if j == 0 else 0; rec["agree"][j] += int(agree[q]); rec["kl"][j].append(float(kl[q]))
+                rec = acc[v][a]; rec["n"] += 1 if j == 0 else 0; rec["cnt"][j] += 1; rec["agree"][j] += int(agree[q]); rec["kl"][j].append(float(kl[q]))
             del h, hr
         n_occ_total += len(spans)
-        del h_o, lp_o, am_o
+        del h_o, am_o
         if (di + 1) % 10 == 0:
             print(f"[{time.time() - t0:.0f}s] {di + 1}/{len(hold_docs)} HOLD docs, occurrences {n_occ_total}, peak VRAM {base.vram_peak_gb():.2f} GB", flush=True)
-    # ---- aggregate
+    # ---- raw accumulators on disk first (P53), then aggregate
+    for v in variants:
+        np.savez(out / f"rows_E_in_{v}.npz", ids=np.array(ids_new, dtype=np.int64), E_in=E_in[v].astype(np.float32))
+    (out / "acc.json").write_text(json.dumps({"after": after, "occ_per_doc": occ_per_doc, "l1": l1_stats, "n_hold_docs": len(hold_docs), "acc": {v: {str(a): {"n": acc[v][a]["n"], "cnt": acc[v][a]["cnt"], "agree": acc[v][a]["agree"], "kl": acc[v][a]["kl"]} for a in ids_new} for v in variants}}, default=float))
     def agg(v):
         per = {}
-        tot = {"n": 0, "agree": [0] * (after + 1), "kl": [[] for _ in range(after + 1)]}
+        tot = {"n": 0, "cnt": [0] * (after + 1), "agree": [0] * (after + 1), "kl": [[] for _ in range(after + 1)]}
         for a in ids_new:
             r = acc[v][a]
-            per[str(a)] = {"text": texts[a], "n_occ": r["n"], "agree": [r["agree"][j] / r["n"] if r["n"] else None for j in range(after + 1)],
+            per[str(a)] = {"text": texts[a], "n_occ": r["n"], "agree": [(r["agree"][j] / r["cnt"][j]) if r["cnt"][j] else None for j in range(after + 1)],
                            "kl_mean": [float(np.mean(r["kl"][j])) if r["kl"][j] else None for j in range(after + 1)]}
             for j in range(after + 1):
-                tot["agree"][j] += r["agree"][j]; tot["kl"][j] += r["kl"][j]
+                tot["cnt"][j] += r["cnt"][j]; tot["agree"][j] += r["agree"][j]; tot["kl"][j] += r["kl"][j]
             tot["n"] += r["n"]
-        overall = {"n_occ": tot["n"], "agree": [tot["agree"][j] / tot["n"] if tot["n"] else None for j in range(after + 1)], "kl_mean": [float(np.mean(tot["kl"][j])) if tot["kl"][j] else None for j in range(after + 1)]}
+        overall = {"n_occ": tot["n"], "agree": [(tot["agree"][j] / tot["cnt"][j]) if tot["cnt"][j] else None for j in range(after + 1)], "kl_mean": [float(np.mean(tot["kl"][j])) if tot["kl"][j] else None for j in range(after + 1)]}
         return per, overall
     result = {v: agg(v) for v in variants}
     per_tok = {}
@@ -223,7 +241,7 @@ def run(out: Path, kept_rows: Path, tokens: Path, variants: list[str], after: in
                           "kept": len(kept), "fails_input": len(ids_new) - len(kept) - len(untested), "input_untested": len(untested), "kept_ids": kept, "fails_ids": [a for a in ids_new if a not in kept and a not in untested]}
     ranked = sorted([v for v in variants if summary_var[v]["score"] is not None], key=lambda v: (-summary_var[v]["score"], summary_var[v]["overall"]["kl_mean"][0] if summary_var[v]["overall"]["kl_mean"][0] is not None else 9))
     chosen = ranked[0] if ranked else None
-    surviving = set(summary_var[chosen]["kept_ids"]) | set(a for a in ids_new if per_tok[str(a)][chosen]["decision"] == "input-untested") if chosen else set()
+    surviving = set(summary_var[chosen]["kept_ids"]) | set(a for a in ids_new if result[chosen][0][str(a)]["decision"] == "input-untested") if chosen else set()
     res = {"created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kept_rows": str(kept_rows), "tokens_kept_sha256": sha_file(out / "tokens_kept.json"), "split": {"seed": sp["seed"], "HOLD_docs": len(hold_docs), "FIT_docs": len(fit_docs)},
            "positions": {"j0": "the merged token's own position (original i+k-1): predicts the first token after the span", "j1..16": "the next 16 positions"}, "after": after, "occ_per_doc": occ_per_doc, "l1": {"ctx": l1_ctx, "occ": l1_occ, "per_token": l1_stats},
            "tolerance": {"agree0_min": AGREE_MIN, "agree_next_min": AGREE_MIN, "kl0_max": KL_MAX, "min_occ": MIN_OCC}, "variants": summary_var, "chosen_variant": chosen, "rule": "variant of R1' = highest mean of (agree j=0, agree j=1..16); ties -> lower KL(j=0)",
