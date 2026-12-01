@@ -25,13 +25,14 @@ def _synthetic():
     y = torch.cat([torch.ones(n_pf), torch.zeros(n_nf), torch.ones(n_ph), torch.zeros(n_nh)]).long()       # layout: FIT+, FIT-, HOLD+, HOLD-
     spl = torch.cat([torch.zeros(n_pf + n_nf), torch.ones(n_ph + n_nh)]).long()
     score = torch.cat([torch.randn(n_pf + n_ph, generator=g) * 0.3 + 1.0, torch.randn(n_nf + n_nh, generator=g) * 0.3])[torch.cat([torch.arange(0, n_pf), torch.arange(n_pf + n_ph, n_pf + n_ph + n_nf), torch.arange(n_pf, n_pf + n_ph), torch.arange(n_pf + n_ph + n_nf, n_pf + n_ph + n_nf + n_nh)])]
-    H = (score[:, None] * w[None, :]).float() + 0.01 * torch.randn(len(score), D, generator=g)
-    # base max logit = logit(t1) at own-t1 positions (as in the store: argmax = t1) — scaled so that the ratio r = h.w / z is O(1)
-    z = (H.to(torch.bfloat16) @ E0[t1]).float() * 0.05 + 1.0
-    # extended blocks: 50 store-sample rows (5 with argmax == t1 -> invalidated), 20 off-T1 rows
-    HX = 0.1 * torch.randn(50, D, generator=g); ZX = (HX.to(torch.bfloat16) @ E0[7]).float() * 0.05 + 1.0; SX = torch.cat([torch.zeros(30), torch.ones(20)]).long()   # weakly aligned with w: no ext wins at f = 0
+    H = (score[:, None] * w[None, :]).float() + 0.01 * torch.randn(len(score), D, generator=g) + 1.0   # + a constant component (like RMS-normed states)
+    # at own-t1 positions the base max logit IS logit(t1) (the store's convention): E0[t1] = w + 3 so that h.E0[t1] > 0 for every row
+    E0[t1] = (w + 3.0).to(torch.bfloat16)
+    z = (H.to(torch.bfloat16) @ E0[t1]).float()
+    # extended blocks: 50 store-sample rows (5 with argmax == t1 -> invalidated), 20 off-T1 rows; their max logit is that of token 7
+    HX = 0.1 * torch.randn(50, D, generator=g) + 1.0; ZX = (HX.to(torch.bfloat16) @ E0[7]).float() + 20.0; SX = torch.cat([torch.zeros(30), torch.ones(20)]).long()
     AX = torch.full((50,), 7); AX[:5] = t1
-    HO = 0.1 * torch.randn(20, D, generator=g); ZO = (HO.to(torch.bfloat16) @ E0[7]).float() * 0.05 + 1.0; SO = torch.cat([torch.zeros(12), torch.ones(8)]).long()
+    HO = 0.1 * torch.randn(20, D, generator=g) + 1.0; ZO = (HO.to(torch.bfloat16) @ E0[7]).float() + 20.0; SO = torch.cat([torch.zeros(12), torch.ones(8)]).long()
     logp_seq = torch.where(y == 1, torch.tensor(-0.5), torch.tensor(-3.0))  # positives plausible; negatives p ~ 5%
     logp_seq[n_pf:n_pf + 5] = -6.0   # a few FIT negatives that are harmful (p ~ 0.25%)
     logp_x = torch.linspace(-6, -0.1, 50); logp_o = torch.linspace(-5, -0.2, 20)
