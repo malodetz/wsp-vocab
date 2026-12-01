@@ -622,3 +622,16 @@ Decisions D36–D39 (SPEC §8, amendment 2026-12-01 (b)) were written **before**
 ### 17.0 Step 0 — tests `[measured]`
 
 `.venv/bin/python -m pytest -q` → **54 passed, 10 skipped, 8 deselected (heavy), 3 warnings in 3.6 s** (`runs/p5b/step0_pytest.out`), including the two P54 alignment tests. GPU idle, no lock, 86 GB free on the repo disk.
+
+### 17.1 Step 1 — input gate re-run with the P54 alignment `[measured]` (`runs/p5b/input_gate/`)
+
+Smoke on 3 HOLD docs end-to-end first (`runs/p5b/ig_smoke`): it exposed **P55** — the P5′ input-gate summary crashed *after* `input_gate.json` was written, on the final `print` reading a key (`kl0`) that the summary dict never had (the same line P53 had "fixed" by writing the accumulators first; the exit code was non-zero and unnoticed because the result file existed). Fixed: aggregation and the console line are functions (`aggregate`, `summary_line`) with unit tests (`tests/test_input_gate_aggregate.py`). Full run: 165 tokens, variants E0 + L1, 106 HOLD docs, 19,349 merged occurrences, 3,550 s, peak VRAM 7.98 GB.
+
+| variant | agreement j=0 | agreement j = 1 / 2 / 4 / 8 / 12 / 16 | mean agreement j=1..16 | mean KL j=0 | KL j = 1 / 4 / 8 / 16 | D31 kept (+untested) | score |
+|---|---|---|---|---|---|---|---|
+| E0[t_k] | 0.830 | 0.896 / 0.904 / 0.927 / 0.936 / 0.947 / 0.953 | 0.934 | 0.665 | 0.259 / 0.167 / 0.138 / 0.090 | 26 (+2) | 0.882 |
+| **L1** | **0.866** | 0.913 / 0.923 / 0.943 / 0.951 / 0.961 / **0.966** | **0.950** | **0.512** | 0.211 / 0.129 / 0.090 / 0.063 | **40 (+2)** | **0.908** |
+
+The curves are flat now (L1 agreement rises mildly from 0.913 to 0.966 over j = 1..16; KL falls from 0.21 to 0.06) where P5′ had 0.896 → 0.708 and 0.55 → 5.44: **the §16.4 "drift" was the alignment bug** (P54). j = 0 is unchanged by construction. Per token (L1, 163 tokens with ≥ 3 HOLD occurrences): agreement(j=0) quantiles 10/25/50/75/90 % = 0.33 / 0.69 / 0.87 / 0.95 / 0.99; agreement(j=1..16) = 0.895 / 0.918 / 0.935 / 0.958 / 0.972; KL(j=0) = 0.024 / 0.081 / 0.31 / 0.78 / 3.4. Condition pass counts: agreement(j=0) ≥ 0.90 for **64**, agreement(j=1..16) ≥ 0.90 for **141**, KL(j=0) ≤ 0.10 for **47**; all three for **40** (+2 `input-untested`: ` coins,` 2 occurrences, `bca` 1). **The binding constraint is the merged token's own position (j = 0)**: after it, the next 16 positions agree at 93–97 % for almost every token.
+
+**D31 survivors = 42** (all 14 of P5′ are among them): ` number of` (3,208 HOLD occurrences; 0.967 / 0.979 / 0.029), `] =` 742, `, I` 717, ` at least` 663, ` 6` 534, ` can't` 429, ` a mistake` 409, ` in terms` 285, ` look for a different` 264, ` 11` 242, ` 13` 212, `        if` 156, `] ==` 146, `    def` 140, ` i-th` 140, `    if` 115, ` test case` 107, `] *` 107, `\nOkay` 106, `_3` 100, ` do not` 88, `: int` 74, `) <=` 72, `_i -` 71, ` to write` 70, ` num in` 66, `_0` 62, ` 500` 51, ` in which` 41, `        while` 40, ` calculation,` 36, `, v` 33, `_freq` 32, ` - left` 29, ` non-decreasing` 19, ` sys.stdin.readline().` 19, `_ops` 15, ` subarray [` 12, `_tight` 9, `][2` 3 (+ the two untested). **Filtered potential after both gates (D30 recall × the Step 1 survivors): 0.51 % of HOLD tokens (7,082 of 1,389,265; 0.45 % within the D14 cap, 25 tokens)** — up from 0.26 %, still far below the 3 % bar of D32 (which, scoped, is not re-opened here; D39 decides).

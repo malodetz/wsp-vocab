@@ -3,3 +3,10 @@
 [406s] 20/106 HOLD docs, occurrences 3538, peak VRAM 7.91 GB
 [796s] 30/106 HOLD docs, occurrences 5511, peak VRAM 7.97 GB
 [943s] 40/106 HOLD docs, occurrences 7080, peak VRAM 7.97 GB
+[1441s] 50/106 HOLD docs, occurrences 8964, peak VRAM 7.97 GB
+[1462s] 60/106 HOLD docs, occurrences 9849, peak VRAM 7.97 GB
+[1716s] 70/106 HOLD docs, occurrences 11817, peak VRAM 7.97 GB
+[2227s] 80/106 HOLD docs, occurrences 13897, peak VRAM 7.97 GB
+[2582s] 90/106 HOLD docs, occurrences 15713, peak VRAM 7.98 GB
+[3062s] 100/106 HOLD docs, occurrences 17943, peak VRAM 7.98 GB
+{"E0": {"agree0": 0.8295519148276397, "agree_next16": 0.9344783018105738, "kept": 26, "fails_input": 137, "input_untested": 2}, "L1": {"agree0": 0.8660395886092305, "agree_next16": 0.9500589422076986, "kept": 40, "fails_input": 123, "input_untested": 2}, "kl0": {"E0": 0.6651419859398511, "L1": 0.5120509239256951}, "chosen": "L1", "surviving": 42, "elapsed_s": 3550.0}
