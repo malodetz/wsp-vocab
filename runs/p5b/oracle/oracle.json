@@ -1,5 +1,5 @@
 {
- "created_utc": "2026-12-01T11:22:53Z",
+ "created_utc": "2026-12-01T13:21:21Z",
  "trace": "runs/p5b_roundtrace/rounds.jsonl",
  "n_docs": 106,
  "block_max_observed": 10,
@@ -264,6 +264,90 @@
      "rounds_base": 1242251,
      "rounds_merged": 1231455,
      "saving": 0.008690675233910095,
+     "base_minus_observed": 994750
+    }
+   },
+   "note": "rounds_base(B) = sum ceil(len_orig/B) over rejection-delimited runs; at the engine cap (10) it differs from the observed round count only by the final rounds the EOS / length cap cut short",
+   "n_tokens": 42
+  },
+  "d38_kept_147": {
+   "n_docs": 106,
+   "rounds_observed": 247501,
+   "tokens_orig": 1242251,
+   "tokens_merged": 1197846,
+   "token_saving": 0.035745594086863286,
+   "runs": 216432,
+   "by_B": {
+    "9": {
+     "rounds_base": 252908,
+     "rounds_merged": 249657,
+     "saving": 0.012854476726714803,
+     "base_minus_observed": 5407
+    },
+    "10": {
+     "rounds_base": 247607,
+     "rounds_merged": 245945,
+     "saving": 0.0067122496536851095,
+     "base_minus_observed": 106
+    },
+    "4": {
+     "rounds_base": 402642,
+     "rounds_merged": 390655,
+     "saving": 0.029770863446933027,
+     "base_minus_observed": 155141
+    },
+    "2": {
+     "rounds_base": 681070,
+     "rounds_merged": 657741,
+     "saving": 0.03425345412365832,
+     "base_minus_observed": 433569
+    },
+    "1": {
+     "rounds_base": 1242251,
+     "rounds_merged": 1197846,
+     "saving": 0.035745594086863286,
+     "base_minus_observed": 994750
+    }
+   },
+   "note": "rounds_base(B) = sum ceil(len_orig/B) over rejection-delimited runs; at the engine cap (10) it differs from the observed round count only by the final rounds the EOS / length cap cut short",
+   "n_tokens": 147
+  },
+  "d38_final_42": {
+   "n_docs": 106,
+   "rounds_observed": 247501,
+   "tokens_orig": 1242251,
+   "tokens_merged": 1226838,
+   "token_saving": 0.012407315429812549,
+   "runs": 216432,
+   "by_B": {
+    "9": {
+     "rounds_base": 252908,
+     "rounds_merged": 251649,
+     "saving": 0.004978094801271649,
+     "base_minus_observed": 5407
+    },
+    "10": {
+     "rounds_base": 247607,
+     "rounds_merged": 247028,
+     "saving": 0.0023383830020961005,
+     "base_minus_observed": 106
+    },
+    "4": {
+     "rounds_base": 402642,
+     "rounds_merged": 398243,
+     "saving": 0.010925338141574925,
+     "base_minus_observed": 155141
+    },
+    "2": {
+     "rounds_base": 681070,
+     "rounds_merged": 672699,
+     "saving": 0.012290953940123583,
+     "base_minus_observed": 433569
+    },
+    "1": {
+     "rounds_base": 1242251,
+     "rounds_merged": 1226838,
+     "saving": 0.012407315429812549,
      "base_minus_observed": 994750
     }
    },
@@ -1840,5 +1924,5 @@
    ]
   }
  ],
- "elapsed_s": 41.3
+ "elapsed_s": 38.7
 }

@@ -1,0 +1,275 @@
+{
+ "created_utc": "2026-12-01T11:21:56Z",
+ "trace": "runs/p5b_roundtrace_smoke/rounds.jsonl",
+ "n_docs": 3,
+ "block_max_observed": 10,
+ "Bs": [
+  9,
+  10,
+  4,
+  2,
+  1
+ ],
+ "totals": {
+  "rounds_observed": 9046,
+  "tokens_orig": 42785,
+  "runs": 8743,
+  "finish_eos": 2
+ },
+ "model": "rejection points fixed in text coordinates; drafter perfect in merged units; rounds(run) = ceil(len_merged(run)/B); a merged token straddling a run end belongs to the run of its first constituent",
+ "sets": {
+  "TS3-64": {
+   "n_docs": 3,
+   "rounds_observed": 9046,
+   "tokens_orig": 42785,
+   "tokens_merged": 40252,
+   "token_saving": 0.05920299170269949,
+   "runs": 8743,
+   "by_B": {
+    "9": {
+     "rounds_base": 9084,
+     "rounds_merged": 8958,
+     "saving": 0.01387054161162482,
+     "base_minus_observed": 38
+    },
+    "10": {
+     "rounds_base": 9049,
+     "rounds_merged": 8916,
+     "saving": 0.014697756658194283,
+     "base_minus_observed": 3
+    },
+    "4": {
+     "rounds_base": 15785,
+     "rounds_merged": 15152,
+     "saving": 0.040101362052581524,
+     "base_minus_observed": 6739
+    },
+    "2": {
+     "rounds_base": 24798,
+     "rounds_merged": 23501,
+     "saving": 0.05230260504879425,
+     "base_minus_observed": 15752
+    },
+    "1": {
+     "rounds_base": 42785,
+     "rounds_merged": 40252,
+     "saving": 0.05920299170269949,
+     "base_minus_observed": 33739
+    }
+   },
+   "note": "rounds_base(B) = sum ceil(len_orig/B) over rejection-delimited runs; at the engine cap (10) it differs from the observed round count only by the final rounds the EOS / length cap cut short",
+   "n_tokens": 64
+  },
+  "TS3-256": {
+   "n_docs": 3,
+   "rounds_observed": 9046,
+   "tokens_orig": 42785,
+   "tokens_merged": 34086,
+   "token_saving": 0.2033189201823069,
+   "runs": 8743,
+   "by_B": {
+    "9": {
+     "rounds_base": 9084,
+     "rounds_merged": 8885,
+     "saving": 0.021906649053280547,
+     "base_minus_observed": 38
+    },
+    "10": {
+     "rounds_base": 9049,
+     "rounds_merged": 8836,
+     "saving": 0.023538512542822465,
+     "base_minus_observed": 3
+    },
+    "4": {
+     "rounds_base": 15785,
+     "rounds_merged": 10556,
+     "saving": 0.3312638580931264,
+     "base_minus_observed": 6739
+    },
+    "2": {
+     "rounds_base": 24798,
+     "rounds_merged": 18372,
+     "saving": 0.259133801112993,
+     "base_minus_observed": 15752
+    },
+    "1": {
+     "rounds_base": 42785,
+     "rounds_merged": 34086,
+     "saving": 0.2033189201823069,
+     "base_minus_observed": 33739
+    }
+   },
+   "note": "rounds_base(B) = sum ceil(len_orig/B) over rejection-delimited runs; at the engine cap (10) it differs from the observed round count only by the final rounds the EOS / length cap cut short",
+   "n_tokens": 256
+  },
+  "TS3-1217": {
+   "n_docs": 3,
+   "rounds_observed": 9046,
+   "tokens_orig": 42785,
+   "tokens_merged": 27555,
+   "token_saving": 0.3559658758910833,
+   "runs": 8743,
+   "by_B": {
+    "9": {
+     "rounds_base": 9084,
+     "rounds_merged": 8776,
+     "saving": 0.03390576838397186,
+     "base_minus_observed": 38
+    },
+    "10": {
+     "rounds_base": 9049,
+     "rounds_merged": 8729,
+     "saving": 0.035363023538512506,
+     "base_minus_observed": 3
+    },
+    "4": {
+     "rounds_base": 15785,
+     "rounds_merged": 9984,
+     "saving": 0.3675007918910358,
+     "base_minus_observed": 6739
+    },
+    "2": {
+     "rounds_base": 24798,
+     "rounds_merged": 17092,
+     "saving": 0.31075086700540366,
+     "base_minus_observed": 15752
+    },
+    "1": {
+     "rounds_base": 42785,
+     "rounds_merged": 27555,
+     "saving": 0.3559658758910833,
+     "base_minus_observed": 33739
+    }
+   },
+   "note": "rounds_base(B) = sum ceil(len_orig/B) over rejection-delimited runs; at the engine cap (10) it differs from the observed round count only by the final rounds the EOS / length cap cut short",
+   "n_tokens": 1217
+  },
+  "TS3-2982": {
+   "n_docs": 3,
+   "rounds_observed": 9046,
+   "tokens_orig": 42785,
+   "tokens_merged": 26486,
+   "token_saving": 0.3809512679677457,
+   "runs": 8743,
+   "by_B": {
+    "9": {
+     "rounds_base": 9084,
+     "rounds_merged": 8675,
+     "saving": 0.04502421840598858,
+     "base_minus_observed": 38
+    },
+    "10": {
+     "rounds_base": 9049,
+     "rounds_merged": 8640,
+     "saving": 0.045198364460161344,
+     "base_minus_observed": 3
+    },
+    "4": {
+     "rounds_base": 15785,
+     "rounds_merged": 9700,
+     "saving": 0.3854925562242636,
+     "base_minus_observed": 6739
+    },
+    "2": {
+     "rounds_base": 24798,
+     "rounds_merged": 16539,
+     "saving": 0.33305105250423417,
+     "base_minus_observed": 15752
+    },
+    "1": {
+     "rounds_base": 42785,
+     "rounds_merged": 26486,
+     "saving": 0.3809512679677457,
+     "base_minus_observed": 33739
+    }
+   },
+   "note": "rounds_base(B) = sum ceil(len_orig/B) over rejection-delimited runs; at the engine cap (10) it differs from the observed round count only by the final rounds the EOS / length cap cut short",
+   "n_tokens": 2982
+  },
+  "output_kept_165": {
+   "n_docs": 3,
+   "rounds_observed": 9046,
+   "tokens_orig": 42785,
+   "tokens_merged": 42456,
+   "token_saving": 0.007689610844922257,
+   "runs": 8743,
+   "by_B": {
+    "9": {
+     "rounds_base": 9084,
+     "rounds_merged": 9070,
+     "saving": 0.0015411712901804986,
+     "base_minus_observed": 38
+    },
+    "10": {
+     "rounds_base": 9049,
+     "rounds_merged": 9032,
+     "saving": 0.0018786606254834748,
+     "base_minus_observed": 3
+    },
+    "4": {
+     "rounds_base": 15785,
+     "rounds_merged": 15699,
+     "saving": 0.005448210326259084,
+     "base_minus_observed": 6739
+    },
+    "2": {
+     "rounds_base": 24798,
+     "rounds_merged": 24627,
+     "saving": 0.006895717396564249,
+     "base_minus_observed": 15752
+    },
+    "1": {
+     "rounds_base": 42785,
+     "rounds_merged": 42456,
+     "saving": 0.007689610844922257,
+     "base_minus_observed": 33739
+    }
+   },
+   "note": "rounds_base(B) = sum ceil(len_orig/B) over rejection-delimited runs; at the engine cap (10) it differs from the observed round count only by the final rounds the EOS / length cap cut short",
+   "n_tokens": 165
+  }
+ },
+ "greedy_rounds_aware_B9": [
+  {
+   "m": 4,
+   "rounds_base": 9084,
+   "rounds_merged": 9049,
+   "saving": 0.0038529282254513575,
+   "tokens_merged": 42293,
+   "token_saving": 0.011499357251373188,
+   "ids": [
+    125018,
+    125020,
+    125041,
+    125038
+   ]
+  },
+  {
+   "m": 16,
+   "rounds_base": 9084,
+   "rounds_merged": 8988,
+   "saving": 0.010568031704095149,
+   "tokens_merged": 41584,
+   "token_saving": 0.0280705854855674,
+   "ids": [
+    125018,
+    125020,
+    125041,
+    125038,
+    125051,
+    125144,
+    125152,
+    125021,
+    125035,
+    125127,
+    125161,
+    127126,
+    125019,
+    125025,
+    125068,
+    125293
+   ]
+  }
+ ],
+ "elapsed_s": 0.3
+}

@@ -58,3 +58,11 @@ runs/p5_prefix40/*/hf_*
 runs/p5_prefix40/*/custom_outputs_codegeneration_output.json
 runs/p5_prefix40/*/outputs.jsonl
 sessions/smoke-t3-*/
+runs/gpu.lock/
+# P5b': regenerable plausibility stores (cont / lse / logit arrays, ~0.5 GB), smoke and superseded runs
+runs/p5b/plaus*/*.npy
+runs/p5b/plaus*/refit/*.npz
+runs/p5b/plaus_smoke/
+runs/p5b/oracle_d38/
+runs/p5b/plaus/gate_bug_P59/
+runs/p5b/plaus/gate/*.npz

@@ -1,0 +1,12 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[272s] 10/106 HOLD docs, occurrences 2881, peak VRAM 7.96 GB
+[420s] 20/106 HOLD docs, occurrences 4985, peak VRAM 7.96 GB
+[830s] 30/106 HOLD docs, occurrences 7995, peak VRAM 7.96 GB
+[988s] 40/106 HOLD docs, occurrences 10404, peak VRAM 7.96 GB
+[1507s] 50/106 HOLD docs, occurrences 12562, peak VRAM 7.96 GB
+[1532s] 60/106 HOLD docs, occurrences 14279, peak VRAM 7.96 GB
+[1801s] 70/106 HOLD docs, occurrences 16984, peak VRAM 7.96 GB
+[2347s] 80/106 HOLD docs, occurrences 19872, peak VRAM 7.96 GB
+[2728s] 90/106 HOLD docs, occurrences 22254, peak VRAM 7.96 GB
+[3129s] 100/106 HOLD docs, occurrences 24734, peak VRAM 7.97 GB
+{"E0": {"agree0": 0.8271623557801071, "agree_next16": 0.9256518220783376, "kept": 20, "fails_input": 125, "input_untested": 2}, "L1": {"agree0": 0.8637734710806123, "agree_next16": 0.9431858689390407, "kept": 40, "fails_input": 105, "input_untested": 2}, "kl0": {"E0": 0.621648179019482, "L1": 0.47392374038302204}, "chosen": "L1", "surviving": 42, "elapsed_s": 3534.0}
