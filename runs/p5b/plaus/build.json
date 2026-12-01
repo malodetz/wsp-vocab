@@ -1,0 +1,14 @@
+{
+ "created_utc": "2026-12-01T10:28:02Z",
+ "store": "/home/grey/wsp-vocab/runs/p5/output_gate",
+ "T": 0.2,
+ "n": 3652632,
+ "no": 43863,
+ "pairs": 122345578,
+ "pairs_cont_nan": 0,
+ "limit_docs": 0,
+ "docs_done": 352,
+ "pairs_dropped_beyond_doc_end": 385,
+ "elapsed_s": 1012.8,
+ "peak_vram_gb": 10.934
+}

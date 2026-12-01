@@ -1,0 +1,50 @@
+[2026-12-01T10:11:02Z] step4 full start
+[1s] lse 4096/3652632
+[49s] lse 413696/3652632
+[88s] lse 823296/3652632
+[127s] lse 1232896/3652632
+[165s] lse 1642496/3652632
+[204s] lse 2052096/3652632
+[242s] lse 2461696/3652632
+[280s] lse 2871296/3652632
+[319s] lse 3280896/3652632
+[354s] lse done (n=3652632, other=43863)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[380s] 10/352 docs, pairs 3926503, dropped (beyond doc end) 4, peak VRAM 10.93 GB
+[397s] 20/352 docs, pairs 7603916, dropped (beyond doc end) 20, peak VRAM 10.93 GB
+[414s] 30/352 docs, pairs 11022035, dropped (beyond doc end) 36, peak VRAM 10.93 GB
+[427s] 40/352 docs, pairs 13736851, dropped (beyond doc end) 52, peak VRAM 10.93 GB
+[444s] 50/352 docs, pairs 17020642, dropped (beyond doc end) 66, peak VRAM 10.93 GB
+[454s] 60/352 docs, pairs 19048474, dropped (beyond doc end) 80, peak VRAM 10.93 GB
+[472s] 70/352 docs, pairs 22419766, dropped (beyond doc end) 99, peak VRAM 10.93 GB
+[487s] 80/352 docs, pairs 25464414, dropped (beyond doc end) 116, peak VRAM 10.93 GB
+[501s] 90/352 docs, pairs 28382695, dropped (beyond doc end) 132, peak VRAM 10.93 GB
+[530s] 100/352 docs, pairs 34204293, dropped (beyond doc end) 160, peak VRAM 10.93 GB
+[545s] 110/352 docs, pairs 37414649, dropped (beyond doc end) 176, peak VRAM 10.93 GB
+[564s] 120/352 docs, pairs 41324438, dropped (beyond doc end) 198, peak VRAM 10.93 GB
+[577s] 130/352 docs, pairs 43761588, dropped (beyond doc end) 211, peak VRAM 10.93 GB
+[596s] 140/352 docs, pairs 47800376, dropped (beyond doc end) 220, peak VRAM 10.93 GB
+[620s] 150/352 docs, pairs 52800599, dropped (beyond doc end) 241, peak VRAM 10.93 GB
+[642s] 160/352 docs, pairs 57254493, dropped (beyond doc end) 256, peak VRAM 10.93 GB
+[658s] 170/352 docs, pairs 60440432, dropped (beyond doc end) 277, peak VRAM 10.93 GB
+[673s] 180/352 docs, pairs 63287542, dropped (beyond doc end) 287, peak VRAM 10.93 GB
+[688s] 190/352 docs, pairs 66255730, dropped (beyond doc end) 290, peak VRAM 10.93 GB
+[704s] 200/352 docs, pairs 69295578, dropped (beyond doc end) 290, peak VRAM 10.93 GB
+[720s] 210/352 docs, pairs 72637465, dropped (beyond doc end) 290, peak VRAM 10.93 GB
+[734s] 220/352 docs, pairs 75546319, dropped (beyond doc end) 292, peak VRAM 10.93 GB
+[753s] 230/352 docs, pairs 79128010, dropped (beyond doc end) 299, peak VRAM 10.93 GB
+[782s] 240/352 docs, pairs 84434794, dropped (beyond doc end) 314, peak VRAM 10.93 GB
+[801s] 250/352 docs, pairs 87220773, dropped (beyond doc end) 322, peak VRAM 10.93 GB
+[823s] 260/352 docs, pairs 90944969, dropped (beyond doc end) 337, peak VRAM 10.93 GB
+[850s] 270/352 docs, pairs 95225515, dropped (beyond doc end) 344, peak VRAM 10.93 GB
+[864s] 280/352 docs, pairs 97489452, dropped (beyond doc end) 344, peak VRAM 10.93 GB
+[889s] 290/352 docs, pairs 101451039, dropped (beyond doc end) 355, peak VRAM 10.93 GB
+[915s] 300/352 docs, pairs 105970768, dropped (beyond doc end) 359, peak VRAM 10.93 GB
+[930s] 310/352 docs, pairs 108392365, dropped (beyond doc end) 362, peak VRAM 10.93 GB
+[948s] 320/352 docs, pairs 111413942, dropped (beyond doc end) 362, peak VRAM 10.93 GB
+[976s] 330/352 docs, pairs 115977566, dropped (beyond doc end) 371, peak VRAM 10.93 GB
+[995s] 340/352 docs, pairs 119146391, dropped (beyond doc end) 378, peak VRAM 10.93 GB
+[1010s] 350/352 docs, pairs 121953053, dropped (beyond doc end) 385, peak VRAM 10.93 GB
+[1013s] 352/352 docs, pairs 122345578, dropped (beyond doc end) 385, peak VRAM 10.93 GB
+{"created_utc": "2026-12-01T10:28:02Z", "store": "/home/grey/wsp-vocab/runs/p5/output_gate", "T": 0.2, "n": 3652632, "no": 43863, "pairs": 122345578, "pairs_cont_nan": 0, "limit_docs": 0, "docs_done": 352, "pairs_dropped_beyond_doc_end": 385, "elapsed_s": 1012.8, "peak_vram_gb": 10.934}
+[2026-12-01T11:06:27Z] step4 full done
