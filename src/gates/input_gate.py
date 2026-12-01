@@ -64,6 +64,25 @@ def occurrences(patch: TokenPatch, gen: list[int]) -> list[tuple[int, int, int]]
     return out
 
 
+def aligned_pairs(gen: list[int], occ: list[tuple[int, int, int]], after: int) -> tuple[list[int], list[tuple[int, int, int, int]], list[tuple[int, int, int, int]]]:
+    """Merged re-encoding of `gen` and the aligned comparison positions (generated-id coordinates).
+
+    occ = sorted non-overlapping (orig_start i, k, merged_id). Returns (merged ids, spans (m, k, a, i), pairs (orig_pos, merged_pos, a, j)).
+    orig_pos is the ORIGINAL index of the last constituent of the merged item at merged index m + j (P54: the P5' version used
+    i + k - 1 + j, which ignores later merges inside the 16-position window and compared different text positions)."""
+    merged, spans, orig_end, last = [], [], [], 0
+    for i, k, a in occ:
+        merged += gen[last:i]; orig_end += list(range(last, i))
+        spans.append((len(merged), k, a, i)); merged.append(a); orig_end.append(i + k - 1); last = i + k
+    merged += gen[last:]; orig_end += list(range(last, len(gen)))
+    pairs = []
+    for m, k, a, i in spans:
+        for j in range(after + 1):
+            if m + j < len(merged):
+                pairs.append((orig_end[m + j], m + j, a, j))
+    return merged, spans, pairs
+
+
 @torch.inference_mode()
 def l1_rows(base, patch: TokenPatch, fit_docs: list[dict], ctx: int, occ_cap: int) -> tuple[np.ndarray, np.ndarray, dict]:
     """L1 input rows: E0[t_k] + mean over FIT occurrences of (hs_1(ctx + seq)[-1] - hs_1(ctx + t_k)[-1]); contexts of equal length ctx."""
@@ -166,17 +185,11 @@ def run(out: Path, kept_rows: Path, tokens: Path, variants: list[str], after: in
             occ = [occ[int(q * stride)] for q in range(occ_per_doc)]
         plen = d["prompt_len"]
         occ = sorted(occ)  # (i, k, a) in generated-id coordinates, non-overlapping
-        merged, spans, last = [], [], 0
-        for i, k, a in occ:
-            merged += gen[last:i]; spans.append((len(merged), k, a, i)); merged.append(a); last = i + k
-        merged += gen[last:]
+        merged, spans, pairs = aligned_pairs(gen, occ, after)  # P54: alignment through later merges
         ids_m = d["ids"][:plen] + merged
         pos_o, pos_m, tok_list = [], [], []
-        for m, k, a, i in spans:
-            for j in range(after + 1):
-                po, pm = plen + i + k - 1 + j, plen + m + j
-                if po < len(d["ids"]) and pm < len(ids_m):
-                    pos_o.append(po); pos_m.append(pm); tok_list.append((a, j))
+        for po, pm, a, j in pairs:
+            pos_o.append(plen + po); pos_m.append(plen + pm); tok_list.append((a, j))
         if not pos_o:
             continue
         h_o = doc_hidden(base, d["ids"], pos_o)
