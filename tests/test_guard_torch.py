@@ -27,6 +27,17 @@ def test_static_allows_torch_analysis():
 
 def test_dynamic_stubs_block_torch_namespaces():
     torch = pytest.importorskip("torch")
+    # P56: the stubs replace attributes on the REAL torch module; restore them afterwards so later orchestrator-side tests
+    # (closed-form reference arms, e.g. tests/test_plausibility_gate.py) are not blocked by a leaked editor sandbox.
+    saved = {(m, n): getattr(m, n) for m in (torch, torch.linalg) for n in guard.DENYLIST["denied_attributes"].get("torch" if m is torch else "torch.linalg", []) if hasattr(m, n)}
+    try:
+        _run_dynamic_stub_test(torch)
+    finally:
+        for (m, n), v in saved.items():
+            setattr(m, n, v)
+
+
+def _run_dynamic_stub_test(torch):
     stubbed = guard.install_torch_stubs(torch)
     assert "torch.autograd" in stubbed and "torch.linalg.lstsq" in stubbed
     for call in (lambda: torch.autograd.grad(lambda x: x.sum(), torch.zeros(1)), lambda: torch.optim.Adam([torch.zeros(1)]), lambda: torch.linalg.lstsq(torch.zeros(3, 2), torch.zeros(3)), lambda: torch.func.jacobian(lambda x: x.sum(), torch.zeros(1))):

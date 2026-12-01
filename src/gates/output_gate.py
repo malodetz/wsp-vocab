@@ -295,7 +295,7 @@ def shift_w(w, phi, sd, c, hc_mean):
 
 
 @torch.inference_mode()
-def evaluate(out: Path, constructions: list[str], min_fit_pos: int = MIN_FIT_POS, min_fit_neg: int = MIN_FIT_NEG, limit: int = 0, xs_n: int = XS_N) -> dict:
+def evaluate(out: Path, constructions: list[str], min_fit_pos: int = MIN_FIT_POS, min_fit_neg: int = MIN_FIT_NEG, limit: int = 0, xs_n: int = XS_N, results_dir: Path | None = None, save_w: bool = False) -> dict:
     """Per token: the pre-registered own-t1 arms (R1v1, R1lda, R1c) and — D34, added after the joint check of the smoke showed that
     own-t1 rows hijack off-t1 positions — the extended-negative arms (suffix X: R1v1X, R1ldaX) whose negatives are the own t1
     negatives PLUS a fixed sample of other candidate positions (argmax = some other t1) and the off-T1 sample. The keep rule of an X
@@ -332,6 +332,7 @@ def evaluate(out: Path, constructions: list[str], min_fit_pos: int = MIN_FIT_POS
         HO_all, ZO_t, SO, DO_t = st.rows_other(o_idx), torch.from_numpy(st.poso["Z"]).cuda(), torch.from_numpy(doc_split[st.poso["DOC"]]).cuda(), torch.from_numpy(st.poso["DOC"].astype(np.int64)).cuda()
         print(json.dumps({"extended_negatives": {"store_sample": int(len(xs_idx)), "off_t1_sample": int(st.no)}}), flush=True)
     per_token, U_keep = [], {}
+    W_all: dict[str, dict[int, np.ndarray]] = {}  # arm -> new_id -> fitted direction (P5b' D38, --save-w)
     t0 = time.time()
     n_tok = len(st.cands) if not limit else min(limit, len(st.cands))
     # P49: candidates are processed grouped by their first token t1 — every candidate of a group labels the SAME positions, so the
@@ -366,6 +367,9 @@ def evaluate(out: Path, constructions: list[str], min_fit_pos: int = MIN_FIT_POS
             rec["constructions"] = {}
             res_own = gate_arms(blocks_own, None, dc, len(rows_a), E0, t1, D, dev, j, [n for n in constructions if not n.endswith("X")], c, hc_mean, cv_c, use_c)
             best_name, best_point, best_w = res_own.pop("_best", (None, None, None))
+            if save_w:
+                for n_, w_ in res_own.pop("_ws", {}).items():
+                    W_all.setdefault(n_, {})[a] = w_.float().cpu().numpy()
             rec["constructions"].update(res_own)
             if use_x:
                 inv_rows = int((AX == t1).sum())  # store-sample rows whose argmax IS t1 duplicate the own positions -> invalidated (y = -1)
@@ -374,6 +378,9 @@ def evaluate(out: Path, constructions: list[str], min_fit_pos: int = MIN_FIT_POS
                 rec["n_neg_ext_fit"] = int(((SX == 0) & ok_x).sum() + int((SO == 0).sum())); rec["n_neg_ext_hold"] = int(((SX == 1) & ok_x).sum() + int((SO == 1).sum()))
                 res_x = gate_arms(blocks_own, blocks_ext, dc, len(rows_a), E0, t1, D, dev, j, [n for n in constructions if n.endswith("X")], c, hc_mean, cv_c, use_c)
                 bx = res_x.pop("_best")
+                if save_w:
+                    for n_, w_ in res_x.pop("_ws", {}).items():
+                        W_all.setdefault(n_, {})[a] = w_.float().cpu().numpy()
                 rec["constructions"].update(res_x)
                 if bx[0] is not None:
                     best_name, best_point, best_w = bx
@@ -392,9 +399,16 @@ def evaluate(out: Path, constructions: list[str], min_fit_pos: int = MIN_FIT_POS
         torch.cuda.empty_cache()
     per_token.sort(key=lambda r: r["new_id"])
     kept = [r for r in per_token if r.get("status") == "kept"]
-    (out / "per_token.json").write_text(json.dumps(per_token, indent=0, ensure_ascii=False, default=float))  # P50: results on disk before any summary code
-    np.savez(out / "U_keep.npz", ids=np.array(sorted(U_keep), dtype=np.int64), U=np.stack([U_keep[a] for a in sorted(U_keep)]) if U_keep else np.zeros((0, D)))
-    return summarize(st, out, per_token, kept, U_keep, constructions, min_fit_pos, min_fit_neg, cv_c, use_c, t0, xs_n if use_x else 0, c)
+    res_dir = out if results_dir is None else results_dir
+    res_dir.mkdir(parents=True, exist_ok=True)
+    (res_dir / "per_token.json").write_text(json.dumps(per_token, indent=0, ensure_ascii=False, default=float))  # P50: results on disk before any summary code
+    np.savez(res_dir / "U_keep.npz", ids=np.array(sorted(U_keep), dtype=np.int64), U=np.stack([U_keep[a] for a in sorted(U_keep)]) if U_keep else np.zeros((0, D)))
+    for n_, wd in W_all.items():  # fitted directions, NaN where a token has no fit for the arm
+        M = np.full((len(st.cands), D), np.nan, dtype=np.float32)
+        for a, w_ in wd.items():
+            M[st.cands.index(a)] = w_
+        np.savez(res_dir / f"rows_w_{n_}.npz", cands=np.array(st.cands, dtype=np.int64), w=M)
+    return summarize(st, res_dir, per_token, kept, U_keep, constructions, min_fit_pos, min_fit_neg, cv_c, use_c, t0, xs_n if use_x else 0, c)
 
 
 def summarize(st, out: Path, per_token, kept, U_keep, constructions, min_fit_pos, min_fit_neg, cv_c, use_c, t0, xs_n, c=None):
@@ -491,6 +505,7 @@ def gate_arms(blocks_own, blocks_ext, dc, n_own_rows, E0, t1, D, dev, j, names, 
             if best[1] is None or pt["fit"]["recall"] > best[1]["fit"]["recall"] + 1e-12:
                 best = (orig[name], pt, w)
     out["_best"] = best
+    out["_ws"] = {orig[n]: w for n, w in ws.items()}  # P5b' D38: the fitted directions (own-t1 arms and X arms under their own names)
     return out
 
 
@@ -574,6 +589,8 @@ def main() -> None:
     ap.add_argument("--xs-n", type=int, default=XS_N)
     ap.add_argument("--limit-docs", type=int, default=0)
     ap.add_argument("--longest", action="store_true")
+    ap.add_argument("--results-dir", default=None, help="P5b': write per_token.json / U_keep.npz / output_gate.json / rows_U_kept.npz / rows_w_*.npz here instead of the store directory")
+    ap.add_argument("--save-w", action="store_true", help="P5b' D38: save the fitted direction of every arm (rows_w_<arm>.npz)")
     args = ap.parse_args()
     out = ROOT / args.out
     if args.cmd == "build":
@@ -591,7 +608,7 @@ def main() -> None:
         U_keep = {int(a): uk["U"][i] for i, a in enumerate(uk["ids"])}
         summarize(st, out, per_token, kept, U_keep, [n for n in ("R1v1", "R1lda", "R1c", "R1v1X", "R1ldaX") if any(n in (r.get("constructions") or {}) for r in per_token)], args.min_fit_pos, args.min_fit_neg, None, False, 0.0, 0)
     else:
-        evaluate(out, [c for c in args.constructions.split(",") if c], args.min_fit_pos, args.min_fit_neg, args.limit, args.xs_n)
+        evaluate(out, [c for c in args.constructions.split(",") if c], args.min_fit_pos, args.min_fit_neg, args.limit, args.xs_n, (ROOT / args.results_dir) if args.results_dir else None, args.save_w)
 
 
 if __name__ == "__main__":
