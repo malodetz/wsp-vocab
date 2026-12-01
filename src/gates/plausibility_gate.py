@@ -430,7 +430,14 @@ def summarize(st, out: Path, per_token, kept, U_keep, arms, gen_hold, t0, t_prod
     summary["joint"] = joint_check_harmful(st, kept, U_keep, out, t_prod) if kept else {"note": "no kept tokens"}
     summary["pooled_hold"] = {"emissions": sum(r_["hold"]["emissions"] for r_ in kept), "harmful": sum(r_["hold"]["harmful"] for r_ in kept), "harmful_own": sum(r_["hold"]["harmful_own"] for r_ in kept), "fp_own": sum(r_["hold"]["fp_own"] for r_ in kept), "fp_ext": sum(r_["hold"]["fp_ext"] for r_ in kept),
                               "false_emission_rate_total_incl_harmless": (sum(r_["hold"]["fp_own"] + r_["hold"]["fp_ext"] for r_ in kept) / max(sum(r_["hold"]["emissions"] for r_ in kept), 1)), "harmful_rate": (sum(r_["hold"]["harmful"] for r_ in kept) / max(sum(r_["hold"]["emissions"] for r_ in kept), 1))}
-    gate = {"summary": summary, "per_token": per_token}
+    slim = json.loads(json.dumps(per_token, default=float))  # the summary file carries the per-token records WITHOUT the ladders (per_token.json has them; 55 MB otherwise)
+    for t in slim:
+        for c in (t.get("constructions") or {}).values():
+            if isinstance(c, dict) and isinstance(c.get("points"), list):
+                c["n_points"] = len(c["points"]); c["points"] = "see per_token.json"
+            if isinstance(c, dict) and isinstance(((c.get("arms") or {}).get("greedy") or {}).get("points"), list):
+                c["arms"]["greedy"]["n_points"] = len(c["arms"]["greedy"]["points"]); c["arms"]["greedy"]["points"] = "see per_token.json"
+    gate = {"summary": summary, "per_token": slim}
     (out / "plausibility_gate.json").write_text(json.dumps(gate, indent=1, ensure_ascii=False, default=float))
     print(json.dumps({k: v for k, v in summary.items() if k not in ("per_token",)}, default=float, ensure_ascii=False)[:4000])
     return gate
