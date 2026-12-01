@@ -166,22 +166,38 @@ def greedy_rounds(docs_st: list[dict], cands: dict[int, tuple], B: int, sizes: l
     """iterative overlap-aware greedy on rounds saved at B: take the candidate with the largest marginal saving, mark its greedy
     matches consumed (spans of the selected set block later overlaps), recount — lazy evaluation of the marginal gains."""
     occ = {a: {ds["qid"]: occ_single(ds["gen"], s) for ds in docs_st} for a, s in cands.items()}  # a -> qid -> starts (self-non-overlapping)
-    sel_starts = {ds["qid"]: [] for ds in docs_st}   # selected spans per doc: list of (start, k)
+    sel_sorted = {ds["qid"]: (np.zeros(0, dtype=np.int64), np.zeros(0, dtype=np.int64)) for ds in docs_st}   # selected spans per doc: sorted (starts, ks)
     def spans_with(a: int | None):
+        """selected spans (+ the non-overlapping occurrences of a, excluding self-overlap and overlap with the selection) per doc,
+        vectorised: an occurrence at x of length k is free iff no selected span starts in [x - k + 1, x + k - 1] and x is >= the previous
+        kept occurrence + k (occ_single is already self-non-overlapping, so only the selected spans and the candidates own earlier
+        occurrences matter; the latter are handled by the running 'last end')."""
         out = {}
         for ds in docs_st:
-            q = ds["qid"]; ss = sorted(sel_starts[q])
+            q = ds["qid"]; ss = sel_sorted[q]
             if a is not None and len(occ[a][q]):
-                n = ds["n"]; taken = np.zeros(n + 1, dtype=bool)
-                for st_, k_ in ss:
-                    taken[st_:st_ + k_] = True
-                add = []
-                for x in occ[a][q].tolist():
-                    k_ = len(cands[a])
-                    if not taken[x:x + k_].any():
-                        add.append((x, k_)); taken[x:x + k_] = True
-                ss = sorted(ss + add)
-            out[q] = (np.asarray([s_[0] for s_ in ss], dtype=np.int64), np.asarray([s_[1] for s_ in ss], dtype=np.int64))
+                k_ = len(cands[a]); xs = occ[a][q]
+                if len(ss[0]):
+                    # overlap with a selected span: span start in [x - k + 1, x + k - 1] and span end >= x  (spans are short: check the window)
+                    lo = np.searchsorted(ss[0], xs - k_ + 1, side="left"); hi = np.searchsorted(ss[0], xs + k_ - 1, side="right")
+                    blocked = np.zeros(len(xs), dtype=bool)
+                    for i_ in range(len(xs)):
+                        if hi[i_] > lo[i_] and np.any(ss[0][lo[i_]:hi[i_]] + ss[1][lo[i_]:hi[i_]] > xs[i_]):
+                            blocked[i_] = True
+                    xs = xs[~blocked]
+                if len(xs):  # self-overlap among the kept occurrences (left-to-right)
+                    keep = np.ones(len(xs), dtype=bool); last = -10**9
+                    for i_, x in enumerate(xs.tolist()):
+                        if x < last + k_:
+                            keep[i_] = False
+                        else:
+                            last = x
+                    xs = xs[keep]
+                if len(xs):
+                    add = (xs, np.full(len(xs), k_, dtype=np.int64))
+                    st_ = np.concatenate([ss[0], add[0]]); kk_ = np.concatenate([ss[1], add[1]])
+                    o = np.argsort(st_, kind="stable"); ss = (st_[o], kk_[o])
+            out[q] = (ss[0], ss[1])
         return out
     def merged_rounds(spans_of):
         tot = 0
@@ -210,10 +226,9 @@ def greedy_rounds(docs_st: list[dict], cands: dict[int, tuple], B: int, sizes: l
             break
         chosen.append({"new_id": a, "seq": list(cands[a]), "marginal_rounds_saved": g})
         cur -= g
+        sp_a = spans_with(a)
         for ds in docs_st:
-            q = ds["qid"]
-            s_, k_ = spans_with(a)[q]
-            sel_starts[q] = sorted(zip(s_.tolist(), k_.tolist()))
+            sel_sorted[ds["qid"]] = sp_a[ds["qid"]]
         if len(chosen) in sizes:
             sp = spans_with(None)
             rep = replay(docs_st, sp, [B])

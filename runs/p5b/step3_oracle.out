@@ -5,4 +5,7 @@ TS3-2982: {"n_docs": 106, "rounds_observed": 247501, "tokens_orig": 1242251, "to
 output_kept_165: {"n_docs": 106, "rounds_observed": 247501, "tokens_orig": 1242251, "tokens_merged": 1218398, "token_saving": 0.01920143352671888, "runs": 216432, "note": "rounds_base(B) = sum ceil(len_orig/B) over rejection-delimited runs; at the engine cap (10) it differs from the observed round count only by the final rounds the EOS / length cap cut short", "n_tokens": 165} saving by B: {"9": 0.0067, "10": 0.0035, "4": 0.0163, "2": 0.0185, "1": 0.0192}
 step1_survivors: {"n_docs": 106, "rounds_observed": 247501, "tokens_orig": 1242251, "tokens_merged": 1231455, "token_saving": 0.008690675233910095, "runs": 216432, "note": "rounds_base(B) = sum ceil(len_orig/B) over rejection-delimited runs; at the engine cap (10) it differs from the observed round count only by the final rounds the EOS / length cap cut short", "n_tokens": 42} saving by B: {"9": 0.0034, "10": 0.0014, "4": 0.0077, "2": 0.0085, "1": 0.0087}
 initial marginal gains for 2982 candidates in 4s
-greedy m=64: saving at B=9 0.0425 (tokens 0.1345), evals 3368, 200s
+greedy m=64: saving at B=9 0.0427 (tokens 0.1346), evals 3353, 7s
+greedy m=256: saving at B=9 0.0668 (tokens 0.2138), evals 4139, 14s
+greedy m=1217: saving at B=9 0.0981 (tokens 0.3024), evals 6367, 37s
+wrote /home/grey/wsp-vocab/runs/p5b/oracle/oracle.json in 41s

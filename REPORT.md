@@ -652,3 +652,23 @@ Server = the A0 configuration of `runs/p5/step1_select_greedy.sh` plus `--stream
 | share | 13.8 % | 13.7 % | 11.9 % | 10.4 % | 8.9 % | 7.8 % | 7.4 % | 7.2 % | 6.3 % | **12.6 %** |
 
 **Cap-hit share 12.6 %** (10 tokens = all 9 drafts accepted + bonus; the scheduler record agrees: 31,188 of 247,606); **rejection share 87.4 %** (scheduler: 216,418). Rejection-delimited **runs: 216,326, mean 5.74 tokens, quantiles 10/25/50/75/90/99 % = 1 / 2 / 4 / 7 / 11 / 29, max 167**; 89.6 % of the runs fit in one round (≤ 10 tokens), 97.5 % in two, and the 2.5 % longer runs carry 14.3 % of the tokens. This is the structure the oracle has to work with: a merge shortens a run, but at block 9–10 it buys a target forward only when the shortened run crosses a multiple of the block, which the 90 % single-round runs never do.
+
+### 17.3 Step 3 — D37 oracle NFE replay `[measured]` (`runs/p5b/oracle/`, `src/gates/oracle_rounds.py`)
+
+Model (upper bound, restated with the numbers): rejection points fixed in text coordinates, the drafter perfect in merged units, rounds(run) = ⌈len_merged / B⌉ over the 216,432 rejection-delimited runs of the traced HOLD text (a merged token straddling a run end counts for the run of its first constituent). References at the same B: rounds_base(B) = Σ⌈len_orig / B⌉ (B = 10, the engine cap: 247,607 vs 247,501 observed — the difference is the final rounds the EOS / the length cap cut short; B = 9: 252,908). Every merge here is an *oracle*: all occurrences of the set are merged in the traced text (100 % recall, perfect input role), so the token savings are upper bounds too (the 165 kept tokens: 1.92 % of tokens vs the D30 recall-weighted potential of 1.02 %).
+
+| set (oracle, HOLD trace) | tokens saved | rounds saved, B = 9 (DSpark, pre-registered) | B = 10 (engine cap) | B = 4 | B = 2 (MTP-1-like) | B = 1 (no drafter) |
+|---|---|---|---|---|---|---|
+| X2 TS3-64 | 14.05 % | 4.04 % | 3.33 % | 10.99 % | 13.12 % | 14.05 % |
+| X2 TS3-256 | 21.71 % | 6.23 % | 5.73 % | 16.57 % | 20.08 % | 21.71 % |
+| X2 TS3-1217 | 30.20 % | 9.02 % | 8.66 % | 22.65 % | 27.82 % | 30.20 % |
+| **X2 TS3-2982** | **35.17 %** | **10.79 %** (225,629 / 252,908) | 10.53 % | 26.38 % | 32.32 % | 35.17 % |
+| P5′ output-kept 165 | 1.92 % | 0.67 % | 0.35 % | 1.63 % | 1.85 % | 1.92 % |
+| Step 1 survivors (42) | 0.87 % | 0.34 % | 0.14 % | 0.77 % | 0.85 % | 0.87 % |
+| rounds-aware greedy, m = 64 | 13.46 % | 4.27 % | — | — | — | — |
+| rounds-aware greedy, m = 256 | 21.38 % | 6.68 % | — | — | — | — |
+| rounds-aware greedy, m = 1217 | 30.24 % | 9.81 % | — | — | — | — |
+
+(The Step 4 sets are added in §17.4.) The rounds-aware greedy selection (ranked by rounds saved at B = 9, overlap-aware, lazy marginal gains; selected and evaluated on the same HOLD text — a ceiling) beats the X2 order by rounds at equal m (4.3 % vs 4.0 % at 64, 6.7 % vs 6.2 % at 256, 9.8 % vs 9.0 % at 1,217) but not by much: **the conversion of tokens into target forwards is bounded by the run structure, not by the selection objective**. Under DSpark (block 9–10) a merged set recovers about **30 % of its token saving as round saving** at the X2 sizes and about a third for the small sets; under an MTP-1-like block of 2 it recovers 90–96 %, and without a drafter all of it. With a perfect drafter and perfect rows, the X2-2982 vocabulary would save 10.8 % of the target forwards on DSpark — **D39 (a) does not fire** (10.8 % ≥ 5 %): the vocabulary direction is not closed by the NFE argument alone. Whether anything survives the row gates is Step 4's question; the P5′ and Step 1 sets sit at 0.1–0.7 % of rounds.
+
+Implementation notes: **P60** — the first greedy implementation (a `taken` array per document per evaluation) projected to > 2 h for m = 1,217; the overlap test was vectorised (searchsorted over the selected spans) and the whole selection now runs in 41 s; the two implementations agree to 0.1 % of rounds (ties in the lazy evaluation order).
