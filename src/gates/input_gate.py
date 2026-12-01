@@ -220,6 +220,28 @@ def run(out: Path, kept_rows: Path, tokens: Path, variants: list[str], after: in
     for v in variants:
         np.savez(out / f"rows_E_in_{v}.npz", ids=np.array(ids_new, dtype=np.int64), E_in=E_in[v].astype(np.float32))
     (out / "acc.json").write_text(json.dumps({"after": after, "occ_per_doc": occ_per_doc, "l1": l1_stats, "n_hold_docs": len(hold_docs), "acc": {v: {str(a): {"n": acc[v][a]["n"], "cnt": acc[v][a]["cnt"], "agree": acc[v][a]["agree"], "kl": acc[v][a]["kl"]} for a in ids_new} for v in variants}}, default=float))
+    result, per_tok, summary_var, chosen, surviving = aggregate(acc, ids_new, texts, after, variants)
+    res = {"created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kept_rows": str(kept_rows), "tokens_kept_sha256": sha_file(out / "tokens_kept.json"), "split": {"seed": sp["seed"], "HOLD_docs": len(hold_docs), "FIT_docs": len(fit_docs)},
+           "positions": {"j0": "the merged token's own position (original i+k-1): predicts the first token after the span", "j1..16": "the next 16 positions"}, "after": after, "occ_per_doc": occ_per_doc, "l1": {"ctx": l1_ctx, "occ": l1_occ, "per_token": l1_stats},
+           "tolerance": {"agree0_min": AGREE_MIN, "agree_next_min": AGREE_MIN, "kl0_max": KL_MAX, "min_occ": MIN_OCC}, "variants": summary_var, "chosen_variant": chosen, "rule": "variant of R1' = highest mean of (agree j=0, agree j=1..16); ties -> lower KL(j=0)",
+           "surviving_ids": sorted(surviving), "per_token": {str(a): {**per_tok[str(a)], **{v: result[v][0][str(a)] for v in variants}} for a in ids_new}, "elapsed_s": round(time.time() - t0, 1), "peak_vram_gb": round(base.vram_peak_gb(), 3)}
+    for v in variants:
+        np.savez(out / f"rows_E_in_{v}.npz", ids=np.array(ids_new, dtype=np.int64), E_in=E_in[v].astype(np.float32))
+    if chosen:
+        TokenPatch({a: list(patch.seq_of[a]) for a in sorted(surviving)}, vocab_size=T3_V, first_added_id=FIRST_ADDED_T3, mode="replace", reservoir=T3_RESERVOIR).save(out / "tokens_surviving.json")
+    (out / "input_gate.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=float))
+    print(json.dumps(summary_line(summary_var, variants, chosen, surviving, res["elapsed_s"]), default=float))
+    return res
+
+
+def summary_line(summary_var: dict, variants: list[str], chosen, surviving, elapsed) -> dict:
+    """The one-line console summary (P55: every key read here exists in summary_var by construction; unit-tested)."""
+    return {v: {k: summary_var[v][k] for k in ("agree0", "agree_next16", "kept", "fails_input", "input_untested")} for v in variants} | {"kl0": {v: summary_var[v]["overall"]["kl_mean"][0] for v in variants}, "chosen": chosen, "surviving": len(surviving), "elapsed_s": elapsed}
+
+
+def aggregate(acc: dict, ids_new: list[int], texts: dict, after: int, variants: list[str]):
+    """D31 aggregation of the raw accumulators (pure numpy; P55: the P5' version crashed AFTER writing input_gate.json on a
+    print line that read a non-existent key — the aggregation is a function so it can be unit-tested; tests/test_input_gate_align.py)."""
     def agg(v):
         per = {}
         tot = {"n": 0, "cnt": [0] * (after + 1), "agree": [0] * (after + 1), "kl": [[] for _ in range(after + 1)]}
@@ -244,7 +266,9 @@ def run(out: Path, kept_rows: Path, tokens: Path, variants: list[str], after: in
         for a in ids_new:
             p = per[str(a)]
             if p["n_occ"] < MIN_OCC:
-                untested.append(a); p["decision"] = "input-untested"; continue
+                untested.append(a); p["decision"] = "input-untested"
+                per_tok[str(a)][v] = {"decision": "input-untested", "agree0": p["agree"][0], "agree_next": None, "kl0": p["kl_mean"][0]}
+                continue
             ok = p["agree"][0] >= AGREE_MIN and (np.mean([p["agree"][j] for j in range(1, after + 1)]) >= AGREE_MIN) and (p["kl_mean"][0] is not None and p["kl_mean"][0] <= KL_MAX)
             p["decision"] = "kept" if ok else "fails_input"
             (kept if ok else []).append(a)
@@ -255,17 +279,7 @@ def run(out: Path, kept_rows: Path, tokens: Path, variants: list[str], after: in
     ranked = sorted([v for v in variants if summary_var[v]["score"] is not None], key=lambda v: (-summary_var[v]["score"], summary_var[v]["overall"]["kl_mean"][0] if summary_var[v]["overall"]["kl_mean"][0] is not None else 9))
     chosen = ranked[0] if ranked else None
     surviving = set(summary_var[chosen]["kept_ids"]) | set(a for a in ids_new if result[chosen][0][str(a)]["decision"] == "input-untested") if chosen else set()
-    res = {"created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kept_rows": str(kept_rows), "tokens_kept_sha256": sha_file(out / "tokens_kept.json"), "split": {"seed": sp["seed"], "HOLD_docs": len(hold_docs), "FIT_docs": len(fit_docs)},
-           "positions": {"j0": "the merged token's own position (original i+k-1): predicts the first token after the span", "j1..16": "the next 16 positions"}, "after": after, "occ_per_doc": occ_per_doc, "l1": {"ctx": l1_ctx, "occ": l1_occ, "per_token": l1_stats},
-           "tolerance": {"agree0_min": AGREE_MIN, "agree_next_min": AGREE_MIN, "kl0_max": KL_MAX, "min_occ": MIN_OCC}, "variants": summary_var, "chosen_variant": chosen, "rule": "variant of R1' = highest mean of (agree j=0, agree j=1..16); ties -> lower KL(j=0)",
-           "surviving_ids": sorted(surviving), "per_token": {str(a): {**per_tok[str(a)], **{v: result[v][0][str(a)] for v in variants}} for a in ids_new}, "elapsed_s": round(time.time() - t0, 1), "peak_vram_gb": round(base.vram_peak_gb(), 3)}
-    for v in variants:
-        np.savez(out / f"rows_E_in_{v}.npz", ids=np.array(ids_new, dtype=np.int64), E_in=E_in[v].astype(np.float32))
-    if chosen:
-        TokenPatch({a: list(patch.seq_of[a]) for a in sorted(surviving)}, vocab_size=T3_V, first_added_id=FIRST_ADDED_T3, mode="replace", reservoir=T3_RESERVOIR).save(out / "tokens_surviving.json")
-    (out / "input_gate.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=float))
-    print(json.dumps({v: {k: summary_var[v][k] for k in ("agree0", "agree_next16", "kl0", "kept", "fails_input", "input_untested")} for v in variants} | {"chosen": chosen, "surviving": len(surviving), "elapsed_s": res["elapsed_s"]}, default=float))
-    return res
+    return result, per_tok, summary_var, chosen, surviving
 
 
 def main() -> None:
