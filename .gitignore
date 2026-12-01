@@ -49,3 +49,12 @@ models_v2/t3_export/p5_*
 runs/p5/input_gate/*.bin
 runs/*/raw_responses.jsonl
 runs/p5/input_gate/acc.json
+# P5' gate stores (regenerable from the greedy SELECT corpus with src/gates/output_gate.py build/relayout)
+runs/p5/output_gate/pairs.npz
+runs/p5/output_gate/pos.npz
+runs/p5/output_gate/perm.npy
+runs/p5/output_gate/kept_summary_tmp.json
+runs/p5_prefix40/*/hf_*
+runs/p5_prefix40/*/custom_outputs_codegeneration_output.json
+runs/p5_prefix40/*/outputs.jsonl
+sessions/smoke-t3-*/

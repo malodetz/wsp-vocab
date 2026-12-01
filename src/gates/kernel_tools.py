@@ -107,7 +107,7 @@ def check_input_agreement(kernel, patch, max_docs: int = 6, occ_per_doc: int = 2
     base, fpe = kernel.base, kernel._fpe
     E = base.E
     ids_new = sorted(kernel.patch.seq_of)
-    acc = {a: {"n": 0, "agree": [0] * (after + 1), "kl": [[] for _ in range(after + 1)]} for a in ids_new}
+    acc = {a: {"n": 0, "cnt": [0] * (after + 1), "agree": [0] * (after + 1), "kl": [[] for _ in range(after + 1)]} for a in ids_new}
     tokens_charged = 0
     for d in chosen:
         gen = d["ids"][d["prompt_len"]:]
@@ -142,19 +142,19 @@ def check_input_agreement(kernel, patch, max_docs: int = 6, occ_per_doc: int = 2
             del zo, zm, lpo, lpm
         agree = am_o == am_m
         for q, (a, j) in enumerate(tok_list):
-            r = acc[a]; r["n"] += 1 if j == 0 else 0; r["agree"][j] += int(agree[q]); r["kl"][j].append(float(kl[q]))
+            r = acc[a]; r["n"] += 1 if j == 0 else 0; r["cnt"][j] += 1; r["agree"][j] += int(agree[q]); r["kl"][j].append(float(kl[q]))
         del h_o, h_m
         kernel._clear_cache()
     per = {}
-    tot = {"n": 0, "agree": [0] * (after + 1), "kl": [[] for _ in range(after + 1)]}
+    tot = {"n": 0, "cnt": [0] * (after + 1), "agree": [0] * (after + 1), "kl": [[] for _ in range(after + 1)]}
     for a in ids_new:
         r = acc[a]
-        per[str(a)] = {"text": kernel.tok.decode([a]), "n_occ": r["n"], "agree0": (r["agree"][0] / r["n"]) if r["n"] else None,
-                       "agree_next": (float(np.mean([r["agree"][j] / r["n"] for j in range(1, after + 1)])) if r["n"] else None), "kl0": (float(np.mean(r["kl"][0])) if r["kl"][0] else None)}
+        per[str(a)] = {"text": kernel.tok.decode([a]), "n_occ": r["n"], "agree0": (r["agree"][0] / r["cnt"][0]) if r["cnt"][0] else None,
+                       "agree_next": (float(np.mean([r["agree"][j] / r["cnt"][j] for j in range(1, after + 1) if r["cnt"][j]])) if any(r["cnt"][1:]) else None), "kl0": (float(np.mean(r["kl"][0])) if r["kl"][0] else None)}
         for j in range(after + 1):
-            tot["agree"][j] += r["agree"][j]; tot["kl"][j] += r["kl"][j]
+            tot["cnt"][j] += r["cnt"][j]; tot["agree"][j] += r["agree"][j]; tot["kl"][j] += r["kl"][j]
         tot["n"] += r["n"]
-    overall = {"n_occ": tot["n"], "agree0": (tot["agree"][0] / tot["n"]) if tot["n"] else None, "agree_next": (float(np.mean([tot["agree"][j] / tot["n"] for j in range(1, after + 1)])) if tot["n"] else None),
+    overall = {"n_occ": tot["n"], "agree0": (tot["agree"][0] / tot["cnt"][0]) if tot["cnt"][0] else None, "agree_next": (float(np.mean([tot["agree"][j] / tot["cnt"][j] for j in range(1, after + 1) if tot["cnt"][j]])) if any(tot["cnt"][1:]) else None),
                "kl0": (float(np.mean(tot["kl"][0])) if tot["kl"][0] else None), "docs_used": [d["qid"] for d in chosen], "tokens_charged": tokens_charged}
     kernel.log("check_input_agreement", patch=cand.get("patch_dir"), overall=overall, elapsed_s=round(time.time() - t0, 2))
     return {"split": "FIT", "rule": "j=0: the merged token's own position (predicts the next token); j=1..16: the next 16 positions; agree = argmax equality vs the original encoding, KL(p_orig || p_merged) over the vocabulary",

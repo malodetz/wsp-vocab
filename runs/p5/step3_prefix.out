@@ -1,0 +1,14 @@
+[2026-12-01 07:47:27] start: 40 problems, prefix 2048, total 8192, m=14
+[2026-12-01 07:48:03] base: chunk 1 done (36 s)
+[2026-12-01 07:48:43] base: chunk 2 done (76 s)
+[2026-12-01 07:49:21] base: chunk 3 done (114 s)
+[2026-12-01 07:49:53] base: chunk 4 done (146 s)
+[2026-12-01 07:50:33] base: chunk 5 done (186 s)
+[2026-12-01 07:50:34] base done: mean continuation tokens 4662, reservoir ids emitted 0
+[2026-12-01 07:51:10] merged: chunk 1 done (37 s)
+[2026-12-01 07:51:50] merged: chunk 2 done (76 s)
+[2026-12-01 07:52:27] merged: chunk 3 done (113 s)
+[2026-12-01 07:52:57] merged: chunk 4 done (144 s)
+[2026-12-01 07:53:37] merged: chunk 5 done (183 s)
+[2026-12-01 07:53:37] merged done: mean continuation tokens 4690, reservoir ids emitted 0
+[2026-12-01 07:53:37] done: {"n": 40, "first_div_tokens_median": 115.5, "first_div_tokens_mean": 165.325, "identical_continuation": 1, "rep8_median_base": 0.2372494704252892, "rep8_median_merged": 0.2469680841665505, "rep8_mean_base": 0.25937216854017414, "rep8_mean_merged": 0.2833214116111769, "truncated_base": 22, "truncated_merged": 23, "nfe_base_total": 41400, "nfe_merged_total": 41372, "merged_tokens_in_prefix_total": 365, "pass_rule": "pass@1(merged) >= pass@1(base) - 10 pp AND median rep8(merged) <= base + 0.05 (pass@1 filled in by src/eval/prefix_test_score.py after the evaluator)"}

@@ -313,6 +313,8 @@ Entry: P4′ stopped by the ladder rule (REPORT §15.5). Everything below is **p
 
 **Kernel tools.** `check_output_precision(patch)` (no forward: the stored FIT states of Step 2) and `check_input_agreement(patch)` (HOLD texts, forward budget) are exposed in the kernel namespace so a future editor session gets the gates cheaply; both evaluate a given patch and fit nothing.
 
+**Outcome (2026-12-01, REPORT §16).** Executed as pre-registered with the appended deviations D33 (kernel tools use FIT), D34 (extended-negative arms after the own-t1 joint check showed massive off-t1 wins), D35 (3-fold CV). Greedy SELECT corpus 4,362,567 tokens; FIT 246 / HOLD 106 problems. Output gate: 165 of 2,982 candidates kept (HOLD precision ≥ 0.99, recall ≥ 0.30), filtered potential 1.02 % of tokens (0.81 % within the D14 cap); input gate: 14 tokens survive (0.26 %); the prefix generation test passes D31 (pass@1 0.40 vs 0.40). **D32 fires: the vocabulary direction on T3 is stopped** (negative result); A1b-8192 remains the main lever; no R1′, no P6. Lessons for the transfer note: select by gain × P(seq | argmax t1) with a precision gate; gate the output role over ALL positions (near-positives), never on own-t1 positions alone.
+
 ---
 
 ## 9. Editor harness v2 (`ext/wsp-editor/`, `src/guard/kernel.py`)

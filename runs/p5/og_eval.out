@@ -1,0 +1,24 @@
+{"near_constant_direction": {"CV_h_c": 0.2338, "n_sample": 101462, "used_for_R1c": false}}
+{"extended_negatives": {"store_sample": 100000, "off_t1_sample": 43863}}
+[131s] 100/2982 tokens, kept so far 6
+[239s] 200/2982 tokens, kept so far 13
+[361s] 300/2982 tokens, kept so far 13
+[452s] 400/2982 tokens, kept so far 19
+[538s] 500/2982 tokens, kept so far 24
+[621s] 600/2982 tokens, kept so far 36
+[687s] 700/2982 tokens, kept so far 38
+[763s] 800/2982 tokens, kept so far 43
+[827s] 900/2982 tokens, kept so far 56
+[892s] 1000/2982 tokens, kept so far 60
+[949s] 1100/2982 tokens, kept so far 68
+[1007s] 1200/2982 tokens, kept so far 78
+[1063s] 1300/2982 tokens, kept so far 86
+[1119s] 1400/2982 tokens, kept so far 99
+[1172s] 1500/2982 tokens, kept so far 107
+[1228s] 1600/2982 tokens, kept so far 114
+[1282s] 1700/2982 tokens, kept so far 126
+[1341s] 1800/2982 tokens, kept so far 132
+[1393s] 1900/2982 tokens, kept so far 144
+[1454s] 2000/2982 tokens, kept so far 157
+[1511s] 2100/2982 tokens, kept so far 163
+{"n_candidates": 2982, "status_counts": {"fails_fit": 540, "fails_hold": 1945, "insufficient_fit": 211, "kept": 165, "no_hold_positives": 120, "no_occurrences": 1}, "kept": 165, "potential_all_kept": {"saved_tokens_HOLD": 14168.0, "gen_tokens_HOLD": 1389265, "potential": 0.010198198327892807, "n_tokens": 165, "emitted_HOLD": 13178.0, "fp_HOLD": 14, "n_neg_HOLD": 6633720}, "potential_kept_within_cap_1217": {"saved_tokens_HOLD": 11208.0, "gen_tokens_HOLD": 1389265, "potential": 0.008067575300608596, "n_tokens": 85, "emitted_HOLD": 10397.0, "fp_HOLD": 11, "n_neg_HOLD": 4013538}, "construction_chosen_counts": {"R1v1": 3, "R1lda": 47, "R1c": 0, "R1v1X": 28, "R1ldaX": 87}, "per_construction_pass_counts": {"R1v1": {"pass_fit": 1154, "pass_hold": 117}, "R1lda": {"pass_fit": 2034, "pass_hold": 270}, "R1c": {"pass_fit": 0, "pass_hold": 0}, "R1v1X": {"pass_fit": 1054, "pass_hold": 65}, "R1ldaX": {"pass_fit": 1200, "pass_hold": 105}}, "near_constant_direction": {"CV_h_c": 0.2338, "used_for_R1c": false}, "rules": {"precision_min": 0.99, "recall_min": 0.3, "min_tp_fit": 20, "min_fit_pos": 5, "min_fit_neg": 50, "chosen_on": "FIT (max FIT recall; ties R1v1 < R1lda < R1c; X arms preferred over own-t1 arms when both pass FIT)", "fit_neg_cap": 60000, "extended_negative_sample": 100000}, "tokens_sha256": "bb5305ea5afc1a88a1424a3e9b6542bc31f99b006bc148037300f7087cadd5ea", "eval_split": "HOLD", "elapsed_s": 1517.3, "joint": {"n_positions": 3652632, "n_other_positions": 43863, "per_token": {"125032": {"tp": 5062, "fp": 0, "wins_on_other_candidates_positions": 86, "wins_on_off_t1_sample": 0}, "125064": {"tp": 1157, "fp": 1, "wins_on_other_candidates_positions": 2, "wins_on_off_t1_sample": 1}, "125066": {"tp": 670, "fp": 0, "wins_on_other_candidates_positions": 7503, "wins_on_off_t1_sample": 22}, "125083": {"tp": 1450, "fp": 0, "wins_on_other_candidates_positions": 0, "wins_on_off_t1_sample": 0}, "125096": {"tp": 892, "fp": 1, "wins_on_other_candidates_positions": 4, "wins_on_off_t1_sample": 0}, "125154": {"tp": 1234, "fp": 0, "wins_on_other_candidates_positions": 102, "wins_on_off_t1_sample": 0}, "125163": {"tp": 662, "fp": 0, "wins_on_other_candidates_positions": 82, "wins_on_off_t1_sample": 0}, "125194": {"tp": 962, "fp": 0, "wins_on_other_candidates_positions": 0, "wins_on_off_t1_sample": 0}, "125216": {"tp": 793, "fp": 0, "wins_on_other_candidates_positions": 8, "wins_on_off_t1_sample": 1}, "125227": {"tp": 1060, "fp": 0, "wins_on_other_candidates_positions": 0, "wins_on_off_t1_sample": 0}, "125254": {"tp": 594, "fp": 1, "wins_on_other_candidates_positions": 0, "wins_on_off_t1_sample": 0}, "125263": {"tp": 1311, "fp": 0, "wins_on_other_candidates_positions": 5, "wins_on_off_t1_sample": 0}, "125268": {"tp": 586, "fp": 0, "wins_on_other_candidates_positions": 25, "wins_on_off_t1_sample": 0}, "125270": {"tp": 201, "fp": 0, "wins_on_other_candidates_positions": 1, "wins_on_off_t1_sample": 0}, "125273": {"tp": 261, "fp": 0, "wins_on_other_candidates_positions": 0, "wins_

@@ -1,0 +1,20 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[30s] 20/352 docs, candidate positions 217899, other 2445, pairs 7603916, near-ties 898, peak VRAM 7.58 GB
+[55s] 40/352 docs, candidate positions 398690, other 5090, pairs 13736851, near-ties 1725, peak VRAM 7.63 GB
+[77s] 60/352 docs, candidate positions 567092, other 6862, pairs 19048474, near-ties 2533, peak VRAM 7.63 GB
+[105s] 80/352 docs, candidate positions 771237, other 9281, pairs 25464414, near-ties 3464, peak VRAM 7.63 GB
+[141s] 100/352 docs, candidate positions 1034915, other 12262, pairs 34204293, near-ties 4534, peak VRAM 7.63 GB
+[169s] 120/352 docs, candidate positions 1247078, other 14506, pairs 41324438, near-ties 5344, peak VRAM 7.63 GB
+[196s] 140/352 docs, candidate positions 1444842, other 16535, pairs 47800376, near-ties 6178, peak VRAM 7.63 GB
+[235s] 160/352 docs, candidate positions 1732334, other 19388, pairs 57254493, near-ties 7198, peak VRAM 7.63 GB
+[260s] 180/352 docs, candidate positions 1917392, other 21474, pairs 63287542, near-ties 8083, peak VRAM 7.63 GB
+[286s] 200/352 docs, candidate positions 2095375, other 23832, pairs 69295578, near-ties 8894, peak VRAM 7.63 GB
+[310s] 220/352 docs, candidate positions 2270066, other 26207, pairs 75546319, near-ties 9602, peak VRAM 7.63 GB
+[347s] 240/352 docs, candidate positions 2535874, other 29126, pairs 84434794, near-ties 10628, peak VRAM 7.63 GB
+[374s] 260/352 docs, candidate positions 2727695, other 31581, pairs 90944969, near-ties 11509, peak VRAM 7.63 GB
+[401s] 280/352 docs, candidate positions 2918075, other 34276, pairs 97489452, near-ties 12180, peak VRAM 7.63 GB
+[437s] 300/352 docs, candidate positions 3175160, other 37422, pairs 105970768, near-ties 13120, peak VRAM 7.63 GB
+[460s] 320/352 docs, candidate positions 3338305, other 39537, pairs 111413942, near-ties 13893, peak VRAM 7.63 GB
+[493s] 340/352 docs, candidate positions 3561021, other 42752, pairs 119146391, near-ties 14566, peak VRAM 7.63 GB
+[506s] 352/352 docs, candidate positions 3652632, other 43863, pairs 122345578, near-ties 14956, peak VRAM 7.63 GB
+{"candidate_positions": 3652632, "other_positions": 43863, "pairs": 122345578, "near_tie_positions_excluded": 14956, "reservoir_argmax_positions": 0, "elapsed_s": 513.1, "peak_vram_gb": 7.629}

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-EVAL_NAME = "custom_outputs_codegeneration_eval_all.json"
+EVAL_NAME = "custom_outputs_codegeneration_output_eval_all.json"
 
 
 def main() -> None:
