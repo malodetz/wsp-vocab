@@ -1,0 +1,36 @@
+[2026-12-01T09:56:04Z] step4 smoke start
+[2s] lse 4096/3652632
+[85s] lse 413696/3652632
+[125s] lse 823296/3652632
+[165s] lse 1232896/3652632
+[204s] lse 1642496/3652632
+[242s] lse 2052096/3652632
+[281s] lse 2461696/3652632
+[319s] lse 2871296/3652632
+[356s] lse 3280896/3652632
+[392s] lse done (n=3652632, other=43863)
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[396s] 3/3 docs, pairs 264179, dropped (beyond doc end) 0, peak VRAM 10.93 GB
+{"created_utc": "2026-12-01T10:02:47Z", "store": "/home/grey/wsp-vocab/runs/p5/output_gate", "T": 0.2, "n": 3652632, "no": 43863, "pairs": 122345578, "pairs_cont_nan": 122081399, "limit_docs": 3, "docs_done": 3, "pairs_dropped_beyond_doc_end": 0, "elapsed_s": 396.6, "peak_vram_gb": 10.934}
+{"near_constant_direction": {"CV_h_c": 0.2338, "n_sample": 101462, "used_for_R1c": false}}
+{"extended_negatives": {"store_sample": 100000, "off_t1_sample": 43863}}
+{"n_candidates": 20, "status_counts": {"fails_fit": 5, "fails_hold": 14, "kept": 1}, "kept": 1, "potential_all_kept": {"saved_tokens_HOLD": 2500.0, "gen_tokens_HOLD": 1389265, "potential": 0.0017995126919630165, "n_tokens": 1, "emitted_HOLD": 2500.0, "fp_HOLD": 1, "n_neg_HOLD": 46422}, "potential_kept_within_cap_1217": {"saved_tokens_HOLD": 2500.0, "gen_tokens_HOLD": 1389265, "potential": 0.0017995126919630165, "n_tokens": 1, "emitted_HOLD": 2500.0, "fp_HOLD": 1, "n_neg_HOLD": 46422}, "construction_chosen_counts": {"R1v1X": 1, "R1ldaX": 0}, "per_construction_pass_counts": {"R1v1X": {"pass_fit": 11, "pass_hold": 1}, "R1ldaX": {"pass_fit": 12, "pass_hold": 0}}, "near_constant_direction": {"CV_h_c": 0.2338, "used_for_R1c": false}, "rules": {"precision_min": 0.99, "recall_min": 0.3, "min_tp_fit": 20, "min_fit_pos": 5, "min_fit_neg": 50, "chosen_on": "FIT (max FIT recall; ties R1v1 < R1lda < R1c; X arms preferred over own-t1 arms when both pass FIT)", "fit_neg_cap": 60000, "extended_negative_sample": 100000}, "tokens_sha256": "bb5305ea5afc1a88a1424a3e9b6542bc31f99b006bc148037300f7087cadd5ea", "eval_split": "HOLD", "elapsed_s": 32.9, "joint": {"n_positions": 3652632, "n_other_positions": 43863, "per_token": {"125032": {"tp": 5062, "fp": 0, "wins_on_other_candidates_positions": 86, "wins_on_off_t1_sample": 0}}, "pooled_precision_on_own_t1_positions": 1.0, "pooled_recall_on_own_t1_positions_HOLD_and_FIT": null, "total_cross_wins": 86, "total_off_t1_sample_wins": 0, "note": "positions of both splits pooled; a cross win = a kept row beating the base max where another token's t1 is the argmax (counts against that row's precision in free running)"}}
+Traceback (most recent call last):
+  File "/home/grey/wsp-vocab/src/gates/plausibility_gate.py", line 523, in <module>
+    main()
+  File "/home/grey/wsp-vocab/src/gates/plausibility_gate.py", line 519, in main
+    gate(ROOT / args.store, ROOT / args.plaus, ROOT / args.out, args.T, args.limit, XS_N, tuple(a for a in args.arms.split(",") if a), (ROOT / args.refit_dir) if args.refit_dir else None, args.allow_partial)
+  File "/home/grey/wsp-vocab/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/src/gates/plausibility_gate.py", line 220, in gate
+    bj = json.loads((plaus / "build.json").read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/.local/share/uv/python/cpython-3.12.11-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/grey/wsp-vocab/runs/p5b/plaus_smoke/build.json'
+GATE FAILED

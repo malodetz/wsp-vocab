@@ -202,6 +202,8 @@ def ridge_no_intercept(X: torch.Tensor, y: torch.Tensor, folds: torch.Tensor, de
             m = float(np.mean(errs))
             if best is None or m < best[0] - 1e-12 or (abs(m - best[0]) <= 1e-12 and lam_scale > best[1]):
                 best = (m, lam_scale)
+    if best is None:  # too few rows for every fold (rare tokens / the 3-doc smoke): the un-CV-ed middle of the grid
+        best = (None, 1.0)
     lam = best[1] * tr
     w = torch.linalg.solve(XtX + lam * eye, Xty)
     torch.backends.cuda.matmul.allow_tf32 = tf32_prev
@@ -288,6 +290,8 @@ def gate(store_dir: Path, plaus: Path, out: Path, t_prod: float = T_PROD, limit:
                     keep = torch.from_numpy(np.sort(np.random.default_rng(j + 10_000).choice(len(neg_fit), FIT_NEG_CAP, replace=False))).cuda()
                     neg_fit = neg_fit[keep]
                 fi = torch.cat([fi, neg_fit])
+                if len(fi) < 10 or int((y[fi] == 1).sum()) < 2:
+                    rec["constructions"]["cal"] = {"points": None, "reason": f"too few FIT rows with a continuation log-prob ({int(len(fi))})"}; continue
                 fold_of = {int(d_): i_ % CV_FOLDS for i_, d_ in enumerate(np.unique(dc[fi.cpu().numpy()]))}
                 folds = torch.from_numpy(np.array([fold_of[int(d_)] for d_ in dc[fi.cpu().numpy()]])).cuda()
                 w_hat, rinfo = ridge_no_intercept(Hb[fi].float(), ct[fi], folds, dev)
@@ -514,7 +518,7 @@ def main() -> None:
     ap.add_argument("--allow-partial", action="store_true", help="smoke only: run the gate on a --limit-docs build")
     args = ap.parse_args()
     if args.cmd == "build":
-        build(ROOT / args.store, ROOT / args.plaus, args.limit_docs, args.T)
+        build(ROOT / args.store, (ROOT / args.out) if args.out != "runs/p5b/plaus/gate" else (ROOT / args.plaus), args.limit_docs, args.T)  # --out (if given) else --plaus
     else:
         gate(ROOT / args.store, ROOT / args.plaus, ROOT / args.out, args.T, args.limit, XS_N, tuple(a for a in args.arms.split(",") if a), (ROOT / args.refit_dir) if args.refit_dir else None, args.allow_partial)
 
