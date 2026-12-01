@@ -68,3 +68,34 @@ def test_trace_roundtrip(tmp_path):
     from src.gates.oracle_rounds import load_trace
     docs = load_trace(p)
     assert docs[0]["rejection"] == [True, True] and run_bounds(docs[0])[1].tolist() == [3, 1]
+
+
+def test_greedy_lazy_equals_brute_force():
+    """the lazy-greedy selection (stale-gain re-evaluation) must equal an exhaustive marginal-gain greedy on a tiny instance."""
+    import heapq
+    import src.gates.oracle_rounds as O
+    rng = np.random.default_rng(0)
+    gen = rng.integers(0, 6, size=60)
+    rounds, rej = [3, 3, 2, 4, 1, 3, 2], [False, True, False, True, True, False, True]  # runs: [0,6), [6,11), [11,14), [14,20)... per cumsum
+    d = _doc(gen.tolist(), rounds, rej)
+    docs = prepare([d])
+    cands = {100 + i: (int(a), int(b)) for i, (a, b) in enumerate([(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 0), (0, 0), (1, 1), (2, 2)])}
+    res = O.greedy_rounds(docs, cands, 3, [1, 2, 3, 4], lambda m: None)
+    # brute force marginal greedy
+    def spans(sel):
+        by_k = seq_keys({a: cands[a] for a in sel})
+        sp = spans_in_doc(d["gen"], by_k)
+        return {"q": (np.asarray([x[0] for x in sp], dtype=np.int64), np.asarray([x[1] for x in sp], dtype=np.int64))}
+    def rounds_of(sel):
+        s_, k_ = spans(sel)["q"]
+        return int(np.ceil(merged_lengths(s_, k_, docs[0]["bounds"], docs[0]["n"]) / 3).sum())
+    sel = []
+    for m in (1, 2, 3, 4):
+        gains = {a: rounds_of(sel) - rounds_of(sel + [a]) for a in cands if a not in sel}
+        best = max(gains, key=lambda a: (gains[a], -a))
+        if gains[best] <= 0:  # the lazy greedy stops when no candidate saves a round any more
+            assert len(res) == m - 1, (m, res)
+            break
+        sel.append(best)
+        assert res[m - 1]["ids"] == sel, (m, res[m - 1]["ids"], sel)
+    assert len(res) >= 1

@@ -214,6 +214,7 @@ def analyze(run_id: str, corpus: str = "p5_select_greedy", split: str = "runs/p5
             sched[rid].sort(key=lambda x: x["forward_ct"])
     # ---- per request
     per_req, rounds_out, unmapped = [], [], []
+    rids_with_finish = [rid for rid, evs in events.items() if any((e.get("finish_reason") or (e.get("meta_info") or {}).get("finish_reason")) for e in evs)]
     hist_all, sched_hist, sched_cap_hits, sched_reject, sched_prefill = Counter(), Counter(), 0, 0, 0
     mism = []
     for rid, evs in events.items():
@@ -234,9 +235,9 @@ def analyze(run_id: str, corpus: str = "p5_select_greedy", split: str = "runs/p5
         s = sched.get(rid, [])
         s_prefill = [x for x in s if x["prefix_len"] == mi.get("prompt_tokens")] if (s and mi.get("prompt_tokens")) else []
         # the prefill's first token is its own event; spec_verify_ct counts verify rounds only (P57)
-        n_prefill = 0
-        if verify is not None and len([d for d in deltas if d > 0]) == verify + 1 and deltas and deltas[0] == 1:
-            n_prefill = 1
+        # the prefill's first token is streamed alone (n_new 1, completion_tokens 1) before any verify round (P57)
+        n_prefill = 1 if (verify is not None and deltas and deltas[0] == 1 and evs[0].get("completion_tokens") == 1) else 0
+        n_zero = sum(1 for d in deltas if d == 0)  # retraction / preemption artefacts: an event without new ids
         rounds = [d for d in deltas[n_prefill:] if d > 0]
         # the EOS may be committed in a final round but absent from output_ids (older servers): a one-token shortfall beyond the
         # prefill token; it belongs to a separate final round (verify_ct = rounds + 1) or to the last round
@@ -265,6 +266,8 @@ def analyze(run_id: str, corpus: str = "p5_select_greedy", split: str = "runs/p5
                     best, best_n = q, n
             if best is not None and (best_n >= 16 or len(cands) == 1):
                 qid, how = best, "common_prefix"
+        if qid is None and len(unmapped_candidates := [q for q in (by_prompt_len.get(plen, hold) if plen else hold) if q not in set(qid_of_rid.values())]) == 1 and sum(1 for r_ in rids_with_finish if r_ not in qid_of_rid) == 1:
+            qid, how = unmapped_candidates[0], "elimination"  # the last unmapped rid is the last unmapped HOLD problem
         if qid is None:
             unmapped.append(rid); continue
         qid_of_rid[rid] = qid
@@ -287,7 +290,7 @@ def analyze(run_id: str, corpus: str = "p5_select_greedy", split: str = "runs/p5
             if not cmp["identical"]:
                 mism.append(qid)
         rec = {"question_id": qid, "rid": rid, "mapped_by": how, "finish": finish, "prompt_tokens": plen, "completion_tokens": completion, "spec_verify_ct": verify, "len_output_ids": len(ids),
-               "stream_events": len(evs), "prefill_events": n_prefill, "stream_rounds": len(rounds), "stream_sum": sum(rounds), "eos_missing_in_output_ids": bool(n_eos_missing),
+               "stream_events": len(evs), "prefill_events": n_prefill, "zero_delta_events": n_zero, "stream_rounds": len(rounds), "stream_sum": sum(rounds), "eos_missing_in_output_ids": bool(n_eos_missing),
                "rounds_eq_verify_ct": (len(rounds) == verify) if verify is not None else None, "sum_eq_completion": (sum(rounds) + n_prefill) == completion,
                "sched_records": len(s), "sched_round_records": len(s_rounds), "sched_post_stop_records": (len(s) - verify) if verify is not None else None, "sched_records_eq_verify_ct": (len(s) - verify in (0, 1)) if verify is not None else None, "sched_prefix_consistent": s_prefix_ok,
                "stream_rounds_eq_sched": eq_full, "stream_rounds_eq_sched_except_final": eq_except_final, "sched_final_acc": s_acc[-1] if s_acc else None, "final_round": rounds[-1] if rounds else None,
@@ -321,7 +324,7 @@ def analyze(run_id: str, corpus: str = "p5_select_greedy", split: str = "runs/p5
         "rounds_source": "stream (one SSE event per verify round at stream_interval 1; the prefill's first token is its own event and not a round — P57)",
         "rid_mapping": dict(Counter(str(r.get("mapped_by")) for r in per_req)), "unmapped_rids": unmapped,
         "validation": {"rounds_eq_spec_verify_ct": sum(1 for r in per_req if r["rounds_eq_verify_ct"]), "sum_eq_completion_tokens": sum(1 for r in per_req if r["sum_eq_completion"]),
-                       "requests": n, "prefill_events": sum(1 for r in per_req if r["prefill_events"]), "sched_records_available": sum(1 for r in per_req if r["sched_records"]), "sched_post_stop_records_total": sum((r["sched_post_stop_records"] or 0) for r in per_req),
+                       "requests": n, "prefill_events": sum(1 for r in per_req if r["prefill_events"]), "requests_with_zero_delta_events": sum(1 for r in per_req if r.get("zero_delta_events")), "zero_delta_events_total": sum(r.get("zero_delta_events") or 0 for r in per_req), "sched_records_available": sum(1 for r in per_req if r["sched_records"]), "sched_post_stop_records_total": sum((r["sched_post_stop_records"] or 0) for r in per_req),
                        "sched_round_records_eq_verify_ct": sum(1 for r in per_req if r["sched_records_eq_verify_ct"]), "sched_prefix_consistent": sum(1 for r in per_req if r["sched_prefix_consistent"]),
                        "stream_rounds_eq_sched": sum(1 for r in per_req if r["stream_rounds_eq_sched"]), "stream_rounds_eq_sched_except_final": sum(1 for r in per_req if r["stream_rounds_eq_sched_except_final"]),
                        "eos_missing_in_output_ids": sum(1 for r in per_req if r["eos_missing_in_output_ids"])},

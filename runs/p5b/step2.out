@@ -1,0 +1,134 @@
+[2026-12-01T09:23:30Z] step2 start (SGLANG_DSPARK_DEBUG_DUMP=reqs)
+[2026-12-01T09:23:30Z] attempt p5b_roundtrace: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85 --stream-interval 1 --incremental-streaming-output
+[2026-12-01T09:24:06Z] READY after 36 s
+READY http://127.0.0.1:30000
+[2026-12-01 12:24:07] start 3 HOLD prompts, chunk 32, server {"speculative_algorithm": "DSPARK", "speculative_num_draft_tokens": 10, "speculative_num_steps": 1, "stream_interval": 1, "incremental_streaming_output": true, "mem_fraction_static": 0.85, "max_running_requests": 8, "context_length": 32768, "disable_radix_cache": true, "random_seed": 369470371, "dspark_debug_dump_env": "reqs"}
+[2026-12-01 12:26:25] chunk 1: 3 requests in 138 s, events so far 9049, finished 3
+[2026-12-01 12:26:25] generation done in 138 s; events 9049; finished 3
+[2026-12-01 12:26:25] WARNING: 3 rids without index in the stream chunks
+[2026-12-01 12:26:25] WARNING: no final event for 2779
+[2026-12-01 12:26:25] WARNING: no final event for 2730
+[2026-12-01 12:26:25] WARNING: no final event for abc301_b
+[2026-12-01 12:26:25] scheduler record fetched: 6721 step records from 1 internal states
+{"n_requests": 0, "validation": {"rounds_eq_spec_verify_ct": 0, "sum_eq_completion_tokens": 0, "requests": 0, "sched_records_available": 0, "sched_records_eq_verify_ct": 0, "sched_prefix_consistent": 0, "stream_rounds_eq_sched": 0, "eos_missing_in_output_ids": 0}, "corpus_comparison": {"corpus": "p5_select_greedy", "n_with_corpus_row": 0, "identical": 0, "mismatch_share": 0.0, "mismatch_qids": [], "first_divergence_quantiles_10_50_90": null, "note": "the corpus run (runs/p5_select_greedy) and this trace are separate greedy runs with the same configuration; bf16 batched kernels may flip near-ties"}, "totals": {"rounds": 0, "committed_tokens": 0, "tau_mean": null, "tau_pooled": null, "finish_eos": 0, "finish_length": 0}, "accepted_length_histogram": {}, "block_max_observed": null, "cap_hit_share": null, "rejection_share": null, "sched": {"n": 0, "cap_hits_all_drafts_accepted": 0, "rejections": 0, "cap_hit_share": null, "rejection_share": null}}
+[true]
+[2026-12-01T09:26:26Z] smoke done; full run
+[2026-12-01 12:26:28] start 106 HOLD prompts, chunk 32, server {"speculative_algorithm": "DSPARK", "speculative_num_draft_tokens": 10, "speculative_num_steps": 1, "stream_interval": 1, "incremental_streaming_output": true, "mem_fraction_static": 0.85, "max_running_requests": 8, "context_length": 32768, "disable_radix_cache": true, "random_seed": 369470371, "dspark_debug_dump_env": "reqs"}
+[2026-12-01 12:31:24] chunk 1: 32 requests in 296 s, events so far 63734, finished 32
+[2026-12-01 12:36:57] chunk 2: 32 requests in 333 s, events so far 143710, finished 64
+[2026-12-01 12:41:58] chunk 3: 32 requests in 302 s, events so far 214873, finished 96
+[2026-12-01 12:44:34] chunk 4: 10 requests in 156 s, events so far 247614, finished 106
+[2026-12-01 12:44:34] generation done in 1087 s; events 247614; finished 106
+[2026-12-01 12:44:34] WARNING: 106 rids without index in the stream chunks
+[2026-12-01 12:44:34] WARNING: no final event for 2779
+[2026-12-01 12:44:34] WARNING: no final event for 2730
+[2026-12-01 12:44:34] WARNING: no final event for abc301_b
+[2026-12-01 12:44:34] WARNING: no final event for 2792
+[2026-12-01 12:44:34] WARNING: no final event for abc302_b
+[2026-12-01 12:44:34] WARNING: no final event for 2800
+[2026-12-01 12:44:34] WARNING: no final event for 2756
+[2026-12-01 12:44:34] WARNING: no final event for 2827
+[2026-12-01 12:44:34] WARNING: no final event for abc303_b
+[2026-12-01 12:44:34] WARNING: no final event for abc304_c
+[2026-12-01 12:44:34] WARNING: no final event for 2785
+[2026-12-01 12:44:34] WARNING: no final event for abc306_c
+[2026-12-01 12:44:34] WARNING: no final event for abc306_d
+[2026-12-01 12:44:34] WARNING: no final event for abc306_e
+[2026-12-01 12:44:34] WARNING: no final event for 2845
+[2026-12-01 12:44:34] WARNING: no final event for 2833
+[2026-12-01 12:44:34] WARNING: no final event for abc307_b
+[2026-12-01 12:44:34] WARNING: no final event for 2837
+[2026-12-01 12:44:34] WARNING: no final event for abc308_b
+[2026-12-01 12:44:34] WARNING: no final event for 2866
+[2026-12-01 12:44:34] WARNING: no final event for 2868
+[2026-12-01 12:44:34] WARNING: no final event for 2873
+[2026-12-01 12:44:34] WARNING: no final event for 2883
+[2026-12-01 12:44:34] WARNING: no final event for abc309_b
+[2026-12-01 12:44:34] WARNING: no final event for abc309_d
+[2026-12-01 12:44:34] WARNING: no final event for 2855
+[2026-12-01 12:44:34] WARNING: no final event for 2878
+[2026-12-01 12:44:34] WARNING: no final event for abc310_b
+[2026-12-01 12:44:34] WARNING: no final event for abc310_e
+[2026-12-01 12:44:34] WARNING: no final event for abc310_f
+[2026-12-01 12:44:34] WARNING: no final event for 2892
+[2026-12-01 12:44:34] WARNING: no final event for 2893
+[2026-12-01 12:44:34] WARNING: no final event for abc311_d
+[2026-12-01 12:44:34] WARNING: no final event for abc311_e
+[2026-12-01 12:44:34] WARNING: no final event for abc312_a
+[2026-12-01 12:44:34] WARNING: no final event for abc312_f
+[2026-12-01 12:44:34] WARNING: no final event for 2876
+[2026-12-01 12:44:34] WARNING: no final event for 2921
+[2026-12-01 12:44:34] WARNING: no final event for abc313_b
+[2026-12-01 12:44:34] WARNING: no final event for abc313_c
+[2026-12-01 12:44:34] WARNING: no final event for abc314_c
+[2026-12-01 12:44:34] WARNING: no final event for 3000
+[2026-12-01 12:44:34] WARNING: no final event for 2917
+[2026-12-01 12:44:34] WARNING: no final event for 3017
+[2026-12-01 12:44:34] WARNING: no final event for 3018
+[2026-12-01 12:44:34] WARNING: no final event for abc315_c
+[2026-12-01 12:44:34] WARNING: no final event for abc315_d
+[2026-12-01 12:44:34] WARNING: no final event for abc315_e
+[2026-12-01 12:44:34] WARNING: no final event for 2977
+[2026-12-01 12:44:34] WARNING: no final event for 3019
+[2026-12-01 12:44:34] WARNING: no final event for 3025
+[2026-12-01 12:44:34] WARNING: no final event for 2954
+[2026-12-01 12:44:34] WARNING: no final event for abc319_b
+[2026-12-01 12:44:34] WARNING: no final event for abc319_e
+[2026-12-01 12:44:34] WARNING: no final event for 3024
+[2026-12-01 12:44:34] WARNING: no final event for 3034
+[2026-12-01 12:44:34] WARNING: no final event for 3045
+[2026-12-01 12:44:34] WARNING: no final event for 3093
+[2026-12-01 12:44:34] WARNING: no final event for abc321_b
+[2026-12-01 12:44:34] WARNING: no final event for abc321_d
+[2026-12-01 12:44:34] WARNING: no final event for abc321_e
+[2026-12-01 12:44:34] WARNING: no final event for 3044
+[2026-12-01 12:44:34] WARNING: no final event for 3080
+[2026-12-01 12:44:34] WARNING: no final event for 3094
+[2026-12-01 12:44:34] WARNING: no final event for abc322_c
+[2026-12-01 12:44:34] WARNING: no final event for abc322_d
+[2026-12-01 12:44:34] WARNING: no final event for abc322_e
+[2026-12-01 12:44:34] WARNING: no final event for abc323_b
+[2026-12-01 12:44:34] WARNING: no final event for abc323_e
+[2026-12-01 12:44:34] WARNING: no final event for 3153
+[2026-12-01 12:44:34] WARNING: no final event for 3172
+[2026-12-01 12:44:34] WARNING: no final event for abc324_b
+[2026-12-01 12:44:34] WARNING: no final event for abc324_d
+[2026-12-01 12:44:34] WARNING: no final event for 3166
+[2026-12-01 12:44:34] WARNING: no final event for 3163
+[2026-12-01 12:44:34] WARNING: no final event for abc326_c
+[2026-12-01 12:44:34] WARNING: no final event for abc327_b
+[2026-12-01 12:44:34] WARNING: no final event for abc327_c
+[2026-12-01 12:44:34] WARNING: no final event for 3184
+[2026-12-01 12:44:34] WARNING: no final event for abc328_b
+[2026-12-01 12:44:34] WARNING: no final event for abc328_c
+[2026-12-01 12:44:34] WARNING: no final event for 3190
+[2026-12-01 12:44:34] WARNING: no final event for 3193
+[2026-12-01 12:44:34] WARNING: no final event for abc329_b
+[2026-12-01 12:44:34] WARNING: no final event for abc329_e
+[2026-12-01 12:44:34] WARNING: no final event for 3194
+[2026-12-01 12:44:34] WARNING: no final event for 3209
+[2026-12-01 12:44:34] WARNING: no final event for abc330_e
+[2026-12-01 12:44:34] WARNING: no final event for 3221
+[2026-12-01 12:44:34] WARNING: no final event for abc331_a
+[2026-12-01 12:44:34] WARNING: no final event for 3206
+[2026-12-01 12:44:34] WARNING: no final event for 3234
+[2026-12-01 12:44:34] WARNING: no final event for abc332_c
+[2026-12-01 12:44:34] WARNING: no final event for abc333_e
+[2026-12-01 12:44:34] WARNING: no final event for 3252
+[2026-12-01 12:44:34] WARNING: no final event for 3246
+[2026-12-01 12:44:34] WARNING: no final event for 3228
+[2026-12-01 12:44:34] WARNING: no final event for 3233
+[2026-12-01 12:44:34] WARNING: no final event for 3239
+[2026-12-01 12:44:34] WARNING: no final event for 3251
+[2026-12-01 12:44:34] WARNING: no final event for abc335_c
+[2026-12-01 12:44:34] WARNING: no final event for 3240
+[2026-12-01 12:44:34] WARNING: no final event for abc336_d
+[2026-12-01 12:44:34] WARNING: no final event for 3263
+[2026-12-01 12:44:34] WARNING: no final event for 3291
+[2026-12-01 12:44:34] WARNING: no final event for abc337_b
+[2026-12-01 12:44:43] scheduler record fetched: 42527 step records from 1 internal states
+[2026-12-01T09:44:43Z] full run done; stopping server
+[2026-12-01T09:44:51Z] stopped p5b_roundtrace (jobwrap pid 13280, server pgid 13291)
+STOPPED
+{"n_requests": 105, "rid_mapping": {"prompt_length": 92, "common_prefix": 13}, "validation": {"rounds_eq_spec_verify_ct": 99, "sum_eq_completion_tokens": 105, "requests": 105, "prefill_events": 99, "sched_records_available": 105, "sched_post_stop_records_total": 111, "sched_round_records_eq_verify_ct": 99, "sched_prefix_consistent": 99, "stream_rounds_eq_sched": 28, "stream_rounds_eq_sched_except_final": 99, "eos_missing_in_output_ids": 0}, "corpus_comparison": {"corpus": "p5_select_greedy", "n_with_corpus_row": 105, "identical": 3, "mismatch_share": 0.9714285714285714, "mismatch_qids": ["2779", "2730", "abc301_b", "abc302_b", "2792", "2800", "2756", "2827", "abc303_b", "abc304_c", "2785", "abc306_c", "abc306_e", "abc306_d", "2833", "2845", "2837", "abc307_b", "2866", "abc308_b", "2873", "2868", "abc309_b", "2883", "2855", "abc309_d", "abc310_b", "2878", "abc310_f", "abc310_e", "2893", "abc311_d", "abc312_a", "abc311_e", "abc312_f", "2921", "2876", "abc313_b", "abc313_c", "abc314_c", "3000", "3017", "2917", "3018", "abc315_c", "abc315_d", "abc315_e", "2977", "3019", "3025", "2954", "abc319_b", "abc319_e", "3024", "3034", "3045", "3093", "abc321_b", "abc321_d", "abc321_e", "3044", "3080", "3094", "abc322_d", "abc322_c", "abc323_e", "abc323_b", "abc322_e", "3153", "abc324_b", "abc324_d", "3166", "3163", "abc326_c", "abc328_b", "3184", "abc328_c", "3190", "3193", "abc329_e", "abc329_b", "3209", "3194", "abc330_e", "3221", "abc331_a", "3206", "3234", "abc332_c", "abc333_e", "3252", "3246", "3228", "3233", "3239", "3240", "3251", "abc335_c", "3263", "abc336_d", "3291", "abc337_b"], "first_divergence_quantiles_10_25_50_75_90": [28, 66, 139, 255, 533], "note": "the corpus run (runs/p5_select_greedy, 32 requests per chunk) and this trace are separate greedy runs; bf16 batched kernels depend on the batch composition, so near-ties flip and the texts diverge \u2014 the traced ids are the text of the Step 3 replay"}, "totals": {"rounds": 247238, "committed_tokens": 1240926, "tau_mean": 4.779483209056938, "tau_pooled": 5.019155631415883, "finish_eos": 90, "finish_length": 15}, "accepted_length_histogram": {"1": 34199, "2": 33837, "3": 29452, "4": 25598, "5": 22102, "6": 19208, "7": 18229, "8": 17807, "9": 15671, "10": 31135}, "block_max_observed": 10, "cap_hit_share": 0.12593128887954116, "rejection_share": 0.8740687111204588, "sched": {"n_rounds": 247336, "cap_hits_all_drafts_accepted": 31148, "rejections": 216188, "cap_hit_share": 0.1259339521945855, "rejection_share": 0.8740660478054145}}
+[2026-12-01T09:44:54Z] step2 done

@@ -137,7 +137,7 @@ def replay(doc_structs: list[dict], spans_of: dict, Bs: list[int]) -> dict:
         lo = ds["len_orig"]
         lm = merged_lengths(starts, ks, ds["bounds"], ds["n"])
         out["rounds_observed"] += len(ds["rounds"]); out["runs"] += len(lo)
-        out["tokens_orig"] += ds["n"]; out["tokens_merged"] += int(ds["n"] - int(ks.sum()))
+        out["tokens_orig"] += ds["n"]; out["tokens_merged"] += int(lm.sum())  # every merged token belongs to exactly one run
         for B in Bs:
             out["base"][B] += int(np.ceil(lo / B).sum()); out["merged"][B] += int(np.ceil(lm / B).sum())
     return out
@@ -156,7 +156,8 @@ def summarise(rep: dict, Bs: list[int], n_docs: int, cap: int | None) -> dict:
     res["by_B"] = {}
     for B in Bs:
         rb, rm = rep["base"][B], rep["merged"][B]
-        res["by_B"][str(B)] = {"rounds_base": rb, "rounds_merged": rm, "saving": (1 - rm / rb) if rb else None, "base_reproduces_observed": (rb == rep["rounds_observed"]) if (cap and B == cap) else None}
+        res["by_B"][str(B)] = {"rounds_base": rb, "rounds_merged": rm, "saving": (1 - rm / rb) if rb else None, "base_minus_observed": rb - rep["rounds_observed"]}
+    res["note"] = f"rounds_base(B) = sum ceil(len_orig/B) over rejection-delimited runs; at the engine cap ({cap}) it differs from the observed round count only by the final rounds the EOS / length cap cut short"
     return res
 
 
@@ -203,7 +204,7 @@ def greedy_rounds(docs_st: list[dict], cands: dict[int, tuple], B: int, sizes: l
     while heap and len(chosen) < sizes[-1]:
         negg, i, a = heapq.heappop(heap)
         g = cur - merged_rounds(spans_with(a)); n_eval += 1
-        if heap and -g < -heap[0][0] - 1e-12:  # stale: another candidate now looks better
+        if heap and g < -heap[0][0] - 1e-12:  # stale: another candidate's stored gain now exceeds this one's true gain
             heapq.heappush(heap, (-g, i, a)); continue
         if g <= 0:
             break
