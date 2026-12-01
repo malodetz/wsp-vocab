@@ -58,8 +58,8 @@ def test_analyze_synthetic(tmp_path):
     s = analyze("syn", rdir=d, corpus_rows=corpus)
     v = s["validation"]
     assert v["rounds_eq_spec_verify_ct"] == 2 and v["sum_eq_completion_tokens"] == 2 and v["eos_missing_in_output_ids"] == 1
-    assert v["sched_records_available"] == 2 and v["sched_records_eq_verify_ct"] == 2 and v["sched_prefix_consistent"] == 2 and v["stream_rounds_eq_sched"] == 2
-    assert s["corpus_comparison"]["identical"] == 1 and s["corpus_comparison"]["mismatch_qids"] == ["qB"] and s["corpus_comparison"]["first_divergence_quantiles_10_50_90"] == [5, 5, 5]
+    assert v["sched_records_available"] == 2 and v["sched_round_records_eq_verify_ct"] == 2 and v["sched_prefix_consistent"] == 2 and v["stream_rounds_eq_sched"] == 2 and v["sched_post_stop_records_total"] == 0
+    assert s["corpus_comparison"]["identical"] == 1 and s["corpus_comparison"]["mismatch_qids"] == ["qB"] and s["corpus_comparison"]["first_divergence_quantiles_10_25_50_75_90"] == [5, 5, 5, 5, 5]
     assert s["accepted_length_histogram"] == {"1": 1, "7": 1, "9": 2, "10": 1} and s["block_max_observed"] == 10
     assert s["totals"]["rounds"] == 5 and s["totals"]["committed_tokens"] == 36 and abs(s["totals"]["tau_pooled"] - 7.2) < 1e-9
     assert s["cap_hit_share"] == 0.2 and s["rejection_share"] == 0.8   # by the observed block max (10)
@@ -77,7 +77,7 @@ def test_analyze_delta_records(tmp_path):
     out, last = [], {}
     for e in evs:
         rid = e["meta_info"]["id"]; ids = e["output_ids"]; prev = last.get(rid, 0)
-        out.append({"id": rid, "index": e["meta_info"]["index"], "n_new": len(ids) - prev, "new_ids": ids[prev:], "completion_tokens": e["meta_info"]["completion_tokens"], "finish_reason": e["meta_info"].get("finish_reason")})
+        out.append({"id": rid, "index": e["meta_info"]["index"], "n_new": len(ids) - prev, "new_ids": ids[prev:], "completion_tokens": e["meta_info"]["completion_tokens"], "spec_verify_ct": e["meta_info"].get("spec_verify_ct"), "finish_reason": e["meta_info"].get("finish_reason")})
         last[rid] = len(ids)
     (d / "stream_events.jsonl").write_text("".join(_json.dumps(o) + "\n" for o in out))
     s = analyze("syn2", rdir=d, corpus_rows={})

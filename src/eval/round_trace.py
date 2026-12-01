@@ -124,7 +124,7 @@ def run(run_id: str, split: Path, part: str, smoke: int, chunk: int, context: in
                             prev = last_len.get(rid, 0)
                             new_ids = ids_now[prev:]
                             last_len[rid] = len(ids_now)
-                        rec = {"id": rid, "index": idx, "n_new": len(new_ids), "new_ids": new_ids, "completion_tokens": mi.get("completion_tokens"), "finish_reason": mi.get("finish_reason"), "spec_verify_ct": mi.get("spec_verify_ct"), "_t": time.time()}
+                        rec = {"id": rid, "index": idx, "n_new": len(new_ids), "new_ids": new_ids, "prompt_tokens": mi.get("prompt_tokens"), "completion_tokens": mi.get("completion_tokens"), "finish_reason": mi.get("finish_reason"), "spec_verify_ct": mi.get("spec_verify_ct"), "_t": time.time()}
                         fe.write(json.dumps(rec, ensure_ascii=False) + "\n")
                         n_events += 1
                         if idx is not None and rid not in qid_of_rid:
@@ -164,11 +164,16 @@ def run(run_id: str, split: Path, part: str, smoke: int, chunk: int, context: in
 
 
 def analyze(run_id: str, corpus: str = "p5_select_greedy", split: str = "runs/p5/split.json", rdir: Path | None = None, corpus_rows: dict | None = None) -> dict:
+    """Round lengths per request from the stream (one SSE event per verify round at stream_interval 1; the prefill's first token is
+    its own event, P57), validated against meta_info (spec_verify_ct, completion_tokens) and the scheduler's per-round record;
+    the committed ids against the corpus gen_ids. rid -> question_id: rids.json / raw_responses (when the stream carried an index),
+    else the prompt length (events that store prompt_tokens, or the prefill record's prefix_len in the scheduler record), else the
+    longest common prefix with the corpus (fallback)."""
     rdir = rdir or (ROOT / "runs" / run_id)
     cfg = json.loads((rdir / "config.json").read_text())
-    qid_of_rid = json.loads((rdir / "rids.json").read_text()) if (rdir / "rids.json").exists() else {}
-    raw = [json.loads(l) for l in (rdir / "raw_responses.jsonl").read_text().splitlines() if l.strip()]
-    qid_of_rid.update({r["rid"]: r["question_id"] for r in raw})
+    qid_of_rid: dict[str, str] = json.loads((rdir / "rids.json").read_text()) if (rdir / "rids.json").exists() else {}
+    raw = [json.loads(l) for l in (rdir / "raw_responses.jsonl").read_text().splitlines() if l.strip()] if (rdir / "raw_responses.jsonl").exists() else []
+    qid_of_rid.update({r["rid"]: r["question_id"] for r in raw if r.get("rid")})
     if corpus_rows is None:
         corpus_rows = {}
         cpath = ROOT / "runs" / corpus / "outputs.jsonl"
@@ -179,15 +184,20 @@ def analyze(run_id: str, corpus: str = "p5_select_greedy", split: str = "runs/p5
                     gen = [int(t) for t in rr["gen_ids"]]
                     if rr["finish"] == "eos" and gen[-1] != T3_EOS_ID:
                         gen.append(T3_EOS_ID)
-                    corpus_rows[rr["question_id"]] = {"gen": gen, "spec_verify_ct": rr["nfe"]["spec_verify_ct"], "completion_tokens": rr["out_tokens"], "finish": rr["finish"]}
-    # stream events grouped by rid
+                    corpus_rows[rr["question_id"]] = {"gen": gen, "spec_verify_ct": rr["nfe"]["spec_verify_ct"], "completion_tokens": rr["out_tokens"], "finish": rr["finish"], "prompt_tokens": rr["prompt_tokens"]}
+    hold = json.loads((ROOT / split).read_text())["HOLD"] if (ROOT / split).exists() else list(corpus_rows)
+    by_prompt_len: dict[int, list[str]] = {}
+    for q in hold:
+        if q in corpus_rows:
+            by_prompt_len.setdefault(corpus_rows[q]["prompt_tokens"], []).append(q)
+    # stream events grouped by rid (arrival order preserved)
     events: dict[str, list[dict]] = {}
     for l in (rdir / "stream_events.jsonl").read_text().splitlines():
         if not l.strip():
             continue
         ev = json.loads(l)
         events.setdefault(ev.get("id") or ev["meta_info"]["id"], []).append(ev)
-    # scheduler record
+    # scheduler record (SGLANG_DSPARK_DEBUG_DUMP=reqs): rid -> [(forward_ct, prefix_len, verify_len, acc_len, correct_drafts, cap_trim, bonus_token)]
     sched: dict[str, list[dict]] = {}
     sched_meta = None
     if (rdir / "dspark_info_record.json").exists():
@@ -195,93 +205,139 @@ def analyze(run_id: str, corpus: str = "p5_select_greedy", split: str = "runs/p5
         for rec in d["records"]:
             if not rec:
                 continue
-            sched_meta = {k: rec[k] for k in ("mode", "gamma", "verify_num_draft_tokens", "components")} if "gamma" in rec else sched_meta
+            sched_meta = {k: rec.get(k) for k in ("mode", "gamma", "verify_num_draft_tokens", "components", "simulate_acc_len")} if "gamma" in rec else sched_meta
             for step in rec["records"]:
                 for r in step.get("reqs") or []:
                     if r.get("rid") is not None:
                         sched.setdefault(r["rid"], []).append({"forward_ct": step["forward_ct"], **r})
-    per_req, rounds_out = [], []
-    hist_all, cap_hits_all, n_rounds_all = Counter(), 0, 0
-    sched_hist, sched_cap_hits, sched_reject = Counter(), 0, 0
+        for rid in sched:
+            sched[rid].sort(key=lambda x: x["forward_ct"])
+    # ---- per request
+    per_req, rounds_out, unmapped = [], [], []
+    hist_all, sched_hist, sched_cap_hits, sched_reject, sched_prefill = Counter(), Counter(), 0, 0, 0
     mism = []
-    for r in raw:
-        rid, mi, ids = r["rid"], r["response"]["meta_info"], [int(t) for t in r["response"]["output_ids"]]
-        evs = events.get(rid, [])
-        # round lengths from the stream: records written by run() carry n_new / new_ids per round (delta mode); the raw SSE
-        # format (cumulative output_ids per event) is still accepted
-        if evs and "n_new" in evs[0]:
+    for rid, evs in events.items():
+        fin = next((e for e in evs if (e.get("finish_reason") or (e.get("meta_info") or {}).get("finish_reason"))), None)
+        if fin is None:
+            unmapped.append(rid); continue
+        mi = fin.get("meta_info") or fin
+        if "n_new" in evs[0]:
             deltas = [int(e["n_new"]) for e in evs]
-        else:
+        else:  # raw SSE format (cumulative output_ids)
             lens = [len(e.get("output_ids") or []) for e in evs]
             deltas = [b - a for a, b in zip([0] + lens[:-1], lens)]
             if any(d < 0 for d in deltas):
                 deltas = lens
+        ids = [int(t) for e in evs for t in (e.get("new_ids") if "n_new" in e else [])] or [int(t) for t in (evs[-1].get("output_ids") or [])]
         completion, verify = int(mi["completion_tokens"]), mi.get("spec_verify_ct")
         finish = "eos" if mi["finish_reason"]["type"] == "stop" else "length"
-        nonzero = [d for d in deltas if d > 0]
-        # a final round that commits only the EOS shows as a zero-delta event / a shortfall of exactly one token
-        n_eos_missing = 1 if (finish == "eos" and completion - sum(nonzero) == 1) else 0
+        s = sched.get(rid, [])
+        s_prefill = [x for x in s if x["prefix_len"] == mi.get("prompt_tokens")] if (s and mi.get("prompt_tokens")) else []
+        # the prefill's first token is its own event; spec_verify_ct counts verify rounds only (P57)
+        n_prefill = 0
+        if verify is not None and len([d for d in deltas if d > 0]) == verify + 1 and deltas and deltas[0] == 1:
+            n_prefill = 1
+        rounds = [d for d in deltas[n_prefill:] if d > 0]
+        # the EOS may be committed in a final round but absent from output_ids (older servers): a one-token shortfall beyond the
+        # prefill token; it belongs to a separate final round (verify_ct = rounds + 1) or to the last round
+        short = completion - sum(deltas)
+        n_eos_missing = 1 if (finish == "eos" and short == 1) else 0
         if n_eos_missing:
-            nonzero.append(1)
-        committed = ids + ([T3_EOS_ID] if n_eos_missing else [])  # the committed sequence (corpus convention: gen_ids include the EOS)
-        c = corpus_rows.get(r["question_id"])
+            if verify is not None and verify == len(rounds) + 1:
+                rounds.append(1)
+            else:
+                rounds[-1] += 1
+        committed = ids + ([T3_EOS_ID] if n_eos_missing else [])
+        # rid -> qid
+        qid, how = qid_of_rid.get(rid), ("rids.json/raw_responses" if rid in qid_of_rid else None)
+        plen = mi.get("prompt_tokens") or (s[0]["prefix_len"] if s else None)
+        if qid is None and plen in by_prompt_len and len(by_prompt_len[plen]) == 1:
+            qid, how = by_prompt_len[plen][0], "prompt_length"
+        if qid is None:
+            cands = by_prompt_len.get(plen, hold) if plen else hold
+            best, best_n = None, -1
+            for q in cands:
+                g = corpus_rows.get(q, {}).get("gen") or []
+                n = 0
+                while n < min(len(committed), len(g)) and committed[n] == g[n]:
+                    n += 1
+                if n > best_n:
+                    best, best_n = q, n
+            if best is not None and (best_n >= 16 or len(cands) == 1):
+                qid, how = best, "common_prefix"
+        if qid is None:
+            unmapped.append(rid); continue
+        qid_of_rid[rid] = qid
+        # scheduler record: every record is a verify round (the first one starts at prefix_len == prompt length: the prefill's
+        # token is the verify row's current token); the engine emits one more record after the stop (discarded commit), and the
+        # last real round keeps its pre-trim acc_len when the EOS / the length cap cut it (P57, observed on the smoke)
+        s_rounds = s
+        s_acc = [int(x["acc_len"]) for x in s_rounds]
+        sched_prefix = [int(x["prefix_len"]) for x in s_rounds]
+        s_prefix_ok = all(b - a == k for a, b, k in zip(sched_prefix[:-1], sched_prefix[1:], s_acc[:-1])) if s_rounds else None
+        eq_full = (rounds == s_acc[: len(rounds)]) if s_rounds else None
+        eq_except_final = (rounds[:-1] == s_acc[: len(rounds) - 1]) if (s_rounds and len(rounds) >= 1) else None
+        c = corpus_rows.get(qid)
         cmp = None
         if c:
             first_div = next((i for i, (x, y) in enumerate(zip(committed, c["gen"][: len(committed)])) if x != y), None)
             if first_div is None:
                 first_div = None if len(committed) == len(c["gen"]) else min(len(committed), len(c["gen"]))
-            cmp = {"identical": first_div is None, "first_divergence": first_div, "len_trace": len(committed), "len_corpus": len(c["gen"]), "corpus_spec_verify_ct": c["spec_verify_ct"], "corpus_completion_tokens": c["completion_tokens"]}
+            cmp = {"identical": first_div is None, "first_divergence": first_div, "len_trace": len(committed), "len_corpus": len(c["gen"]), "corpus_spec_verify_ct": c["spec_verify_ct"], "corpus_completion_tokens": c["completion_tokens"], "corpus_finish": c["finish"]}
             if not cmp["identical"]:
-                mism.append(r["question_id"])
-        # scheduler record for this rid
-        s = sorted(sched.get(rid, []), key=lambda x: x["forward_ct"])
-        s_acc = [int(x["acc_len"]) for x in s]
-        s_prefix = [int(x["prefix_len"]) for x in s]
-        s_prefix_ok = all(b - a == k for a, b, k in zip(s_prefix[:-1], s_prefix[1:], s_acc[:-1])) if s else None
-        rec = {"question_id": r["question_id"], "rid": rid, "finish": finish, "completion_tokens": completion, "spec_verify_ct": verify, "len_output_ids": len(ids),
-               "stream_events": len(evs), "stream_rounds": len(nonzero), "stream_sum": sum(nonzero), "eos_missing_in_output_ids": bool(n_eos_missing),
-               "rounds_eq_verify_ct": (len(nonzero) == verify) if verify is not None else None, "sum_eq_completion": sum(nonzero) == completion,
-               "sched_records": len(s), "sched_records_eq_verify_ct": (len(s) == verify) if verify is not None else None, "sched_prefix_consistent": s_prefix_ok,
-               "stream_rounds_eq_sched": (nonzero == s_acc) if s else None, "round_lengths": nonzero, "sched_acc_len": s_acc, "sched_correct_drafts": [int(x["correct_drafts"]) for x in s], "sched_verify_len": [int(x["verify_len"]) for x in s],
-               "sched_cap_trim": [int(x["cap_trim"]) for x in s], "sched_bonus_token": [int(x["bonus_token"]) for x in s], "corpus_comparison": cmp}
+                mism.append(qid)
+        rec = {"question_id": qid, "rid": rid, "mapped_by": how, "finish": finish, "prompt_tokens": plen, "completion_tokens": completion, "spec_verify_ct": verify, "len_output_ids": len(ids),
+               "stream_events": len(evs), "prefill_events": n_prefill, "stream_rounds": len(rounds), "stream_sum": sum(rounds), "eos_missing_in_output_ids": bool(n_eos_missing),
+               "rounds_eq_verify_ct": (len(rounds) == verify) if verify is not None else None, "sum_eq_completion": (sum(rounds) + n_prefill) == completion,
+               "sched_records": len(s), "sched_round_records": len(s_rounds), "sched_post_stop_records": (len(s) - verify) if verify is not None else None, "sched_records_eq_verify_ct": (len(s) - verify in (0, 1)) if verify is not None else None, "sched_prefix_consistent": s_prefix_ok,
+               "stream_rounds_eq_sched": eq_full, "stream_rounds_eq_sched_except_final": eq_except_final, "sched_final_acc": s_acc[-1] if s_acc else None, "final_round": rounds[-1] if rounds else None,
+               "round_lengths": rounds, "sched_acc_len": s_acc, "sched_correct_drafts": [int(x["correct_drafts"]) for x in s_rounds], "sched_verify_len": [int(x["verify_len"]) for x in s_rounds],
+               "sched_cap_trim": [int(x["cap_trim"]) for x in s_rounds], "corpus_comparison": cmp}
         per_req.append(rec)
-        hist_all.update(nonzero)
-        n_rounds_all += len(nonzero)
-        if s:
-            sched_hist.update(s_acc)
-            for x in s:
-                if int(x["correct_drafts"]) == int(x["verify_len"]) - 1 and int(x["cap_trim"]) == 0:
-                    sched_cap_hits += 1
-                if int(x["correct_drafts"]) < int(x["verify_len"]) - 1:
-                    sched_reject += 1
-        rounds_out.append({"question_id": r["question_id"], "rid": rid, "finish": finish, "completion_tokens": completion, "spec_verify_ct": verify, "rounds": nonzero, "sched_acc_len": s_acc, "gen_ids": committed, "eos_appended": bool(n_eos_missing)})
+        hist_all.update(rounds); sched_hist.update(s_acc)
+        for x in s_rounds:
+            if int(x["correct_drafts"]) + int(x["cap_trim"]) == int(x["verify_len"]) - 1:
+                sched_cap_hits += 1
+            if int(x["correct_drafts"]) + int(x["cap_trim"]) < int(x["verify_len"]) - 1:
+                sched_reject += 1
+        rounds_out.append({"question_id": qid, "rid": rid, "finish": finish, "prompt_tokens": plen, "completion_tokens": completion, "spec_verify_ct": verify, "rounds": rounds, "sched_acc_len": s_acc,
+                           "sched_correct_drafts": [int(x["correct_drafts"]) for x in s_rounds], "sched_verify_len": [int(x["verify_len"]) for x in s_rounds], "sched_cap_trim": [int(x["cap_trim"]) for x in s_rounds], "gen_ids": committed, "eos_appended": bool(n_eos_missing)})
+    per_req.sort(key=lambda r: r["question_id"]); rounds_out.sort(key=lambda r: r["question_id"])
     (rdir / "rounds.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rounds_out))  # raw per-request rounds BEFORE the summary
+    if not raw and per_req:
+        with (rdir / "raw_responses.jsonl").open("w") as f:  # sglang_run-format byproduct (text not needed for the trace; P57)
+            for r, o in zip(per_req, rounds_out):
+                f.write(json.dumps({"question_id": r["question_id"], "rid": r["rid"], "mapped_by": r["mapped_by"], "response": {"output_ids": o["gen_ids"][:-1] if o["eos_appended"] else o["gen_ids"], "meta_info": {"completion_tokens": r["completion_tokens"], "spec_verify_ct": r["spec_verify_ct"], "finish_reason": {"type": "stop" if r["finish"] == "eos" else "length"}}}}) + "\n")
+        (rdir / "rids.json").write_text(json.dumps({r["rid"]: r["question_id"] for r in per_req}))
     n = len(per_req)
     cap = max(hist_all) if hist_all else None
     tot_rounds = sum(r["stream_rounds"] for r in per_req)
     tot_tok = sum(r["completion_tokens"] for r in per_req)
     tau = [r["completion_tokens"] / r["stream_rounds"] for r in per_req if r["stream_rounds"]]
     divs = [r["corpus_comparison"]["first_divergence"] for r in per_req if r["corpus_comparison"] and not r["corpus_comparison"]["identical"]]
+    qs = lambda x: ([sorted(x)[int(q * (len(x) - 1))] for q in (0.1, 0.25, 0.5, 0.75, 0.9)] if x else None)  # noqa: E731
     summary = {
-        "run_id": run_id, "n_requests": n, "smoke": cfg.get("smoke"), "server_info": cfg.get("server_info"), "scheduler_record_meta": sched_meta,
-        "rounds_source": "stream (delta of len(output_ids) between consecutive SSE events; stream_interval 1 = one event per verify round)",
+        "run_id": run_id, "n_requests": n, "n_stream_rids": len(events), "smoke": cfg.get("smoke"), "server_info": cfg.get("server_info"), "scheduler_record_meta": sched_meta,
+        "rounds_source": "stream (one SSE event per verify round at stream_interval 1; the prefill's first token is its own event and not a round — P57)",
+        "rid_mapping": dict(Counter(str(r.get("mapped_by")) for r in per_req)), "unmapped_rids": unmapped,
         "validation": {"rounds_eq_spec_verify_ct": sum(1 for r in per_req if r["rounds_eq_verify_ct"]), "sum_eq_completion_tokens": sum(1 for r in per_req if r["sum_eq_completion"]),
-                       "requests": n, "sched_records_available": sum(1 for r in per_req if r["sched_records"]), "sched_records_eq_verify_ct": sum(1 for r in per_req if r["sched_records_eq_verify_ct"]),
-                       "sched_prefix_consistent": sum(1 for r in per_req if r["sched_prefix_consistent"]), "stream_rounds_eq_sched": sum(1 for r in per_req if r["stream_rounds_eq_sched"]),
+                       "requests": n, "prefill_events": sum(1 for r in per_req if r["prefill_events"]), "sched_records_available": sum(1 for r in per_req if r["sched_records"]), "sched_post_stop_records_total": sum((r["sched_post_stop_records"] or 0) for r in per_req),
+                       "sched_round_records_eq_verify_ct": sum(1 for r in per_req if r["sched_records_eq_verify_ct"]), "sched_prefix_consistent": sum(1 for r in per_req if r["sched_prefix_consistent"]),
+                       "stream_rounds_eq_sched": sum(1 for r in per_req if r["stream_rounds_eq_sched"]), "stream_rounds_eq_sched_except_final": sum(1 for r in per_req if r["stream_rounds_eq_sched_except_final"]),
                        "eos_missing_in_output_ids": sum(1 for r in per_req if r["eos_missing_in_output_ids"])},
         "corpus_comparison": {"corpus": corpus, "n_with_corpus_row": sum(1 for r in per_req if r["corpus_comparison"]), "identical": sum(1 for r in per_req if r["corpus_comparison"] and r["corpus_comparison"]["identical"]),
-                              "mismatch_share": (len(mism) / max(sum(1 for r in per_req if r["corpus_comparison"]), 1)), "mismatch_qids": mism,
-                              "first_divergence_quantiles_10_50_90": [sorted(divs)[int(q * (len(divs) - 1))] if divs else None for q in (0.1, 0.5, 0.9)] if divs else None,
-                              "note": "the corpus run (runs/p5_select_greedy) and this trace are separate greedy runs with the same configuration; bf16 batched kernels may flip near-ties"},
+                              "mismatch_share": (len(mism) / max(sum(1 for r in per_req if r["corpus_comparison"]), 1)), "mismatch_qids": mism, "first_divergence_quantiles_10_25_50_75_90": qs(divs),
+                              "note": "the corpus run (runs/p5_select_greedy, 32 requests per chunk) and this trace are separate greedy runs; bf16 batched kernels depend on the batch composition, so near-ties flip and the texts diverge — the traced ids are the text of the Step 3 replay"},
         "totals": {"rounds": tot_rounds, "committed_tokens": tot_tok, "tau_mean": (sum(tau) / len(tau)) if tau else None, "tau_pooled": (tot_tok / tot_rounds) if tot_rounds else None, "finish_eos": sum(1 for r in per_req if r["finish"] == "eos"), "finish_length": sum(1 for r in per_req if r["finish"] == "length")},
         "accepted_length_histogram": {str(k): hist_all[k] for k in sorted(hist_all)}, "block_max_observed": cap,
         "cap_hit_share": (hist_all[cap] / tot_rounds) if cap and tot_rounds else None, "rejection_share": (1 - hist_all[cap] / tot_rounds) if cap and tot_rounds else None,
-        "scheduler_record": {"hist_acc_len": {str(k): sched_hist[k] for k in sorted(sched_hist)}, "n": sum(sched_hist.values()), "cap_hits_all_drafts_accepted": sched_cap_hits, "rejections": sched_reject,
-                             "cap_hit_share": (sched_cap_hits / sum(sched_hist.values())) if sched_hist else None, "rejection_share": (sched_reject / sum(sched_hist.values())) if sched_hist else None},
+        "scheduler_record": {"hist_acc_len": {str(k): sched_hist[k] for k in sorted(sched_hist)}, "n_rounds": sum(sched_hist.values()), "cap_hits_all_drafts_accepted": sched_cap_hits, "rejections": sched_reject,
+                             "cap_hit_share": (sched_cap_hits / sum(sched_hist.values())) if sched_hist else None, "rejection_share": (sched_reject / sum(sched_hist.values())) if sched_hist else None,
+                             "note": "all records are verify rounds; the engine emits one post-stop record per request (discarded commit) and the last real round keeps its pre-trim acc_len when the EOS / the length cap cut it"},
         "per_request": per_req,
     }
     (rdir / "round_trace.json").write_text(json.dumps(summary, indent=1, default=str))
-    print(json.dumps({k: summary[k] for k in ("n_requests", "validation", "corpus_comparison", "totals", "accepted_length_histogram", "block_max_observed", "cap_hit_share", "rejection_share")} | {"sched": {k: v for k, v in summary["scheduler_record"].items() if k != "hist_acc_len"}}, default=str))
+    print(json.dumps({k: summary[k] for k in ("n_requests", "rid_mapping", "validation", "corpus_comparison", "totals", "accepted_length_histogram", "block_max_observed", "cap_hit_share", "rejection_share")} | {"sched": {k: v for k, v in summary["scheduler_record"].items() if k not in ("hist_acc_len", "note")}}, default=str))
     return summary
 
 
