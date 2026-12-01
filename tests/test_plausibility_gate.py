@@ -78,7 +78,7 @@ def test_sweep_direction_greedy_semantics():
     S = _synthetic()
     blocks = [(S["H"], S["z"]), (S["HX"], S["ZX"]), (S["HO"], S["ZO"])]
     y_x = torch.where(S["AX"] == S["t1"], -1, 0).long(); valid_x = y_x == 0
-    pos_fit_mask = torch.cat([((S["y"] == 1) & (S["spl"] == 0)), (valid_x & (S["SX"] == 0)), (S["SO"] == 0)])
+    pos_fit_mask = torch.cat([((S["y"] == 1) & (S["spl"] == 0)), torch.zeros_like(valid_x), torch.zeros_like(SO := S["SO"], dtype=torch.bool)])  # own FIT positives only (P59)
     neg_fit_mask = torch.cat([((S["y"] == 0) & (S["spl"] == 0)), (valid_x & (S["SX"] == 0)), (S["SO"] == 0)])
     counts = {"n_pos_fit": S["n_pf"], "n_neg_fit_own": S["n_nf"], "n_neg_fit_x": 30, "n_neg_fit_o": 12}
     pts = sweep_direction(S["w"], blocks, S["E0"], S["t1"], pos_fit_mask, neg_fit_mask, counts, S["y"], S["spl"], S["logp_seq"], y_x, valid_x, S["SX"], S["logp_x"], S["SO"], S["logp_o"])
