@@ -35,7 +35,7 @@ def test_aggregate_keep_rule_and_summary_line():
     assert np.isclose(summary_var["L1"]["overall"]["agree"][0], 20 / 22) and np.isclose(summary_var["L1"]["overall"]["kl_mean"][0], 1.0 / 22)  # pooled over kept + failed + untested
     line = summary_line(summary_var, ["E0", "L1"], chosen, surviving, 1.0)
     json.dumps(line, default=float)  # must not raise
-    assert line["chosen"] == "L1" and line["surviving"] == 2 and line["kl0"]["L1"] == 0.05
+    assert line["chosen"] == "L1" and line["surviving"] == 2 and np.isclose(line["kl0"]["L1"], 1.0 / 22)  # the line reports the POOLED KL(j=0)
 
 
 def test_aggregate_no_data_variant_is_not_chosen():
