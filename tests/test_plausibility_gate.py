@@ -90,6 +90,10 @@ def test_sweep_direction_greedy_semantics():
     # real D = 2048 gate has the same mechanism at a smaller relative size (reported, not corrected).
     ch = choose_point(pts, "fit")
     assert ch is not None and ch["fit"]["rate"] <= RATE_MAX and ch["fit"]["tp"] >= 20 and ch["fit"]["recall"] >= 0.5
+    # alpha is fixed by the OWN FIT positives only: adding extended (negative-only) blocks must not change it (P59)
+    r_own = (S["H"].to(torch.bfloat16) @ S["w"].to(torch.bfloat16)).float() / S["z"]
+    alpha_expected = 1.0 / float(r_own[(S["y"] == 1) & (S["spl"] == 0)].mean())
+    assert all(abs(p_["alpha"] - alpha_expected) < 1e-6 for p_ in pts)
 
 
 def test_sampling_semantics_accounting():

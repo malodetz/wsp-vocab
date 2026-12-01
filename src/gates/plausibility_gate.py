@@ -278,7 +278,8 @@ def gate(store_dir: Path, plaus: Path, out: Path, t_prod: float = T_PROD, limit:
         if n_pf == 0 or n_nf == 0 or n_ph == 0:
             rec["status"] = "insufficient_fit" if (n_pf == 0 or n_nf == 0) else "no_hold_positives"; per_token.append(rec); continue
         best = None  # (arm, U fp32 numpy, fit dict, hold dict, point info)
-        pos_fit_mask = torch.cat([((y == 1) & (spl == 0)), (valid_x & (SX == 0)), (SO == 0)])
+        # FIT positives = own-t1 FIT positives only (the extended blocks are all negatives, as in D30's y = 0 / -1 rows)
+        pos_fit_mask = torch.cat([((y == 1) & (spl == 0)), torch.zeros_like(valid_x), torch.zeros_like(SO, dtype=torch.bool)])
         neg_fit_mask = torch.cat([((y == 0) & (spl == 0)), (valid_x & (SX == 0)), (SO == 0)])
         counts = {"n_pos_fit": int(((y == 1) & (spl == 0)).sum()), "n_neg_fit_own": int(((y == 0) & (spl == 0)).sum()), "n_neg_fit_x": int((valid_x & (SX == 0)).sum()), "n_neg_fit_o": int((SO == 0).sum())}
         for arm in arms:
