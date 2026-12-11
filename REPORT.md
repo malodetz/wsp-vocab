@@ -717,3 +717,22 @@ counts P_T(t1)·q as the emission probability although t1 alone stays available 
 q/(1+q) ≤ 0.5 of the t1 mass). Read "872 tokens, recall 0.95" as the set of a perfectly calibrated row, with about
 half that recall. On A0 DEV (32k, DSpark) 52–53 % of all generated tokens sit in truncated answers, 80 % of which are
 degenerate loops (8-gram repetition > 0.5) — see docs/reviews/2026-12-01-p5b-review.md; next phase P7′ targets them.
+
+
+## 18. P7′ — loop-breaking weight edits on T3 (LFM2.5-2.6B + DSpark) (2026-12-11)
+
+Trigger: the P5b′ review (`docs/reviews/2026-12-01-p5b-review.md`) and §17.7. On A0 DEV (32k, DSpark) 52–53 % of all generated tokens sit in truncated answers and ≈ 80 % of those are degenerate loops (8-gram repetition > 0.5), which fail. Reference: "Sparks of Weight-Space Programming" (Takehi, Teoh, Zhang, Khattab, MIT CSAIL, Nov 2026) — a rank-1 removal of a loop direction from 64 `down_proj` columns in 2 layers cut token-limit hits 93 % → 33 % on Qwen3.5-0.8B without training.
+
+Decisions D40–D46 are pre-registered in SPEC §8 (amendment 2026-12-11) **before any loop number was computed**; restated here:
+
+- **D40 — vocabulary-on-DSpark closed** (D37/D39 + the §17.7 note: (b2) is an oracle with recall overstated ≤ 2×; the decision is unaffected). Not re-opened; no rung with merged tokens.
+- **D41 — acceptance**: on DEV-EDIT (150, greedy, A0 config) pass@1 ≥ A0 − 2 pp (≥ 0.600) AND target forwards per solve ≤ 0.80 × A0 (≤ 2,990; A0 = 3,738). Report vs A1b-8192 alone (2,552 steps/solve on DEV-VAL, §14.7); combination measured, not assumed. One DEV-VAL run per frozen winning arm.
+- **D42 — loop detector** (`src/eval/loops.py`): sliding 1,024-token window (stride 1, generated ids), **8-gram repetition share > 0.5** = share of window positions covered by an 8-gram occurring ≥ 2× inside the window; onset = start of the first looping window; answer loop share = tokens from onset / generated tokens; labels `loop` (≥ 0.25), `borderline` (> 0), `clean` (0).
+- **D43 — cap and screen**: cap = 16,384 generated tokens if the Step 1 p90 onset over loopers is < 12,000, else 24,576. Screen = all A0 loopers of SELECT FIT + an equal number of passing non-loopers of SELECT FIT (lowest question-id order), A0 config with that cap, DSpark, greedy + one T = 0.2 seed.
+- **D44 — screening promotion** (greedy run, per arm): loop share on the looper half ≥ 30 % lower than the A0 screen, relative AND pass count on the non-looper half ≥ A0 screen − 1 AND forwards per solve on the whole screen < A0 screen. Ties → lowest forwards per solve.
+- **D45 — editor sessions** only if `P6_AUTHORISED=yes` and no arm passes D41 (≤ 3 paid, strongest editor model, kernel tools, 50-generation budget on SELECT FIT, brief "remove the loop failure, keep pass rate", Step 1–2 artefacts supplied; evaluated exactly like the arms).
+- **D46 — transfer note for DeepSeek-V4-Flash**: measure the share of requests hitting `max_tokens` and their loop share (D42 detector) in the production logs before porting.
+
+Hard rules unchanged: no training, no gradients through training, weight edits only; closed-form/statistical edits are orchestrator reference arms (`ALLOW_CLOSED_FORM_FOR_EDITOR=false`); every new script smoke-tested on 2–3 problems before any long run. Primary metric: **target forwards (DSpark rounds) per solved problem**.
+
+_(Steps 0–5 and the results table follow; deviations get D-numbers and are appended.)_
