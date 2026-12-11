@@ -1,0 +1,54 @@
+[2026-12-11T17:37:27Z] p7_screen_E1_b6_all_greedy start
+{"out": "/home/grey/wsp-vocab/models_v2/t3_export/p7_E1_b6_all", "name": "E1_b6_all", "n_edits": 4, "n_changed": 52428800, "elapsed_s": 15.1}
+[2026-12-11T17:37:44Z] attempt p7_screen_E1_b6_all: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/p7_E1_b6_all/target
+[2026-12-11T17:38:15Z] READY after 31 s
+READY http://127.0.0.1:30000
+[2026-12-11T18:12:31Z] generation done; stopping server
+[2026-12-11T18:12:41Z] stopped p7_screen_E1_b6_all (jobwrap pid 29344, server pgid 29355)
+STOPPED
+{
+ "run": "p7_screen_E1_b6_all_greedy",
+ "n": 144,
+ "pass_total": 22,
+ "pass_rate": 0.1527777777777778,
+ "nfe_total": 493223,
+ "tokens_total": 1958317,
+ "forwards_per_solve": 22419.227272727272,
+ "tokens_per_solve": 89014.40909090909,
+ "tau_mean": 4.244938024919362,
+ "truncated": 40,
+ "loop_label": 81,
+ "loop_token_share": 0.5626668205402905,
+ "loopers": {
+  "n": 72,
+  "loop_share_mean": 0.5259274689096313,
+  "n_loop_label": 53,
+  "pass": 2,
+  "truncated": 29,
+  "nfe": 327684,
+  "tokens": 1232920,
+  "tokens_mean": 17123.88888888889
+ },
+ "nonloopers": {
+  "n": 72,
+  "loop_share_mean": 0.2780168711382209,
+  "n_loop_label": 28,
+  "pass": 20,
+  "truncated": 11,
+  "nfe": 165539,
+  "tokens": 725397,
+  "tokens_mean": 10074.958333333334
+ },
+ "onset_median_loopers": 4916,
+ "d44": {
+  "loop_share_rel": 1.3820693623163236,
+  "loop_share_down_30pct": false,
+  "pass_nonloopers": "20 vs A0 55",
+  "pass_nonloopers_ok": false,
+  "forwards_per_solve": "22419.227272727272 vs A0 5136.16",
+  "forwards_lower": false,
+  "promoted": false,
+  "baseline": "p7_screen_A0_greedy"
+ }
+}
+[2026-12-11T18:13:51Z] p7_screen_E1_b6_all_greedy done

@@ -40,6 +40,17 @@ sys.path.insert(0, str(ROOT / "tools"))
 import export_t3 as X  # noqa: E402
 
 
+def sync_repo() -> None:
+    """P36 (flush the dirty page cache of the 5-6 GB export so MemAvailable is real for the watchdog) without P65: a global
+    sync waits for every mounted filesystem, and on WSL2 the 9p Windows drives can block it for good."""
+    import subprocess
+
+    try:
+        subprocess.run(["sync", "-f", str(ROOT)], check=False, timeout=120)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def apply_edit(W: torch.Tensor, u: np.ndarray, beta: float, cols: np.ndarray, alpha_vec: np.ndarray | None = None, col_means: np.ndarray | None = None) -> tuple[torch.Tensor, dict]:
     """W (out, in) fp32. Returns the edited copy and a small report."""
     Wf = W.detach().clone()
@@ -103,7 +114,7 @@ def export_with_edits(out: Path, edit: dict) -> dict:
             Wf = W
             n_sel = 0
             for e in es:
-                u = np.load(ROOT / e["u_file"])["u"] if "u_file" in e else np.asarray(e["u"], dtype=np.float64)
+                u = (np.load(ROOT / e["u_file"])["u"] if "u_file" in e else np.asarray(e["u"], dtype=np.float64)) if "beta" in e else None
                 n_in = W.shape[1]
                 cols = np.arange(n_in) if e.get("cols", "all") == "all" else np.asarray(e["cols"], dtype=np.int64)
                 av = np.asarray(e["alpha_vec"], dtype=np.float64) if e.get("alpha_vec") is not None else None
@@ -134,7 +145,7 @@ def main() -> None:
     edit = json.loads(Path(args.edit).read_text())
     t0 = time.time()
     man = export_with_edits(out, edit)
-    os.sync()  # P36
+    sync_repo()  # P36 / P65: flush the repo filesystem only; a global os.sync() hangs on WSL2 when a 9p (Windows drive) flush is stuck
     print(json.dumps({"out": str(out), "name": edit.get("name"), "n_edits": len(man["p7_edit"]["edits"]), "n_changed": man["n_changed"], "elapsed_s": round(time.time() - t0, 1)}))
 
 

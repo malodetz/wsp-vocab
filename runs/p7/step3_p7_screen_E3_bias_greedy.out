@@ -1,0 +1,12 @@
+[2026-12-11T19:19:09Z] p7_screen_E3_bias_greedy start
+Traceback (most recent call last):
+  File "/home/grey/wsp-vocab/tools/edit_export_t3.py", line 142, in <module>
+    main()
+  File "/home/grey/wsp-vocab/tools/edit_export_t3.py", line 136, in main
+    man = export_with_edits(out, edit)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/grey/wsp-vocab/tools/edit_export_t3.py", line 106, in export_with_edits
+    u = np.load(ROOT / e["u_file"])["u"] if "u_file" in e else np.asarray(e["u"], dtype=np.float64)
+                                                                          ~^^^^^
+KeyError: 'u'
+[2026-12-11T19:19:24Z] EXPORT FAILED

@@ -20,7 +20,7 @@ WSP_SGLANG_START_TIMEOUT=900 bash src/eval/sglang_server.sh start $LOGN --dspark
 .venv/bin/python src/eval/sglang_run.py --run-id $RID --part select --arm $NAME --qids-file $QF $LIMIT --max-new-tokens $CAP --context 32768 --chunk 32 --server-log $L $TEMP > runs/p7/step3_${RID}_run.out 2>&1
 echo "[$(date -u +%FT%TZ)] generation done; stopping server" >> $O
 bash src/eval/sglang_server.sh stop $LOGN >> $O 2>&1
-sync
+sync -f "$PWD" 2>&1 || true   # P65: never a global sync on WSL2 (a stuck 9p flush blocks it for good)
 if [ -z "$SMOKE" ]; then
   bash src/eval/evaluate.sh $RID 8 6 > /dev/null 2>&1
   .venv/bin/python src/eval/screen_score.py --run-id $RID >> $O 2>&1

@@ -12,7 +12,7 @@ WSP_SGLANG_START_TIMEOUT=900 bash src/eval/sglang_server.sh start $RID --dspark 
 .venv/bin/python src/eval/sglang_run.py --run-id $RID --part dev_edit --arm $NAME-$MODE $B --context 32768 --chunk 32 --server-log $L > runs/p7/step4_${RID}_run.out 2>&1
 echo "[$(date -u +%FT%TZ)] generation done; stopping server" >> $O
 bash src/eval/sglang_server.sh stop $RID >> $O 2>&1
-sync
+sync -f "$PWD" 2>&1 || true   # P65: never a global sync on WSL2 (a stuck 9p flush blocks it for good)
 bash src/eval/evaluate.sh $RID 8 6 > /dev/null 2>&1
 .venv/bin/python src/eval/metrics.py $RID lfm2_a0_dev_edit_ctx32k > runs/p7/eval_$RID.out 2>&1
 .venv/bin/python src/eval/accept_score.py --run-id $RID >> $O 2>&1
