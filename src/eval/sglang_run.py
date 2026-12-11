@@ -141,6 +141,7 @@ def main() -> None:
     ap.add_argument("--sanity-20", action="store_true", help="the 20 hand-written code prompts of step 4 instead of an LCB part")
     ap.add_argument("--arm", default=None)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--qids-file", default=None, help="P7': JSON list of question ids, or a dict with 'loopers'/'nonloopers' (runs/p7/screen_set.json) -> run only those problems of --part (order: as in the file)")
     ap.add_argument("--max-new-tokens", type=int, default=12288, help="per-request cap; 0 = 'auto': context_length - prompt_len - 64 (D13 A0 reference)")
     ap.add_argument("--context", type=int, default=32768, help="server context length, used for the auto cap")
     ap.add_argument("--a1a", action="store_true", help="P1 A1a: concise prompt for a thinking model (system suffix, text + sha256 frozen in config.json)")
@@ -198,6 +199,15 @@ def main() -> None:
         problems = load_problems(args.part)
         if args.limit:
             problems = problems[: args.limit]
+        if args.qids_file:
+            qj = json.loads(Path(args.qids_file).read_text())
+            if isinstance(qj, dict):
+                qj = list(qj.get("loopers", [])) + list(qj.get("nonloopers", []))
+            want = {str(q) for q in qj}
+            by_id = {q["question_id"]: q for q in problems}
+            missing = want - set(by_id)
+            assert not missing, f"qids not in part {args.part}: {sorted(missing)[:5]}"
+            problems = [by_id[q] for q in map(str, qj) if q in by_id]
         items = [(q["question_id"], lcb_messages(q)) for q in problems]
     if args.a1a:
         items = [(qid, [{**m, "content": m["content"] + (A1A_SUFFIX if m["role"] == "system" else "")} for m in msgs]) for qid, msgs in items]
@@ -211,7 +221,7 @@ def main() -> None:
         "run_id": args.run_id, "arm": args.arm or args.run_id, "engine": "sglang", "server": args.url, "server_info": {k: server.get(k) for k in sa_keys} if isinstance(server, dict) else server, "server_memory_usage": mem_info, "max_total_num_tokens": server.get("max_total_num_tokens") if isinstance(server, dict) else None,
         "model": TARGET_REPO, "revision": TARGET_REV, "part": args.part or "sanity-20", "n_problems": len(prompts), "max_old_tokens": args.max_new_tokens,
         "decoding": "greedy (temperature 0)" if args.temperature == 0 else f"sampled T={args.temperature} top_p={args.top_p} n={args.n}", "reasoning": "always on (chat template ends with <think>)", "prompt": EVAL_PROMPT,
-        "prompt_ids": "chat template of the pinned tokenizer, sent as input_ids", "sampling_params": sp, "n": args.n, "batch": 1 if args.batch_1 else f"batched requests in chunks of {args.chunk or 'all'} (server max_running_requests)", "seed": args.seed,
+        "prompt_ids": "chat template of the pinned tokenizer, sent as input_ids", "qids_file": args.qids_file, "sampling_params": sp, "n": args.n, "batch": 1 if args.batch_1 else f"batched requests in chunks of {args.chunk or 'all'} (server max_running_requests)", "seed": args.seed,
         "server_random_seed": server.get("random_seed") if isinstance(server, dict) else None,
         "prompt_variant": {"name": "A1a-concise-thinking" if args.a1a else "stock LCB", "a1a_suffix": A1A_SUFFIX if args.a1a else None, "a1a_suffix_sha256": hashlib.sha256(A1A_SUFFIX.encode()).hexdigest() if args.a1a else None,
                            "first_prompt_sha256": hashlib.sha256(tok.decode(prompts[0]["prompt_token_ids"]).encode()).hexdigest()},

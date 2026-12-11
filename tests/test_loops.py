@@ -99,3 +99,13 @@ def test_max_rep_of_looper_above_threshold():
     ids = clean + [3] * 3_000
     a = analyse_ids(ids)
     assert a["max_rep"] > 0.5 and a["rep_end"] > 0.99
+
+
+def test_auc_numpy_matches_definition():
+    from src.eval.loops import analyse_ids as _a  # noqa: F401
+    from src.gates.loop_directions import auc
+    import numpy as np
+    assert auc(np.array([1.0, 2.0, 3.0, 4.0]), np.array([0, 0, 1, 1])) == 1.0
+    assert auc(np.array([1.0, 2.0, 3.0, 4.0]), np.array([1, 1, 0, 0])) == 0.0
+    assert auc(np.array([1.0, 1.0, 1.0, 1.0]), np.array([1, 0, 1, 0])) == 0.5  # all ties
+    assert auc(np.array([1.0, 2.0, 2.0, 3.0]), np.array([0, 1, 0, 1])) == pytest.approx(0.875)  # (1 win, 1 tie = 0.5, 2 wins) / 4 pairs

@@ -1,0 +1,20 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[39s] 20/352 docs; n L/P/H = 104059/12288/66108; hold {'L': 4471, 'P': 510, 'H': 125}; peak VRAM 6.73 GB
+[74s] 40/352 docs; n L/P/H = 177380/18031/177466; hold {'L': 4471, 'P': 510, 'H': 1892}; peak VRAM 6.73 GB
+[106s] 60/352 docs; n L/P/H = 227640/24175/282451; hold {'L': 4471, 'P': 510, 'H': 4354}; peak VRAM 6.73 GB
+[144s] 80/352 docs; n L/P/H = 302750/28927/414878; hold {'L': 7560, 'P': 765, 'H': 6620}; peak VRAM 6.73 GB
+[193s] 100/352 docs; n L/P/H = 467978/47359/485882; hold {'L': 16913, 'P': 1785, 'H': 8901}; peak VRAM 6.73 GB
+[235s] 120/352 docs; n L/P/H = 592417/59647/578860; hold {'L': 22345, 'P': 2295, 'H': 10342}; peak VRAM 6.73 GB
+[272s] 140/352 docs; n L/P/H = 692921/71732/658286; hold {'L': 28305, 'P': 2805, 'H': 11444}; peak VRAM 6.73 GB
+[324s] 160/352 docs; n L/P/H = 856556/90164/704817; hold {'L': 34650, 'P': 3315, 'H': 12259}; peak VRAM 6.73 GB
+[359s] 180/352 docs; n L/P/H = 935601/100404/778802; hold {'L': 34650, 'P': 3315, 'H': 14310}; peak VRAM 6.73 GB
+[395s] 200/352 docs; n L/P/H = 1019242/109875/873965; hold {'L': 35228, 'P': 3570, 'H': 14652}; peak VRAM 6.73 GB
+[432s] 220/352 docs; n L/P/H = 1130058/119507/954841; hold {'L': 38217, 'P': 3825, 'H': 17248}; peak VRAM 6.73 GB
+[482s] 240/352 docs; n L/P/H = 1310183/138622/969931; hold {'L': 54314, 'P': 5356, 'H': 17285}; peak VRAM 6.73 GB
+[518s] 260/352 docs; n L/P/H = 1388525/146814/1065469; hold {'L': 57589, 'P': 5612, 'H': 20112}; peak VRAM 6.73 GB
+[555s] 280/352 docs; n L/P/H = 1527184/161150/1104981; hold {'L': 66352, 'P': 6379, 'H': 21306}; peak VRAM 6.73 GB
+[602s] 300/352 docs; n L/P/H = 1694898/177488/1160910; hold {'L': 71647, 'P': 6750, 'H': 22481}; peak VRAM 6.73 GB
+[632s] 320/352 docs; n L/P/H = 1739822/181584/1251919; hold {'L': 73904, 'P': 7007, 'H': 24962}; peak VRAM 6.73 GB
+[676s] 340/352 docs; n L/P/H = 1904214/195238/1304134; hold {'L': 80000, 'P': 7312, 'H': 25048}; peak VRAM 6.73 GB
+[695s] 352/352 docs; n L/P/H = 1943847/199334/1342582; hold {'L': 83389, 'P': 7569, 'H': 25464}; peak VRAM 6.73 GB
+{"n_docs": 352, "hold_n": {"L": 83389, "P": 7569, "H": 25464}, "all_n": 3485763, "elapsed_s": 694.7, "peak_vram_gb": 6.731} {'L': 1943847, 'P': 199334, 'H': 1342582}

@@ -755,3 +755,36 @@ _(Steps 0–5 and the results table follow; deviations get D-numbers and are app
 Other facts: every truncated answer is a looper (FIT 41/41, HOLD 21/21, DEV-EDIT 29/29, DEV-VAL 35/35); on SELECT no finished looper passes (0/31 FIT, 0/10 HOLD), on DEV 7/15 and 9/23 do (loops that the model breaks out of before the answer, or benign repetition inside the code block). What the loop repeats: the median period of the repeated 8-grams is **460–495 tokens** (p10 ≈ 120–230, p90 ≈ 760–850) — a *step / paragraph*-scale unit ("Let me think about this … So the answer is … Wait, let me reconsider …"), in 92–95 % of the loopers; line-scale (≤ 120 tokens) in 3–13 %, block-scale (> 1,000) in ≤ 2. So the degenerate loop is a repeated reasoning step, not a stuck token or a repeated code line.
 
 **D43 cap = 24,576** (p90 onset ≥ 12,000 on every corpus). All 41 FIT truncated loopers have onset ≤ 21,459, so at cap 24,576 they still reach their loop; the 31 finished FIT loopers keep their label only if their loop lies before the cap (28 have n_gen < 24,576).
+
+### 18.2 Step 2 — the loop direction and its writers `[measured]` (`runs/p7/dirs/`, `src/gates/loop_directions.py`)
+
+Smoke on 3 short FIT docs end-to-end first (`runs/p7/dirs_smoke`, 2 s; it exposed the left-context slice of the captured chunk — P61). Full pass: 352 SELECT docs (246 FIT + 106 HOLD), 3.49 M class positions, 695 s, peak VRAM 6.73 GB, one teacher-forced forward per 1,024-position chunk with full context, no generation. Classes (FIT): **L** 1,943,847 positions (≥ onset of 72 loopers), **P** 199,334 (the 2,048 tokens before onset), **H** 1,342,582 (finished clean answers). HOLD states stored at a stride for the separability test (83,389 L / 7,569 P / 25,464 H).
+
+**Separability of `u_l = normalise(mean_L − mean_H)` on HOLD** (1-D projection `h·u_l`, AUC of L vs H; P vs H with `u_l^P`):
+
+| layer | embed | 0 | 2 | 5 | 9 | 12 | **17** | 18 | 21 | 24 | **27** | 28 | 29 | final |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AUC L/H (↓ = better) | 0.422 | 0.391 | 0.231 | 0.189 | 0.177 | 0.215 | **0.155** | 0.162 | 0.178 | 0.178 | **0.148** | 0.173 | 0.239 | 0.237 |
+| AUC P/H | 0.448 | 0.405 | 0.260 | 0.257 | 0.239 | 0.278 | 0.251 | 0.265 | 0.262 | 0.260 | 0.255 | 0.283 | 0.328 | 0.320 |
+| effect size d (L−H, pooled sd) | −0.27 | −0.37 | −1.03 | −1.26 | −1.33 | −1.17 | **−1.46** | −1.43 | −1.36 | −1.33 | **−1.49** | −1.35 | −1.02 | −1.03 |
+| cos(u_L, u_P) | 0.910 | 0.865 | 0.874 | 0.849 | 0.787 | 0.863 | 0.755 | 0.751 | 0.761 | 0.796 | 0.790 | 0.831 | 0.857 | 0.844 |
+
+(Full table `directions.json`; layers 1, 3, 4, 6–8, 10, 11, 13–16, 19, 20, 22, 23, 25, 26 lie between their neighbours: AUC 0.162–0.245.) The loop state is a single strong direction from layer 9 on (AUC 0.15–0.20 ≙ 0.80–0.85 after the sign flip; d ≈ −1.3 to −1.5), best at **27 (0.148) and 17 (0.155)**. **The pre-onset state P is already half-way there**: d(P−H) = −0.9 at layers 9–27, AUC 0.24–0.29, and cos(u_L, u_P) = 0.75–0.85 — the drift into the loop direction starts before the first repeated 8-gram, which is what makes a direction-removal edit plausible: the P positions are where it would have to act. `[inference]`
+
+**Writers** (column score `|u^T W[:,c]|·scale_c`, summed over columns; the top-64 share = mass of the 64 best columns):
+
+| writer | Σ L | Σ P | top-64 share | near-constant channels (CV < 0.1) |
+|---|---|---|---|---|
+| `layers.29.feed_forward.w2` | 5.56 | 5.56 | 0.20 | 0 |
+| `layers.28.feed_forward.w2` | 3.04 | 3.15 | 0.13 | 0 |
+| `layers.27.feed_forward.w2` | 2.87 | 2.95 | 0.17 | 0 |
+| `layers.24.feed_forward.w2` | 2.34 | 2.38 | 0.13 | 0 |
+| `layers.27.self_attn.out_proj` | 2.00 | 1.96 | **0.32** | 0 |
+| `layers.20.feed_forward.w2` | 1.94 | 1.97 | 0.15 | 0 |
+| `layers.25 / 26 / 23 .feed_forward.w2` | 1.85 / 1.77 / 1.77 | 1.94 / 1.85 / 1.78 | 0.10–14 | 0 |
+| `layers.28.conv.out_proj` | 1.44 | 1.43 | **0.43** | 2 (dead: mean ≈ 0) |
+| `layers.17.self_attn.out_proj` | 0.47 | 0.46 | 0.16 | 0 |
+| `layers.17.feed_forward.w2` | 0.50 | 0.50 | 0.10 | 1 (chan 10397: mean 0.132, CV 0.077) |
+| all writers of layers 0–16 | ≤ 0.66 | ≤ 0.67 | 0.05–0.47 | many, all dead (mean ≈ 0, std ≈ 0) |
+
+The loop direction is written mainly by the **late MLPs** (layers 20–29 `w2`, Σ 1.3–5.6) and, concentrated in few columns, by the **attention of layer 27** (32 % of its mass in 64 of 2,048 columns). The two best-AUC layers (27, 17) differ in kind: in 27 both writers carry the direction (2.87 MLP + 2.00 attn), in 17 neither carries much (0.50 + 0.47) — layer 17 is where the direction becomes visible, not where it is written. `[inference]` **Bias-emulation candidates (E3)**: live near-constant channels are rare — `layers.9.self_attn.out_proj` (4, mean ≈ 0.044), `layers.17.feed_forward.w2` (chan 10397, mean 0.132), `layers.19.feed_forward.w2` (chan 1680, mean −0.155), a few more with |mean| < 0.05; the 400–800 "near-constant" channels of the early conv `out_proj`s are dead zeros. A constant steering vector along u through such channels needs α ≈ gap / 0.13 at best (E3 is therefore built on `layers.17.feed_forward.w2` and `layers.19.feed_forward.w2`, the two with the largest |mean|).
