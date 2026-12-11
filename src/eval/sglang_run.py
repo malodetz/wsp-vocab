@@ -197,8 +197,6 @@ def main() -> None:
     else:
         assert args.part, "--part or --sanity-20"
         problems = load_problems(args.part)
-        if args.limit:
-            problems = problems[: args.limit]
         if args.qids_file:
             qj = json.loads(Path(args.qids_file).read_text())
             if isinstance(qj, dict):
@@ -208,6 +206,8 @@ def main() -> None:
             missing = want - set(by_id)
             assert not missing, f"qids not in part {args.part}: {sorted(missing)[:5]}"
             problems = [by_id[q] for q in map(str, qj) if q in by_id]
+        if args.limit:
+            problems = problems[: args.limit]
         items = [(q["question_id"], lcb_messages(q)) for q in problems]
     if args.a1a:
         items = [(qid, [{**m, "content": m["content"] + (A1A_SUFFIX if m["role"] == "system" else "")} for m in msgs]) for qid, msgs in items]
