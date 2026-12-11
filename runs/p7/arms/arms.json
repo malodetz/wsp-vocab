@@ -1,0 +1,94 @@
+{
+ "E1_b1_all": {
+  "arm": "E1",
+  "n_edits": 4,
+  "tensors": [
+   "model.layers.17.feed_forward.w2.weight",
+   "model.layers.17.self_attn.out_proj.weight",
+   "model.layers.18.conv.out_proj.weight",
+   "model.layers.18.feed_forward.w2.weight"
+  ]
+ },
+ "E1_b1_top64": {
+  "arm": "E1",
+  "n_edits": 4,
+  "tensors": [
+   "model.layers.17.feed_forward.w2.weight",
+   "model.layers.17.self_attn.out_proj.weight",
+   "model.layers.18.conv.out_proj.weight",
+   "model.layers.18.feed_forward.w2.weight"
+  ]
+ },
+ "E1_b3_all": {
+  "arm": "E1",
+  "n_edits": 4,
+  "tensors": [
+   "model.layers.17.feed_forward.w2.weight",
+   "model.layers.17.self_attn.out_proj.weight",
+   "model.layers.18.conv.out_proj.weight",
+   "model.layers.18.feed_forward.w2.weight"
+  ]
+ },
+ "E1_b3_top64": {
+  "arm": "E1",
+  "n_edits": 4,
+  "tensors": [
+   "model.layers.17.feed_forward.w2.weight",
+   "model.layers.17.self_attn.out_proj.weight",
+   "model.layers.18.conv.out_proj.weight",
+   "model.layers.18.feed_forward.w2.weight"
+  ]
+ },
+ "E1_b6_all": {
+  "arm": "E1",
+  "n_edits": 4,
+  "tensors": [
+   "model.layers.17.feed_forward.w2.weight",
+   "model.layers.17.self_attn.out_proj.weight",
+   "model.layers.18.conv.out_proj.weight",
+   "model.layers.18.feed_forward.w2.weight"
+  ]
+ },
+ "E1_b6_top64": {
+  "arm": "E1",
+  "n_edits": 4,
+  "tensors": [
+   "model.layers.17.feed_forward.w2.weight",
+   "model.layers.17.self_attn.out_proj.weight",
+   "model.layers.18.conv.out_proj.weight",
+   "model.layers.18.feed_forward.w2.weight"
+  ]
+ },
+ "E2_band_b3_all": {
+  "arm": "E2",
+  "n_edits": 8,
+  "tensors": [
+   "model.layers.16.conv.out_proj.weight",
+   "model.layers.16.feed_forward.w2.weight",
+   "model.layers.17.feed_forward.w2.weight",
+   "model.layers.17.self_attn.out_proj.weight",
+   "model.layers.18.conv.out_proj.weight",
+   "model.layers.18.feed_forward.w2.weight",
+   "model.layers.19.conv.out_proj.weight",
+   "model.layers.19.feed_forward.w2.weight"
+  ]
+ },
+ "E3_bias": {
+  "arm": "E3",
+  "n_edits": 2,
+  "tensors": [
+   "model.layers.17.feed_forward.w2.weight",
+   "model.layers.19.feed_forward.w2.weight"
+  ]
+ },
+ "E4_control_b3_top64": {
+  "arm": "E4",
+  "n_edits": 4,
+  "tensors": [
+   "model.layers.17.feed_forward.w2.weight",
+   "model.layers.17.self_attn.out_proj.weight",
+   "model.layers.18.conv.out_proj.weight",
+   "model.layers.18.feed_forward.w2.weight"
+  ]
+ }
+}

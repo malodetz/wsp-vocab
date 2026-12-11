@@ -245,6 +245,8 @@ def auc(scores: np.ndarray, labels: np.ndarray) -> float:
 
 
 def analyze(out: Path) -> dict:
+    import torch
+
     sums = np.load(out / "sums.npz")
     meta = json.loads((out / "collect.json").read_text())
     NL, D = meta["n_layers"] + 2, meta["D"]
@@ -258,22 +260,28 @@ def analyze(out: Path) -> dict:
     # norm of the difference relative to the class-internal spread (separability in units of sd)
     pooled_sd = np.sqrt((var["L"] + var["H"]) / 2)
     sep = np.linalg.norm(mean["L"] - mean["H"], axis=1) / (pooled_sd.mean(axis=1) * np.sqrt(D) / np.sqrt(D))  # ||diff|| / mean-sd (per-coordinate)
-    # HOLD AUC: project stored states on u (bf16 -> fp32)
+    # HOLD AUC: project stored states (bf16 stored as uint16 bit patterns) on u; decoded in blocks
+    def proj_block(mm, li, u):
+        n = mm.shape[0]
+        out = np.empty(n, dtype=np.float32)
+        ut = torch.from_numpy(u.astype(np.float32))
+        for a in range(0, n, 4096):
+            blk = torch.from_numpy(np.ascontiguousarray(mm[a : a + 4096, li, :])).view(torch.bfloat16).float()
+            out[a : a + len(blk)] = (blk @ ut).numpy()
+        return out
+
     hold = {}
     for c in "LPH":
         n = meta["hold_n"][c]
-        if n == 0:
-            hold[c] = None; continue
-        a = np.memmap(out / f"hold_{c}.bin", dtype=np.uint16, mode="r", shape=(n, NL, D))
-        hold[c] = a
+        hold[c] = np.memmap(out / f"hold_{c}.bin", dtype=np.uint16, mode="r", shape=(n, NL, D)) if n else None
     res = {"meta": {k: meta[k] for k in ("n_docs", "all_n", "hold_n", "elapsed_s", "peak_vram_gb", "smoke")}, "n_FIT": {"L": int(sums["n_L"]), "P": int(sums["n_P"]), "H": int(sums["n_H"])}, "layers": []}
     rows = []
     for li, name in enumerate(names):
         row = {"layer": name, "cos_L_P": float(cos[li]), "sep_over_sd": float(sep[li])}
         if hold["L"] is not None and hold["H"] is not None and hold["L"].shape[0] and hold["H"].shape[0]:
-            sL = (hold["L"][:, li, :].astype(np.float32) @ uL[li].astype(np.float32)); sH = (hold["H"][:, li, :].astype(np.float32) @ uL[li].astype(np.float32))
+            sL = proj_block(hold["L"], li, uL[li]); sH = proj_block(hold["H"], li, uL[li])
             row["auc_L_H"] = auc(np.concatenate([sL, sH]), np.concatenate([np.ones(len(sL)), np.zeros(len(sH))]))
-            sP = (hold["P"][:, li, :].astype(np.float32) @ uP[li].astype(np.float32)); sH2 = (hold["H"][:, li, :].astype(np.float32) @ uP[li].astype(np.float32))
+            sP = proj_block(hold["P"], li, uP[li]); sH2 = proj_block(hold["H"], li, uP[li])
             row["auc_P_H"] = auc(np.concatenate([sP, sH2]), np.concatenate([np.ones(len(sP)), np.zeros(len(sH2))]))
             # effect size on HOLD: (mean_L - mean_H) / pooled sd of the projection
             row["d_L_H"] = float((sL.mean() - sH.mean()) / (0.5 * (sL.std() + sH.std()) + 1e-12)); row["d_P_H"] = float((sP.mean() - sH2.mean()) / (0.5 * (sP.std() + sH2.std()) + 1e-12))
