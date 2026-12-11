@@ -736,3 +736,22 @@ Decisions D40–D46 are pre-registered in SPEC §8 (amendment 2026-12-11) **befo
 Hard rules unchanged: no training, no gradients through training, weight edits only; closed-form/statistical edits are orchestrator reference arms (`ALLOW_CLOSED_FORM_FOR_EDITOR=false`); every new script smoke-tested on 2–3 problems before any long run. Primary metric: **target forwards (DSpark rounds) per solved problem**.
 
 _(Steps 0–5 and the results table follow; deviations get D-numbers and are appended.)_
+
+### 18.0 Step 0 — loop detector `[measured]`
+
+`src/eval/loops.py` (D42): rolling O(n) 8-gram repetition share over a 1,024-token window (unit-tested against brute force on mixed random + degenerate texts: `tests/test_loops.py`, 8 tests), onset, loop share, labels, repeating-unit period. `src/eval/loop_stats.py` adds the pass rates, the token / round shares after onset and the per-corpus summaries. The A0 DEV runs predate `gen_ids` storage, so their texts are re-encoded with the pinned tokenizer (canonical BPE; the SELECT corpus uses the stored ids). Full suite: see 18.6.
+
+### 18.1 Step 1 — where the loops are `[measured]` (`runs/p7/step1_loops.json`)
+
+| corpus | n | loopers (`loop` label) | truncated (all loopers) | tokens after onset / all tokens | **rounds after onset / all rounds** | onset median / p90 / max | pass loopers / non-loopers / clean |
+|---|---|---|---|---|---|---|---|
+| SELECT-FIT (32k) | 246 | 72 (29 %) | 41 (17 %) | 44.1 % | 39.1 % † | 7,133 / 14,995 / 21,459 | n/a (SELECT) |
+| SELECT-HOLD (32k) | 106 | 31 (29 %) | 21 (20 %) | 48.8 % | **29.3 % (exact, round trace)** | 5,534 / 12,794 / 17,348 | n/a |
+| DEV-EDIT (32k) | 150 | 44 (29 %) | 29 (19 %) | 51.9 % | 46.8 % † | 5,089 / 13,843 / 18,652 | 7/44 = 0.159 / 86/106 = 0.811 / 0.838 |
+| DEV-VAL (32k) | 151 | 58 (38 %) | 35 (23 %) | 49.9 % | 45.8 % † | 7,499 / 17,066 / 23,987 | 9/58 = 0.155 / 79/93 = 0.849 / 0.884 |
+
+† rounds after onset ≈ tokens_after / τ_answer (the exact count exists only for the 106 HOLD problems of the P5b′ round trace). Note the gap between the token share (48.8 %) and the exact round share (29.3 %) on HOLD: the loop is where the drafter is best — τ inside the loop is higher than the 4.8 average, so **the loop costs 49 % of the tokens but 29 % of the target forwards**. That is the honest ceiling of a loop-breaking edit on DSpark: removing every loop would save at most ≈ 30 % of forwards on HOLD (≈ 45 % by the τ-approximation on DEV, to be measured exactly in the screen), not 50 %.
+
+Other facts: every truncated answer is a looper (FIT 41/41, HOLD 21/21, DEV-EDIT 29/29, DEV-VAL 35/35); on SELECT no finished looper passes (0/31 FIT, 0/10 HOLD), on DEV 7/15 and 9/23 do (loops that the model breaks out of before the answer, or benign repetition inside the code block). What the loop repeats: the median period of the repeated 8-grams is **460–495 tokens** (p10 ≈ 120–230, p90 ≈ 760–850) — a *step / paragraph*-scale unit ("Let me think about this … So the answer is … Wait, let me reconsider …"), in 92–95 % of the loopers; line-scale (≤ 120 tokens) in 3–13 %, block-scale (> 1,000) in ≤ 2. So the degenerate loop is a repeated reasoning step, not a stuck token or a repeated code line.
+
+**D43 cap = 24,576** (p90 onset ≥ 12,000 on every corpus). All 41 FIT truncated loopers have onset ≤ 21,459, so at cap 24,576 they still reach their loop; the 31 finished FIT loopers keep their label only if their loop lies before the cap (28 have n_gen < 24,576).
