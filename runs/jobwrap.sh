@@ -24,7 +24,7 @@ acquire() {
     sleep 5
   done
 }
-sync   # P36: flush dirty page cache (large exports/copies) so MemAvailable reflects reality for the watchdog
+sync -f "$(pwd)" 2>&1 || true   # P36: flush dirty page cache (large exports/copies) so MemAvailable reflects reality for the watchdog; P65: repo filesystem only (a global sync hangs on a stuck 9p flush)
 acquire
 trap 'rm -rf "$LOCK"' EXIT
 python3 -c 'import os, sys; os.setsid(); os.execvp(sys.argv[1], sys.argv[1:])' "$@" & PID=$!
