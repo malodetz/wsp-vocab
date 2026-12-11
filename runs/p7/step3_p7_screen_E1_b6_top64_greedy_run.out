@@ -1,0 +1,1 @@
+[2026-12-11 19:01:20] start {"engine": "sglang", "part": "select", "n_problems": 144, "max_old_tokens": 24576, "decoding": "greedy (temperature 0)", "batch": "batched requests in chunks of 32 (server max_running_requests)"} spec=DSPARK

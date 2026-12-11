@@ -1,0 +1,17 @@
+[2026-12-11T14:28:09Z] p7_screen_E1_b3_top64_greedy_smoke start
+{"out": "/home/grey/wsp-vocab/models_v2/t3_export/p7_E1_b3_top64", "name": "E1_b3_top64", "n_edits": 4, "n_changed": 524288, "elapsed_s": 10.7}
+[2026-12-11T14:28:21Z] attempt p7_screen_E1_b3_top64_smoke: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/p7_E1_b3_top64/target
+[2026-12-11T14:28:57Z] READY after 36 s
+READY http://127.0.0.1:30000
+[2026-12-11T14:29:01Z] generation done; stopping server
+[2026-12-11T14:29:08Z] stopped p7_screen_E1_b3_top64_smoke (jobwrap pid 2487, server pgid 2498)
+STOPPED
+[2026-12-11T14:29:08Z] p7_screen_E1_b3_top64_greedy_smoke done
+[2026-12-11T14:29:20Z] p7_screen_E1_b3_top64_greedy_smoke start
+[2026-12-11T14:29:20Z] attempt p7_screen_E1_b3_top64_smoke: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/p7_E1_b3_top64/target
+[2026-12-11T14:29:46Z] READY after 26 s
+READY http://127.0.0.1:30000
+[2026-12-11T14:30:52Z] generation done; stopping server
+[2026-12-11T14:31:01Z] stopped p7_screen_E1_b3_top64_smoke (jobwrap pid 2914, server pgid 2925)
+STOPPED
+[2026-12-11T14:31:01Z] p7_screen_E1_b3_top64_greedy_smoke done
