@@ -66,3 +66,16 @@ runs/p5b/plaus_smoke/
 runs/p5b/oracle_d38/
 runs/p5b/plaus/gate_bug_P59/
 runs/p5b/plaus/gate/*.npz
+# P7': regenerable — edited exports (from runs/p7/arms/*.json + tools/edit_export_t3.py, ~1 min each), Step 2 HOLD state dumps
+# (bf16, ~1 GB; rebuilt by src/gates/loop_directions.py collect in 12 min), smoke dirs, driver logs of the local shell
+models_v2/t3_export/p7_*
+runs/p7/dirs/hold_*.bin
+runs/p7/dirs_smoke/
+runs/p7/*.nohup
+runs/p7/step3_e3.sh
+runs/p7_screen_*_smoke/
+# P7' run texts (carry gen_ids; ~370 MB): the per-answer loop labels and metrics are in screen_score.json / accept_score.json
+runs/p7_screen_*/outputs.jsonl
+runs/p7_screen_*/outputs.json
+runs/p7_dev_edit_*/outputs.jsonl
+runs/p7_dev_edit_*/outputs.json

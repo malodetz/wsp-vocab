@@ -10,3 +10,57 @@ Traceback (most recent call last):
                                                                           ~^^^^^
 KeyError: 'u'
 [2026-12-11T19:19:24Z] EXPORT FAILED
+[2026-12-11T20:31:40Z] p7_screen_E3_bias_greedy start
+{"out": "/home/grey/wsp-vocab/models_v2/t3_export/p7_E3_bias", "name": "E3_bias", "n_edits": 2, "n_changed": 4096, "elapsed_s": 11.8}
+[2026-12-11T20:31:53Z] attempt p7_screen_E3_bias: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/p7_E3_bias/target
+[2026-12-11T20:32:24Z] READY after 31 s
+READY http://127.0.0.1:30000
+[2026-12-11T20:57:41Z] generation done; stopping server
+[2026-12-11T20:57:49Z] stopped p7_screen_E3_bias (jobwrap pid 22953, server pgid 22965)
+STOPPED
+{
+ "run": "p7_screen_E3_bias_greedy",
+ "n": 144,
+ "pass_total": 76,
+ "pass_rate": 0.5277777777777778,
+ "nfe_total": 382940,
+ "tokens_total": 1906242,
+ "forwards_per_solve": 5038.684210526316,
+ "tokens_per_solve": 25082.13157894737,
+ "tau_mean": 4.819720951192853,
+ "truncated": 41,
+ "loop_label": 50,
+ "loop_token_share": 0.38476227047772527,
+ "loopers": {
+  "n": 72,
+  "loop_share_mean": 0.37619066710902715,
+  "n_loop_label": 40,
+  "pass": 18,
+  "truncated": 34,
+  "nfe": 258676,
+  "tokens": 1318969,
+  "tokens_mean": 18319.01388888889
+ },
+ "nonloopers": {
+  "n": 72,
+  "loop_share_mean": 0.07777342525832502,
+  "n_loop_label": 10,
+  "pass": 58,
+  "truncated": 7,
+  "nfe": 124264,
+  "tokens": 587273,
+  "tokens_mean": 8156.569444444444
+ },
+ "onset_median_loopers": 8296,
+ "d44": {
+  "loop_share_rel": 0.9885804148595675,
+  "loop_share_down_30pct": false,
+  "pass_nonloopers": "58 vs A0 55",
+  "pass_nonloopers_ok": true,
+  "forwards_per_solve": "5038.684210526316 vs A0 5136.16",
+  "forwards_lower": true,
+  "promoted": false,
+  "baseline": "p7_screen_A0_greedy"
+ }
+}
+[2026-12-11T20:59:09Z] p7_screen_E3_bias_greedy done

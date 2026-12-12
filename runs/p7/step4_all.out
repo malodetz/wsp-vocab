@@ -1,0 +1,52 @@
+[2026-12-11T21:00:02Z] === E1_b1_top64 plain
+[2026-12-11T21:27:26Z] === E1_b1_top64 a1b
+[2026-12-11T22:39:33Z] === E1_b1_all plain
+[2026-12-11T23:08:26Z] STEP4 DONE
+[2026-12-11T23:08:38Z] === A1b8192 only (D51)
+[2026-12-11T23:08:38Z] attempt p7_dev_edit_A1b8192_only: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85
+[2026-12-11T23:09:14Z] READY after 36 s
+READY http://127.0.0.1:30000
+[2026-12-12T00:18:55Z] generation done; stopping server
+[2026-12-12T00:19:02Z] stopped p7_dev_edit_A1b8192_only (jobwrap pid 21011, server pgid 21023)
+STOPPED
+{
+ "run": "p7_dev_edit_A1b8192_only",
+ "baseline": "lfm2_a0_dev_edit_ctx32k",
+ "n": 150,
+ "pass@1": 0.6133333333333333,
+ "pass@1_baseline": 0.62,
+ "delta_pp": -0.666666666666671,
+ "ci95": [
+  -6.666666666666677,
+  5.333333333333334
+ ],
+ "fixed": 11,
+ "broken": 12,
+ "mcnemar_p": 1.0,
+ "forwards_per_solve": 2276.3152173913045,
+ "forwards_per_solve_baseline": 3737.5913978494623,
+ "ratio": 0.6090326563521771,
+ "tokens_per_solve": 10019.228260869566,
+ "tokens_per_solve_baseline": 19350.88172043011,
+ "tau_mean": 4.460703266755908,
+ "tau_pooled": 4.401511787261067,
+ "tau_pooled_baseline": 5.177366828156826,
+ "truncated": 12,
+ "truncated_baseline": 29,
+ "loop_label": 21,
+ "loop_label_baseline": 44,
+ "loop_token_share": 0.12125709110773603,
+ "loop_token_share_baseline": 0.5193813202863854,
+ "rounds_after_onset": 23920.30472494935,
+ "rounds_after_onset_baseline": 162676.4193758812,
+ "rounds_share_after_onset": 0.114221136967875,
+ "nfe_total": 209421,
+ "nfe_total_baseline": 347596,
+ "d41": {
+  "rule": "pass@1 >= A0 - 2 pp AND forwards/solve <= 0.80 x A0",
+  "pass_ok": true,
+  "forwards_ok": true,
+  "accepted": true
+ }
+}
+[2026-12-12T00:22:14Z] p7_dev_edit_A1b8192_only done

@@ -1,0 +1,3 @@
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[2s] 3/3 docs; n L/P/H = 3531/1845/4454; hold {'L': 0, 'P': 0, 'H': 125}; peak VRAM 6.73 GB
+{"n_docs": 3, "hold_n": {"L": 0, "P": 0, "H": 125}, "all_n": 9830, "elapsed_s": 2.0, "peak_vram_gb": 6.731} {'L': 3531, 'P': 1845, 'H': 4454}

@@ -2,3 +2,60 @@
 [2026-12-11T19:19:24Z] === E4_control_b3_top64
 [2026-12-11T19:31:26Z] === E4_control_b3_top64 (run; export complete)
 [2026-12-11T19:31:26Z] attempt p7_screen_E4_control_b3_top64: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/p7_E4_control_b3_top64/target
+[2026-12-11T19:46:27Z] FAILED: not ready after 900 s
+FAILED
+[2026-12-11T19:46:28Z] SERVER FAILED
+[2026-12-11T20:04:24Z] === E4_control_b3_top64 (run; export complete)
+[2026-12-11T20:04:24Z] attempt p7_screen_E4_control_b3_top64: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/p7_E4_control_b3_top64/target
+[2026-12-11T20:05:00Z] READY after 36 s
+READY http://127.0.0.1:30000
+[2026-12-11T20:29:59Z] E4 generation done; stopping server
+[2026-12-11T20:30:06Z] stopped p7_screen_E4_control_b3_top64 (jobwrap pid 13652, server pgid 13664)
+STOPPED
+{
+ "run": "p7_screen_E4_control_b3_top64_greedy",
+ "n": 144,
+ "pass_total": 77,
+ "pass_rate": 0.5347222222222222,
+ "nfe_total": 379394,
+ "tokens_total": 1902847,
+ "forwards_per_solve": 4927.194805194805,
+ "tokens_per_solve": 24712.2987012987,
+ "tau_mean": 4.833579359390766,
+ "truncated": 39,
+ "loop_label": 54,
+ "loop_token_share": 0.41800155241067727,
+ "loopers": {
+  "n": 72,
+  "loop_share_mean": 0.4202119038264414,
+  "n_loop_label": 43,
+  "pass": 23,
+  "truncated": 31,
+  "nfe": 254456,
+  "tokens": 1314798,
+  "tokens_mean": 18261.083333333332
+ },
+ "nonloopers": {
+  "n": 72,
+  "loop_share_mean": 0.07748583594128627,
+  "n_loop_label": 11,
+  "pass": 54,
+  "truncated": 8,
+  "nfe": 124938,
+  "tokens": 588049,
+  "tokens_mean": 8167.347222222223
+ },
+ "onset_median_loopers": 7372,
+ "d44": {
+  "loop_share_rel": 1.1042625310352994,
+  "loop_share_down_30pct": false,
+  "pass_nonloopers": "54 vs A0 55",
+  "pass_nonloopers_ok": true,
+  "forwards_per_solve": "4927.194805194805 vs A0 5136.16",
+  "forwards_lower": true,
+  "promoted": false,
+  "baseline": "p7_screen_A0_greedy"
+ }
+}
+[2026-12-11T20:31:40Z] === E3_bias (rerun after P64)
+[2026-12-11T20:59:09Z] REST DONE

@@ -11,12 +11,12 @@ Nothing is deleted from this report; corrections are appended.
 
 | | |
 |---|---|
-| **Current stage** | **P5b′ stopped by D39 (c) — scoped negative result, §17.6**: the D32 stop is re-labelled as a negative result for *greedy-equivalent linear rows at a 0.99 bar*. Scoping found: with the P54 fix the input gate keeps 42 tokens (0.51 %); under DSpark a merge converts into target forwards at only ≈ 30 % of its token saving at block 9–10 (oracle X2-2982: 35 % of tokens → 10.8 % of rounds, so the NFE argument does not close the direction); re-thresholding the rows for harmlessness at T = 0.2 keeps 147 tokens (2.77 %) whose corpus-scale harmful-emission rate is 7–11 %; after the input gate the final set is 42 tokens (1.14 % of tokens, 0.50 % of rounds) — far below 3 %. The vocabulary direction on T3 is closed for this testbed (the row construction fails, not the idea); A1b-8192 stays the main lever; no R1″, no P6. |
+| **Current stage** | **P7′ done — loop-breaking weight edits on T3, §18: the loop direction is real and editable without training (E1 β = 1 top-64 on layers 17–18: pass@1 +6.0 pp, truncation 29 → 15 on DEV-EDIT, control-validated) but it is not a forwards lever under DSpark (forwards/solve −12 % vs the 0.80 bar; loops hold 52 % of the tokens but 29 % of the rounds) and does not compose with A1b-8192 (A1b alone 2,276, edit + A1b 2,237 on the same problems). No DEV-VAL, no editor session (B3: no editor key, harness bound to the vocabulary task). A1b-8192 stays the lever.** Previous: P5b′ stopped by D39 (c) — scoped negative result, §17.6**: the D32 stop is re-labelled as a negative result for *greedy-equivalent linear rows at a 0.99 bar*. Scoping found: with the P54 fix the input gate keeps 42 tokens (0.51 %); under DSpark a merge converts into target forwards at only ≈ 30 % of its token saving at block 9–10 (oracle X2-2982: 35 % of tokens → 10.8 % of rounds, so the NFE argument does not close the direction); re-thresholding the rows for harmlessness at T = 0.2 keeps 147 tokens (2.77 %) whose corpus-scale harmful-emission rate is 7–11 %; after the input gate the final set is 42 tokens (1.14 % of tokens, 0.50 % of rounds) — far below 3 %. The vocabulary direction on T3 is closed for this testbed (the row construction fails, not the idea); A1b-8192 stays the main lever; no R1″, no P6. |
 | **Done** | P4′ (§15, two catastrophic rungs, stop rule) **and P5′**: step 0 fixes (T3-aware kernel brief, `disabled` export + bias refusal with round trip, D27 metrics, D28 patch-aware cross-check); greedy SELECT corpus (4.36 M tokens) with the pre-registered FIT/HOLD split (D29); offline OUTPUT-role gate over all 4.36 M positions (own-t₁ arms + D34 extended-negative arms, joint check); offline INPUT-role gate (E0 / L1 / mean) + the 40-problem prefix generation test (D31 pass); kernel tools `check_output_precision` / `check_input_agreement` (smoke on a replace-mode set green); SPEC §8 amendment pre-registered before any result. |
-| **Blockers** | none open. |
-| **USD spent** | 0 (no editor sessions). |
+| **Blockers** | **B3** — the editor harness cannot run a loop-breaking session (no `OPENROUTER_API_KEY` here; brief/checks/pre-flight bound to the vocabulary task; kernel S2 limit ≈ 520k values < the 524,288-value reference edit). Host: stuck WSL2 9p flush leaves `sync` processes in D state (P65; clears on a WSL restart). |
+| **USD spent** | 0 (no editor sessions; P7′'s D45 sessions blocked, B3). |
 | **GPU jobs** | none running; lock released. |
-| **Last update** | 2026-12-01 13:40 UTC (P5b′) |
+| **Last update** | 2026-12-12 01:10 UTC (P7′) |
 
 _(Superseded statuses: §12–§14.)_
 
@@ -852,3 +852,48 @@ Problems of Step 3: **P61** — the Step 2 smoke captured each chunk with its 3 
 **The paired comparison (D51) decides against the combination**: on the same 150 problems A1b-8192 alone gives 2,276 forwards/solve at 0.613; edit + A1b gives 2,237 at 0.613 — a 1.7 % forward difference, inside the ±4 % run-to-run variation the screen's control showed, at an identical solve count. **D51 not met** (0.983 vs ≤ 0.90). The reason is visible in the loop counts: the budget already removes the loops (loopers 44 → 21, truncation 29 → 12 on DEV-EDIT), which is the terrain the edit works on; with the budget in place there is nothing left for it to break. The all-columns arm confirms the screen's ordering on DEV-EDIT: it breaks as many loops as top-64 (truncation 14) but gains no pass (12 fixed / 12 broken, forwards −2 %) — the larger perturbation costs what the loop-breaking buys.
 
 **Step 4 decision.** *No arm passes its acceptance.* The edit alone fails D41 on forwards (0.877 > 0.80; its pass gain of +6 pp is real but the primary metric is forwards per solve); the combination fails D51 against its paired reference. **There is no winner, so Step 5's DEV-VAL run is not made** (D41: at most one DEV-VAL run per *frozen winning arm*; nothing is tuned or confirmed on DEV-VAL). **D45 fires**: `P6_AUTHORISED=yes` and no arm passes D41 → up to 3 paid editor sessions.
+
+### 18.5 Step 5 — DEV-VAL and editor sessions
+
+**DEV-VAL: not run.** D41 allows one DEV-VAL run per frozen *winning* arm; no arm passed its acceptance (§18.4), so nothing is confirmed or tuned on DEV-VAL. The DEV-VAL references remain the P1′ numbers (A0 0.5828 / 4,679; A1b-8192 0.6026 / 2,552, §14.7).
+
+**Editor sessions (D45): fired, not executable in this environment (blocker B3, 2026-12-12).** D45's condition is met (`P6_AUTHORISED=yes`, no arm passes D41), but the session harness cannot run a loop-breaking session as it stands: (i) no editor-provider key is available here (`OPENROUTER_API_KEY` is absent from the environment; the only key present is the orchestrator's own `ZAI_API_KEY`) and `ext/wsp-editor/preflight.sh` refuses without it; (ii) the harness is bound to the vocabulary task — `cli.mjs` requires `--tokens <tokens.json>` and `src/model/brief_facts.py`, the brief, the probe check and the mini-check score merged-token use rate / spurious emissions, and the pre-flight's evidence items are `e2_tok_tests`, `stat-v2-safe` etc.; a loop task needs a new brief (`--brief-file`), a new check (loop share / forwards per solve on a mini set) and a new start-patch format; (iii) the kernel's S2 limit (0.02 % of parameters ≈ 520k values) is **below** the reference edit of this phase (4 × 131,072 = 524,288 values), so the winning arm itself could not be submitted. Three un-pre-registered harness changes plus real spend, outside the "resolve in 30 minutes" rule → recorded as a blocker for the user instead of improvised. `ALLOW_CLOSED_FORM_FOR_EDITOR=false` is untouched: no editor saw the orchestrator's E1–E4 recipes. **USD spent: 0.**
+
+### 18.6 Tests
+
+`.venv/bin/python -m pytest -q` → **83 passed, 10 skipped, 8 deselected (heavy), 3 warnings in 2.5 s** (P7′ added `tests/test_loops.py` 9, `tests/test_edit_export_t3.py` 3, `tests/test_screen_accept.py` 2). **P66** — after P65 the full suite hung in D state: `tests/test_export_t3.py` runs the exporter CLI, whose `os.sync()` blocked on the same stuck flush; `tools/export_t3.py` now flushes the repo filesystem only (like `edit_export_t3.py`, the drivers and `jobwrap.sh`). Five `pytest` / `sync` processes are left in D state on the host (no GPU, no lock; they clear on a WSL restart).
+
+### 18.7 Results table and decision
+
+**Screen (144 SELECT-FIT problems, cap 24,576, greedy, DSpark)** — forwards per solve is the primary metric:
+
+| arm | pass | forwards / solve | vs A0 | loop share (loopers) | vs A0 | truncated | τ |
+|---|---|---|---|---|---|---|---|
+| A0 | 75 | 5,136 | — | 0.381 | — | 42 | 4.80 |
+| **E1 β=1 top-64 (17+18)** | **85** | **4,768** | **−7.2 %** | 0.275 | **−27.7 %** | **28** | 4.60 |
+| E1 β=3 top-64 | 78 | 5,232 | +1.9 % | 0.287 | −24.7 % | 36 | 4.52 |
+| E1 β=1 all | 82 | 5,081 | −1.1 % | 0.307 | −19.3 % | 34 | 4.60 |
+| E1 β=3 all | 66 | 6,600 | +28.5 % | 0.385 | +1.0 % | 40 | 4.65 |
+| E1 β=6 top-64 | 66 | 6,747 | +31.3 % | 0.473 | +24.2 % | 46 | 4.45 |
+| E1 β=6 all | 22 | 22,419 | +337 % | 0.526 | +38 % | 40 | 4.25 |
+| E2 band 16–19 β=3 all | aborted (D49) | | | | | | |
+| E3 bias emulation | 76 | 5,039 | −1.9 % | 0.376 | −1.1 % | 41 | 4.82 |
+| E4 control (random u, top-64, β=3) | 77 | 4,927 | −4.1 % | 0.420 | **+10.2 %** | 39 | 4.83 |
+
+**DEV-EDIT (150, greedy, 32k, DSpark):**
+
+| arm | pass@1 | Δ vs A0 | forwards / solve | vs A0 | tokens / solve | truncated |
+|---|---|---|---|---|---|---|
+| A0 | 0.620 | — | 3,738 | — | 19,351 | 29 |
+| **E1 β=1 top-64** | **0.680** | **+6.0 pp** [0, +12] | 3,278 | −12.3 % | 15,834 | 15 |
+| E1 β=1 all | 0.620 | 0.0 pp | 3,664 | −2.0 % | 17,462 | 14 |
+| A1b-8192 alone | 0.613 | −0.7 pp | 2,276 | −39.1 % | 10,019 | 12 |
+| E1 β=1 top-64 + A1b-8192 | 0.613 | −0.7 pp | 2,237 | −40.2 % (**−1.7 % vs A1b alone**) | 9,781 | 7 |
+
+**Decision (P7′).** (1) *The loop direction is real and editable without training*: a closed-form rank-1 removal of `u_17`, `u_18` from the 64 highest-scoring columns of the four writer matrices of layers 17–18 (524,288 values, the reference's number) halves the truncation rate (29 → 15) and gains +6.0 pp pass@1 on DEV-EDIT, while a random direction on the same columns raises the loop share instead (control +10 %). To our knowledge the first such result on a hybrid conv/attention model under speculative decoding. (2) *It does not pay in the primary metric*: target forwards per solve fall by 12 %, not the 20 % D41 requires — a degenerate loop is the drafter's best case (τ on loopers 5.0 vs 4.6 elsewhere; the loops hold 52 % of the tokens but 29 % of the HOLD rounds), so breaking them buys tokens, not forwards; the forward saving comes only through the additional solves. (3) *It does not compose with the thinking budget*: A1b-8192 alone removes the same loops (44 → 21 loopers) and leaves the edit nothing to gain (−1.7 % forwards, within noise, identical solve count). **A1b-8192 stays the lever; the edit is a pass-rate lever (+6 pp at −12 % forwards), not a forwards lever.** No DEV-VAL, no editor session (B3). The vocabulary direction stays closed (D40).
+
+What would change the verdict `[inference]`: (a) a deployment *without* a drafter (B = 1), where tokens saved = forwards saved — there the edit's 18 % token saving per solve would be 18 % of forwards, still short of a 0.80 bar unless the effect is larger; (b) a better-targeted edit that does not lower τ (the τ loss 5.18 → 4.83 costs ≈ 6 % of forwards, about half of the shortfall); β < 1 was not measured (the grid bracketed the optimum from above), nor lower layers (9–15 have the same AUC but lower writer scores), nor a smaller column set.
+
+### 18.8 Transfer note for DeepSeek-V4-Flash (D46)
+
+Before porting anything, measure in the production logs: **(i) the share of requests hitting `max_tokens`** and **(ii) the loop share of those requests** with the D42 detector (`src/eval/loops.py`: 1,024-token window, 8-gram repetition share > 0.5; onset, loop share, repeating-unit period). The T3 result is worth porting only if that share is material *and* no thinking budget is already in place: on T3 the budget (A1b-8192) did everything the edit did for forwards and more (−39 % vs −12 %), and the two did not compose. If a budget is in place, the edit is a candidate only for pass rate at a small forward cost. The procedure transfers as is: own greedy corpus → D42 labels → Step 2 direction + writer scores (`src/gates/loop_directions.py`, model-agnostic hooks on the writer matrices) → β ∈ {1, 3} × top-64 screen **with a random-direction control** → DEV run in **target forwards per solve**, next to a thinking-budget arm on the same problems (the paired reference is what decided P7′). DeepSeek-V4 is untied with biases on its writers (the bias-emulation path E3 exists there natively, although on T3 it did nothing); its DSpark block is the same 9–10, so the same ≈ 30 % token-to-forward conversion of loop-breaking applies `[inference]`. No production change is made by the agent.

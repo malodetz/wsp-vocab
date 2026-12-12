@@ -1,0 +1,48 @@
+[2026-12-11T22:39:33Z] p7_dev_edit_E1_b1_all start
+[2026-12-11T22:39:34Z] attempt p7_dev_edit_E1_b1_all: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/p7_E1_b1_all/target
+[2026-12-11T22:40:10Z] READY after 36 s
+READY http://127.0.0.1:30000
+[2026-12-11T23:05:44Z] generation done; stopping server
+[2026-12-11T23:05:51Z] stopped p7_dev_edit_E1_b1_all (jobwrap pid 15223, server pgid 15235)
+STOPPED
+{
+ "run": "p7_dev_edit_E1_b1_all",
+ "baseline": "lfm2_a0_dev_edit_ctx32k",
+ "n": 150,
+ "pass@1": 0.62,
+ "pass@1_baseline": 0.62,
+ "delta_pp": 0.0,
+ "ci95": [
+  -6.666666666666665,
+  6.666666666666665
+ ],
+ "fixed": 12,
+ "broken": 12,
+ "mcnemar_p": 1.0,
+ "forwards_per_solve": 3664.1935483870966,
+ "forwards_per_solve_baseline": 3737.5913978494623,
+ "ratio": 0.9803622596347483,
+ "tokens_per_solve": 17462.462365591397,
+ "tokens_per_solve_baseline": 19350.88172043011,
+ "tau_mean": 4.619716210066112,
+ "tau_pooled": 4.765704140622708,
+ "tau_pooled_baseline": 5.177366828156826,
+ "truncated": 14,
+ "truncated_baseline": 29,
+ "loop_label": 27,
+ "loop_label_baseline": 44,
+ "loop_token_share": 0.2968850197919131,
+ "loop_token_share_baseline": 0.5193813202863854,
+ "rounds_after_onset": 91826.17880062641,
+ "rounds_after_onset_baseline": 162676.4193758812,
+ "rounds_share_after_onset": 0.2694667335758031,
+ "nfe_total": 340770,
+ "nfe_total_baseline": 347596,
+ "d41": {
+  "rule": "pass@1 >= A0 - 2 pp AND forwards/solve <= 0.80 x A0",
+  "pass_ok": true,
+  "forwards_ok": false,
+  "accepted": false
+ }
+}
+[2026-12-11T23:08:26Z] p7_dev_edit_E1_b1_all done

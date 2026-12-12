@@ -45,6 +45,17 @@ TARGET_COPY = ["config.json", "generation_config.json", "tokenizer.json", "token
 MARKOV_W = 256  # DSpark markov_rank (markov_w1/w2 are [128000, 256])
 
 
+def sync_repo() -> None:
+    """Flush the repo filesystem only (P36). A global os.sync() waits for every mounted filesystem and hangs for good on
+    this WSL2 host when a 9p (Windows drive) flush is stuck (P65) — it blocked the E4 export and the test suite."""
+    import subprocess
+
+    try:
+        subprocess.run(["sync", "-f", str(ROOT)], check=False, timeout=120)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def sha(t: torch.Tensor) -> str:
     return hashlib.sha256(t.detach().cpu().contiguous().view(torch.uint8).numpy().tobytes()).hexdigest()
 
@@ -173,7 +184,7 @@ def main() -> None:
         assert set(dis) <= set(int(x) for x in rows["ids"]), "--disabled ids must be in --rows ids"
         rows = {**rows, "disabled": np.asarray(dis, dtype=np.int64)}
     man = export(out, rows, untie=args.untie, markov=not args.no_markov)
-    os.sync()  # P36: a 5.7 GB export left the dirty page cache full and tripped the RAM watchdog on the next GPU job
+    sync_repo()  # P36: a 5.7 GB export left the dirty page cache full and tripped the RAM watchdog on the next GPU job; P65: repo filesystem only
     print(json.dumps({"out": str(out), "m": len(man["ids"]), "n_disabled": len(man["disabled"]), "n_changed": man["n_changed"], "tensors": list(man["tensors"])}))
 
 
