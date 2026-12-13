@@ -79,3 +79,6 @@ runs/p7_screen_*/outputs.jsonl
 runs/p7_screen_*/outputs.json
 runs/p7_dev_edit_*/outputs.jsonl
 runs/p7_dev_edit_*/outputs.json
+# P8' Step 1/2: HOLD channel moments (regenerable with src/gates/loop_tau.py collect)
+runs/p8/tau/*.npz
+runs/p8/*.nohup

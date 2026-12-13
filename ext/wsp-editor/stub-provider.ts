@@ -8,7 +8,7 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 export default function (pi: ExtensionAPI) {
   const port = process.env.WSP_MOCK_PORT;
   if (!port) throw new Error("WSP_MOCK_PORT not set");
-  const scenarios = ["full-cycle", "budget-exhaust", "money"];
+  const scenarios = ["full-cycle", "budget-exhaust", "money", "loop-cycle"];
   pi.registerProvider("wsp-stub", {
     name: "WSP stub (self-test)",
     baseUrl: `http://127.0.0.1:${port}/v1`,

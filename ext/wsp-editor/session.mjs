@@ -66,7 +66,7 @@ export function sessionDirectory(id) {
 }
 
 export function checkDurations() {
-  const durations = { probe_min: "5-10", mini_min: "10-15" };
+  const durations = { probe_min: "5-10", mini_min: "10-15", screen_min: "12-15" };
   try {
     const measured = JSON.parse(readFileSync(join(ROOT, "runs", "check_durations.json"), "utf8"));
     for (const key of Object.keys(durations)) {
@@ -77,15 +77,17 @@ export function checkDurations() {
   return durations;
 }
 
-export function validateSessionOptions({ editor_model, scope, check_budget, usd_cap, time_limit_min, session_id, tokens, stub }) {
+export function validateSessionOptions({ editor_model, scope, check_budget, usd_cap, time_limit_min, session_id, tokens, stub, task = "vocab" }) {
   sessionDirectory(session_id);
+  if (!['vocab', 'loop'].includes(task)) throw new Error("task must be 'vocab' or 'loop'");
   if (typeof editor_model !== "string" || !/^[A-Za-z0-9][^\s,]*$/.test(editor_model) || editor_model === "true") throw new Error("A valid --editor-model is required");
   if (!["S0", "S1", "S2"].includes(scope)) throw new Error("Implemented scopes: S0, S1, S2. S1u and S-D are not implemented.");
   if (!Number.isSafeInteger(check_budget) || check_budget < 1) throw new Error("Check budget must be a positive integer");
   if (!Number.isFinite(time_limit_min) || time_limit_min <= 0 || time_limit_min * 60_000 > 2 ** 31 - 1) throw new Error("Invalid time limit in minutes");
   if (!Number.isFinite(usd_cap) || usd_cap < 0) throw new Error("Session cap must be a nonnegative finite number");
   if (!Number.isFinite(GLOBAL_HARD_STOP_USD) || GLOBAL_HARD_STOP_USD < 0) throw new Error("WSP_GLOBAL_USD_CAP must be a nonnegative finite number");
-  if (!stub && (!tokens || tokens === "true")) throw new Error("--tokens is required even with a custom brief");
+  if (!stub && task !== "loop" && (!tokens || tokens === "true")) throw new Error("--tokens is required even with a custom brief");
+  if (task === "loop" && scope !== "S2") throw new Error("the loop task is an S2 (body-edit) session: pass --scope S2");
 }
 
 export function budgetWouldStop(spent, lastTurn, sessionCap, total, globalCap) {
@@ -172,19 +174,21 @@ what you expect on unseen data, what did not work, which tokens you disabled and
 export function startSession(opts) {
   const {
     editor_model, brief_text, scope = "S1", check_budget = 10, usd_cap = 10, tokens, start_patch = null,
-    session_id = generateSessionId("ed"), thinking = null, time_limit_min = 150, stub = false, kickoff = null,
+    session_id = generateSessionId("ed"), thinking = null, time_limit_min = 150, stub = false, kickoff = null, task = "vocab",
   } = opts;
-  validateSessionOptions({ editor_model, scope, check_budget, usd_cap, time_limit_min, session_id, tokens, stub });
+  validateSessionOptions({ editor_model, scope, check_budget, usd_cap, time_limit_min, session_id, tokens, stub, task });
+  const LOOP = task === "loop";  // P8' Step 4 (D57): S2 loop-edit session — CPU-only loop kernel, one check kind ('screen')
+  const kernelPath = LOOP ? join(ROOT, "src", "guard", "loop_kernel.py") : join(ROOT, "src", "guard", "kernel.py");
   // v2 fix: v1's default kickoff said "90 minutes, probe ~3-5 min, mini ~30-45 min", contradicting the brief and the measured durations
   const dur = checkDurations();
-  const kickoffText = kickoff ?? `Begin. You have ${time_limit_min} minutes. A probe check takes ~${dur.probe_min} minutes, a mini check ~${dur.mini_min} minutes. Start by inspecting the environment with wsp_python (print(describe_namespace()); print({i: tok.decode([i]) for i in tok.patch.seq_of}); print(start_rows.keys() if hasattr(start_rows, 'keys') else start_rows)), look at where the sequences occur in data.select_answer_list / data.dev_edit_answers, then decide on a mechanism, write a patch with write_patch(), check it with wsp_check, and submit with wsp_submit before the time runs out.`;
+  const kickoffText = kickoff ?? (LOOP ? `Begin. You have ${time_limit_min} minutes. A screen check takes ~${dur.screen_min ?? "12-15"} minutes and is the only way to measure your edit. Start with wsp_python (print(describe_namespace()); print(screen_info)), study loop_info (step2: per-layer loop directions and the writer column scores) and a few looping SELECT answers, decide on a mechanism, compute the new values with weights(name) + numpy, write the patch with write_patch('p1', edits=[...]), check it with wsp_check(patch_path='p1', kind='screen'), and submit your best patch with wsp_submit before the time runs out.` : `Begin. You have ${time_limit_min} minutes. A probe check takes ~${dur.probe_min} minutes, a mini check ~${dur.mini_min} minutes. Start by inspecting the environment with wsp_python (print(describe_namespace()); print({i: tok.decode([i]) for i in tok.patch.seq_of}); print(start_rows.keys() if hasattr(start_rows, 'keys') else start_rows)), look at where the sequences occur in data.select_answer_list / data.dev_edit_answers, then decide on a mechanism, write a patch with write_patch(), check it with wsp_check, and submit with wsp_submit before the time runs out.`);
   const cumulative0 = ledgerCumulativeUsd();
   const dir = sessionDirectory(session_id);
   mkdirSync(join(ROOT, "sessions"), { recursive: true });
   mkdirSync(dir); // Exclusive: never reuse a previous session, even when two launches race.
   mkdirSync(join(dir, "sandbox"));
   writeFileSync(join(dir, "task_brief.md"), brief_text);
-  const config = { session_id, editor_model, scope, check_budget, usd_cap, tokens, start_patch, thinking: thinking ?? "model-default", time_limit_min, stub, cumulative_usd_before: cumulative0, started_utc: new Date().toISOString(), kickoff: kickoffText };
+  const config = { session_id, editor_model, scope, check_budget, usd_cap, tokens, start_patch, thinking: thinking ?? "model-default", time_limit_min, stub, task, cumulative_usd_before: cumulative0, started_utc: new Date().toISOString(), kickoff: kickoffText };
   writeFileSync(join(dir, "config.json"), JSON.stringify(config, null, 2));
   const status = { session_id, state: "running", usd: 0, turns: 0, input_tokens: 0, cached_tokens: 0, output_tokens: 0, checks: 0, submitted: false, aborted_reason: null, started_utc: config.started_utc };
   const saveStatus = () => writeFileSync(join(dir, "status.json"), JSON.stringify(status, null, 2));
@@ -207,9 +211,9 @@ export function startSession(opts) {
   ];
   const env = {
     ...process.env,
-    WSP_SESSION_ID: session_id, WSP_SESSION_DIR: dir, WSP_SCOPE: scope, WSP_CHECK_BUDGET: String(check_budget),
+    WSP_SESSION_ID: session_id, WSP_SESSION_DIR: dir, WSP_SCOPE: scope, WSP_CHECK_BUDGET: String(check_budget), WSP_TASK: task,
     WSP_TOKENS: tokens, WSP_START_PATCH: start_patch ?? "", WSP_PYTHON: join(ROOT, ".venv", "bin", "python"),
-    WSP_KERNEL: join(ROOT, "src", "guard", "kernel.py"), WSP_ROOT: ROOT, WSP_TIME_LIMIT_MIN: String(time_limit_min),
+    WSP_KERNEL: kernelPath, WSP_ROOT: ROOT, WSP_TIME_LIMIT_MIN: String(time_limit_min),
     WSP_KERNEL_STUB: stub ? "1" : "0", WSP_START_TS: String(Date.now()),
     WSP_SESSION_USD_CAP: String(usd_cap), WSP_LEDGER_USD_BEFORE: String(cumulative0),
     WSP_GLOBAL_USD_CAP: String(GLOBAL_HARD_STOP_USD),

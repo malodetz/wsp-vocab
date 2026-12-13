@@ -4,6 +4,7 @@
  *   full-cycle    : wsp_python -> wsp_check(probe) -> wsp_submit -> final text
  *   budget-exhaust: wsp_check repeated (budget + 3 times) -> wsp_submit -> final text
  *   money         : like full-cycle but reports a huge output token count (cost > any sane cap)
+ *   loop-cycle    : P8' Step 4 (D57): wsp_python -> wsp_check(screen) -> wsp_submit -> final text
  * Every request is logged (tool names, message roles) so the self-test can assert that the editor saw
  * exactly the three wsp_* tools and nothing else.
  */
@@ -35,6 +36,10 @@ export function startMockServer({ port = 0, logPath = null } = {}) {
       const submitted = callsSoFar.includes("wsp_submit");
       if (submitted) {
         text = "Submitted. Stopping.";
+      } else if (scenario === "loop-cycle") {
+        if (callsSoFar.length === 0) call = ["wsp_python", { code: "import numpy as np\nW = weights('model.layers.17.feed_forward.w2.weight')\nprint('stub loop editor', W.shape, np.arange(3).sum())" }];
+        else if (nChecks === 0) call = ["wsp_check", { patch_path: "p1", kind: "screen" }];
+        else call = ["wsp_submit", { patch_path: "p1" }];
       } else if (scenario === "full-cycle" || scenario === "money") {
         if (callsSoFar.length === 0) call = ["wsp_python", { code: "import numpy as np\nprint('stub editor', np.arange(3).sum())" }];
         else if (nChecks === 0) call = ["wsp_check", { patch_path: "p1", kind: "probe" }];

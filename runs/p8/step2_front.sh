@@ -6,11 +6,12 @@
 cd "$(dirname "$0")/../.."
 NAME=$1; B=$2; PARTOPT=${3:-}
 PART=dev_edit; [ "$PARTOPT" = "--part dev_val" ] && PART=dev_val
-if [ "$NAME" = A0 ]; then ARGS=(); RID="p8_front_A0_b$B"; LOGN="p8_front_A0_b${B}_$PART"
+SUF=""; [ "$PART" = dev_val ] && SUF="_dev_val"   # DEV-EDIT ids as pre-registered (p8_front_<arm>_b<B>); DEV-VAL runs get a suffix
+if [ "$NAME" = A0 ]; then ARGS=(); RID="p8_front_A0_b$B$SUF"; LOGN="p8_front_A0_b${B}_$PART"
 else
   if [ -f models_v2/t3_export/p7_$NAME/export_manifest.json ] || [ -f runs/p7/arms/$NAME.json ]; then E=models_v2/t3_export/p7_$NAME; EF=runs/p7/arms/$NAME.json
   else E=models_v2/t3_export/p8_$NAME; EF=runs/p8/arms/$NAME.json; fi
-  RID="p8_front_${NAME}_b$B"; LOGN="p8_front_${NAME}_b${B}_$PART"; ARGS=(--model-path $PWD/$E/target)
+  RID="p8_front_${NAME}_b$B$SUF"; LOGN="p8_front_${NAME}_b${B}_$PART"; ARGS=(--model-path $PWD/$E/target)
   [ -f $E/export_manifest.json ] || .venv/bin/python tools/edit_export_t3.py --out $E --edit $EF >> runs/p8/step2_$RID.out 2>&1 || { echo "[$(date -u +%FT%TZ)] EXPORT FAILED" >> runs/p8/step2_$RID.out; exit 1; }
 fi
 L=runs/p0_t3/sglang_$LOGN.log; O=runs/p8/step2_$RID.out

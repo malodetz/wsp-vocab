@@ -1,0 +1,12 @@
+{
+ "E1_b0p5_top64": {
+  "arm": "E1",
+  "beta": 0.5,
+  "n_edits": 4
+ },
+ "E1_b0p75_top64": {
+  "arm": "E1",
+  "beta": 0.75,
+  "n_edits": 4
+ }
+}

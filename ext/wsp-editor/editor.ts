@@ -30,6 +30,11 @@ const DUR_MIN: { probe_min: string; mini_min: string } = {
   ...(ENV.WSP_CHECK_DURATIONS ? JSON.parse(ENV.WSP_CHECK_DURATIONS) : {}),
 };
 const LIMIT_MIN = Number(ENV.WSP_TIME_LIMIT_MIN ?? "150");
+// P8' Step 4 (D57): task 'loop' = S2 loop-edit session on the CPU-only loop kernel (src/guard/loop_kernel.py); one check kind ('screen'),
+// run orchestrator-side by tools/loop_screen.sh (export -> SGLang + DSpark -> SELECT-FIT subset -> evaluator) and scored by eval_screen.
+const TASK = ENV.WSP_TASK ?? "vocab";
+const LOOP = TASK === "loop";
+const SCREEN_MIN = (DUR_MIN as any).screen_min ?? "12-15";
 
 export default function (pi: ExtensionAPI) {
   let kernel: ChildProcess | null = null;
@@ -96,8 +101,16 @@ export default function (pi: ExtensionAPI) {
       stubState.execs++;
       return { ok: true, stdout: `[stub kernel] executed ${String(params.code).length} chars`, guard_triggers: [], elapsed_s: 0.1, timed_out: false, forwards_in_call: 0, automated_sweep: false, minutes_left: 60, checks_left: budget - stubState.checks, forwards_left: 300 };
     }
+    if (method === "eval_screen" && LOOP) {
+      stubState.checks++;
+      return { ok: true, kind: "screen", minutes_left: 60, checks_left: budget - stubState.checks, elapsed_s: 600, destructive: false, metrics: { stub: true, n: 48, pass: 27, forwards_per_solve: 4000, loop_share_loopers: 0.2, tau_pooled: 4.8, reference: { pass: 27 } } };
+    }
     if (method === "check") {
       if (stubState.checks >= budget) return { ok: false, error: `check budget exhausted (0 of ${budget} left)` };
+      if (LOOP) {
+        if (params.kind !== "screen") return { ok: false, error: "kind must be 'screen'" };
+        return { ok: true, kind: "screen", pending_eval: `${SESSION_DIR}/checks/stub_screen_${stubState.checks + 1}`, check_dir: `${SESSION_DIR}/checks/stub_screen_${stubState.checks + 1}`, minutes_left: 60, checks_left: budget - stubState.checks, elapsed_s: 1 };
+      }
       stubState.checks++;
       return { ok: true, kind: params.kind, minutes_left: 60, checks_left: budget - stubState.checks, forwards_left: 300, elapsed_s: 1, metrics: { stub: true, emit_recall: 0.5, "pass@1": 0.4, drift_old_KL_mean: 0, control_nll_delta: 0, side_effects: false }, check_dir: `${SESSION_DIR}/checks/stub_${stubState.checks}` };
     }
@@ -109,7 +122,9 @@ export default function (pi: ExtensionAPI) {
   function startKernel() {
     if (KERNEL_STUB || kernel) return;
     const py = ENV.WSP_PYTHON ?? "python";
-    const args = [
+    const args = LOOP
+      ? [ENV.WSP_KERNEL ?? "src/guard/loop_kernel.py", "--session", ENV.WSP_SESSION_ID ?? "session", "--check-budget", ENV.WSP_CHECK_BUDGET ?? "10", "--time-limit-min", String(LIMIT_MIN)]
+      : [
       ENV.WSP_KERNEL ?? "src/guard/kernel.py",
       "--session", ENV.WSP_SESSION_ID ?? "session",
       "--scope", ENV.WSP_SCOPE ?? "S1",
@@ -117,7 +132,7 @@ export default function (pi: ExtensionAPI) {
       "--tokens", ENV.WSP_TOKENS ?? "",
       "--time-limit-min", String(LIMIT_MIN),
     ];
-    if (ENV.WSP_START_PATCH) args.push("--start-patch", ENV.WSP_START_PATCH);
+    if (ENV.WSP_START_PATCH && !LOOP) args.push("--start-patch", ENV.WSP_START_PATCH);
     let wrapped: { cmd: string; args: string[]; kind: string };
     try {
       wrapped = wrapKernel({ py, args, sessionDir: SESSION_DIR, root: ENV.WSP_ROOT ?? process.cwd(), stub: KERNEL_STUB });
@@ -197,8 +212,12 @@ export default function (pi: ExtensionAPI) {
       if (elapsedMin >= at && !warned.has(frac)) {
         warned.add(frac);
         const msg = frac >= 0.9
-          ? `TIME: about ${leftMin} minutes left (${LIMIT_MIN}-minute session). Submit now: call wsp_submit with your best patch immediately (the last patch that passed a probe check WITHOUT the side-effect flag is auto-submitted at the time limit, flagged auto_submitted; an explicit submit is better).`
-          : `Time check: about ${leftMin} minutes of the ${LIMIT_MIN}-minute session remain. A probe check takes ~${DUR.probe_min} min, a mini check ~${DUR.mini_min} min. Plan to call wsp_submit before the end; an unsubmitted session counts as no result.`;
+          ? (LOOP
+            ? `TIME: about ${leftMin} minutes left (${LIMIT_MIN}-minute session). Submit now: call wsp_submit with your best patch immediately (the last patch whose screen check was not destructive is auto-submitted at the time limit, flagged auto_submitted; an explicit submit is better).`
+            : `TIME: about ${leftMin} minutes left (${LIMIT_MIN}-minute session). Submit now: call wsp_submit with your best patch immediately (the last patch that passed a probe check WITHOUT the side-effect flag is auto-submitted at the time limit, flagged auto_submitted; an explicit submit is better).`)
+          : LOOP
+            ? `Time check: about ${leftMin} minutes of the ${LIMIT_MIN}-minute session remain. A screen check takes ~${SCREEN_MIN} min (export + server + 48 problems + evaluator). Plan to call wsp_submit before the end; an unsubmitted session counts as no result.`
+            : `Time check: about ${leftMin} minutes of the ${LIMIT_MIN}-minute session remain. A probe check takes ~${DUR.probe_min} min, a mini check ~${DUR.mini_min} min. Plan to call wsp_submit before the end; an unsubmitted session counts as no result.`;
         pi.sendMessage({ customType: "wsp-time", content: msg, display: false }, { triggerTurn: true, deliverAs: "steer" });
         toolLog({ time_warning: frac, leftMin });
       }
@@ -216,7 +235,9 @@ export default function (pi: ExtensionAPI) {
     pi.sendMessage(
       {
         customType: "wsp-kernel",
-        content: "Kernel started. Call wsp_python with code `print(describe_namespace())` to list the preloaded objects if unsure.",
+        content: LOOP
+          ? "Loop-edit kernel started (CPU-only; no model copy). Call wsp_python with code `print(describe_namespace())`, then look at `screen_info` and `loop_info['step2']['layers']`."
+          : "Kernel started. Call wsp_python with code `print(describe_namespace())` to list the preloaded objects if unsure.",
         display: false,
       },
       { triggerTurn: false, deliverAs: "nextTurn" },
@@ -247,8 +268,9 @@ export default function (pi: ExtensionAPI) {
   pi.registerTool({
     name: "wsp_python",
     label: "wsp_python",
-    description:
-      "Execute Python code in the persistent sandboxed kernel (working directory: your sandbox; wall limit 300 s per call, state kept on timeout). Preloaded: base (original model), tok (patched tokenizer), data (SELECT and DEV-EDIT), start_rows, baseline_probe, acts/hidden_states(texts, layers), logits(texts, ids|top_k), seq_positions(), get_text(), fwd_patched(patch, texts) (SELECT texts only, 300 calls/session, <=64 texts), write_patch(...), E, np and the backend array module (mx/nn on the MLX backend, torch on the CUDA backend). Start with print(describe_namespace()). Gradients/optimisers/solvers are blocked by the no-train guard.",
+    description: LOOP
+      ? "Execute Python code in the persistent sandboxed kernel (CPU-only; working directory: your sandbox; wall limit 300 s per call, state kept on timeout). Preloaded: weights(name) (fp32 numpy copy of a transformer-block weight; names/shapes in tensor_catalogue), loop_info (P7' Step 1 loop statistics and labels of the greedy SELECT answers; Step 2 loop directions u_L/u_P per residual position, HOLD separability per layer, writer column scores; drafter tap layers), select_answer(qid), screen_info, write_patch(out_dir, edits=[{tensor, indices, values}]), np, math, json. Start with print(describe_namespace()). No training, no gradients, no solver-based fitting (blocked); no file access, no network."
+      : "Execute Python code in the persistent sandboxed kernel (working directory: your sandbox; wall limit 300 s per call, state kept on timeout). Preloaded: base (original model), tok (patched tokenizer), data (SELECT and DEV-EDIT), start_rows, baseline_probe, acts/hidden_states(texts, layers), logits(texts, ids|top_k), seq_positions(), get_text(), fwd_patched(patch, texts) (SELECT texts only, 300 calls/session, <=64 texts), write_patch(...), E, np and the backend array module (mx/nn on the MLX backend, torch on the CUDA backend). Start with print(describe_namespace()). Gradients/optimisers/solvers are blocked by the no-train guard.",
     parameters: Type.Object({ code: Type.String({ description: "Python source to execute" }) }),
     async execute(_id, params) {
       const r = await request("exec", { code: params.code });
@@ -260,14 +282,27 @@ export default function (pi: ExtensionAPI) {
   pi.registerTool({
     name: "wsp_check",
     label: "wsp_check",
-    description:
-      `The ONLY way to run the model with your patch applied on DEV-EDIT. kind='probe': teacher-forced diagnostics (per-token calib_out, emit_recall, emit_fp, KL_in, top1_in, drift_old, CONTROL NLL change with a side-effect flag) — ~${DUR_MIN.probe_min} min. kind='mini': greedy generation on 15 fixed DEV-EDIT problems (pass@1, token saving vs the original model, use_rate, syntax) — ~${DUR_MIN.mini_min} min; use it at most twice. Each successful check costs 1 of your budget; every response carries checks_left, minutes_left, forwards_left. patch_path is relative to your sandbox.`,
+    description: LOOP
+      ? `The ONLY way to measure your edit: kind='screen' exports the patched checkpoint, serves it with SGLang + the DSpark drafter and runs the fixed SELECT-FIT screen subset (48 problems = 24 answers the original model loops in + 24 clean ones; cap 24,576 generated tokens; greedy). It returns pass, target forwards per solve (the primary metric: DSpark verify steps over all 48 problems / passes), loop share on the looper half, tau (committed tokens per target forward), truncation, next to the original model's reference numbers on the same subset (screen_info.reference_A0). ~${SCREEN_MIN} min. Each successful check costs 1 of your budget; every response carries checks_left and minutes_left. patch_path is relative to your sandbox.`
+      : `The ONLY way to run the model with your patch applied on DEV-EDIT. kind='probe': teacher-forced diagnostics (per-token calib_out, emit_recall, emit_fp, KL_in, top1_in, drift_old, CONTROL NLL change with a side-effect flag) — ~${DUR_MIN.probe_min} min. kind='mini': greedy generation on 15 fixed DEV-EDIT problems (pass@1, token saving vs the original model, use_rate, syntax) — ~${DUR_MIN.mini_min} min; use it at most twice. Each successful check costs 1 of your budget; every response carries checks_left, minutes_left, forwards_left. patch_path is relative to your sandbox.`,
     parameters: Type.Object({
       patch_path: Type.String({ description: "patch directory written with write_patch(), relative to the sandbox" }),
-      kind: Type.Union([Type.Literal("probe"), Type.Literal("mini")]),
+      kind: LOOP ? Type.Union([Type.Literal("screen")]) : Type.Union([Type.Literal("probe"), Type.Literal("mini")]),
     }),
     async execute(_id, params) {
       let r = await request("check", { patch_path: params.patch_path, kind: params.kind });
+      if (LOOP && r.pending_eval && KERNEL_STUB) {
+        r = await request("eval_screen", { check_dir: r.pending_eval });  // self-test only: the stub kernel scores the screen itself
+      } else if (LOOP && r.pending_eval) {
+        // P8' Step 4: the screen needs a GPU server -> orchestrator side (outside the kernel's sandbox), then eval_screen scores + charges it
+        const t0 = Date.now();
+        const sv = spawnSync("bash", [join(ENV.WSP_ROOT ?? process.cwd(), "tools", "loop_screen.sh"), ENV.WSP_SESSION_ID ?? "session", r.pending_eval], { cwd: ENV.WSP_ROOT ?? process.cwd(), encoding: "utf8", timeout: 50 * 60 * 1000 });
+        toolLog({ tool: "wsp_check", kind: "screen", loop_screen_exit: sv.status, loop_screen_s: (Date.now() - t0) / 1000, stderr_tail: (sv.stderr || "").slice(-400) });
+        r = sv.status === 0
+          ? await request("eval_screen", { check_dir: r.pending_eval })
+          : { ok: false, error: `screen check failed outside the kernel (exit ${sv.status ?? sv.error?.message}); see the orchestrator log; no check charged`, check_dir: r.check_dir, checks_left: r.checks_left, minutes_left: r.minutes_left };
+        r.screen_s = (Date.now() - t0) / 1000;
+      }
       if (params.kind === "mini" && r.pending_eval) {
         // P19: the stock evaluator cannot run inside the kernel's sandbox (no fork/exec/network there): run it here
         const t0 = Date.now();
@@ -298,8 +333,9 @@ export default function (pi: ExtensionAPI) {
   pi.registerTool({
     name: "wsp_submit",
     label: "wsp_submit",
-    description:
-      "Submit the final patch (directory written with write_patch(), relative to the sandbox) and your NOTES.md (relative path in the sandbox). NOTES.md must describe: the mechanism you found, what you changed and why, which checks you ran, what you expect on unseen data, what did not work. After submitting, stop.",
+    description: LOOP
+      ? "Submit the final patch (directory written with write_patch(), relative to the sandbox) and your NOTES.md (relative path in the sandbox; optional). NOTES.md must describe: the mechanism you expected, what you changed (tensors, columns, how the values were computed) and why, which screen checks you ran with their numbers, what you expect on unseen problems. After submitting, stop."
+      : "Submit the final patch (directory written with write_patch(), relative to the sandbox) and your NOTES.md (relative path in the sandbox). NOTES.md must describe: the mechanism you found, what you changed and why, which checks you ran, what you expect on unseen data, what did not work. After submitting, stop.",
     parameters: Type.Object({
       patch_path: Type.String(),
       notes_path: Type.Optional(Type.String()),

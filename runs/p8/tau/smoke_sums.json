@@ -1,0 +1,383 @@
+{
+ "created_utc": "2026-12-13T11:56:18Z",
+ "split": "HOLD",
+ "smoke": true,
+ "n_docs": 1,
+ "docs": [
+  {
+   "qid": "2756",
+   "cls": "clean",
+   "n_gen": 2009,
+   "onset": null
+  }
+ ],
+ "n_L": 0,
+ "n_P": 0,
+ "n_H": 120480,
+ "writers": [
+  {
+   "name": "layers.0.conv.out_proj",
+   "kind": "conv",
+   "layer": 0
+  },
+  {
+   "name": "layers.0.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 0
+  },
+  {
+   "name": "layers.1.conv.out_proj",
+   "kind": "conv",
+   "layer": 1
+  },
+  {
+   "name": "layers.1.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 1
+  },
+  {
+   "name": "layers.2.self_attn.out_proj",
+   "kind": "attn",
+   "layer": 2
+  },
+  {
+   "name": "layers.2.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 2
+  },
+  {
+   "name": "layers.3.conv.out_proj",
+   "kind": "conv",
+   "layer": 3
+  },
+  {
+   "name": "layers.3.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 3
+  },
+  {
+   "name": "layers.4.conv.out_proj",
+   "kind": "conv",
+   "layer": 4
+  },
+  {
+   "name": "layers.4.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 4
+  },
+  {
+   "name": "layers.5.self_attn.out_proj",
+   "kind": "attn",
+   "layer": 5
+  },
+  {
+   "name": "layers.5.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 5
+  },
+  {
+   "name": "layers.6.conv.out_proj",
+   "kind": "conv",
+   "layer": 6
+  },
+  {
+   "name": "layers.6.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 6
+  },
+  {
+   "name": "layers.7.conv.out_proj",
+   "kind": "conv",
+   "layer": 7
+  },
+  {
+   "name": "layers.7.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 7
+  },
+  {
+   "name": "layers.8.conv.out_proj",
+   "kind": "conv",
+   "layer": 8
+  },
+  {
+   "name": "layers.8.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 8
+  },
+  {
+   "name": "layers.9.self_attn.out_proj",
+   "kind": "attn",
+   "layer": 9
+  },
+  {
+   "name": "layers.9.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 9
+  },
+  {
+   "name": "layers.10.conv.out_proj",
+   "kind": "conv",
+   "layer": 10
+  },
+  {
+   "name": "layers.10.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 10
+  },
+  {
+   "name": "layers.11.conv.out_proj",
+   "kind": "conv",
+   "layer": 11
+  },
+  {
+   "name": "layers.11.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 11
+  },
+  {
+   "name": "layers.12.conv.out_proj",
+   "kind": "conv",
+   "layer": 12
+  },
+  {
+   "name": "layers.12.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 12
+  },
+  {
+   "name": "layers.13.self_attn.out_proj",
+   "kind": "attn",
+   "layer": 13
+  },
+  {
+   "name": "layers.13.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 13
+  },
+  {
+   "name": "layers.14.conv.out_proj",
+   "kind": "conv",
+   "layer": 14
+  },
+  {
+   "name": "layers.14.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 14
+  },
+  {
+   "name": "layers.15.conv.out_proj",
+   "kind": "conv",
+   "layer": 15
+  },
+  {
+   "name": "layers.15.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 15
+  },
+  {
+   "name": "layers.16.conv.out_proj",
+   "kind": "conv",
+   "layer": 16
+  },
+  {
+   "name": "layers.16.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 16
+  },
+  {
+   "name": "layers.17.self_attn.out_proj",
+   "kind": "attn",
+   "layer": 17
+  },
+  {
+   "name": "layers.17.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 17
+  },
+  {
+   "name": "layers.18.conv.out_proj",
+   "kind": "conv",
+   "layer": 18
+  },
+  {
+   "name": "layers.18.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 18
+  },
+  {
+   "name": "layers.19.conv.out_proj",
+   "kind": "conv",
+   "layer": 19
+  },
+  {
+   "name": "layers.19.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 19
+  },
+  {
+   "name": "layers.20.conv.out_proj",
+   "kind": "conv",
+   "layer": 20
+  },
+  {
+   "name": "layers.20.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 20
+  },
+  {
+   "name": "layers.21.self_attn.out_proj",
+   "kind": "attn",
+   "layer": 21
+  },
+  {
+   "name": "layers.21.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 21
+  },
+  {
+   "name": "layers.22.conv.out_proj",
+   "kind": "conv",
+   "layer": 22
+  },
+  {
+   "name": "layers.22.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 22
+  },
+  {
+   "name": "layers.23.conv.out_proj",
+   "kind": "conv",
+   "layer": 23
+  },
+  {
+   "name": "layers.23.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 23
+  },
+  {
+   "name": "layers.24.self_attn.out_proj",
+   "kind": "attn",
+   "layer": 24
+  },
+  {
+   "name": "layers.24.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 24
+  },
+  {
+   "name": "layers.25.conv.out_proj",
+   "kind": "conv",
+   "layer": 25
+  },
+  {
+   "name": "layers.25.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 25
+  },
+  {
+   "name": "layers.26.conv.out_proj",
+   "kind": "conv",
+   "layer": 26
+  },
+  {
+   "name": "layers.26.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 26
+  },
+  {
+   "name": "layers.27.self_attn.out_proj",
+   "kind": "attn",
+   "layer": 27
+  },
+  {
+   "name": "layers.27.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 27
+  },
+  {
+   "name": "layers.28.conv.out_proj",
+   "kind": "conv",
+   "layer": 28
+  },
+  {
+   "name": "layers.28.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 28
+  },
+  {
+   "name": "layers.29.conv.out_proj",
+   "kind": "conv",
+   "layer": 29
+  },
+  {
+   "name": "layers.29.feed_forward.w2",
+   "kind": "mlp",
+   "layer": 29
+  }
+ ],
+ "n_chan": [
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752,
+  2048,
+  10752
+ ],
+ "elapsed_s": 0.6,
+ "peak_vram_gb": 5.963
+}

@@ -4,7 +4,8 @@
  *   node ext/wsp-editor/cli.mjs --editor-model zai/glm-5.4 --tokens <tokens.json> --init mean --scope S1 --check-budget 10 --usd-cap 10
  *        [--stub] [--start-patch <dir>] [--hint <text|@file>] [--session <id>] [--time-limit-min 150] [--thinking high]
  *        [--findings @file|none] [--focus @file|none] [--start-note <text>] [--extra-findings @file] [--harness-notes @file]
- *        [--min-use-rate 0.30] [--max-drop-pp 2] [--brief-file @file (reuse an earlier brief verbatim)] [--kickoff <text>]
+ *        [--min-use-rate 0.30] [--max-drop-pp 2] [--brief-file @file (reuse an earlier brief verbatim)] [--kickoff <text|@file>]
+ *        [--task loop --scope S2]   P8' Step 4 (D57): S2 loop-edit session on the CPU-only loop kernel (src/guard/loop_kernel.py); brief via --brief-file
  * Prints the final status JSON. Facts for the brief are produced by src/model/brief_facts.py (verified values only).
  */
 import { execFileSync } from "node:child_process";
@@ -32,7 +33,7 @@ async function main() {
     editor_model: a["editor-model"], scope: a.scope ?? "S1", check_budget: Number(a["check-budget"] ?? 10),
     usd_cap: Number(a["usd-cap"] ?? 10), tokens: a.tokens, start_patch: a["start-patch"] ?? null,
     session_id, thinking: a.thinking ?? null, time_limit_min: Number(a["time-limit-min"] ?? 150),
-    stub: a.stub === "true", kickoff: a.kickoff,
+    stub: a.stub === "true", kickoff: a.kickoff ? (a.kickoff.startsWith("@") ? readFileSync(a.kickoff.slice(1), "utf8") : a.kickoff) : null, task: a.task ?? "vocab",
   };
   validateSessionOptions(options);
   const dir = sessionDirectory(session_id);

@@ -67,17 +67,30 @@ async function main() {
     check(requests.filter((r) => r.scenario === "money").length === 1, "money: no second request during the grace period");
     check(Number(readFileSync(ledgerPath, "utf8").split("\n")[1].split(",")[6]) > 0, "ledger: sub-microdollar spend retained");
 
+    // P8' Step 4 (D57): the loop task on the stub kernel — same cycle, check kind 'screen', scope S2, no --tokens
+    const lp = await startSession({ editor_model: "wsp-stub/loop-cycle", brief_text: "Loop-edit self-test brief.", scope: "S2", task: "loop", check_budget: 1, usd_cap: 10, session_id: `selftest_loop_${Date.now()}`, stub: true, time_limit_min: 10 });
+    console.log(`   -> loop: ${JSON.stringify(lp)}`);
+    check(lp.state === "completed" && lp.submitted, "loop: session completed and submitted");
+    check(lp.checks === 1, "loop: exactly 1 screen check charged");
+    const tl = readFileSync(join(ROOT, "sessions", lp.session_id, "transcript.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+    check(tl.some((r) => r.type === "tool_execution_end" && r.toolName === "wsp_check" && r.isError === false && JSON.stringify(r.result).includes('"kind":"screen"')), "loop: wsp_check(kind='screen') scored by eval_screen");
+    const lcfg = JSON.parse(readFileSync(join(ROOT, "sessions", lp.session_id, "config.json"), "utf8"));
+    check(lcfg.task === "loop" && lcfg.scope === "S2" && tl.some((r) => r.type === "orchestrator" && r.event === "spawn" && r.env_keys.includes("WSP_TASK")), "loop: session config task=loop, scope S2, WSP_TASK passed to the editor child (kernel = src/guard/loop_kernel.py, see tests/test_loop_kernel.py)");
+    assert.throws(() => startSession({ editor_model: "wsp-stub/loop-cycle", brief_text: "x", scope: "S1", task: "loop", check_budget: 1, usd_cap: 1, session_id: "selftest_loop_bad", stub: true }), /S2/);
+    check(true, "loop: scope S1 refused for the loop task");
+
     const ledger = readFileSync(ledgerPath, "utf8").trim().split("\n");
     check(ledger[0] === "timestamp,session_id,model,input_tokens,cached_tokens,output_tokens,usd,cumulative_usd", "ledger: header intact");
-    check(ledger.length - 1 === a.status.turns + b.status.turns + c.status.turns, "ledger: one row per model response");
+    check(ledger.length - 1 === a.status.turns + b.status.turns + c.status.turns + lp.turns, "ledger: one row per model response");
     check(requests.length > 0 && requests.every((r) => JSON.stringify(r.tools) === JSON.stringify(["wsp_check", "wsp_python", "wsp_submit"])), "mock: every request exposed exactly the three wsp_* tools");
     const req = requests.find((r) => r.scenario === "full-cycle");
     check(req && req.callsSoFar.length >= 0, "mock: requests logged");
     // the real ledger must be untouched
     const real = readFileSync(join(ROOT, "LEDGER.csv"), "utf8").trim().split("\n");
     check(real.every((l) => !l.includes("selftest_")), "real LEDGER.csv untouched by the self-test");
+    rmSync(join(ROOT, "sessions", "selftest_loop_bad"), { recursive: true, force: true });
 
-    const report = { passed: failures.length === 0, failures, sessions: { full_cycle: a, budget: b, money: c }, n_mock_requests: requests.length, ledger_rows: ledger.length - 1 };
+    const report = { passed: failures.length === 0, failures, sessions: { full_cycle: a, budget: b, money: c, loop: lp }, n_mock_requests: requests.length, ledger_rows: ledger.length - 1 };
     writeFileSync(join(OUT, "report.json"), JSON.stringify(report, null, 2));
     console.log(failures.length === 0 ? "SELFTEST PASSED" : `SELFTEST FAILED: ${failures.length}`);
     process.exitCode = failures.length === 0 ? 0 : 1;
