@@ -23,8 +23,8 @@ BUDGETS = (8192, 12288, 16384)
 P7_ARM_RUNS = {  # the default E* (P7' arm E1 beta = 1 top-64): its DEV-EDIT points exist
     "p7_screen_E1_b1_top64_greedy": {"none": "p7_dev_edit_E1_b1_top64", 8192: "p7_dev_edit_E1_b1_top64_a1b8192"},
 }
-A0_RUNS = {"dev_edit": {"none": "lfm2_a0_dev_edit_ctx32k", "8192": "p7_dev_edit_A1b8192_only", "12288": "p8_front_A0_b12288", "16384": "p8_front_A0_b16384"},
-           "dev_val": {"none": "lfm2_a0_dev_val_ctx32k", "8192": "lfm2_a1b8192_dev_val_ctx32k"}}
+A0_RUNS = {"dev_edit": {"none": "lfm2_a0_dev_edit_ctx32k", 8192: "p7_dev_edit_A1b8192_only", 12288: "p8_front_A0_b12288", 16384: "p8_front_A0_b16384"},
+           "dev_val": {"none": "lfm2_a0_dev_val_ctx32k", 8192: "lfm2_a1b8192_dev_val_ctx32k"}}
 
 
 def point(run_id: str, qids: list[str] | None, base_rows: dict, base_ev: dict) -> dict | None:
