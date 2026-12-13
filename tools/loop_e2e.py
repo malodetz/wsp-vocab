@@ -60,7 +60,7 @@ def main() -> None:
             "W = weights('model.layers.18.conv.out_proj.weight')\n"
             "n_in = W.shape[1]\n"
             "idx = [c + r * n_in for c in (0, 1) for r in range(W.shape[0])]\n"
-            "vals = (0.999 * W[:, :2].T.reshape(-1)).astype(np.float32)\n"
+            "vals = np.zeros(len(idx), dtype=np.float32)\n"  # zero two columns: visible after the bf16 cast (0.999 x is not)
             "p = write_patch('p1', edits=[{'tensor': 'model.layers.18.conv.out_proj.weight', 'indices': idx, 'values': vals.tolist()}])\n"
             "print(p)\n")
     m = rpc("exec", code=code)
