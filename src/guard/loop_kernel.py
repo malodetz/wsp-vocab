@@ -110,7 +110,8 @@ class LoopKernel:
     def _screen_info(self) -> dict:
         ss = json.loads((ROOT / "runs/p8/editor_screen.json").read_text())
         ref = json.loads((ROOT / "runs/p8/editor_screen_ref.json").read_text())
-        return {"file": "runs/p8/editor_screen.json", "n_loopers": len(ss["loopers"]), "n_clean": len(ss["nonloopers"]), "cap": ss.get("cap"), "reference_A0": ref}
+        ref = {k: v for k, v in ref.items() if k not in ("per_problem",)}  # compact: the per-problem rows of the reference would flood the editor's 8,000-char stdout window
+        return {"file": "runs/p8/editor_screen.json", "qids": {"loopers": ss["loopers"], "clean": ss["nonloopers"]}, "n_loopers": len(ss["loopers"]), "n_clean": len(ss["nonloopers"]), "cap": ss.get("cap"), "reference_A0": ref}
 
     def _select_answers(self) -> dict:
         if self._select is None:
