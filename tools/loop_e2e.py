@@ -3,7 +3,7 @@ same bubblewrap sandbox the editor uses, exactly as ext/wsp-editor/editor.ts doe
 
   .venv/bin/python tools/loop_e2e.py --session e2e_<id> [--screen]        (--screen: also run tools/loop_screen.sh = GPU, ~15 min)
 
-Steps: ready -> exec (print(describe_namespace()); write a small patch: 2 columns of layers.18.conv.out_proj scaled by 0.999)
+Steps: ready -> exec (print(describe_namespace()); write a small patch: 2 columns of layers.18.conv.out_proj set to 0)
 -> check(kind='screen') -> [tools/loop_screen.sh] -> eval_screen -> submit -> shutdown. Prints one JSON line per step.
 The session directory is sessions/<id> (no LEDGER entry: no model was called). Exits 0 iff every step succeeded.
 """
