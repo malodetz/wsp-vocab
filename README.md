@@ -43,7 +43,11 @@ decisions, DEV-VAL (151) seen once per frozen arm, TEST never. Rules are pre-reg
   converts into target forwards at only ≈ 30 % of its token saving (35 % of tokens → 10.8 % of DSpark rounds at block 9), and the
   training-free row constructions that survive the harmlessness gates cover 1 % of tokens. The negative result is about linear rows in
   d = 2,048, not about merged tokens as such.
-- **Editor sessions** (P8′ Step 4): see `REPORT.md` §19.4.
+- **LLM editor sessions do not beat the closed-form edit** (P8′ Step 4). Three sandboxed GPT-6.2 Astra Pro sessions wrote their own loop edits
+  (rank-1 removals on late layers, attention-feedback attenuation, a loop-conditioned MLP gate; USD 10.10). On the 48-problem check they
+  look strong (−15 to −20 % forwards / solve), but the best one on DEV-EDIT at B = 12,288 is 0.647 at 2,661 — above the original model
+  with the same budget (0.620 at 2,710), below the closed-form edit (0.687 at 2,444) — and neutral on the full screen. A 48-problem check
+  cannot rank edits.
 - **Transfer to DeepSeek-V4-Flash** (no production change is made): first measure, in the production logs, the share of requests hitting
   `max_tokens` and their loop share with the detector of `src/eval/loops.py`; apply a thinking budget before any weight edit, and value a
   loop-breaking edit there only if it raises the pass rate at a small forward cost (`REPORT.md` §18.8, §19.5).

@@ -1,0 +1,88 @@
+{
+ "run": "p8_front_ed_ed-loop-1_b12288",
+ "B": 12288,
+ "editor_point": {
+  "run": "p8_front_ed_ed-loop-1_b12288",
+  "n": 150,
+  "pass": 91,
+  "pass@1": 0.6066666666666667,
+  "forwards_total": 251758,
+  "forwards_per_solve": 2766.5714285714284,
+  "tokens_total": 1141211,
+  "tau_pooled": 4.532968167843723,
+  "truncated": 7,
+  "forced_continuations": 48,
+  "retractions": 0,
+  "vs_A0_none": {
+   "delta_pp": -1.3333333333333308,
+   "ci95": [
+    -6.666666666666665,
+    4.0000000000000036
+   ],
+   "fixed": 7,
+   "broken": 9,
+   "mcnemar_p": 0.803619384765625
+  },
+  "decode_tok_per_s": 1074.58,
+  "engine_wall_s": 1062.0,
+  "cross_check_ok": true
+ },
+ "E_star_point": {
+  "run": "p8_front_E1_b0p5_top64_b12288",
+  "n": 150,
+  "pass": 103,
+  "pass@1": 0.6866666666666666,
+  "forwards_total": 251752,
+  "forwards_per_solve": 2444.1941747572814,
+  "tokens_total": 1129640,
+  "tau_pooled": 4.487114302964822,
+  "truncated": 7,
+  "forced_continuations": 43,
+  "retractions": 0,
+  "vs_A0_none": {
+   "delta_pp": 6.666666666666665,
+   "ci95": [
+    0.666666666666671,
+    12.666666666666671
+   ],
+   "fixed": 16,
+   "broken": 6,
+   "mcnemar_p": 0.052478790283203125
+  },
+  "decode_tok_per_s": 1085.75,
+  "engine_wall_s": 1040.4,
+  "cross_check_ok": true
+ },
+ "A0_point": {
+  "run": "p8_front_A0_b12288",
+  "n": 150,
+  "pass": 93,
+  "pass@1": 0.62,
+  "forwards_total": 252071,
+  "forwards_per_solve": 2710.440860215054,
+  "tokens_total": 1167860,
+  "tau_pooled": 4.633059733170416,
+  "truncated": 11,
+  "forced_continuations": 52,
+  "retractions": 0,
+  "vs_A0_none": {
+   "delta_pp": 0.0,
+   "ci95": [
+    -4.0000000000000036,
+    4.0000000000000036
+   ],
+   "fixed": 5,
+   "broken": 5,
+   "mcnemar_p": 1.0
+  },
+  "decode_tok_per_s": 1116.58,
+  "engine_wall_s": 1045.9,
+  "cross_check_ok": true
+ },
+ "pass_ok": false,
+ "forwards_ok": false,
+ "accepted": false,
+ "pass_delta_vs_E_star": -12,
+ "fps_ratio_vs_E_star": 1.1318951076569685,
+ "rule": "D57: pass >= pass(E*+B*) - 2 AND forwards/solve < forwards/solve(E*+B*)"
+}
