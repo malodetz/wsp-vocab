@@ -1,0 +1,105 @@
+{
+ "b_star": 12288,
+ "runs": {
+  "a0": "p8_front_A0_b12288_dev_val",
+  "e": "p8_front_E1_b0p5_top64_b12288_dev_val",
+  "a0none": "lfm2_a0_dev_val_ctx32k",
+  "a1b": "lfm2_a1b8192_dev_val_ctx32k"
+ },
+ "points": {
+  "a0": {
+   "run": "p8_front_A0_b12288_dev_val",
+   "n": 151,
+   "pass": 86,
+   "pass@1": 0.5695364238410596,
+   "forwards_total": 286593,
+   "forwards_per_solve": 3332.4767441860463,
+   "tokens_total": 1302926,
+   "tau_pooled": 4.546258980505455,
+   "truncated": 13,
+   "forced_continuations": 66,
+   "retractions": 0,
+   "decode_tok_per_s": 1083.99,
+   "engine_wall_s": 1202.0,
+   "cross_check_ok": true
+  },
+  "e": {
+   "run": "p8_front_E1_b0p5_top64_b12288_dev_val",
+   "n": 151,
+   "pass": 90,
+   "pass@1": 0.5960264900662252,
+   "forwards_total": 282300,
+   "forwards_per_solve": 3136.6666666666665,
+   "tokens_total": 1253453,
+   "tau_pooled": 4.4401452355650015,
+   "truncated": 9,
+   "forced_continuations": 59,
+   "retractions": 0,
+   "decode_tok_per_s": 1070.47,
+   "engine_wall_s": 1170.9,
+   "cross_check_ok": true
+  },
+  "a0none": {
+   "run": "lfm2_a0_dev_val_ctx32k",
+   "n": 151,
+   "pass": 88,
+   "pass@1": 0.5827814569536424,
+   "forwards_total": 411733,
+   "forwards_per_solve": 4678.784090909091,
+   "tokens_total": 2133163,
+   "tau_pooled": 5.180937646484494,
+   "truncated": 35,
+   "forced_continuations": 0,
+   "retractions": 24,
+   "decode_tok_per_s": 1194.63,
+   "engine_wall_s": 1785.6,
+   "cross_check_ok": false
+  },
+  "a1b": {
+   "run": "lfm2_a1b8192_dev_val_ctx32k",
+   "n": 151,
+   "pass": 91,
+   "pass@1": 0.6026490066225165,
+   "forwards_total": 232253,
+   "forwards_per_solve": 2552.230769230769,
+   "tokens_total": 1013619,
+   "tau_pooled": 4.364288082392908,
+   "truncated": 15,
+   "forced_continuations": 79,
+   "retractions": 0,
+   "decode_tok_per_s": 217.19,
+   "engine_wall_s": 4667.0,
+   "cross_check_ok": false
+  }
+ },
+ "a": {
+  "sign_ok": true,
+  "margin_dev_edit_pp": 6.666666666666665,
+  "margin_dev_val_pp": 2.6490066225165587,
+  "half_margin_ok": false,
+  "fps_ok": true,
+  "fps_e": 3136.6666666666665,
+  "fps_a0": 3332.4767441860463,
+  "ok": false
+ },
+ "b": {
+  "dominates": {
+   "dev_edit_held": true,
+   "margin_dev_edit_pp": 7.333333333333336,
+   "margin_dev_val_pp": -0.6622516556291314,
+   "half_margin_ok": false,
+   "fps_ok": false,
+   "ok": false
+  },
+  "a0_match": {
+   "dev_edit_held": false,
+   "margin_dev_edit_pp": 6.666666666666665,
+   "margin_dev_val_pp": 1.324503311258285,
+   "half_margin_ok": false,
+   "fps_ok": false,
+   "ok": false
+  },
+  "ok": false
+ },
+ "confirmed": false
+}

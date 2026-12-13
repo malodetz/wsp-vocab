@@ -143,7 +143,8 @@ def main() -> None:
         E = fe["points"].get("E*", {}); A = fe["points"].get("A0", {})
         # D57 clarification (ii): B* when D52 fails = lowest forwards per solve among E*+B with pass >= A0+B - 2; else highest E*+B pass
         cand = [(E[k]["forwards_per_solve"], k) for k in E if k != "None" and E[k]["forwards_per_solve"] and k in A and E[k]["pass"] >= A[k]["pass"] - 2]
-        b = min(oks) if oks else (min(cand)[1] if cand else max((E[k]["pass"], k) for k in E if k != "None")[1])
+        # D58: among the budgets satisfying D52 (a), the one with the largest DEV-EDIT pass margin E*+B - A0+B (ties -> the smaller)
+        b = min([x for x in fe["d52"]["a"] if x["ok"]], key=lambda x: (-(x["pass_E"] - x["pass_A0"]), x["B"]))["B"] if oks else (min(cand)[1] if cand else max((E[k]["pass"], k) for k in E if k != "None")[1])
         b = int(b)
     text = build(b).replace("{{time_limit}}", str(a.time_limit))
     p = ROOT / a.out; p.parent.mkdir(parents=True, exist_ok=True); p.write_text(text)
