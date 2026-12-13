@@ -1,0 +1,5 @@
+[2026-12-13T15:22:29Z] === STEP3 start; B*=8192 E*=E1_b0p5_top64
+[2026-12-13T15:22:29Z] === dev_val A0 + 8192
+[2026-12-13T15:29:12Z] === STEP3 ABORTED (P69: unsmoked --part dev_val branch ran a DEV-EDIT A0+8192 under the id p8_front_A0_b8192; killed after 3 min, no output produced, no number seen; relaunched below)
+[2026-12-13T15:33:48Z] === STEP3 start; B*=12288 E*=E1_b0p5_top64
+[2026-12-13T15:33:48Z] === dev_val A0 + 12288

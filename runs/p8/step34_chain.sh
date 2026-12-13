@@ -1,16 +1,11 @@
 #!/bin/bash
-# P8': after Step 2 — Step 3 (only if D52 succeeds), then the Step 4 GPU tests: the model-free end-to-end smoke of the loop
-# harness with one real screen check, the brief (needs B*), and a cheap shakedown editor session (cap 1 USD, 1 check, 45 min).
+# P8': Step 3 (DEV-VAL once at B* = 12,288, D58), then the Step 4 GPU tests: the model-free end-to-end smoke of the loop harness
+# with one real screen check, the brief (needs B*), the cheap shakedown editor session (cap 1 USD, 1 check, 45 min), the pre-flight.
 cd "$(dirname "$0")/../.."
 O=runs/p8/step34_chain.out
-echo "[$(date -u +%FT%TZ)] === waiting for STEP2 DONE" >> $O
-while ! grep -q "STEP2 DONE" runs/p8/step2_all.out; do sleep 30; done
-if .venv/bin/python -c "import json,sys; sys.exit(0 if json.load(open('runs/p8/frontier_dev_edit.json'))['d52']['success'] else 1)"; then
-  echo "[$(date -u +%FT%TZ)] === D52 success -> Step 3 (DEV-VAL)" >> $O
-  bash runs/p8/step3_devval.sh >> $O 2>&1
-else
-  echo "[$(date -u +%FT%TZ)] === D52 not met -> no Step 3" >> $O
-fi
+echo "[$(date -u +%FT%TZ)] === Step 3 (DEV-VAL, B* by D58)" >> $O
+bash runs/p8/step3_devval.sh >> $O 2>&1
+echo "[$(date -u +%FT%TZ)] step3 exit=$?" >> $O
 mkdir -p runs/p8/editor
 .venv/bin/python src/model/loop_brief.py >> $O 2>&1
 echo "[$(date -u +%FT%TZ)] === e2e screen smoke (GPU)" >> $O
