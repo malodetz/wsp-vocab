@@ -1,6 +1,7 @@
 """Generation with SGLang — the T3 NFE engine (SPEC §8 amendment 2026-11-29, P0' steps 4/6).
 
   .venv/bin/python src/eval/sglang_run.py --run-id <id> --part dev_val|select|dev_edit [--max-new-tokens 12288] [--temperature 0] [--n 1] [--limit N] [--batch-1] [--sanity-20]
+                                        [--budget B --continuation-tokens 4096 --budget-mode batched|serial]   (thinking budget, D15; driver = src/eval/budget.py, P67)
   (talks to a running server, default http://127.0.0.1:30000 — start it with src/eval/sglang_server.sh; the client holds no GPU)
 
 * prompts: stock LCB messages rendered by the pinned tokenizer ( LiquidAI/LFM2.5-2.6B @7141b56; the template ends with
@@ -147,6 +148,7 @@ def main() -> None:
     ap.add_argument("--a1a", action="store_true", help="P1 A1a: concise prompt for a thinking model (system suffix, text + sha256 frozen in config.json)")
     ap.add_argument("--budget", type=int, default=0, help="P1 A1b: thinking budget B (pre-registered 4096 | 8192). Phase 1 generates with max_new_tokens=B; if '</think>' is missing, append '\\n</think>\\n\\n' and continue for up to --continuation-tokens")
     ap.add_argument("--continuation-tokens", type=int, default=4096)
+    ap.add_argument("--budget-mode", default="batched", choices=["batched", "serial"], help="P67: 'batched' sends both phases in chunks of --chunk requests per server call (the fix); 'serial' = the P1'/P7' one-request-per-call driver (control for P58)")
     ap.add_argument("--corpus", default=None, help="P2-lite: write samples to data/corpus_v2/<name>.jsonl + .manifest.json (gitignored)")
     ap.add_argument("--server-log", default=None, help="server log path, to count retractions/preemptions during the run")
     ap.add_argument("--patch", default=None, help="D20: tokens.json of a (replace-mode) token set; outputs are decoded client-side with the patched decoder (server must run with --skip-tokenizer-init)")
@@ -221,11 +223,13 @@ def main() -> None:
         "run_id": args.run_id, "arm": args.arm or args.run_id, "engine": "sglang", "server": args.url, "server_info": {k: server.get(k) for k in sa_keys} if isinstance(server, dict) else server, "server_memory_usage": mem_info, "max_total_num_tokens": server.get("max_total_num_tokens") if isinstance(server, dict) else None,
         "model": TARGET_REPO, "revision": TARGET_REV, "part": args.part or "sanity-20", "n_problems": len(prompts), "max_old_tokens": args.max_new_tokens,
         "decoding": "greedy (temperature 0)" if args.temperature == 0 else f"sampled T={args.temperature} top_p={args.top_p} n={args.n}", "reasoning": "always on (chat template ends with <think>)", "prompt": EVAL_PROMPT,
-        "prompt_ids": "chat template of the pinned tokenizer, sent as input_ids", "qids_file": args.qids_file, "sampling_params": sp, "n": args.n, "batch": 1 if args.batch_1 else f"batched requests in chunks of {args.chunk or 'all'} (server max_running_requests)", "seed": args.seed,
+        "prompt_ids": "chat template of the pinned tokenizer, sent as input_ids", "qids_file": args.qids_file, "sampling_params": sp, "n": args.n,
+        "batch": ((f"budget driver (P67, src/eval/budget.py): phase 1 and the forced continuations (phase 2) in chunks of {args.chunk or 'all'} requests per server call" if args.budget_mode == "batched" else "budget driver (P67): serial — one request per server call in both phases (the P1'/P7' behaviour)") if args.budget else (1 if args.batch_1 else f"batched requests in chunks of {args.chunk or 'all'} (server max_running_requests)")), "seed": args.seed,
         "server_random_seed": server.get("random_seed") if isinstance(server, dict) else None,
         "prompt_variant": {"name": "A1a-concise-thinking" if args.a1a else "stock LCB", "a1a_suffix": A1A_SUFFIX if args.a1a else None, "a1a_suffix_sha256": hashlib.sha256(A1A_SUFFIX.encode()).hexdigest() if args.a1a else None,
                            "first_prompt_sha256": hashlib.sha256(tok.decode(prompts[0]["prompt_token_ids"]).encode()).hexdigest()},
-        "max_new_tokens_rule": "auto = context - prompt - 64" if args.max_new_tokens == 0 else str(args.max_new_tokens), "context": args.context, "thinking_budget_B": args.budget or None, "continuation_tokens": args.continuation_tokens if args.budget else None,
+        "max_new_tokens_rule": (f"budget B = {args.budget} per request (phase 1); forced continuations <= {args.continuation_tokens}" if args.budget else ("auto = context - prompt - 64" if args.max_new_tokens == 0 else str(args.max_new_tokens))), "context": args.context,
+        "thinking_budget_B": args.budget or None, "continuation_tokens": args.continuation_tokens if args.budget else None, "budget_mode": args.budget_mode if args.budget else None,
         "code_version": git_commit(), "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "encoding_policy": "D20: prompts = ORIGINAL token ids (no merges); only model-generated text uses merged ids; output ids decoded client-side with the patched decoder (src/tok/patch.py), never by SGLang's detokenizer (patched servers run with --skip-tokenizer-init)",
         "patch": ({"file": args.patch, "sha256": hashlib.sha256((ROOT / args.patch).read_bytes()).hexdigest() if (ROOT / args.patch).exists() else None, "m": patch.m, "mode": patch.mode, "reservoir": list(patch.reservoir) if patch.reservoir else None, "disabled": sorted(patch.disabled)} if patch else None),
@@ -240,32 +244,16 @@ def main() -> None:
         recs = [({"question_id": r_["question_id"], "prompt_token_ids": r_["prompt_token_ids"]}, r_["response"], None) for r_ in raw]
         say(f"postprocess-only: {len(recs)} raw responses")
     elif args.budget:
-        assert args.batch_1 or args.chunk, "budget forcing runs per request (batch-1 or chunked)"
-        n_forced = 0
-        for i, p in enumerate(prompts):
-            for s in range(args.n):
-                t1 = time.time()
-                r1 = post(f"{args.url}/generate", {"input_ids": p["prompt_token_ids"], "sampling_params": {**sp, "max_new_tokens": args.budget}})
-                txt1, mi1 = r1["text"], r1["meta_info"]
-                phases = [{"phase": "think", "completion_tokens": mi1["completion_tokens"], "spec_verify_ct": mi1.get("spec_verify_ct"), "finish": mi1["finish_reason"]["type"]}]
-                if THINK_END not in txt1 and mi1["finish_reason"]["type"] == "length":
-                    # forcing: append the closing tag and let the model write the answer
-                    out_ids = tok.encode(txt1, add_special_tokens=False)
-                    close_ids = tok.encode("\n" + THINK_END + "\n\n", add_special_tokens=False)
-                    cont_prompt = p["prompt_token_ids"] + out_ids + close_ids
-                    r2 = post(f"{args.url}/generate", {"input_ids": cont_prompt, "sampling_params": {**sp, "max_new_tokens": args.continuation_tokens}})
-                    mi2 = r2["meta_info"]
-                    phases.append({"phase": "continuation", "completion_tokens": mi2["completion_tokens"], "spec_verify_ct": mi2.get("spec_verify_ct"), "finish": mi2["finish_reason"]["type"],
-                                   "continuation_prefill_tokens": int(mi2["prompt_tokens"]), "continuation_prefill_forwards": 1})
-                    n_forced += 1
-                    r = {"text": txt1 + "\n" + THINK_END + "\n\n" + r2["text"], "meta_info": {"completion_tokens": mi1["completion_tokens"] + mi2["completion_tokens"], "prompt_tokens": mi1["prompt_tokens"],
-                          "finish_reason": mi2["finish_reason"], "spec_verify_ct": (mi1.get("spec_verify_ct") or 0) + (mi2.get("spec_verify_ct") or 0), "num_retractions": (mi1.get("num_retractions") or 0) + (mi2.get("num_retractions") or 0),
-                          "spec_accept_rate": None, "reasoning_tokens": None, "e2e_latency": (mi1.get("e2e_latency") or 0) + (mi2.get("e2e_latency") or 0), "_phases": phases}}
-                else:
-                    r = {**r1, "meta_info": {**mi1, "_phases": phases}}
-                recs.append((p, r, time.time() - t1))
-                if (i + 1) % 10 == 0:
-                    say(f"{i + 1}/{len(prompts)} done (forced continuations so far: {n_forced})")
+        # P67: the D15 budget driver lives in src/eval/budget.py (both phases chunked; forced responses keep their output ids)
+        from src.eval.budget import run_budget
+
+        gen = lambda payload: post(f"{args.url}/generate", payload)  # noqa: E731
+        res = run_budget(prompts, gen, lambda text: tok.encode(text, add_special_tokens=False), budget=args.budget, cont_tokens=args.continuation_tokens, sp=sp, chunk=args.chunk,
+                         mode=args.budget_mode, n=args.n, say=say)
+        recs, n_forced, budget_stats = res["recs"], res["n_forced"], res["stats"]
+        budget_stats = {**budget_stats, "n_forced": n_forced, "n_requests": len(recs), "mode": args.budget_mode, "budget": args.budget, "continuation_tokens": args.continuation_tokens}
+        (rdir / "budget_stats.json").write_text(json.dumps(budget_stats, indent=1))
+        say(f"budget driver: forced continuations {n_forced}/{len(prompts)}; {json.dumps({k: (round(v, 1) if isinstance(v, float) else v) for k, v in budget_stats.items()})}")
     elif args.batch_1:
         for i, p in enumerate(prompts):
             for s in range(args.n):
@@ -363,6 +351,15 @@ def postprocess(recs, args, rdir, cfg, tok, patch, ptok, t_gen, say, spec_alg=No
     # +11,616 — loops of '2' / ' code' / ',' / ' and' re-encode into longer merges). It is reported as canonical_reencode_gap.
     xc = [cross_check_row(r) for r in rows[:5]]
     xc_all_ok = cross_check_ok([cross_check_row(r) for r in rows])
+    budget_xc = None
+    if args.budget:  # P67: budget rows are checked on the ids of both phases and on the engine's per-phase round record
+        from src.eval.budget import budget_cross_check
+
+        xb = [budget_cross_check(r) for r in rows]
+        budget_xc = {"rule": "P67: per request completion_tokens == len(gen_ids) [+ 1 per phase that ended at EOS]; per phase sum(spec_correct_drafts_histogram) == spec_verify_ct; the injected closing tag of a forced request is prompt of phase 2, not a committed token (it is in the text, not in gen_ids)",
+                     "n_rows": len(xb), "n_forced_rows": sum(1 for r in rows if len(r["nfe"].get("phases") or []) > 1), "ids_ok_all": all(x["ids_ok"] for x in xb), "hist_ok_all": all(x["hist_ok"] for x in xb),
+                     "completion_minus_gen_ids_hist": {str(k): sum(1 for x in xb if x["completion_minus_gen_ids"] == k) for k in sorted({x["completion_minus_gen_ids"] for x in xb}, key=str)}, "first5": xb[:5]}
+        xc_all_ok = xc_all_ok and budget_xc["ids_ok_all"] and budget_xc["hist_ok_all"]
     metrics = {
         "n": len(rows), "label": None, "out_tokens_mean": statistics.mean(steps), "out_tokens_median": statistics.median(steps), "out_tokens_max": max(steps), "out_tokens_total": tot_tok,
         "out_tokens_T0_total": sum(r["out_tokens_T0"] for r in rows), "in_tokens_total": sum(r["in_tokens"] for r in rows),
@@ -382,6 +379,8 @@ def postprocess(recs, args, rdir, cfg, tok, patch, ptok, t_gen, say, spec_alg=No
             "cross_check_first5": xc, "cross_check_ok": xc_all_ok, "cross_check_rule": "P5' step 0c (patch-aware): completion_tokens == len(output_ids) [+1 at EOS] for every request and spec_verify_ct <= completion_tokens; the text-level completion_minus_text_tokens is informational (canonical BPE re-encoding of the decoded text, see canonical_reencode_gap)", "completion_tokens_include_eos": True,
         },
     }
+    if budget_xc is not None:
+        metrics["nfe"]["cross_check_budget"] = budget_xc
     metrics["retractions_total"] = sum(int(r["nfe"]["num_retractions"] or 0) for r in rows)
     metrics["bytes_per_fwd_mean"] = round(statistics.mean(r["bytes_per_fwd"] for r in rows), 3)
     metrics["bytes_per_fwd_pooled"] = round(sum(r["bytes"] for r in rows) / max(sum(r["nfe"]["nfe_tgt"] for r in rows), 1), 3)

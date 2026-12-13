@@ -1,0 +1,194 @@
+[2026-12-13T11:36:50Z] === step0 start
+[2026-12-13T11:36:50Z] attempt p8_step0: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85
+[2026-12-13T11:37:31Z] READY after 41 s
+READY http://127.0.0.1:30000
+[2026-12-13T11:38:28Z] smoke3 cross_check_ok=yes
+[2026-12-13T11:38:28Z] === b20 batched
+[2026-12-13T11:40:41Z] === b20 serial
+[2026-12-13T11:49:27Z] generation done; stopping server
+[2026-12-13T11:49:36Z] stopped p8_step0 (jobwrap pid 332, server pgid 344)
+STOPPED
+[2026-12-13T11:49:36Z] === evaluate p8_step0_smoke3
+{
+ "n_common": 3,
+ "new_totals": {
+  "pass": 1,
+  "forced": 2,
+  "tokens": 21547,
+  "forwards": 4945,
+  "tau_pooled": 4.3573306370070775,
+  "truncated": 0,
+  "decode_tok_per_s": 409.3,
+  "engine_wall_s": 52.6
+ },
+ "old_totals": {
+  "pass": 1,
+  "forced": 2,
+  "tokens": 20455,
+  "forwards": 4680,
+  "tau_pooled": 4.370726495726496,
+  "truncated": 0,
+  "decode_tok_per_s": 220.64,
+  "engine_wall_s": 4177.8
+ },
+ "pass": {
+  "both_pass": 1,
+  "both_fail": 2,
+  "fixed": 0,
+  "broken": 0,
+  "n_graded": 3
+ },
+ "forced_agreement": {
+  "both": 2,
+  "new_only": [],
+  "old_only": []
+ },
+ "text": {
+  "n_identical": 0,
+  "n_different": 3,
+  "first_div_chars_median": 833,
+  "first_div_chars_min": 460,
+  "n_identical_among_both_unforced": 0,
+  "n_both_unforced": 1
+ },
+ "cross_check": {
+  "new_ok": true,
+  "old_ok": false,
+  "new_budget": {
+   "n_rows": 3,
+   "n_forced_rows": 2,
+   "ids_ok_all": true,
+   "hist_ok_all": true,
+   "completion_minus_gen_ids_hist": {
+    "0": 3
+   }
+  },
+  "new_retractions": 0,
+  "old_retractions": 0
+ }
+}
+[2026-12-13T11:50:45Z] === evaluate p8_step0_b20_batched
+{
+ "n_common": 20,
+ "new_totals": {
+  "pass": 11,
+  "forced": 7,
+  "tokens": 120092,
+  "forwards": 27564,
+  "tau_pooled": 4.356842258017704,
+  "truncated": 2,
+  "decode_tok_per_s": 920.21,
+  "engine_wall_s": 130.5
+ },
+ "old_totals": {
+  "pass": 11,
+  "forced": 9,
+  "tokens": 114803,
+  "forwards": 26426,
+  "tau_pooled": 4.344319987890714,
+  "truncated": 1,
+  "decode_tok_per_s": 220.64,
+  "engine_wall_s": 4177.8
+ },
+ "pass": {
+  "both_pass": 10,
+  "both_fail": 8,
+  "fixed": 1,
+  "broken": 1,
+  "n_graded": 20
+ },
+ "forced_agreement": {
+  "both": 6,
+  "new_only": [
+   "3311"
+  ],
+  "old_only": [
+   "abc338_e",
+   "3265",
+   "abc339_d"
+  ]
+ },
+ "text": {
+  "n_identical": 1,
+  "n_different": 19,
+  "first_div_chars_median": 394,
+  "first_div_chars_min": 7,
+  "n_identical_among_both_unforced": 1,
+  "n_both_unforced": 10
+ },
+ "cross_check": {
+  "new_ok": true,
+  "old_ok": false,
+  "new_budget": {
+   "n_rows": 20,
+   "n_forced_rows": 7,
+   "ids_ok_all": true,
+   "hist_ok_all": true,
+   "completion_minus_gen_ids_hist": {
+    "0": 20
+   }
+  },
+  "new_retractions": 0,
+  "old_retractions": 0
+ }
+}
+[2026-12-13T11:52:04Z] === evaluate p8_step0_b20_serial
+{
+ "n_common": 20,
+ "new_totals": {
+  "pass": 12,
+  "forced": 9,
+  "tokens": 114803,
+  "forwards": 26426,
+  "tau_pooled": 4.344319987890714,
+  "truncated": 1,
+  "decode_tok_per_s": 219.03,
+  "engine_wall_s": 524.1
+ },
+ "old_totals": {
+  "pass": 11,
+  "forced": 9,
+  "tokens": 114803,
+  "forwards": 26426,
+  "tau_pooled": 4.344319987890714,
+  "truncated": 1,
+  "decode_tok_per_s": 220.64,
+  "engine_wall_s": 4177.8
+ },
+ "pass": {
+  "both_pass": 11,
+  "both_fail": 8,
+  "fixed": 1,
+  "broken": 0,
+  "n_graded": 20
+ },
+ "forced_agreement": {
+  "both": 9,
+  "new_only": [],
+  "old_only": []
+ },
+ "text": {
+  "n_identical": 20,
+  "n_different": 0,
+  "first_div_chars_median": null,
+  "first_div_chars_min": null,
+  "n_identical_among_both_unforced": 11,
+  "n_both_unforced": 11
+ },
+ "cross_check": {
+  "new_ok": true,
+  "old_ok": false,
+  "new_budget": {
+   "n_rows": 20,
+   "n_forced_rows": 9,
+   "ids_ok_all": true,
+   "hist_ok_all": true,
+   "completion_minus_gen_ids_hist": {
+    "0": 20
+   }
+  },
+  "new_retractions": 0,
+  "old_retractions": 0
+ }
+}
+[2026-12-13T11:53:22Z] STEP0 DONE

@@ -1,0 +1,902 @@
+[
+ {
+  "question_id": "3261",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def minOrAfterOperations(self, nums: List[int], k: int) -> int:\n        # Compute the initial OR of all elements\n        current_or = 0\n        for num in nums:\n            current_or |= num\n        \n        # Iterate from the highest bit to the lowest\n        for b in reversed(range(31)):  # since nums[i] < 2^30\n            mask = 1 << b\n            # Count how many numbers have this bit set\n            m = 0\n            for num in nums:\n                if num & mask:\n                    m += 1\n            n = len(nums) - m\n            \n            # If we can eliminate this bit (m <= n) and have enough k\n            if m <= n and k >= m:\n                current_or &= ~mask  # Turn off this bit\n                k -= m\n        \n        return current_or"
+  ]
+ },
+ {
+  "question_id": "3279",
+  "code_list": [
+   "class Solution:\n    def flowerGame(self, n: int, m: int) -> int:\n        count_odd_x = (n + 1) // 2\n        count_even_x = n // 2\n        count_odd_y = (m + 1) // 2\n        count_even_y = m // 2\n        return count_even_x * count_odd_y + count_odd_x * count_even_y"
+  ]
+ },
+ {
+  "question_id": "3299",
+  "code_list": [
+   "from collections import defaultdict\nfrom typing import List\n\nclass Solution:\n    def maximumLength(self, nums: List[int]) -> int:\n        freq = defaultdict(int)\n        max_num = 0\n        for num in nums:\n            freq[num] += 1\n            if num > max_num:\n                max_num = num\n        \n        max_len = 0\n        \n        for x in freq:\n            current_len = 0\n            exponent = 1\n            while True:\n                current_val = x ** exponent\n                if current_val > max_num:\n                    break\n                if current_val in freq:\n                    current_len += 1\n                exponent *= 2\n            if current_len > max_len:\n                max_len = current_len\n        \n        return max_len"
+  ]
+ },
+ {
+  "question_id": "3312",
+  "code_list": [
+   "class Solution:\n    def countKeyChanges(self, s: str) -> int:\n        count = 0\n        for i in range(1, len(s)):\n            if s[i].lower() != s[i-1].lower():\n                count += 1\n        return count"
+  ]
+ },
+ {
+  "question_id": "abc338_a",
+  "code_list": [
+   "s = input().strip()\nif not s[0].isupper():\n    print(\"No\")\nelse:\n    if all(c.islower() for c in s[1:]):\n        print(\"Yes\")\n    else:\n        print(\"No\")"
+  ]
+ },
+ {
+  "question_id": "abc338_b",
+  "code_list": [
+   "from collections import Counter\nimport sys\n\ns = sys.stdin.readline().strip()\ncount = Counter(s)\nmax_freq = max(count.values())\ncandidates = [char for char, freq in count.items() if freq == max_freq]\nprint(min(candidates))"
+  ]
+ },
+ {
+  "question_id": "abc338_c",
+  "code_list": [
+   "n = int(input())\nQ = list(map(int, input().split()))\nA = list(map(int, input().split()))\nB = list(map(int, input().split()))\n\n# Calculate x_max as the minimum of Q[i] // A[i] for A[i] > 0\nx_candidates = []\nfor i in range(n):\n    if A[i] > 0:\n        x_candidates.append(Q[i] // A[i])\nx_max = min(x_candidates) if x_candidates else 0\n\nmax_total = 0\n\nfor x in range(x_max + 1):\n    y_candidates = []\n    for i in range(n):\n        if B[i] > 0:\n            numerator = Q[i] - x * A[i]\n            y_i = numerator // B[i]\n            y_candidates.append(y_i)\n    if y_candidates:\n        y = min(y_candidates)\n        current_total = x + y\n        if current_total > max_total:\n            max_total = current_total\n\nprint(max_total)"
+  ]
+ },
+ {
+  "question_id": "abc338_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_e",
+  "code_list": [
+   "n = int(input())\nchords = []\nfor _ in range(n):\n    a, b = map(int, input().split())\n    # Determine the correct order based on clockwise distance\n    # Compute the clockwise distance from a to b\n    # If the distance is less than n, then (a, b) is the correct order\n    # Otherwise, swap them\n    if (b - a) % (2 * n) < n:\n        x, y = a, b\n    else:\n        x, y = b, a\n    chords.append((x, y))\n\n# Check all pairs of chords for intersection\nfound = False\nfor i in range(n):\n    x1, y1 = chords[i]\n    for j in range(i + 1, n):\n        x2, y2 = chords[j]\n        # Check if the intervals (x1, y1) and (x2, y2) are interleaved\n        if (x1 < x2 < y1 < y2) or (x2 < x1 < y2 < y1):\n            found = True\n            break\n    if found:\n        break\n\nprint(\"Yes\" if found else \"No\")"
+  ]
+ },
+ {
+  "question_id": "abc338_f",
+  "code_list": [
+   "import sys\n\ndef main():\n    INF = float('inf')\n    N, M = map(int, sys.stdin.readline().split())\n    \n    # Initialize distance matrix\n    dist = [[INF] * (N + 1) for _ in range(N + 1)]\n    for i in range(1, N + 1):\n        dist[i][i] = 0\n    \n    for _ in range(M):\n        u, v, w = map(int, sys.stdin.readline().split())\n        if dist[u][v] > w:\n            dist[u][v] = w\n    \n    # Floyd-Warshall algorithm to compute all-pairs shortest paths\n    for k in range(1, N + 1):\n        for i in range(1, N + 1):\n            for j in range(1, N + 1):\n                if dist[i][k] + dist[k][j] < dist[i][j]:\n                    dist[i][j] = dist[i][k] + dist[k][j]\n    \n    # Initialize DP table\n    dp = [[INF] * (N + 1) for _ in range(1 << N)]\n    for u in range(1, N + 1):\n        mask = 1 << (u - 1)\n        dp[mask][u] = 0\n    \n    # Process each mask in order of increasing number of bits\n    for mask in range(1 << N):\n        for u in range(1, N + 1):\n            if not (mask & (1 << (u - 1))):\n                continue\n            current_cost = dp[mask][u]\n            if current_cost == INF:\n                continue\n            # Try to go to all nodes not in the current mask\n            for v in range(1, N + 1):\n                if mask & (1 << (v - 1)):\n                    continue  # v is already visited\n                if dist[u][v] == INF:\n                    continue  # no path from u to v\n                new_mask = mask | (1 << (v - 1))\n                new_cost = current_cost + dist[u][v]\n                if new_cost < dp[new_mask][v]:\n                    dp[new_mask][v] = new_cost\n    \n    full_mask = (1 << N) - 1\n    min_total = min(dp[full_mask][u] for u in range(1, N + 1))\n    \n    if min_total == INF:\n        print(\"No\")\n    else:\n        print(min_total)\n\nif __name__ == \"__main__\":\n    main()"
+  ]
+ },
+ {
+  "question_id": "3265",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def maximumSubarraySum(self, nums: List[int], k: int) -> int:\n        prefix = 0\n        min_prefix = {}\n        max_sum = 0\n        \n        for num in nums:\n            prefix += num\n            # Check for possible targets\n            current_max = 0\n            target1 = num - k\n            if target1 in min_prefix:\n                current_max = max(current_max, prefix - min_prefix[target1])\n            target2 = num + k\n            if target2 in min_prefix:\n                current_max = max(current_max, prefix - min_prefix[target2])\n            \n            if current_max > max_sum:\n                max_sum = current_max\n            \n            # Update the min_prefix for the current number\n            if num not in min_prefix or prefix < min_prefix[num]:\n                min_prefix[num] = prefix\n        \n        return max_sum"
+  ]
+ },
+ {
+  "question_id": "3297",
+  "code_list": [
+   "import math\n\nclass Solution:\n    def minimumTimeToInitialState(self, word: str, k: int) -> int:\n        n = len(word)\n        if n == 0:\n            return 0\n        gcd = math.gcd(n, k)\n        return n // gcd"
+  ]
+ },
+ {
+  "question_id": "3311",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def returnToBoundaryCount(self, nums: List[int]) -> int:\n        pos = 0\n        count = 0\n        for num in nums:\n            pos += num\n            if pos == 0:\n                count += 1\n        return count"
+  ]
+ },
+ {
+  "question_id": "abc339_a",
+  "code_list": [
+   "# Read the input string\ns = input().strip()\n\n# Split the string by '.' and take the last part\nresult = s.split('.')[-1]\n\n# Print the result\nprint(result)"
+  ]
+ },
+ {
+  "question_id": "abc339_b",
+  "code_list": [
+   "H, W, N = map(int, input().split())\n\ngrid = [['.' for _ in range(W)] for _ in range(H)]\nx, y = 0, 0\ndir = 0  # 0: up, 1: right, 2: down, 3: left\ndirections = [(-1, 0), (0, 1), (1, 0), (0, -1)]\n\nfor _ in range(N):\n    current = grid[x][y]\n    if current == '.':\n        grid[x][y] = '#'\n        dir = (dir + 1) % 4\n    else:\n        grid[x][y] = '.'\n        dir = (dir - 1) % 4\n    dx, dy = directions[dir]\n    x = (x + dx) % H\n    y = (y + dy) % W\n\nfor row in grid:\n    print(''.join(row))"
+  ]
+ },
+ {
+  "question_id": "abc339_c",
+  "code_list": [
+   "n = int(input())\na = list(map(int, input().split()))\n\nprefix = []\ncurrent = 0\nfor num in a:\n    current += num\n    prefix.append(current)\n\nmax_neg = max(-s for s in prefix)\nx = max(0, max_neg)\nsum_total = prefix[-1] if prefix else 0\n\nprint(x + sum_total)"
+  ]
+ },
+ {
+  "question_id": "abc339_d",
+  "code_list": [
+   "import sys\nfrom collections import deque\n\ndef main():\n    n = int(sys.stdin.readline())\n    grid = [sys.stdin.readline().strip() for _ in range(n)]\n    \n    # Find the two players' initial positions\n    players = []\n    for i in range(n):\n        for j in range(n):\n            if grid[i][j] == 'P':\n                players.append((i, j))\n    p1, p2 = players[0], players[1]\n    \n    # Directions: up, down, left, right\n    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]\n    \n    # BFS initialization\n    queue = deque()\n    initial_state = (p1, p2)\n    queue.append((p1, p2, 0))\n    visited = set()\n    visited.add(initial_state)\n    \n    while queue:\n        pos1, pos2, steps = queue.popleft()\n        \n        for dx, dy in directions:\n            # Calculate new positions for both players\n            new_pos1 = (pos1[0] + dx, pos1[1] + dy)\n            if 0 <= new_pos1[0] < n and 0 <= new_pos1[1] < n and grid[new_pos1[0]][new_pos1[1]] != '#':\n                new_pos1 = new_pos1\n            else:\n                new_pos1 = pos1\n            \n            new_pos2 = (pos2[0] + dx, pos2[1] + dy)\n            if 0 <= new_pos2[0] < n and 0 <= new_pos2[1] < n and grid[new_pos2[0]][new_pos2[1]] != '#':\n                new_pos2 = new_pos2\n            else:\n                new_pos2 = pos2\n            \n            # Check if they meet\n            if new_pos1 == new_pos2:\n                print(steps + 1)\n                return\n            \n            # Check if this state has been visited\n            state = (new_pos1, new_pos2)\n            if state not in visited:\n                visited.add(state)\n                queue.append((new_pos1, new_pos2, steps + 1))\n    \n    # If no meeting is found\n    print(-1)\n\nif __name__ == \"__main__\":\n    main()"
+  ]
+ },
+ {
+  "question_id": "3269",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def countMatchingSubarrays(self, nums: List[int], pattern: List[int]) -> int:\n        m = len(pattern)\n        n = len(nums)\n        count = 0\n        for i in range(n - m):\n            valid = True\n            for k in range(m):\n                if pattern[k] == 1:\n                    if nums[i + k + 1] <= nums[i + k]:\n                        valid = False\n                        break\n                elif pattern[k] == 0:\n                    if nums[i + k + 1] != nums[i + k]:\n                        valid = False\n                        break\n                elif pattern[k] == -1:\n                    if nums[i + k + 1] >= nums[i + k]:\n                        valid = False\n                        break\n            if valid:\n                count += 1\n        return count"
+  ]
+ },
+ {
+  "question_id": "3317",
+  "code_list": [
+   "from collections import Counter\n\nclass Solution:\n    def maxPalindromesAfterOperations(self, words: List[str]) -> int:\n        # For each word, check if it can be rearranged into a palindrome\n        # and collect those that can.\n        possible = []\n        for word in words:\n            cnt = Counter(word)\n            odd = sum(1 for v in cnt.values() if v % 2 != 0)\n            # For a word to be a palindrome, the number of odd counts must be <= 1\n            if odd <= 1:\n                possible.append(word)\n        \n        # The maximum number of palindromes is the number of such words\n        return len(possible)"
+  ]
+ },
+ {
+  "question_id": "abc340_a",
+  "code_list": [
+   "# Read the input values\nA, B, D = map(int, input().split())\n\n# Calculate the number of terms in the sequence\nn = (B - A) // D + 1\n\n# Generate the arithmetic sequence\nsequence = [A + i * D for i in range(n)]\n\n# Print the sequence as space-separated values\nprint(' '.join(map(str, sequence)))"
+  ]
+ },
+ {
+  "question_id": "abc340_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3298",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3308",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3309",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3320",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3329",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3292",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3324",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3331",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3347",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3313",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3334",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3351",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3356",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3306",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3327",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3337",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3345",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3353",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3354",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3360",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3367",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc345_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc345_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3328",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3349",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3363",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3376",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3316",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3344",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3355",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3371",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3374",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3381",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3346",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3372",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3387",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3361",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3364",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3373",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3375",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3379",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3382",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3408",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3362",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3388",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3394",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3397",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3398",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3406",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3384",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3395",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3396",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3402",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3383",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3403",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3411",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3412",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3414",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3416",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3429",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_e",
+  "code_list": [
+   ""
+  ]
+ }
+]

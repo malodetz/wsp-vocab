@@ -1,0 +1,14 @@
+{
+ "calls_phase1": 1,
+ "calls_phase2": 1,
+ "requests_phase2": 2,
+ "phase_time_s": [
+  42.49009299278259,
+  10.152195692062378
+ ],
+ "n_forced": 2,
+ "n_requests": 3,
+ "mode": "batched",
+ "budget": 8192,
+ "continuation_tokens": 4096
+}

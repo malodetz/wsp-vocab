@@ -1,0 +1,902 @@
+[
+ {
+  "question_id": "3261",
+  "code_list": [
+   "class Solution:\n    def minOrAfterOperations(self, nums: List[int], k: int) -> int:\n        res = 0\n        n = len(nums)\n        for b in reversed(range(31)):  # 0 to 30 bits\n            mask = 1 << b\n            # Count the number of elements with the b-th bit set\n            cnt = 0\n            for num in nums:\n                if num & mask:\n                    cnt += 1\n            # If there are no bad elements, this bit is already 0 in the OR\n            if cnt == 0:\n                continue\n            # Calculate the number of non-bad elements\n            non_bad = n - cnt\n            # The minimal number of operations needed to eliminate this bit\n            # is max(0, cnt - (non_bad + 1))\n            # But we can only use up to k operations\n            required = max(0, cnt - (non_bad + 1))\n            if required <= k:\n                # We can eliminate this bit\n                res |= mask\n                k -= required\n            else:\n                # We cannot eliminate this bit, so it remains in the result\n                pass\n        return res"
+  ]
+ },
+ {
+  "question_id": "3279",
+  "code_list": [
+   "class Solution:\n    def flowerGame(self, n: int, m: int) -> int:\n        even = n // 2\n        odd = (n + 1) // 2\n        return even * ((m + 1) // 2) + odd * (m // 2)"
+  ]
+ },
+ {
+  "question_id": "3299",
+  "code_list": [
+   "import math\nfrom collections import defaultdict\n\nclass Solution:\n    def maximumLength(self, nums: List[int]) -> int:\n        freq = defaultdict(int)\n        for num in nums:\n            freq[num] += 1\n        \n        x_info = defaultdict(dict)  # x -> {m: True}\n        \n        for num in freq:\n            m = 0\n            current = num\n            while True:\n                sqrt_current = math.isqrt(current)\n                if sqrt_current * sqrt_current != current:\n                    break\n                if current == 1:\n                    break\n                current = sqrt_current\n                m += 1\n            if current == 1:\n                # Compute x by taking the m-th root of the original number\n                x = num\n                for _ in range(m):\n                    x = math.isqrt(x)\n                x_info[num].setdefault(m, True)\n        \n        max_len = 0\n        for x in x_info:\n            m = max(x_info[x].keys())\n            if m == 0:\n                # Only x^1 is needed, which is x itself\n                current_len = freq[x]\n                if current_len > max_len:\n                    max_len = current_len\n                continue\n            # The required exponents are 2^0, 2^1, ..., 2^m, 2^(m-1), ..., 2^0\n            # So the elements are x^(2^i) for i in 0..m and then i in m-1..0\n            # We need to sum the counts of each x^(2^i)\n            total = 0\n            for i in range(m + 1):\n                exponent = 2 ** i\n                required = x ** exponent\n                total += freq.get(required, 0)\n            # Now, subtract the duplicates in the pattern\n            # The pattern has 2m + 1 elements, but when summing, some elements are counted twice (except the middle one)\n            # Wait, no. The pattern is [x, x^2, x^4, ..., x^(2^m), x^(2^(m-1)), ..., x^2, x]\n            # So each exponent from 0 to m is present once, then from m-1 down to 0 again. So the total elements are 2m + 1.\n            # However, when summing the counts, each x^(2^i) for i from 0 to m is counted once, and then again for i from m-1 down to 0. So the total sum is sum_{i=0 to m} count(x^(2^i)) * 2 - count(x^(2^m)) (since x^(2^m) is counted once in the first part and once in the second part)\n            # Wait, no. Let's think again. For example, m=2:\n            # The pattern is x, x^2, x^4, x^2, x. So the elements are x (twice), x^2 (twice), x^4 (once). So the sum is count(x) + count(x^2) + count(x^4) + count(x^2) + count(x) = 2*count(x) + 2*count(x^2) + count(x^4). But according to the code above, the code sums count(x) + count(x^2) + count(x^4) + count(x^2) + count(x) = 2*count(x) + 2*count(x^2) + count(x^4). Which is correct. So the code's approach is correct.\n            # So the code's current approach is correct. The sum is the sum of counts for each x^(2^i) for i from 0 to m, and then again for i from m-1 down to 0. But wait, no. The code loops from i=0 to m, then from i=m-1 down to 0. So for m=2, the loop would be i=0,1,2, then 1,0. So the required exponents are 1, 2, 4, 2, 1. So the code sums count(x^1) + count(x^2) + count(x^4) + count(x^2) + count(x^1). Which is 2*count(x) + 2*count(x^2) + count(x^4). But the pattern requires exactly one x, two x^2, and one x^4. So the code's approach is incorrect here. Because the pattern requires each exponent to be present once, except for the middle one which is present once. Wait, no. The pattern is [x, x^2, x^4, x^2, x]. So x appears twice, x^2 appears twice, x^4 once. So the code's approach of summing count(x) + count(x^2) + count(x^4) + count(x^2) + count(x) is correct. So the code's current approach is correct. So the code's calculation is correct.\n\n            # So the code's current approach is correct. The sum is the sum of counts for each x^(2^i) for i from 0 to m, and then again for i from m-1 down to 0. But wait, no. The code loops from i=0 to m, then from i=m-1 down to 0. So for m=2, the loop is i=0,1,2, then 1,0. So the exponents are 1, 2, 4, 2, 1. So the code sums count(x^1) + count(x^2) + count(x^4) + count(x^2) + count(x^1). Which is 2*count(x) + 2*count(x^2) + count(x^4). But the pattern requires x once, x^2 twice, x^4 once. So the code's approach is incorrect. Because the code is summing the counts for each exponent in the pattern, but the pattern requires each exponent to be present once, except for the middle one which is present once. Wait, no. The pattern is [x, x^2, x^4, x^2, x]. So x appears twice, x^2 appears twice, x^4 once. So the code's approach of summing count(x) + count(x^2) + count(x^4) + count(x^2) + count(x) is correct. So the code's current approach is correct. So the code's calculation is correct.\n\n            # So the code's current approach is correct. The sum is the sum of counts for each x^(2^i) for i from 0 to m, and then again for i from m-1 down to 0. But wait, no. The code loops from i=0 to m, then from i=m-1 down to 0. So for m=2, the loop is i=0,1,2, then 1,0. So the exponents are 1, 2, 4, 2, 1. So the code sums count(x^1) + count(x^2) + count(x^4) + count(x^2) + count(x^1). Which is 2*count(x) + 2*count(x^2) + count(x^4). But the pattern requires x once, x^2 twice, x^4 once. So the code's approach is correct. Because the pattern requires x to appear twice, x^2 twice, and x^4 once. So the code's sum is correct.\n\n            # Therefore, the code's current approach is correct.\n\n            if total > max_len:\n                max_len = total\n        return max_len"
+  ]
+ },
+ {
+  "question_id": "3312",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc338_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3265",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3297",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3311",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc339_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3269",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3317",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc340_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3298",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3308",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3309",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3320",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3329",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc341_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3292",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3324",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc342_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3331",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3347",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc343_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3313",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3334",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3351",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3356",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc344_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3306",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3327",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3337",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3345",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3353",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3354",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3360",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3367",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc345_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc345_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3328",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3349",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3363",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3376",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc346_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3316",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3344",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3355",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3371",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3374",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3381",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc347_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3346",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3372",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3387",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc348_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3361",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3364",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3373",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3375",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3379",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3382",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc349_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3408",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc350_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3362",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3388",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3394",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3397",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3398",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3406",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc351_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3384",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3395",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3396",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3402",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc352_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3383",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3403",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3411",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3412",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc353_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3414",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3416",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3429",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc354_e",
+  "code_list": [
+   ""
+  ]
+ }
+]

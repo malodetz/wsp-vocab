@@ -1,0 +1,165 @@
+{
+ "new": "p8_step0_smoke3",
+ "old": "p7_dev_edit_A1b8192_only",
+ "n_common": 3,
+ "new_totals": {
+  "pass": 1,
+  "forced": 2,
+  "tokens": 21547,
+  "forwards": 4945,
+  "tau_pooled": 4.3573306370070775,
+  "truncated": 0,
+  "decode_tok_per_s": 409.3,
+  "engine_wall_s": 52.6
+ },
+ "old_totals": {
+  "pass": 1,
+  "forced": 2,
+  "tokens": 20455,
+  "forwards": 4680,
+  "tau_pooled": 4.370726495726496,
+  "truncated": 0,
+  "decode_tok_per_s": 220.64,
+  "engine_wall_s": 4177.8
+ },
+ "pass": {
+  "both_pass": 1,
+  "both_fail": 2,
+  "fixed": 0,
+  "broken": 0,
+  "n_graded": 3
+ },
+ "forced_agreement": {
+  "both": 2,
+  "new_only": [],
+  "old_only": []
+ },
+ "text": {
+  "n_identical": 0,
+  "n_different": 3,
+  "first_div_chars_median": 833,
+  "first_div_chars_min": 460,
+  "n_identical_among_both_unforced": 0,
+  "n_both_unforced": 1
+ },
+ "cross_check": {
+  "new_ok": true,
+  "old_ok": false,
+  "new_budget": {
+   "n_rows": 3,
+   "n_forced_rows": 2,
+   "ids_ok_all": true,
+   "hist_ok_all": true,
+   "completion_minus_gen_ids_hist": {
+    "0": 3
+   }
+  },
+  "new_retractions": 0,
+  "old_retractions": 0
+ },
+ "per_problem": [
+  {
+   "question_id": "3261",
+   "pass_new": false,
+   "pass_old": false,
+   "forced_new": true,
+   "forced_old": true,
+   "same_text": false,
+   "first_div_chars": 460,
+   "tokens_new": 8851,
+   "tokens_old": 8871,
+   "fwd_new": 2206,
+   "fwd_old": 2255,
+   "finish_new": "eos",
+   "finish_old": "eos"
+  },
+  {
+   "question_id": "3279",
+   "pass_new": true,
+   "pass_old": true,
+   "forced_new": false,
+   "forced_old": false,
+   "same_text": false,
+   "first_div_chars": 1081,
+   "tokens_new": 2339,
+   "tokens_old": 2652,
+   "fwd_new": 541,
+   "fwd_old": 549,
+   "finish_new": "eos",
+   "finish_old": "eos"
+  },
+  {
+   "question_id": "3299",
+   "pass_new": false,
+   "pass_old": false,
+   "forced_new": true,
+   "forced_old": true,
+   "same_text": false,
+   "first_div_chars": 833,
+   "tokens_new": 10357,
+   "tokens_old": 8932,
+   "fwd_new": 2198,
+   "fwd_old": 1876,
+   "finish_new": "eos",
+   "finish_old": "eos"
+  }
+ ],
+ "verdict": {
+  "n_common": 3,
+  "new_totals": {
+   "pass": 1,
+   "forced": 2,
+   "tokens": 21547,
+   "forwards": 4945,
+   "tau_pooled": 4.3573306370070775,
+   "truncated": 0,
+   "decode_tok_per_s": 409.3,
+   "engine_wall_s": 52.6
+  },
+  "old_totals": {
+   "pass": 1,
+   "forced": 2,
+   "tokens": 20455,
+   "forwards": 4680,
+   "tau_pooled": 4.370726495726496,
+   "truncated": 0,
+   "decode_tok_per_s": 220.64,
+   "engine_wall_s": 4177.8
+  },
+  "pass": {
+   "both_pass": 1,
+   "both_fail": 2,
+   "fixed": 0,
+   "broken": 0,
+   "n_graded": 3
+  },
+  "forced_agreement": {
+   "both": 2,
+   "new_only": [],
+   "old_only": []
+  },
+  "text": {
+   "n_identical": 0,
+   "n_different": 3,
+   "first_div_chars_median": 833,
+   "first_div_chars_min": 460,
+   "n_identical_among_both_unforced": 0,
+   "n_both_unforced": 1
+  },
+  "cross_check": {
+   "new_ok": true,
+   "old_ok": false,
+   "new_budget": {
+    "n_rows": 3,
+    "n_forced_rows": 2,
+    "ids_ok_all": true,
+    "hist_ok_all": true,
+    "completion_minus_gen_ids_hist": {
+     "0": 3
+    }
+   },
+   "new_retractions": 0,
+   "old_retractions": 0
+  }
+ }
+}

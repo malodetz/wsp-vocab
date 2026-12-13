@@ -1,0 +1,14 @@
+{
+ "calls_phase1": 20,
+ "calls_phase2": 9,
+ "requests_phase2": 9,
+ "phase_time_s": [
+  481.6796314716339,
+  42.45342016220093
+ ],
+ "n_forced": 9,
+ "n_requests": 20,
+ "mode": "serial",
+ "budget": 8192,
+ "continuation_tokens": 4096
+}
