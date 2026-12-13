@@ -49,7 +49,9 @@ def point(run_id: str, qids: list[str] | None, base_rows: dict, base_ev: dict) -
 
 def frontier(part: str, e_star: str, extra: dict | None = None) -> dict:
     a0 = A0_RUNS[part]
-    e_runs = dict(P7_ARM_RUNS.get(e_star) or {b: f"p8_front_{e_star.replace('p8_screen_', '').replace('_greedy', '')}_b{b}" for b in BUDGETS})
+    arm = e_star.replace("p7_screen_", "").replace("p8_screen_", "").replace("_greedy", "")  # the P7' default arm and the P8' arms share the run-id pattern for the new budgets
+    e_runs = {b: f"p8_front_{arm}_b{b}" for b in BUDGETS}
+    e_runs.update(P7_ARM_RUNS.get(e_star, {}))  # ... while its no-budget and 8k points are the P7' runs
     if extra:
         e_runs.update(extra)
     base_rows = {json.loads(l)["question_id"]: json.loads(l) for l in (ROOT / "runs" / a0["none"] / "outputs.jsonl").read_text().splitlines() if l.strip()}

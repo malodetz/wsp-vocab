@@ -1,0 +1,47 @@
+{
+ "rule": "D53: eligible iff pass >= E1 beta1 top-64 - 2; E* = lowest forwards/solve among eligible; default E1 beta1 top-64",
+ "reference_A0": {
+  "pass_total": 75,
+  "forwards_per_solve": 5136.16,
+  "tau_mean": 4.801132951446628,
+  "truncated": 42
+ },
+ "reference_b1": {
+  "pass_total": 85,
+  "forwards_per_solve": 4767.8117647058825,
+  "tau_mean": 4.603325883719985,
+  "truncated": 28
+ },
+ "candidates": [
+  {
+   "run": "p8_screen_E1_b0p5_top64_greedy",
+   "pass": 83,
+   "forwards_per_solve": 4738.204819277108,
+   "tau_mean": 4.717117356848363,
+   "truncated": 37,
+   "loop_share_loopers": 0.3619049171813721,
+   "eligible": true
+  },
+  {
+   "run": "p8_screen_E1_b1_tau64_greedy",
+   "pass": 79,
+   "forwards_per_solve": 4985.0759493670885,
+   "tau_mean": 4.687133076821281,
+   "truncated": 36,
+   "loop_share_loopers": 0.3568896185831924,
+   "eligible": false
+  },
+  {
+   "run": "p8_screen_E1_b0p75_top64_greedy",
+   "pass": 79,
+   "forwards_per_solve": 5107.481012658228,
+   "tau_mean": 4.671061021398682,
+   "truncated": 34,
+   "loop_share_loopers": 0.33474313062591965,
+   "eligible": false
+  }
+ ],
+ "E_star": "p8_screen_E1_b0p5_top64_greedy",
+ "E_star_is_default": false,
+ "n_candidates_scored": 3
+}

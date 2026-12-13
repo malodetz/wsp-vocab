@@ -1,0 +1,54 @@
+[2026-12-13T12:36:32Z] p8_screen_E1_b1_tau64_greedy start
+{"out": "/home/grey/wsp-vocab/models_v2/t3_export/p8_E1_b1_tau64", "name": "E1_b1_tau64", "n_edits": 4, "n_changed": 524288, "elapsed_s": 18.0}
+[2026-12-13T12:36:51Z] attempt p8_screen_E1_b1_tau64: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/p8_E1_b1_tau64/target
+[2026-12-13T12:37:22Z] READY after 31 s
+READY http://127.0.0.1:30000
+[2026-12-13T13:04:08Z] generation exit=0; stopping server
+[2026-12-13T13:04:19Z] stopped p8_screen_E1_b1_tau64 (jobwrap pid 23361, server pgid 23373)
+STOPPED
+{
+ "run": "p8_screen_E1_b1_tau64_greedy",
+ "n": 144,
+ "pass_total": 79,
+ "pass_rate": 0.5486111111111112,
+ "nfe_total": 393821,
+ "tokens_total": 1869657,
+ "forwards_per_solve": 4985.0759493670885,
+ "tokens_per_solve": 23666.54430379747,
+ "tau_mean": 4.687133076821281,
+ "truncated": 36,
+ "loop_label": 47,
+ "loop_token_share": 0.3484938681266136,
+ "loopers": {
+  "n": 72,
+  "loop_share_mean": 0.3568896185831924,
+  "n_loop_label": 40,
+  "pass": 21,
+  "truncated": 30,
+  "nfe": 264158,
+  "tokens": 1269075,
+  "tokens_mean": 17626.041666666668
+ },
+ "nonloopers": {
+  "n": 72,
+  "loop_share_mean": 0.07071695849932046,
+  "n_loop_label": 7,
+  "pass": 58,
+  "truncated": 6,
+  "nfe": 129663,
+  "tokens": 600582,
+  "tokens_mean": 8341.416666666666
+ },
+ "onset_median_loopers": 7561,
+ "d44": {
+  "loop_share_rel": 0.9378597558237481,
+  "loop_share_down_30pct": false,
+  "pass_nonloopers": "58 vs A0 55",
+  "pass_nonloopers_ok": true,
+  "forwards_per_solve": "4985.0759493670885 vs A0 5136.16",
+  "forwards_lower": true,
+  "promoted": false,
+  "baseline": "p7_screen_A0_greedy"
+ }
+}
+[2026-12-13T13:05:44Z] p8_screen_E1_b1_tau64_greedy done

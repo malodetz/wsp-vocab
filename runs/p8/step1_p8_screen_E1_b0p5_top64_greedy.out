@@ -1,0 +1,53 @@
+[2026-12-13T12:07:25Z] p8_screen_E1_b0p5_top64_greedy start
+[2026-12-13T12:07:25Z] attempt p8_screen_E1_b0p5_top64: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/p8_E1_b0p5_top64/target
+[2026-12-13T12:07:51Z] READY after 26 s
+READY http://127.0.0.1:30000
+[2026-12-13T12:34:57Z] generation exit=0; stopping server
+[2026-12-13T12:35:08Z] stopped p8_screen_E1_b0p5_top64 (jobwrap pid 13279, server pgid 13291)
+STOPPED
+{
+ "run": "p8_screen_E1_b0p5_top64_greedy",
+ "n": 144,
+ "pass_total": 83,
+ "pass_rate": 0.5763888888888888,
+ "nfe_total": 393271,
+ "tokens_total": 1894154,
+ "forwards_per_solve": 4738.204819277108,
+ "tokens_per_solve": 22821.13253012048,
+ "tau_mean": 4.717117356848363,
+ "truncated": 37,
+ "loop_label": 51,
+ "loop_token_share": 0.3623126736263261,
+ "loopers": {
+  "n": 72,
+  "loop_share_mean": 0.3619049171813721,
+  "n_loop_label": 41,
+  "pass": 24,
+  "truncated": 33,
+  "nfe": 268976,
+  "tokens": 1330379,
+  "tokens_mean": 18477.48611111111
+ },
+ "nonloopers": {
+  "n": 72,
+  "loop_share_mean": 0.07775320162522256,
+  "n_loop_label": 10,
+  "pass": 59,
+  "truncated": 4,
+  "nfe": 124295,
+  "tokens": 563775,
+  "tokens_mean": 7830.208333333333
+ },
+ "onset_median_loopers": 8289,
+ "d44": {
+  "loop_share_rel": 0.9510393118370188,
+  "loop_share_down_30pct": false,
+  "pass_nonloopers": "59 vs A0 55",
+  "pass_nonloopers_ok": true,
+  "forwards_per_solve": "4738.204819277108 vs A0 5136.16",
+  "forwards_lower": true,
+  "promoted": false,
+  "baseline": "p7_screen_A0_greedy"
+ }
+}
+[2026-12-13T12:36:32Z] p8_screen_E1_b0p5_top64_greedy done

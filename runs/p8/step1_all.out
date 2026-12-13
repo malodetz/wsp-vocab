@@ -1,0 +1,213 @@
+[2026-12-13T11:54:28Z] === STEP1 start
+Traceback (most recent call last):
+  File "/home/grey/wsp-vocab/src/gates/loop_tau.py", line 309, in <module>
+    main()
+  File "/home/grey/wsp-vocab/src/gates/loop_tau.py", line 297, in main
+    collect(args.limit)
+  File "/home/grey/wsp-vocab/src/gates/loop_tau.py", line 87, in collect
+    writers = writer_specs(model)
+              ^^^^^^^^^^^^
+NameError: name 'writer_specs' is not defined
+[2026-12-13T11:54:43Z] SMOKE COLLECT FAILED
+[2026-12-13T11:56:13Z] === STEP1 start
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[1s] 1/1 docs; n L/P/H = 0/0/120480; peak VRAM 5.96 GB
+{"n_docs": 1, "n_L": 0, "n_P": 0, "n_H": 120480, "elapsed_s": 0.6, "peak_vram_gb": 5.963, "smoke": true}
+{"tensor": "model.layers.17.self_attn.out_proj.weight", "layer": 17, "n_chan": 2048, "overlap_with_top64_L": 0, "overlap_hold_top64s_with_top64_L": 0, "tau_set_mass": {"L": 0.0, "P": 0.0, "H": 2.9393365630614145e-05}, "top64_set_mass": {"L": 0.0, "P": 0.0, "H": 0.008646033606407488}, "ratio_H_over_L": {"tau_set": 29393365.630614147, "top64_set": 8646033606.407488}}
+{"tensor": "model.layers.17.feed_forward.w2.weight", "layer": 17, "n_chan": 10752, "overlap_with_top64_L": 0, "overlap_hold_top64s_with_top64_L": 1, "tau_set_mass": {"L": 0.0, "P": 0.0, "H": 1.2748923496345367e-06}, "top64_set_mass": {"L": 0.0, "P": 0.0, "H": 0.0045337151510139555}, "ratio_H_over_L": {"tau_set": 1274892.3496345368, "top64_set": 4533715151.013955}}
+{"tensor": "model.layers.18.conv.out_proj.weight", "layer": 18, "n_chan": 2048, "overlap_with_top64_L": 0, "overlap_hold_top64s_with_top64_L": 2, "tau_set_mass": {"L": 0.0, "P": 0.0, "H": 4.698632232067842e-06}, "top64_set_mass": {"L": 0.0, "P": 0.0, "H": 0.0051307284279125944}, "ratio_H_over_L": {"tau_set": 4698632.232067842, "top64_set": 5130728427.912595}}
+{"tensor": "model.layers.18.feed_forward.w2.weight", "layer": 18, "n_chan": 10752, "overlap_with_top64_L": 0, "overlap_hold_top64s_with_top64_L": 0, "tau_set_mass": {"L": 0.0, "P": 0.0, "H": 2.1503760783509745e-06}, "top64_set_mass": {"L": 0.0, "P": 0.0, "H": 0.003225895850610666}, "ratio_H_over_L": {"tau_set": 2150376.0783509747, "top64_set": 3225895850.6106663}}
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[0s] 1/1 docs; rows L/P/H = 0/0/125; peak VRAM 5.17 GB
+{"arm": "unedited", "rows_used": {"L": 0, "P": 0, "H": 125}, "expected": {"L": 83389, "P": 7569, "H": 25464}, "max_abs": 0.0}
+{"tap": 2, "residual_after_layer": 1, "class": "H", "n": 125, "rms_delta": 0.0, "sd_ref": 0.39766, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.02161, "mean_proj_u_new": -0.02161, "max_abs": 0.0}
+{"tap": 9, "residual_after_layer": 8, "class": "H", "n": 125, "rms_delta": 0.0, "sd_ref": 0.32061, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.10838, "mean_proj_u_new": -0.10838, "max_abs": 0.0}
+{"tap": 17, "residual_after_layer": 16, "class": "H", "n": 125, "rms_delta": 0.0, "sd_ref": 0.64796, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.25179, "mean_proj_u_new": -0.25179, "max_abs": 0.0}
+{"tap": 21, "residual_after_layer": 20, "class": "H", "n": 125, "rms_delta": 0.0, "sd_ref": 1.25824, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.31218, "mean_proj_u_new": -0.31218, "max_abs": 0.0}
+{"tap": 27, "residual_after_layer": 26, "class": "H", "n": 125, "rms_delta": 0.0, "sd_ref": 3.92943, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": 0.35998, "mean_proj_u_new": 0.35998, "max_abs": 0.0}
+[2026-12-13T11:56:35Z] smoke done; unedited pairing max_abs=0.0
+[2026-12-13T11:56:35Z] === collect HOLD
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[31s] 20/106 docs; n L/P/H = 3629220/368640/5548440; peak VRAM 5.96 GB
+[65s] 40/106 docs; n L/P/H = 10726620/1105920/10689240; peak VRAM 5.96 GB
+[92s] 60/106 docs; n L/P/H = 16910760/1720320/14065080; peak VRAM 5.96 GB
+[137s] 80/106 docs; n L/P/H = 27644640/2703240/19127340; peak VRAM 5.96 GB
+[174s] 100/106 docs; n L/P/H = 35476860/3373080/23961300; peak VRAM 5.96 GB
+[189s] 106/106 docs; n L/P/H = 40029600/3641820/24443820; peak VRAM 5.96 GB
+{"n_docs": 106, "n_L": 40029600, "n_P": 3641820, "n_H": 24443820, "elapsed_s": 189.1, "peak_vram_gb": 5.965, "smoke": false}
+{"tensor": "model.layers.17.self_attn.out_proj.weight", "layer": 17, "n_chan": 2048, "overlap_with_top64_L": 29, "overlap_hold_top64s_with_top64_L": 62, "tau_set_mass": {"L": 0.007436305972110058, "P": 0.005887127351391407, "H": 0.005547527471092638}, "top64_set_mass": {"L": 0.009879075753299433, "P": 0.00934185098237815, "H": 0.009211135142826928}, "ratio_H_over_L": {"tau_set": 0.7460058114739626, "top64_set": 0.9323883501703665}}
+{"tensor": "model.layers.17.feed_forward.w2.weight", "layer": 17, "n_chan": 10752, "overlap_with_top64_L": 35, "overlap_hold_top64s_with_top64_L": 62, "tau_set_mass": {"L": 0.004471559327752341, "P": 0.0026825162109008916, "H": 0.002525733013767558}, "top64_set_mass": {"L": 0.006402436051758039, "P": 0.004881171643731069, "H": 0.004762693017540219}, "ratio_H_over_L": {"tau_set": 0.5648439008942177, "top64_set": 0.7438876357433412}}
+{"tensor": "model.layers.18.conv.out_proj.weight", "layer": 18, "n_chan": 2048, "overlap_with_top64_L": 32, "overlap_hold_top64s_with_top64_L": 62, "tau_set_mass": {"L": 0.0054863014696478205, "P": 0.004337182376306727, "H": 0.004189436020417034}, "top64_set_mass": {"L": 0.006359088722400818, "P": 0.005402485226327516, "H": 0.005366268979161606}, "ratio_H_over_L": {"tau_set": 0.7636175378977058, "top64_set": 0.8438738966258076}}
+{"tensor": "model.layers.18.feed_forward.w2.weight", "layer": 18, "n_chan": 10752, "overlap_with_top64_L": 34, "overlap_hold_top64s_with_top64_L": 63, "tau_set_mass": {"L": 0.004126172092674963, "P": 0.0022033992923752997, "H": 0.002040039825693497}, "top64_set_mass": {"L": 0.0050639643608670695, "P": 0.0033311080510285505, "H": 0.003340857766481662}, "ratio_H_over_L": {"tau_set": 0.4944146244687909, "top64_set": 0.659731690115929}}
+{"E1_b0p5_top64": {"arm": "E1", "beta": 0.5, "n_edits": 4}, "E1_b0p75_top64": {"arm": "E1", "beta": 0.75, "n_edits": 4}}
+[2026-12-13T11:59:53Z] === probe top64 beta1
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[22s] 20/106 docs; rows L/P/H = 7560/765/5780; peak VRAM 5.17 GB
+[46s] 40/106 docs; rows L/P/H = 22345/2295/11134; peak VRAM 5.17 GB
+[66s] 60/106 docs; rows L/P/H = 35228/3570/14652; peak VRAM 5.17 GB
+[97s] 80/106 docs; rows L/P/H = 57589/5612/19928; peak VRAM 5.17 GB
+[122s] 100/106 docs; rows L/P/H = 73904/7007/24962; peak VRAM 5.17 GB
+[134s] 106/106 docs; rows L/P/H = 83389/7569/25464; peak VRAM 5.17 GB
+{"arm": "top64_b1", "rows_used": {"L": 83389, "P": 7569, "H": 25464}, "expected": {"L": 83389, "P": 7569, "H": 25464}, "max_abs": 0.380859375}
+{"tap": 2, "residual_after_layer": 1, "class": "L", "n": 83389, "rms_delta": 0.0, "sd_ref": 0.38589, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.00758, "mean_proj_u_new": -0.00758, "max_abs": 0.0}
+{"tap": 2, "residual_after_layer": 1, "class": "P", "n": 7569, "rms_delta": 0.0, "sd_ref": 0.38384, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.01336, "mean_proj_u_new": -0.01336, "max_abs": 0.0}
+{"tap": 2, "residual_after_layer": 1, "class": "H", "n": 25464, "rms_delta": 0.0, "sd_ref": 0.38665, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.02307, "mean_proj_u_new": -0.02307, "max_abs": 0.0}
+{"tap": 9, "residual_after_layer": 8, "class": "L", "n": 83389, "rms_delta": 0.0, "sd_ref": 0.28359, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.05267, "mean_proj_u_new": -0.05267, "max_abs": 0.0}
+{"tap": 9, "residual_after_layer": 8, "class": "P", "n": 7569, "rms_delta": 0.0, "sd_ref": 0.28304, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.06256, "mean_proj_u_new": -0.06256, "max_abs": 0.0}
+{"tap": 9, "residual_after_layer": 8, "class": "H", "n": 25464, "rms_delta": 0.0, "sd_ref": 0.29898, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.08541, "mean_proj_u_new": -0.08541, "max_abs": 0.0}
+{"tap": 17, "residual_after_layer": 16, "class": "L", "n": 83389, "rms_delta": 0.0, "sd_ref": 0.58614, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.12343, "mean_proj_u_new": -0.12343, "max_abs": 0.0}
+{"tap": 17, "residual_after_layer": 16, "class": "P", "n": 7569, "rms_delta": 0.0, "sd_ref": 0.59448, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.15943, "mean_proj_u_new": -0.15943, "max_abs": 0.0}
+{"tap": 17, "residual_after_layer": 16, "class": "H", "n": 25464, "rms_delta": 0.0, "sd_ref": 0.62052, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.20538, "mean_proj_u_new": -0.20538, "max_abs": 0.0}
+{"tap": 21, "residual_after_layer": 20, "class": "L", "n": 83389, "rms_delta": 0.00262, "sd_ref": 1.18265, "delta_over_ref_sd": 0.00221, "mean_proj_u_ref": -0.06021, "mean_proj_u_new": -0.12246, "max_abs": 0.34375}
+{"tap": 21, "residual_after_layer": 20, "class": "P", "n": 7569, "rms_delta": 0.00132, "sd_ref": 1.18258, "delta_over_ref_sd": 0.00112, "mean_proj_u_ref": -0.14744, "mean_proj_u_new": -0.18023, "max_abs": 0.1875}
+{"tap": 21, "residual_after_layer": 20, "class": "H", "n": 25464, "rms_delta": 0.00104, "sd_ref": 1.21537, "delta_over_ref_sd": 0.00085, "mean_proj_u_ref": -0.22707, "mean_proj_u_new": -0.24683, "max_abs": 0.28125}
+{"tap": 27, "residual_after_layer": 26, "class": "L", "n": 83389, "rms_delta": 0.00833, "sd_ref": 4.03598, "delta_over_ref_sd": 0.00206, "mean_proj_u_ref": 0.92744, "mean_proj_u_new": 0.84654, "max_abs": 0.38086}
+{"tap": 27, "residual_after_layer": 26, "class": "P", "n": 7569, "rms_delta": 0.00423, "sd_ref": 4.03393, "delta_over_ref_sd": 0.00105, "mean_proj_u_ref": 0.71972, "mean_proj_u_new": 0.67482, "max_abs": 0.1875}
+{"tap": 27, "residual_after_layer": 26, "class": "H", "n": 25464, "rms_delta": 0.00339, "sd_ref": 3.95432, "delta_over_ref_sd": 0.00086, "mean_proj_u_ref": 0.50105, "mean_proj_u_new": 0.47441, "max_abs": 0.3125}
+[2026-12-13T12:02:13Z] === probe tau64 beta1
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[22s] 20/106 docs; rows L/P/H = 7560/765/5780; peak VRAM 5.17 GB
+[46s] 40/106 docs; rows L/P/H = 22345/2295/11134; peak VRAM 5.17 GB
+[65s] 60/106 docs; rows L/P/H = 35228/3570/14652; peak VRAM 5.17 GB
+[96s] 80/106 docs; rows L/P/H = 57589/5612/19928; peak VRAM 5.17 GB
+[122s] 100/106 docs; rows L/P/H = 73904/7007/24962; peak VRAM 5.17 GB
+[133s] 106/106 docs; rows L/P/H = 83389/7569/25464; peak VRAM 5.17 GB
+{"arm": "tau64_b1", "rows_used": {"L": 83389, "P": 7569, "H": 25464}, "expected": {"L": 83389, "P": 7569, "H": 25464}, "max_abs": 0.462890625}
+{"tap": 2, "residual_after_layer": 1, "class": "L", "n": 83389, "rms_delta": 0.0, "sd_ref": 0.38589, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.00758, "mean_proj_u_new": -0.00758, "max_abs": 0.0}
+{"tap": 2, "residual_after_layer": 1, "class": "P", "n": 7569, "rms_delta": 0.0, "sd_ref": 0.38384, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.01336, "mean_proj_u_new": -0.01336, "max_abs": 0.0}
+{"tap": 2, "residual_after_layer": 1, "class": "H", "n": 25464, "rms_delta": 0.0, "sd_ref": 0.38665, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.02307, "mean_proj_u_new": -0.02307, "max_abs": 0.0}
+{"tap": 9, "residual_after_layer": 8, "class": "L", "n": 83389, "rms_delta": 0.0, "sd_ref": 0.28359, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.05267, "mean_proj_u_new": -0.05267, "max_abs": 0.0}
+{"tap": 9, "residual_after_layer": 8, "class": "P", "n": 7569, "rms_delta": 0.0, "sd_ref": 0.28304, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.06256, "mean_proj_u_new": -0.06256, "max_abs": 0.0}
+{"tap": 9, "residual_after_layer": 8, "class": "H", "n": 25464, "rms_delta": 0.0, "sd_ref": 0.29898, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.08541, "mean_proj_u_new": -0.08541, "max_abs": 0.0}
+{"tap": 17, "residual_after_layer": 16, "class": "L", "n": 83389, "rms_delta": 0.0, "sd_ref": 0.58614, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.12343, "mean_proj_u_new": -0.12343, "max_abs": 0.0}
+{"tap": 17, "residual_after_layer": 16, "class": "P", "n": 7569, "rms_delta": 0.0, "sd_ref": 0.59448, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.15943, "mean_proj_u_new": -0.15943, "max_abs": 0.0}
+{"tap": 17, "residual_after_layer": 16, "class": "H", "n": 25464, "rms_delta": 0.0, "sd_ref": 0.62052, "delta_over_ref_sd": 0.0, "mean_proj_u_ref": -0.20538, "mean_proj_u_new": -0.20538, "max_abs": 0.0}
+{"tap": 21, "residual_after_layer": 20, "class": "L", "n": 83389, "rms_delta": 0.00288, "sd_ref": 1.18265, "delta_over_ref_sd": 0.00243, "mean_proj_u_ref": -0.06021, "mean_proj_u_new": -0.12654, "max_abs": 0.19727}
+{"tap": 21, "residual_after_layer": 20, "class": "P", "n": 7569, "rms_delta": 0.0012, "sd_ref": 1.18258, "delta_over_ref_sd": 0.00101, "mean_proj_u_ref": -0.14744, "mean_proj_u_new": -0.17899, "max_abs": 0.125}
+{"tap": 21, "residual_after_layer": 20, "class": "H", "n": 25464, "rms_delta": 0.00092, "sd_ref": 1.21537, "delta_over_ref_sd": 0.00075, "mean_proj_u_ref": -0.22707, "mean_proj_u_new": -0.24793, "max_abs": 0.125}
+{"tap": 27, "residual_after_layer": 26, "class": "L", "n": 83389, "rms_delta": 0.00916, "sd_ref": 4.03598, "delta_over_ref_sd": 0.00227, "mean_proj_u_ref": 0.92744, "mean_proj_u_new": 0.83805, "max_abs": 0.46289}
+{"tap": 27, "residual_after_layer": 26, "class": "P", "n": 7569, "rms_delta": 0.00392, "sd_ref": 4.03393, "delta_over_ref_sd": 0.00097, "mean_proj_u_ref": 0.71972, "mean_proj_u_new": 0.67264, "max_abs": 0.125}
+{"tap": 27, "residual_after_layer": 26, "class": "H", "n": 25464, "rms_delta": 0.00306, "sd_ref": 3.95432, "delta_over_ref_sd": 0.00077, "mean_proj_u_ref": 0.50105, "mean_proj_u_new": 0.46971, "max_abs": 0.1875}
+[2026-12-13T12:07:25Z] === smoke screen ok; checking
+smoke cross_check_ok True n 3 tok/s 546.64
+[2026-12-13T12:07:25Z] === screen E1_b0p5_top64
+[2026-12-13T12:36:32Z] === screen E1_b0p5_top64 exit=0
+{
+ "rule": "D53: eligible iff pass >= E1 beta1 top-64 - 2; E* = lowest forwards/solve among eligible; default E1 beta1 top-64",
+ "reference_A0": {
+  "pass_total": 75,
+  "forwards_per_solve": 5136.16,
+  "tau_mean": 4.801132951446628,
+  "truncated": 42
+ },
+ "reference_b1": {
+  "pass_total": 85,
+  "forwards_per_solve": 4767.8117647058825,
+  "tau_mean": 4.603325883719985,
+  "truncated": 28
+ },
+ "candidates": [
+  {
+   "run": "p8_screen_E1_b0p5_top64_greedy",
+   "pass": 83,
+   "forwards_per_solve": 4738.204819277108,
+   "tau_mean": 4.717117356848363,
+   "truncated": 37,
+   "loop_share_loopers": 0.3619049171813721,
+   "eligible": true
+  }
+ ],
+ "E_star": "p8_screen_E1_b0p5_top64_greedy",
+ "E_star_is_default": false,
+ "n_candidates_scored": 1
+}
+[2026-12-13T12:36:32Z] === screen E1_b1_tau64
+[2026-12-13T13:05:44Z] === screen E1_b1_tau64 exit=0
+{
+ "rule": "D53: eligible iff pass >= E1 beta1 top-64 - 2; E* = lowest forwards/solve among eligible; default E1 beta1 top-64",
+ "reference_A0": {
+  "pass_total": 75,
+  "forwards_per_solve": 5136.16,
+  "tau_mean": 4.801132951446628,
+  "truncated": 42
+ },
+ "reference_b1": {
+  "pass_total": 85,
+  "forwards_per_solve": 4767.8117647058825,
+  "tau_mean": 4.603325883719985,
+  "truncated": 28
+ },
+ "candidates": [
+  {
+   "run": "p8_screen_E1_b0p5_top64_greedy",
+   "pass": 83,
+   "forwards_per_solve": 4738.204819277108,
+   "tau_mean": 4.717117356848363,
+   "truncated": 37,
+   "loop_share_loopers": 0.3619049171813721,
+   "eligible": true
+  },
+  {
+   "run": "p8_screen_E1_b1_tau64_greedy",
+   "pass": 79,
+   "forwards_per_solve": 4985.0759493670885,
+   "tau_mean": 4.687133076821281,
+   "truncated": 36,
+   "loop_share_loopers": 0.3568896185831924,
+   "eligible": false
+  }
+ ],
+ "E_star": "p8_screen_E1_b0p5_top64_greedy",
+ "E_star_is_default": false,
+ "n_candidates_scored": 2
+}
+[2026-12-13T13:05:44Z] === screen E1_b0p75_top64
+[2026-12-13T13:35:03Z] === screen E1_b0p75_top64 exit=0
+{
+ "rule": "D53: eligible iff pass >= E1 beta1 top-64 - 2; E* = lowest forwards/solve among eligible; default E1 beta1 top-64",
+ "reference_A0": {
+  "pass_total": 75,
+  "forwards_per_solve": 5136.16,
+  "tau_mean": 4.801132951446628,
+  "truncated": 42
+ },
+ "reference_b1": {
+  "pass_total": 85,
+  "forwards_per_solve": 4767.8117647058825,
+  "tau_mean": 4.603325883719985,
+  "truncated": 28
+ },
+ "candidates": [
+  {
+   "run": "p8_screen_E1_b0p5_top64_greedy",
+   "pass": 83,
+   "forwards_per_solve": 4738.204819277108,
+   "tau_mean": 4.717117356848363,
+   "truncated": 37,
+   "loop_share_loopers": 0.3619049171813721,
+   "eligible": true
+  },
+  {
+   "run": "p8_screen_E1_b1_tau64_greedy",
+   "pass": 79,
+   "forwards_per_solve": 4985.0759493670885,
+   "tau_mean": 4.687133076821281,
+   "truncated": 36,
+   "loop_share_loopers": 0.3568896185831924,
+   "eligible": false
+  },
+  {
+   "run": "p8_screen_E1_b0p75_top64_greedy",
+   "pass": 79,
+   "forwards_per_solve": 5107.481012658228,
+   "tau_mean": 4.671061021398682,
+   "truncated": 34,
+   "loop_share_loopers": 0.33474313062591965,
+   "eligible": false
+  }
+ ],
+ "E_star": "p8_screen_E1_b0p5_top64_greedy",
+ "E_star_is_default": false,
+ "n_candidates_scored": 3
+}
+[2026-12-13T13:35:03Z] STEP1 DONE

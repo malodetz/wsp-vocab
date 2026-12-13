@@ -1,0 +1,56 @@
+{
+  "definition": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens",
+  "drafter": "DSPARK",
+  "batch": "batched requests in chunks of 32 (server max_running_requests)",
+  "target_forwards_per_request_mean": 3690.67,
+  "target_forwards_per_request_median": 4214,
+  "target_forwards_total": 11072,
+  "tokens_per_forward_tau_mean": 4.957,
+  "tokens_per_forward_tau_median": 4.5644,
+  "tokens_per_forward_pooled": 5.0101,
+  "engine_wall_s": 101.5,
+  "decode_tokens_per_s": 546.64,
+  "target_forwards_per_s": 109.11,
+  "spec_accept_rate_mean": 0.43964082505650154,
+  "cross_check_first5": [
+    {
+      "question_id": "1883_B",
+      "len_gen_ids": 20261,
+      "len_tokenize_text": 20260,
+      "out_tokens_expanded": 20261,
+      "completion_tokens": 20261,
+      "spec_verify_ct": 4528,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 1,
+      "canonical_reencode_gap": 1
+    },
+    {
+      "question_id": "1883_C",
+      "len_gen_ids": 10635,
+      "len_tokenize_text": 10634,
+      "out_tokens_expanded": 10635,
+      "completion_tokens": 10635,
+      "spec_verify_ct": 2330,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 1,
+      "canonical_reencode_gap": 1
+    },
+    {
+      "question_id": "1899_A",
+      "len_gen_ids": 24576,
+      "len_tokenize_text": 24576,
+      "out_tokens_expanded": 24576,
+      "completion_tokens": 24576,
+      "spec_verify_ct": 4214,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 0,
+      "canonical_reencode_gap": 0
+    }
+  ],
+  "cross_check_ok": true,
+  "cross_check_rule": "P5' step 0c (patch-aware): completion_tokens == len(output_ids) [+1 at EOS] for every request and spec_verify_ct <= completion_tokens; the text-level completion_minus_text_tokens is informational (canonical BPE re-encoding of the decoded text, see canonical_reencode_gap)",
+  "completion_tokens_include_eos": true
+}
