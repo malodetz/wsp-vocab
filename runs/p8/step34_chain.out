@@ -1,0 +1,30 @@
+[2026-12-13T13:57:29Z] === waiting for STEP2 DONE
+[2026-12-13T15:22:29Z] === D52 success -> Step 3 (DEV-VAL)
+[2026-12-13T15:33:48Z] === Step 3 (DEV-VAL, B* by D58)
+[2026-12-13T16:21:39Z] step3 exit=0
+{"out": "/home/grey/wsp-vocab/runs/p8/editor/brief.md", "chars": 7972, "b_star": 8192}
+[2026-12-13T16:21:39Z] === e2e screen smoke (GPU)
+[2026-12-13T16:33:30Z] e2e exit=0
+[2026-12-13T16:33:30Z] === shakedown session (z-ai/glm-5.4, cap 1 USD)
+[2026-12-13T16:50:16Z] shakedown exit=0
+ok   OPENROUTER_API_KEY set (non-empty)
+ok   default test suite (guard + loop kernel + budget driver)
+ok   extension self-test passed, incl. the loop cycle on the stub kernel
+ok   model-free end-to-end smoke e2e_loop_screen: real loop kernel under bwrap, scored screen check(s), submitted patch
+ok   artefact runs/p7/step1_loops.json
+ok   artefact runs/p7/dirs/directions.json
+ok   artefact runs/p7/dirs/collect.json
+ok   artefact runs/p8/editor_screen.json
+ok   artefact runs/p8/editor_screen_ref.json
+ok   artefact runs/p8/editor/brief.md
+ok   artefact runs/p8/frontier_dev_edit.json
+ok   artefact runs/p8/step1_select.json
+ok   artefact tools/loop_screen.sh
+ok   artefact tools/body_export_t3.py
+ok   artefact src/guard/loop_kernel.py
+ok   shakedown session ed-loop-shakedown: completed, >= 1 scored screen check, explicit submit
+Ledger: spent 0.46449760000000007; proposed session cap 6.5; global cap 90; P8' editor budget 20 USD
+ok   one proposed session fits the ledger cap and the 20 USD editor budget
+ok   pi catalogue lists openrouter/openai/gpt-6.2-astra-pro for this key
+---- 18 ok, 0 failed
+[2026-12-13T16:50:21Z] CHAIN DONE

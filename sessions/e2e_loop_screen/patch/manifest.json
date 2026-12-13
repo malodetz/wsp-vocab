@@ -1,0 +1,19 @@
+{
+ "task": "loop",
+ "scope": "S2-loop",
+ "author": "editor:e2e_loop_screen",
+ "session_id": "e2e_loop_screen",
+ "created_utc": "2026-12-13T16:21:40Z",
+ "n_changed": 4096,
+ "value_limit": 600000,
+ "body_deltas": [
+  {
+   "tensor": "model.layers.18.conv.out_proj.weight",
+   "n": 4096,
+   "shape": [
+    2048,
+    2048
+   ]
+  }
+ ]
+}
