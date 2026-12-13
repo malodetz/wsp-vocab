@@ -1,0 +1,59 @@
+{
+ "task": "loop",
+ "scope": "S2-loop",
+ "author": "editor:ed-loop-2",
+ "session_id": "ed-loop-2",
+ "created_utc": "2026-12-13T17:52:25Z",
+ "n_changed": 598016,
+ "value_limit": 600000,
+ "body_deltas": [
+  {
+   "tensor": "model.layers.27.self_attn.out_proj.weight",
+   "n": 131072,
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "tensor": "model.layers.27.feed_forward.w2.weight",
+   "n": 81920,
+   "shape": [
+    2048,
+    10752
+   ]
+  },
+  {
+   "tensor": "model.layers.28.conv.out_proj.weight",
+   "n": 126976,
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "tensor": "model.layers.28.feed_forward.w2.weight",
+   "n": 49152,
+   "shape": [
+    2048,
+    10752
+   ]
+  },
+  {
+   "tensor": "model.layers.29.conv.out_proj.weight",
+   "n": 77824,
+   "shape": [
+    2048,
+    2048
+   ]
+  },
+  {
+   "tensor": "model.layers.29.feed_forward.w2.weight",
+   "n": 131072,
+   "shape": [
+    2048,
+    10752
+   ]
+  }
+ ]
+}
