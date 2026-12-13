@@ -89,7 +89,7 @@ def run_budget(prompts: list[dict], generate, encode, *, budget: int, cont_token
     stats = {"calls_phase1": 0, "calls_phase2": 0, "requests_phase2": 0, "phase_time_s": [0.0, 0.0]}
     for c0 in range(0, len(flat), step):
         part = flat[c0 : c0 + step]
-        t = clock()
+        t = clock(); t_chunk = t
         if mode == "serial":
             out = [generate({"input_ids": p["prompt_token_ids"], "sampling_params": {**sp, "max_new_tokens": budget}}) for p in part]
             stats["calls_phase1"] += len(part)
@@ -121,7 +121,7 @@ def run_budget(prompts: list[dict], generate, encode, *, budget: int, cont_token
                 recs.append((part[j], merge_forced(r, outs2[k], len(close_ids)), None)); k += 1
             else:
                 recs.append((part[j], tag_unforced(r), None))
-        say(f"{min(c0 + step, len(flat))}/{len(flat)} requests ({mode}, chunk {step}) in {clock() - t:.0f} s; forced so far: {n_forced}")
+        say(f"{min(c0 + step, len(flat))}/{len(flat)} requests ({mode}, chunk {step}) in {clock() - t_chunk:.0f} s (phase 1 {stats['phase_time_s'][0]:.0f} s, phase 2 {stats['phase_time_s'][1]:.0f} s cumulative); forced so far: {n_forced}")
     return {"recs": recs, "n_forced": n_forced, "stats": stats}
 
 
