@@ -94,6 +94,7 @@ def main() -> None:
     args = ap.parse_args()
     sel = json.loads((ROOT / args.select).read_text()) if (ROOT / args.select).exists() else {"E_star": "p7_screen_E1_b1_top64_greedy"}
     res = frontier(args.part, sel["E_star"])
+    res["E_star_label"] = {"E1_b1_top64": "E* = E1 β=1 top-64 (layers 17+18), P7′ arm", "E1_b0p5_top64": "E* = E1 β=0.5 top-64 (layers 17+18)"}.get(sel["E_star"].replace("p7_screen_", "").replace("p8_screen_", "").replace("_greedy", ""), sel["E_star"])
     for arm in ("A0", "E*"):
         for b, p in res["points"][arm].items():
             print(arm, b, json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in p.items() if k not in ("run",)}))

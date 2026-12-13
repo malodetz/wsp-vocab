@@ -28,7 +28,7 @@ def plot(res: dict, out: Path) -> dict:
         series[arm] = pts
         if not pts:
             continue
-        ax.plot([p[0] for p in pts], [p[1] for p in pts], style, color=color, label=f"{arm} ({res.get('E_star_label', res.get('E_star'))})" if arm == "E*" else "A0 (original model)")
+        ax.plot([p[0] for p in pts], [p[1] for p in pts], style, color=color, label=res.get("E_star_label", "E*") if arm == "E*" else "A0 (original model)")
         for x, y, b in pts:
             ax.annotate(f"{label.get(b, b)}\n{y:.3f}, {x:,.0f}", (x, y), textcoords="offset points", xytext=(8, -4 if arm == "E*" else 8), fontsize=8, color=color)
     a0n = res["points"]["A0"].get("None"); a1b = res["points"]["A0"].get("8192")
@@ -38,8 +38,9 @@ def plot(res: dict, out: Path) -> dict:
         ax.axvline(a1b["forwards_per_solve"], color="#888888", lw=0.8, ls=":", label="A1b-8192 forwards / solve")
     ax.set_xlabel("target forwards per solved problem (DSpark verify steps; lower is better)")
     ax.set_ylabel("pass@1 (DEV-EDIT, 150 problems, greedy)")
-    ax.set_title(f"P8' frontier: {res.get('E_star_label', res.get('E_star'))} vs A0 under a thinking budget — D52 success: {res['d52'].get('success')}")
-    ax.grid(alpha=0.3); ax.legend(fontsize=8, loc="lower right")
+    ax.set_title(f"P8′ frontier on DEV-EDIT (150 problems, greedy, DSpark): edit vs original model\nunder a thinking budget B — D52 success: {res['d52'].get('success')}", fontsize=10)
+    ax.grid(alpha=0.3); ax.legend(fontsize=8, loc="upper right")
+    ax.set_xlim(min(x for pts in series.values() for x, _, _ in pts) - 150, max(x for pts in series.values() for x, _, _ in pts) + 350)
     fig.tight_layout(); out.parent.mkdir(parents=True, exist_ok=True); fig.savefig(out, dpi=150)
     return {arm: [(x, y, b) for x, y, b in pts] for arm, pts in series.items()}
 

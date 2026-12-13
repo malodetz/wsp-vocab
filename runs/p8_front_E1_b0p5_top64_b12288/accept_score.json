@@ -1,0 +1,40 @@
+{
+ "run": "p8_front_E1_b0p5_top64_b12288",
+ "baseline": "lfm2_a0_dev_edit_ctx32k",
+ "n": 150,
+ "pass@1": 0.6866666666666666,
+ "pass@1_baseline": 0.62,
+ "delta_pp": 6.666666666666665,
+ "ci95": [
+  0.666666666666671,
+  12.666666666666671
+ ],
+ "fixed": 16,
+ "broken": 6,
+ "mcnemar_p": 0.052478790283203125,
+ "forwards_per_solve": 2444.1941747572814,
+ "forwards_per_solve_baseline": 3737.5913978494623,
+ "ratio": 0.6539490047423652,
+ "tokens_per_solve": 10967.378640776698,
+ "tokens_per_solve_baseline": 19350.88172043011,
+ "tau_mean": 4.4971939814164905,
+ "tau_pooled": 4.487114302964822,
+ "tau_pooled_baseline": 5.177366828156826,
+ "truncated": 7,
+ "truncated_baseline": 29,
+ "loop_label": 26,
+ "loop_label_baseline": 44,
+ "loop_token_share": 0.1859578155917506,
+ "loop_token_share_baseline": 0.5193813202863854,
+ "rounds_after_onset": 43277.00014646801,
+ "rounds_after_onset_baseline": 162676.4193758812,
+ "rounds_share_after_onset": 0.17190330224374786,
+ "nfe_total": 251752,
+ "nfe_total_baseline": 347596,
+ "d41": {
+  "rule": "pass@1 >= A0 - 2 pp AND forwards/solve <= 0.80 x A0",
+  "pass_ok": true,
+  "forwards_ok": true,
+  "accepted": true
+ }
+}

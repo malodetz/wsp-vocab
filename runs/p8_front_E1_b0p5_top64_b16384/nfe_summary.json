@@ -1,0 +1,137 @@
+{
+  "definition": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens",
+  "drafter": "DSPARK",
+  "batch": "budget driver (P67, src/eval/budget.py): phase 1 and the forced continuations (phase 2) in chunks of 32 requests per server call",
+  "target_forwards_per_request_mean": 1866.09,
+  "target_forwards_per_request_median": 1518.5,
+  "target_forwards_total": 279914,
+  "tokens_per_forward_tau_mean": 4.5344,
+  "tokens_per_forward_tau_median": 4.4698,
+  "tokens_per_forward_pooled": 4.5597,
+  "engine_wall_s": 1210.4,
+  "decode_tokens_per_s": 1054.46,
+  "target_forwards_per_s": 231.26,
+  "spec_accept_rate_mean": 0.3866739105486736,
+  "cross_check_first5": [
+    {
+      "question_id": "3261",
+      "len_gen_ids": 16982,
+      "len_tokenize_text": 16984,
+      "out_tokens_expanded": 16982,
+      "completion_tokens": 16982,
+      "spec_verify_ct": 4092,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": -2,
+      "canonical_reencode_gap": -2
+    },
+    {
+      "question_id": "3279",
+      "len_gen_ids": 2853,
+      "len_tokenize_text": 2852,
+      "out_tokens_expanded": 2853,
+      "completion_tokens": 2853,
+      "spec_verify_ct": 629,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 1,
+      "canonical_reencode_gap": 1
+    },
+    {
+      "question_id": "3299",
+      "len_gen_ids": 8851,
+      "len_tokenize_text": 8850,
+      "out_tokens_expanded": 8851,
+      "completion_tokens": 8851,
+      "spec_verify_ct": 1983,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 1,
+      "canonical_reencode_gap": 1
+    },
+    {
+      "question_id": "3312",
+      "len_gen_ids": 1154,
+      "len_tokenize_text": 1153,
+      "out_tokens_expanded": 1154,
+      "completion_tokens": 1154,
+      "spec_verify_ct": 242,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 1,
+      "canonical_reencode_gap": 1
+    },
+    {
+      "question_id": "abc338_a",
+      "len_gen_ids": 1040,
+      "len_tokenize_text": 1039,
+      "out_tokens_expanded": 1040,
+      "completion_tokens": 1040,
+      "spec_verify_ct": 230,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 1,
+      "canonical_reencode_gap": 1
+    }
+  ],
+  "cross_check_ok": true,
+  "cross_check_rule": "P5' step 0c (patch-aware): completion_tokens == len(output_ids) [+1 at EOS] for every request and spec_verify_ct <= completion_tokens; the text-level completion_minus_text_tokens is informational (canonical BPE re-encoding of the decoded text, see canonical_reencode_gap)",
+  "completion_tokens_include_eos": true,
+  "cross_check_budget": {
+    "rule": "P67: per request completion_tokens == len(gen_ids) [+ 1 per phase that ended at EOS]; per phase sum(spec_correct_drafts_histogram) == spec_verify_ct; the injected closing tag of a forced request is prompt of phase 2, not a committed token (it is in the text, not in gen_ids)",
+    "n_rows": 150,
+    "n_forced_rows": 34,
+    "ids_ok_all": true,
+    "hist_ok_all": true,
+    "completion_minus_gen_ids_hist": {
+      "0": 150
+    },
+    "first5": [
+      {
+        "len_gen_ids": 16982,
+        "completion_tokens": 16982,
+        "completion_minus_gen_ids": 0,
+        "eos_phases": 1,
+        "ids_ok": true,
+        "hist_ok": true,
+        "verify_le_committed": true
+      },
+      {
+        "len_gen_ids": 2853,
+        "completion_tokens": 2853,
+        "completion_minus_gen_ids": 0,
+        "eos_phases": 1,
+        "ids_ok": true,
+        "hist_ok": true,
+        "verify_le_committed": true
+      },
+      {
+        "len_gen_ids": 8851,
+        "completion_tokens": 8851,
+        "completion_minus_gen_ids": 0,
+        "eos_phases": 1,
+        "ids_ok": true,
+        "hist_ok": true,
+        "verify_le_committed": true
+      },
+      {
+        "len_gen_ids": 1154,
+        "completion_tokens": 1154,
+        "completion_minus_gen_ids": 0,
+        "eos_phases": 1,
+        "ids_ok": true,
+        "hist_ok": true,
+        "verify_le_committed": true
+      },
+      {
+        "len_gen_ids": 1040,
+        "completion_tokens": 1040,
+        "completion_minus_gen_ids": 0,
+        "eos_phases": 1,
+        "ids_ok": true,
+        "hist_ok": true,
+        "verify_le_committed": true
+      }
+    ]
+  }
+}

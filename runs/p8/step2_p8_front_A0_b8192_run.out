@@ -1,0 +1,1 @@
+[2026-12-13 18:23:07] start {"engine": "sglang", "part": "dev_edit", "n_problems": 150, "max_old_tokens": 12288, "decoding": "greedy (temperature 0)", "batch": "budget driver (P67, src/eval/budget.py): phase 1 and the forced continuations (phase 2) in chunks of 32 requests per server call"} spec=DSPARK
