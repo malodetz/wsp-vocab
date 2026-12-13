@@ -1,0 +1,3 @@
+[2026-12-13T18:44:01Z] session ed-loop-3 model=openrouter/openai/gpt-6.2-astra-pro cap=6.5 checks=3 limit=120 min
+{"session_id":"ed-loop-3","state":"completed","usd":3.9408595999999996,"turns":34,"input_tokens":76188,"cached_tokens":1770039,"output_tokens":58720,"checks":3,"submitted":true,"aborted_reason":null,"started_utc":"2026-12-13T18:44:01.938Z","last_turn_usd":0.0993208,"explicit_submit":true,"auto_submitted":false,"f_used":0,"automated_sweeps":0,"timed_out_execs":0,"n_exec":27,"forward_search_label":"bounded forward search, F used = 0","exit_code":0,"exit_signal":null,"ended_utc":"2026-12-13T19:39:17.240Z"}
+[2026-12-13T19:39:17Z] exit 0

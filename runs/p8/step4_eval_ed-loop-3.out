@@ -1,0 +1,137 @@
+{"out": "/home/grey/wsp-vocab/models_v2/t3_export/ed_ed-loop-3", "n_edits": 4, "n_changed": 198656, "elapsed_s": 19.9}
+[2026-12-13T19:47:29Z] p8_front_ed_ed-loop-3_b12288_smoke start
+[2026-12-13T19:47:29Z] attempt p8_front_ed_ed-loop-3_b12288_smoke: .venv_sglang/bin/python -m sglang.launch_server --model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B/snapshots/7141b56cd4650af95c7c7b86983443aed050c96a --host 127.0.0.1 --port 30000 --mem-fraction-static 0.80 --max-running-requests 8 --context-length 16384 --disable-radix-cache --speculative-algorithm DSPARK --speculative-draft-model-path /home/grey/.cache/huggingface/hub/models--LiquidAI--LFM2.5-2.6B-DSpark/snapshots/458cedab07d0f7b2b05700c77e1aa463d43d6f04 --speculative-draft-attention-backend flashinfer --context-length 32768 --mem-fraction-static 0.85 --model-path /home/grey/wsp-vocab/models_v2/t3_export/ed_ed-loop-3/target
+[2026-12-13T19:48:00Z] READY after 31 s
+READY http://127.0.0.1:30000
+[2026-12-13T19:49:11Z] p8_front_ed_ed-loop-3_b12288_smoke generation exit=0; stopping server
+[2026-12-13T19:49:20Z] stopped p8_front_ed_ed-loop-3_b12288_smoke (jobwrap pid 7432, server pgid 7444)
+STOPPED
+{
+ "run": "p8_front_ed_ed-loop-3_b12288_smoke",
+ "baseline": "lfm2_a0_dev_edit_ctx32k",
+ "n": 3,
+ "pass@1": 0.3333333333333333,
+ "pass@1_baseline": 0.62,
+ "delta_pp": 0.0,
+ "ci95": [
+  0.0,
+  0.0
+ ],
+ "fixed": 0,
+ "broken": 0,
+ "mcnemar_p": 1.0,
+ "forwards_per_solve": 6818.0,
+ "forwards_per_solve_baseline": 3737.5913978494623,
+ "ratio": 1.8241694380832922,
+ "tokens_per_solve": 29215.0,
+ "tokens_per_solve_baseline": 19350.88172043011,
+ "tau_mean": 4.290724161774103,
+ "tau_pooled": 4.284980932824875,
+ "tau_pooled_baseline": 5.177366828156826,
+ "truncated": 0,
+ "truncated_baseline": 29,
+ "loop_label": 1,
+ "loop_label_baseline": 44,
+ "loop_token_share": 0.2223687046439083,
+ "loop_token_share_baseline": 0.5193813202863854,
+ "rounds_after_onset": 1523.2801107789812,
+ "rounds_after_onset_baseline": 162676.4193758812,
+ "rounds_share_after_onset": 0.22342037412422722,
+ "nfe_total": 6818,
+ "nfe_total_baseline": 347596,
+ "d41": {
+  "rule": "pass@1 >= A0 - 2 pp AND forwards/solve <= 0.80 x A0",
+  "pass_ok": false,
+  "forwards_ok": false,
+  "accepted": false
+ }
+}
+{
+ "run": "p8_front_ed_ed-loop-3_b12288_smoke",
+ "B": 12288,
+ "editor_point": {
+  "run": "p8_front_ed_ed-loop-3_b12288_smoke",
+  "n": 3,
+  "pass": 1,
+  "pass@1": 0.3333333333333333,
+  "forwards_total": 6818,
+  "forwards_per_solve": 6818.0,
+  "tokens_total": 29215,
+  "tau_pooled": 4.284980932824875,
+  "truncated": 0,
+  "forced_continuations": 2,
+  "retractions": 0,
+  "vs_A0_none": {
+   "delta_pp": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "fixed": 0,
+   "broken": 0,
+   "mcnemar_p": 1.0
+  },
+  "decode_tok_per_s": 429.6,
+  "engine_wall_s": 68.0,
+  "cross_check_ok": true
+ },
+ "E_star_point": {
+  "run": "p8_front_E1_b0p5_top64_b12288",
+  "n": 150,
+  "pass": 103,
+  "pass@1": 0.6866666666666666,
+  "forwards_total": 251752,
+  "forwards_per_solve": 2444.1941747572814,
+  "tokens_total": 1129640,
+  "tau_pooled": 4.487114302964822,
+  "truncated": 7,
+  "forced_continuations": 43,
+  "retractions": 0,
+  "vs_A0_none": {
+   "delta_pp": 6.666666666666665,
+   "ci95": [
+    0.666666666666671,
+    12.666666666666671
+   ],
+   "fixed": 16,
+   "broken": 6,
+   "mcnemar_p": 0.052478790283203125
+  },
+  "decode_tok_per_s": 1085.75,
+  "engine_wall_s": 1040.4,
+  "cross_check_ok": true
+ },
+ "A0_point": {
+  "run": "p8_front_A0_b12288",
+  "n": 150,
+  "pass": 93,
+  "pass@1": 0.62,
+  "forwards_total": 252071,
+  "forwards_per_solve": 2710.440860215054,
+  "tokens_total": 1167860,
+  "tau_pooled": 4.633059733170416,
+  "truncated": 11,
+  "forced_continuations": 52,
+  "retractions": 0,
+  "vs_A0_none": {
+   "delta_pp": 0.0,
+   "ci95": [
+    -4.0000000000000036,
+    4.0000000000000036
+   ],
+   "fixed": 5,
+   "broken": 5,
+   "mcnemar_p": 1.0
+  },
+  "decode_tok_per_s": 1116.58,
+  "engine_wall_s": 1045.9,
+  "cross_check_ok": true
+ },
+ "pass_ok": false,
+ "forwards_ok": false,
+ "accepted": false,
+ "pass_delta_vs_E_star": -102,
+ "fps_ratio_vs_E_star": 2.7894674123740826,
+ "rule": "D57: pass >= pass(E*+B*) - 2 AND forwards/solve < forwards/solve(E*+B*)"
+}
+[2026-12-13T19:51:42Z] STEP4 EVAL DONE rc=0

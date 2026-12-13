@@ -1,0 +1,40 @@
+{
+ "run": "p8_front_ed_ed-loop-3_b12288_smoke",
+ "baseline": "lfm2_a0_dev_edit_ctx32k",
+ "n": 3,
+ "pass@1": 0.3333333333333333,
+ "pass@1_baseline": 0.62,
+ "delta_pp": 0.0,
+ "ci95": [
+  0.0,
+  0.0
+ ],
+ "fixed": 0,
+ "broken": 0,
+ "mcnemar_p": 1.0,
+ "forwards_per_solve": 6818.0,
+ "forwards_per_solve_baseline": 3737.5913978494623,
+ "ratio": 1.8241694380832922,
+ "tokens_per_solve": 29215.0,
+ "tokens_per_solve_baseline": 19350.88172043011,
+ "tau_mean": 4.290724161774103,
+ "tau_pooled": 4.284980932824875,
+ "tau_pooled_baseline": 5.177366828156826,
+ "truncated": 0,
+ "truncated_baseline": 29,
+ "loop_label": 1,
+ "loop_label_baseline": 44,
+ "loop_token_share": 0.2223687046439083,
+ "loop_token_share_baseline": 0.5193813202863854,
+ "rounds_after_onset": 1523.2801107789812,
+ "rounds_after_onset_baseline": 162676.4193758812,
+ "rounds_share_after_onset": 0.22342037412422722,
+ "nfe_total": 6818,
+ "nfe_total_baseline": 347596,
+ "d41": {
+  "rule": "pass@1 >= A0 - 2 pp AND forwards/solve <= 0.80 x A0",
+  "pass_ok": false,
+  "forwards_ok": false,
+  "accepted": false
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "sessions": [
+  {
+   "session": "ed-loop-1",
+   "submitted": true,
+   "state": "completed",
+   "usd": 3.0430656000000003,
+   "turns": 24,
+   "checks": 3,
+   "n_values": 557056,
+   "screen_of_submitted": [
+    {
+     "check": "screen_03_kndodq8a",
+     "same_as_submitted": true,
+     "pass": 33,
+     "forwards_per_solve": 3568.848484848485,
+     "loop_share_loopers": 0.2589848891991153,
+     "tau_mean": 4.676963504258841,
+     "truncated": 11
+    }
+   ],
+   "all_screens": [
+    {
+     "check": "screen_01_fb8ubzrv",
+     "same_as_submitted": false,
+     "pass": 28,
+     "forwards_per_solve": 4575.214285714285,
+     "loop_share_loopers": 0.3371274053648501,
+     "tau_mean": 4.630053903291887,
+     "truncated": 15
+    },
+    {
+     "check": "screen_02_5gpygcw8",
+     "same_as_submitted": false,
+     "pass": 31,
+     "forwards_per_solve": 3789.451612903226,
+     "loop_share_loopers": 0.30603870185157295,
+     "tau_mean": 4.725431615264782,
+     "truncated": 13
+    },
+    {
+     "check": "screen_03_kndodq8a",
+     "same_as_submitted": true,
+     "pass": 33,
+     "forwards_per_solve": 3568.848484848485,
+     "loop_share_loopers": 0.2589848891991153,
+     "tau_mean": 4.676963504258841,
+     "truncated": 11
+    }
+   ],
+   "bar": 25
+  },
+  {
+   "session": "ed-loop-2",
+   "submitted": true,
+   "state": "completed",
+   "usd": 3.1124464,
+   "turns": 26,
+   "checks": 3,
+   "n_values": 598016,
+   "screen_of_submitted": [
+    {
+     "check": "screen_01_5utm7a79",
+     "same_as_submitted": true,
+     "pass": 33,
+     "forwards_per_solve": 3559.757575757576,
+     "loop_share_loopers": 0.30370534125943854,
+     "tau_mean": 4.529193125791362,
+     "truncated": 8
+    }
+   ],
+   "all_screens": [
+    {
+     "check": "screen_01_5utm7a79",
+     "same_as_submitted": true,
+     "pass": 33,
+     "forwards_per_solve": 3559.757575757576,
+     "loop_share_loopers": 0.30370534125943854,
+     "tau_mean": 4.529193125791362,
+     "truncated": 8
+    },
+    {
+     "check": "screen_02_wr16butt",
+     "same_as_submitted": false,
+     "pass": 28,
+     "forwards_per_solve": 4428.785714285715,
+     "loop_share_loopers": 0.18623741685451956,
+     "tau_mean": 4.462903534194727,
+     "truncated": 8
+    },
+    {
+     "check": "screen_03_9un22l6g",
+     "same_as_submitted": false,
+     "pass": 27,
+     "forwards_per_solve": 4296.7037037037035,
+     "loop_share_loopers": 0.2564158658422166,
+     "tau_mean": 4.4589069453867864,
+     "truncated": 12
+    }
+   ],
+   "bar": 25
+  },
+  {
+   "session": "ed-loop-3",
+   "submitted": true,
+   "state": "completed",
+   "usd": 3.9408595999999996,
+   "turns": 34,
+   "checks": 3,
+   "n_values": 198656,
+   "screen_of_submitted": [
+    {
+     "check": "screen_03_04leihck",
+     "same_as_submitted": true,
+     "pass": 30,
+     "forwards_per_solve": 3812.1666666666665,
+     "loop_share_loopers": 0.19064137778142456,
+     "tau_mean": 4.358741952942162,
+     "truncated": 8
+    }
+   ],
+   "all_screens": [
+    {
+     "check": "screen_01_el3nb6pw",
+     "same_as_submitted": false,
+     "pass": 31,
+     "forwards_per_solve": 4052.967741935484,
+     "loop_share_loopers": 0.2689088443809466,
+     "tau_mean": 4.3406033071375,
+     "truncated": 9
+    },
+    {
+     "check": "screen_02_1zfyxnxw",
+     "same_as_submitted": false,
+     "pass": 27,
+     "forwards_per_solve": 4770.851851851852,
+     "loop_share_loopers": 0.32569904422486423,
+     "tau_mean": 4.524037730012592,
+     "truncated": 13
+    },
+    {
+     "check": "screen_03_04leihck",
+     "same_as_submitted": true,
+     "pass": 30,
+     "forwards_per_solve": 3812.1666666666665,
+     "loop_share_loopers": 0.19064137778142456,
+     "tau_mean": 4.358741952942162,
+     "truncated": 8
+    }
+   ],
+   "bar": 25
+  },
+  {
+   "session": "ed-loop-shakedown",
+   "submitted": true,
+   "state": "completed",
+   "usd": 0.46449760000000007,
+   "turns": 30,
+   "checks": 1,
+   "n_values": 598016,
+   "screen_of_submitted": [],
+   "all_screens": [
+    {
+     "check": "screen_01_128tl228",
+     "same_as_submitted": false,
+     "pass": 28,
+     "forwards_per_solve": 4296.071428571428,
+     "loop_share_loopers": 0.4189850218454356,
+     "tau_mean": 4.749575922259664,
+     "truncated": 12
+    }
+   ],
+   "bar": 25
+  }
+ ],
+ "best": "ed-loop-2",
+ "rule": "D57: lowest screen forwards per solve at pass >= reference - 2 among submitted+screened patches; else the highest pass"
+}
