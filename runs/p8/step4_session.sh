@@ -5,6 +5,7 @@
 # directory sessions/<id>/ holds brief, transcript, kernel log, checks and the submitted patch.
 cd "$(dirname "$0")/../.."
 SES=$1; MODEL=$2; CAP=$3; CB=${4:-3}; TL=${5:-120}; THINK=${6:-high}
+[[ "$MODEL" == */*/* ]] || MODEL="openrouter/$MODEL"   # pi resolves '<provider>/<vendor>/<model>'; OpenRouter ids are vendor/model
 export PATH="$HOME/.local/bin:$PATH"; mkdir -p runs/p8/editor
 O=runs/p8/editor/$SES.out
 echo "[$(date -u +%FT%TZ)] session $SES model=$MODEL cap=$CAP checks=$CB limit=$TL min" > $O
