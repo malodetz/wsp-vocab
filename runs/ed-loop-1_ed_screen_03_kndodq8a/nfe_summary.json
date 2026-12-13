@@ -1,0 +1,80 @@
+{
+  "definition": "per request: spec_verify_ct (target verify steps = target forwards) and completion_tokens (committed tokens) from meta_info; without a drafter NFE_tgt = completion_tokens",
+  "drafter": "DSPARK",
+  "batch": "batched requests in chunks of 16 (server max_running_requests)",
+  "target_forwards_per_request_mean": 2453.58,
+  "target_forwards_per_request_median": 2027.0,
+  "target_forwards_total": 117772,
+  "tokens_per_forward_tau_mean": 4.677,
+  "tokens_per_forward_tau_median": 4.551,
+  "tokens_per_forward_pooled": 4.8369,
+  "engine_wall_s": 496.5,
+  "decode_tokens_per_s": 1147.34,
+  "target_forwards_per_s": 237.21,
+  "spec_accept_rate_mean": 0.4085303778318994,
+  "cross_check_first5": [
+    {
+      "question_id": "1883_B",
+      "len_gen_ids": 17297,
+      "len_tokenize_text": 17296,
+      "out_tokens_expanded": 17297,
+      "completion_tokens": 17297,
+      "spec_verify_ct": 4089,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 1,
+      "canonical_reencode_gap": 1
+    },
+    {
+      "question_id": "1883_C",
+      "len_gen_ids": 12150,
+      "len_tokenize_text": 12149,
+      "out_tokens_expanded": 12150,
+      "completion_tokens": 12150,
+      "spec_verify_ct": 2812,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 1,
+      "canonical_reencode_gap": 1
+    },
+    {
+      "question_id": "1899_A",
+      "len_gen_ids": 9716,
+      "len_tokenize_text": 9715,
+      "out_tokens_expanded": 9716,
+      "completion_tokens": 9716,
+      "spec_verify_ct": 2259,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 1,
+      "canonical_reencode_gap": 1
+    },
+    {
+      "question_id": "1899_D",
+      "len_gen_ids": 7992,
+      "len_tokenize_text": 7991,
+      "out_tokens_expanded": 7992,
+      "completion_tokens": 7992,
+      "spec_verify_ct": 1742,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 1,
+      "canonical_reencode_gap": 1
+    },
+    {
+      "question_id": "2808",
+      "len_gen_ids": 24576,
+      "len_tokenize_text": 24576,
+      "out_tokens_expanded": 24576,
+      "completion_tokens": 24576,
+      "spec_verify_ct": 3830,
+      "verify_le_committed": true,
+      "completion_minus_gen_ids": 0,
+      "completion_minus_text_tokens": 0,
+      "canonical_reencode_gap": 0
+    }
+  ],
+  "cross_check_ok": true,
+  "cross_check_rule": "P5' step 0c (patch-aware): completion_tokens == len(output_ids) [+1 at EOS] for every request and spec_verify_ct <= completion_tokens; the text-level completion_minus_text_tokens is informational (canonical BPE re-encoding of the decoded text, see canonical_reencode_gap)",
+  "completion_tokens_include_eos": true
+}

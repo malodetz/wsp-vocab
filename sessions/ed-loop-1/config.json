@@ -1,0 +1,15 @@
+{
+  "session_id": "ed-loop-1",
+  "editor_model": "openrouter/openai/gpt-6.2-astra-pro",
+  "scope": "S2",
+  "check_budget": 3,
+  "usd_cap": 6.5,
+  "start_patch": null,
+  "thinking": "high",
+  "time_limit_min": 120,
+  "stub": false,
+  "task": "loop",
+  "cumulative_usd_before": 0.46449760000000007,
+  "started_utc": "2026-12-13T16:52:41.936Z",
+  "kickoff": "Begin. You have 120 minutes. A screen check takes ~12-15 minutes and is the only way to measure your edit. Start with wsp_python (print(describe_namespace()); print(screen_info)), study loop_info (step2: per-layer loop directions and the writer column scores) and a few looping SELECT answers, decide on a mechanism, compute the new values with weights(name) + numpy, write the patch with write_patch('p1', edits=[...]), check it with wsp_check(patch_path='p1', kind='screen'), and submit your best patch with wsp_submit before the time runs out."
+}

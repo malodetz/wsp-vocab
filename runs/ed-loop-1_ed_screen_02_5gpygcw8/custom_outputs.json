@@ -1,0 +1,2114 @@
+[
+ {
+  "question_id": "2777",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def distinctDifferenceArray(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        prefix_counts = []\n        seen = set()\n        for num in nums:\n            seen.add(num)\n            prefix_counts.append(len(seen))\n        \n        suffix_counts = [0] * n\n        seen = set()\n        for j in range(n-1, -1, -1):\n            seen.add(nums[j])\n            suffix_counts[j] = len(seen)\n        \n        diff = []\n        for i in range(n):\n            if i + 1 < n:\n                suffix = suffix_counts[i+1]\n            else:\n                suffix = 0\n            diff.append(prefix_counts[i] - suffix)\n        \n        return diff"
+  ]
+ },
+ {
+  "question_id": "2779",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2727",
+  "code_list": [
+   "class Solution:\n    def countSeniors(self, details: List[str]) -> int:\n        count = 0\n        for detail in details:\n            age = int(detail[11:13])\n            if age > 60:\n                count += 1\n        return count"
+  ]
+ },
+ {
+  "question_id": "2728",
+  "code_list": [
+   "class Solution:\n    def matrixSum(self, nums: List[List[int]]) -> int:\n        # Sort each row in descending order to easily access the largest elements\n        sorted_rows = [sorted(row, reverse=True) for row in nums]\n        indices = [0] * len(sorted_rows)  # Track the current index for each row\n        score = 0\n        \n        while True:\n            current_elements = []\n            # Collect the current maximum element from each row\n            for i in range(len(sorted_rows)):\n                if indices[i] < len(sorted_rows[i]):\n                    current_elements.append(sorted_rows[i][indices[i]])\n            \n            # If no elements left, break the loop\n            if not current_elements:\n                break\n            \n            # Add the maximum of the current elements to the score\n            max_val = max(current_elements)\n            score += max_val\n            \n            # Move to the next element in each row if possible\n            for i in range(len(sorted_rows)):\n                if indices[i] < len(sorted_rows[i]):\n                    indices[i] += 1\n        \n        return score"
+  ]
+ },
+ {
+  "question_id": "2730",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2784",
+  "code_list": [
+   "class Solution:\n    def sumOfPower(self, nums: List[int]) -> int:\n        MOD = 10**9 + 7\n        nums.sort()\n        n = len(nums)\n        if n == 0:\n            return 0\n        \n        total = (nums[0] ** 2) * nums[0] % MOD\n        S_prev = nums[0] % MOD\n        \n        for i in range(1, n):\n            S_current = (2 * S_prev - nums[i-1] + nums[i]) % MOD\n            contribution = (nums[i] ** 2) * S_current % MOD\n            total = (total + contribution) % MOD\n            S_prev = S_current\n        \n        return total"
+  ]
+ },
+ {
+  "question_id": "abc301_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc301_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc301_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc301_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc301_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc301_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2791",
+  "code_list": [
+   "class Solution:\n    def circularGameLosers(self, n: int, k: int) -> List[int]:\n        visited = set()\n        current = 0  # 0-based index for the first friend\n        visited.add(current)\n        i = 1\n        \n        while True:\n            next_pos = (current + i * k) % n\n            if next_pos in visited:\n                break\n            visited.add(next_pos)\n            current = next_pos\n            i += 1\n        \n        # Convert 0-based to 1-based and collect losers\n        losers = [x + 1 for x in range(n) if x not in visited]\n        return sorted(losers)"
+  ]
+ },
+ {
+  "question_id": "2792",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc302_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc302_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc302_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc302_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc302_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc302_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2800",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2802",
+  "code_list": [
+   "class Solution:\n    def punishmentNumber(self, n: int) -> int:\n        total = 0\n        for i in range(1, n + 1):\n            s = str(i * i)\n            m = len(s)\n            found = False\n            # Iterate over all possible split masks\n            for mask in range(0, 1 << (m - 1)):\n                prev = 0\n                parts = []\n                for j in range(m - 1):\n                    if mask & (1 << j):\n                        part = s[prev:j + 1]\n                        parts.append(part)\n                        prev = j + 1\n                # Add the remaining part after the last split\n                part = s[prev:]\n                parts.append(part)\n                # Calculate the sum of the parts\n                current_sum = sum(int(p) for p in parts)\n                if current_sum == i:\n                    found = True\n                    break\n            if found:\n                total += i * i\n        return total"
+  ]
+ },
+ {
+  "question_id": "2816",
+  "code_list": [
+   "class Solution:\n    def makeSmallestPalindrome(self, s: str) -> str:\n        s_list = list(s)\n        n = len(s_list)\n        for i in range(n // 2):\n            j = n - 1 - i\n            if s_list[i] != s_list[j]:\n                min_char = min(s_list[i], s_list[j])\n                s_list[i] = min_char\n                s_list[j] = min_char\n        return ''.join(s_list)"
+  ]
+ },
+ {
+  "question_id": "2754",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def maxStrength(self, nums: List[int]) -> int:\n        max_prod = -float('inf')\n        n = len(nums)\n        for mask in range(1, 1 << n):\n            product = 1\n            for i in range(n):\n                if mask & (1 << i):\n                    product *= nums[i]\n            if product > max_prod:\n                max_prod = product\n        return max_prod"
+  ]
+ },
+ {
+  "question_id": "2755",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2756",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2827",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc303_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc303_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc303_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc303_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc303_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2817",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2819",
+  "code_list": [
+   "class Solution:\n    def removeTrailingZeros(self, num: str) -> str:\n        for i in range(len(num)-1, -1, -1):\n            if num[i] != '0':\n                return num[:i+1]\n        return num"
+  ]
+ },
+ {
+  "question_id": "abc304_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc304_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc304_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc304_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc304_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2757",
+  "code_list": [
+   "class Solution:\n    def count(self, num1: str, num2: str, min_sum: int, max_sum: int) -> int:\n        MOD = 10**9 + 7\n\n        def subtract_one(s):\n            digits = list(s)\n            i = len(digits) - 1\n            while i >= 0 and digits[i] == '0':\n                digits[i] = '9'\n                i -= 1\n            if i < 0:\n                return None  # s is \"0\"\n            digits[i] = str(int(digits[i]) - 1)\n            if digits[0] == '0' and len(digits) > 1:\n                return ''.join(digits[1:])\n            return ''.join(digits)\n\n        # Calculate count for num2\n        count_upper = self.count_up_to(num2, min_sum, max_sum)\n\n        # Calculate count for num1 - 1\n        if num1 == \"0\":\n            count_lower = 0\n        else:\n            lower = subtract_one(num1)\n            if lower is None:\n                count_lower = 0\n            else:\n                count_lower = self.count_up_to(lower, min_sum, max_sum)\n\n        # Compute the result\n        return (count_upper - count_lower) % MOD\n\n    def count_up_to(self, s: str, min_sum: int, max_sum: int) -> int:\n        if s == \"0\":\n            return 1 if (0 >= min_sum and 0 <= max_sum) else 0\n\n        digits = list(s)\n        n = len(digits)\n\n        from functools import lru_cache\n\n        @lru_cache(maxsize=None)\n        def dp(pos, sum_so_far, is_tight, leading_zero):\n            if pos == n:\n                return 1 if (min_sum <= sum_so_far <= max_sum) else 0\n\n            res = 0\n            max_digit = int(digits[pos]) if is_tight else 9\n\n            for d in range(0, max_digit + 1):\n                new_is_tight = is_tight and (d == max_digit)\n                new_leading_zero = leading_zero and (d == 0)\n\n                if leading_zero:\n                    new_sum = sum_so_far\n                else:\n                    new_sum = sum_so_far + d\n\n                res += dp(pos + 1, new_sum, new_is_tight, new_leading_zero)\n\n            return res\n\n        return dp(0, 0, True, True)"
+  ]
+ },
+ {
+  "question_id": "2785",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2825",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2786",
+  "code_list": [
+   "class Solution:\n    def longestSemiRepetitiveSubstring(self, s: str) -> int:\n        max_length = 1\n        n = len(s)\n        for i in range(n):\n            current_count = 0\n            for j in range(i, n):\n                if j > i and s[j] == s[j-1]:\n                    current_count += 1\n                if current_count > 1:\n                    break\n                current_length = j - i + 1\n                if current_length > max_length:\n                    max_length = current_length\n        return max_length"
+  ]
+ },
+ {
+  "question_id": "2824",
+  "code_list": [
+   "class Solution:\n    def isFascinating(self, n: int) -> bool:\n        concatenated = str(n) + str(2 * n) + str(3 * n)\n        if len(concatenated) != 9:\n            return False\n        return set(concatenated) == {'1', '2', '3', '4', '5', '6', '7', '8', '9'}"
+  ]
+ },
+ {
+  "question_id": "abc305_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc305_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc305_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc305_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc305_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2810",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def minCost(self, nums: List[int], x: int) -> int:\n        n = len(nums)\n        min_vals = [[0] * n for _ in range(n)]\n        \n        for j in range(n):\n            min_vals[j][0] = nums[j]\n            for m in range(1, n):\n                current_index = (j - m) % n\n                min_vals[j][m] = min(min_vals[j][m-1], nums[current_index])\n        \n        min_total = float('inf')\n        for m in range(n):\n            current_sum = sum(min_vals[j][m] for j in range(n))\n            total = current_sum + x * m\n            if total < min_total:\n                min_total = total\n        \n        return min_total"
+  ]
+ },
+ {
+  "question_id": "2828",
+  "code_list": [
+   "class Solution:\n    def smallestString(self, s: str) -> str:\n        n = len(s)\n        i = 0\n        # Find the first non-'a' character\n        while i < n and s[i] == 'a':\n            i += 1\n        if i == n:\n            # All characters are 'a', replace all with 'z'\n            return 'z' * n\n        \n        # Find the end of the consecutive non-'a' substring starting at i\n        j = i\n        while j < n and s[j] != 'a':\n            j += 1\n        j -= 1  # adjust to the last non-'a' in the consecutive sequence\n        \n        # Convert the substring to the previous characters\n        res = list(s)\n        for k in range(i, j + 1):\n            res[k] = chr(ord(res[k]) - 1)\n        \n        return ''.join(res)"
+  ]
+ },
+ {
+  "question_id": "2839",
+  "code_list": [
+   "import bisect\nfrom typing import List\n\nclass SegmentTree:\n    def __init__(self, size):\n        self.n = size\n        self.size = 1\n        while self.size < self.n:\n            self.size <<= 1\n        self.tree = [-float('inf')] * (2 * self.size)\n    \n    def update(self, pos, value):\n        pos += self.size\n        if self.tree[pos] < value:\n            self.tree[pos] = value\n            pos >>= 1\n            while pos >= 1:\n                new_val = max(self.tree[2*pos], self.tree[2*pos+1])\n                if self.tree[pos] == new_val:\n                    break\n                self.tree[pos] = new_val\n                pos >>= 1\n    \n    def query_range(self, l, r):\n        res = -float('inf')\n        l += self.size\n        r += self.size\n        while l <= r:\n            if l % 2 == 1:\n                res = max(res, self.tree[l])\n                l += 1\n            if r % 2 == 0:\n                res = max(res, self.tree[r])\n                r -= 1\n            l >>= 1\n            r >>= 1\n        return res\n\nclass Solution:\n    def maximumSumQueries(self, nums1: List[int], nums2: List[int], queries: List[List[int]]) -> List[int]:\n        # Collect all b's and y's for coordinate compression\n        all_values = nums2.copy()\n        for x, y in queries:\n            all_values.append(y)\n        # Remove duplicates and sort\n        sorted_values = sorted(list(set(all_values)))\n        # Create a mapping from value to compressed index\n        value_to_index = {v: i for i, v in enumerate(sorted_values)}\n        # Sort elements in sorted_abc by a descending\n        sorted_abc = sorted(zip(nums1, nums2), key=lambda x: (-x[0], x[1]))\n        # Sort queries in descending order of x, keeping original indices\n        sorted_queries = sorted(enumerate(queries), key=lambda q: (-q[1][0], -q[1][1]))\n        # Initialize segment tree\n        n = len(sorted_values)\n        if n == 0:\n            return [-1] * len(queries)\n        st = SegmentTree(n)\n        # Process each query\n        answer = [-1] * len(queries)\n        j = 0  # number of elements inserted into the segment tree\n        for original_index, (x, y) in sorted_queries:\n            # Insert all elements with a >= x\n            while j < len(sorted_abc) and sorted_abc[j][0] >= x:\n                a, b = sorted_abc[j]\n                sum_ab = a + b\n                # Find the compressed index of b\n                if b in value_to_index:\n                    idx = value_to_index[b]\n                    st.update(idx, sum_ab)\n                j += 1\n            # Find lower bound of y in sorted_values\n            l = bisect.bisect_left(sorted_values, y)\n            if l >= n:\n                # No elements with b >= y\n                answer[original_index] = -1\n            else:\n                # Query the segment tree from l to n-1\n                max_sum = st.query_range(l, n-1)\n                if max_sum == -float('inf'):\n                    answer[original_index] = -1\n                else:\n                    answer[original_index] = max_sum\n        return answer"
+  ]
+ },
+ {
+  "question_id": "abc306_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc306_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc306_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc306_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc306_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2808",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2845",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2848",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2857",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2833",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2847",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2850",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2854",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc307_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc307_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc307_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc307_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc307_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2831",
+  "code_list": [
+   "import math\nfrom typing import List\n\nclass Solution:\n    def countBeautifulPairs(self, nums: List[int]) -> int:\n        first_digits = [int(str(num)[0]) for num in nums]\n        last_digits = [num % 10 for num in nums]\n        count = 0\n        for j in range(len(nums)):\n            for i in range(j):\n                if math.gcd(first_digits[i], last_digits[j]) == 1:\n                    count += 1\n        return count"
+  ]
+ },
+ {
+  "question_id": "2837",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2867",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc308_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc308_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc308_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc308_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc308_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc308_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2849",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2866",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2868",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2873",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2834",
+  "code_list": [
+   "from collections import Counter\nfrom typing import List\n\nclass Solution:\n    def relocateMarbles(self, nums: List[int], moveFrom: List[int], moveTo: List[int]) -> List[int]:\n        freq = Counter(nums)\n        for from_pos, to_pos in zip(moveFrom, moveTo):\n            count = freq[from_pos]\n            del freq[from_pos]\n            freq[to_pos] += count\n        return sorted(freq.keys())"
+  ]
+ },
+ {
+  "question_id": "2870",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2883",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc309_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc309_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc309_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc309_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc309_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2812",
+  "code_list": [
+   "class Solution:\n    def theMaximumAchievableX(self, num: int, t: int) -> int:\n        return num + 2 * t"
+  ]
+ },
+ {
+  "question_id": "2855",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2869",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2878",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc310_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc310_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc310_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc310_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc310_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc310_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2844",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2884",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2888",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2891",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2882",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2887",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2892",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2893",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc311_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc311_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc311_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc311_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc311_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2872",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2881",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2919",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc312_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc312_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc312_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc312_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc312_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc312_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2856",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2876",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2877",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2921",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2920",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2952",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2955",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc313_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc313_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc313_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2886",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2916",
+  "code_list": [
+   "from typing import List\nfrom functools import lru_cache\n\nclass Solution:\n    def canSplitArray(self, nums: List[int], m: int) -> bool:\n        n = len(nums)\n        prefix = [0] * (n + 1)\n        for i in range(n):\n            prefix[i + 1] = prefix[i] + nums[i]\n        \n        def is_valid(start: int, end: int) -> bool:\n            length = end - start + 1\n            if length == 1:\n                return True\n            else:\n                return (prefix[end + 1] - prefix[start]) >= m\n        \n        @lru_cache(maxsize=None)\n        def dp(start: int, end: int, k: int) -> bool:\n            if k == 1:\n                return is_valid(start, end)\n            for i in range(start, end):\n                left_valid = is_valid(start, i)\n                right_valid = is_valid(i + 1, end)\n                if not (left_valid and right_valid):\n                    continue\n                for a in range(1, k):\n                    b = k - a\n                    if a <= (i - start + 1) and b <= (end - (i + 1) + 1):\n                        if dp(start, i, a) and dp(i + 1, end, b):\n                            return True\n            return False\n        \n        return dp(0, n - 1, n)"
+  ]
+ },
+ {
+  "question_id": "abc314_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc314_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc314_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc314_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc314_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc314_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2902",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3000",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2917",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3017",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3018",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc315_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc315_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc315_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc315_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc315_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc315_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2811",
+  "code_list": [
+   "class Solution:\n    def minimumSum(self, n: int, k: int) -> int:\n        s = set()\n        total = 0\n        current = 1\n        while len(s) < n:\n            if (k - current) not in s:\n                s.add(current)\n                total += current\n            current += 1\n        return total"
+  ]
+ },
+ {
+  "question_id": "2832",
+  "code_list": [
+   "from typing import List\nfrom collections import defaultdict\n\nclass Solution:\n    def longestEqualSubarray(self, nums: List[int], k: int) -> int:\n        freq = defaultdict(int)\n        max_freq = 0\n        left = 0\n        result = 0\n        \n        for right in range(len(nums)):\n            freq[nums[right]] += 1\n            max_freq = max(max_freq, freq[nums[right]])\n            \n            # Check if the current window is valid\n            while (right - left + 1 - max_freq) > k:\n                freq[nums[left]] -= 1\n                left += 1\n            \n            # Update the result with the current maximum frequency\n            result = max(result, max_freq)\n        \n        return result"
+  ]
+ },
+ {
+  "question_id": "2977",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2979",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "1873_A",
+  "code_list": [
+   "t = int(input())\nfor _ in range(t):\n    s = input().strip()\n    if s == \"abc\":\n        print(\"YES\")\n        continue\n    found = False\n    for i in range(3):\n        for j in range(i + 1, 3):\n            temp = list(s)\n            temp[i], temp[j] = temp[j], temp[i]\n            if ''.join(temp) == \"abc\":\n                found = True\n                break\n        if found:\n            break\n    print(\"YES\" if found else \"NO\")"
+  ]
+ },
+ {
+  "question_id": "1873_B",
+  "code_list": [
+   "t = int(input())\nfor _ in range(t):\n    n = int(input())\n    a = list(map(int, input().split()))\n    max_prod = 0\n    for i in range(n):\n        modified = a.copy()\n        modified[i] += 1\n        product = 1\n        for num in modified:\n            product *= num\n        if product > max_prod:\n            max_prod = product\n    print(max_prod)"
+  ]
+ },
+ {
+  "question_id": "1873_D",
+  "code_list": [
+   "import sys\n\ndef main():\n    t = int(sys.stdin.readline())\n    for _ in range(t):\n        n, k = map(int, sys.stdin.readline().split())\n        s = sys.stdin.readline().strip()\n        b_positions = [i for i, c in enumerate(s) if c == 'B']\n        if not b_positions:\n            print(0)\n            continue\n        count = 0\n        last_covered = -1\n        for b in b_positions:\n            if b > last_covered:\n                s_start = min(b, n - k)\n                count += 1\n                last_covered = s_start + k - 1\n        print(count)\n\nif __name__ == \"__main__\":\n    main()"
+  ]
+ },
+ {
+  "question_id": "3026",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3019",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3025",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3032",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2954",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2999",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc318_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc318_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc318_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc318_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc318_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2915",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2998",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3046",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc319_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc319_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc319_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc319_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3024",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3034",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2953",
+  "code_list": [
+   "from collections import defaultdict\nfrom typing import List\n\nclass Solution:\n    def countPairs(self, coordinates: List[List[int]], k: int) -> int:\n        freq = defaultdict(int)\n        total = 0\n        for x, y in reversed(coordinates):\n            for a in range(k + 1):\n                b = k - a\n                x_prime = x ^ a\n                y_prime = y ^ b\n                total += freq.get((x_prime, y_prime), 0)\n            freq[(x, y)] += 1\n        return total"
+  ]
+ },
+ {
+  "question_id": "3045",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3081",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc320_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc320_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc320_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc320_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc320_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3047",
+  "code_list": [
+   "from typing import List\nfrom collections import defaultdict\n\nclass Solution:\n    def maximumSum(self, nums: List[int]) -> int:\n        def square_free(n):\n            res = 1\n            i = 2\n            while i * i <= n:\n                if n % i == 0:\n                    exponent = 0\n                    while n % i == 0:\n                        exponent += 1\n                        n = n // i\n                    if exponent % 2 == 1:\n                        res *= i\n                i += 1\n            if n > 1:\n                res *= n\n            return res\n        \n        groups = defaultdict(int)\n        for num in nums:\n            sf = square_free(num)\n            groups[sf] += num\n        \n        return max(groups.values()) if groups else 0"
+  ]
+ },
+ {
+  "question_id": "3093",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3104",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "1883_B",
+  "code_list": [
+   "import sys\nfrom collections import Counter\n\ndef solve():\n    t = int(sys.stdin.readline())\n    for _ in range(t):\n        n, k = map(int, sys.stdin.readline().split())\n        s = sys.stdin.readline().strip()\n        freq = Counter(s)\n        current_odd = sum(1 for count in freq.values() if count % 2 != 0)\n        m = n - k\n        required_odd = 0 if m % 2 == 0 else 1\n        minimal_removals = abs(current_odd - required_odd)\n        if k >= minimal_removals and (k - minimal_removals) % 2 == 0:\n            print(\"YES\")\n        else:\n            print(\"NO\")\n\nif __name__ == \"__main__\":\n    solve()"
+  ]
+ },
+ {
+  "question_id": "1883_C",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc321_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc321_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc321_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc321_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc321_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3055",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3114",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3044",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3080",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3094",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc322_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc322_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc322_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc322_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc322_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3141",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3154",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc323_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc323_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc323_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc323_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc323_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3033",
+  "code_list": [
+   "class Solution:\n    def minOperations(self, s1: str, s2: str, x: int) -> int:\n        # Find all indices where s1 and s2 differ\n        diff = [i for i in range(len(s1)) if s1[i] != s2[i]]\n        \n        # If the number of differing positions is odd, it's impossible\n        if len(diff) % 2 != 0:\n            return -1\n        \n        # Sort the differing indices\n        diff.sort()\n        \n        total_cost = 0\n        \n        # Iterate through pairs of consecutive differing indices\n        for i in range(0, len(diff), 2):\n            j = i + 1\n            # The cost for this pair is the minimum between x and the distance between the two indices\n            total_cost += min(x, diff[j] - diff[i])\n        \n        return total_cost"
+  ]
+ },
+ {
+  "question_id": "3151",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def minProcessingTime(self, processorTime: List[int], tasks: List[int]) -> int:\n        n = len(processorTime)\n        # Sort tasks in descending order\n        sorted_tasks = sorted(tasks, reverse=True)\n        # Split into n groups of 4, each group's max is the first element (since sorted)\n        group_maxes = [sorted_tasks[i * 4] for i in range(n)]\n        # Sort group_maxes in descending order\n        group_maxes.sort(reverse=True)\n        # Sort processor start times in ascending order\n        sorted_processors = sorted(processorTime)\n        # Compute the maximum of (processor + group_max) for each pair\n        max_time = 0\n        for i in range(n):\n            current = sorted_processors[i] + group_maxes[i]\n            if current > max_time:\n                max_time = current\n        return max_time"
+  ]
+ },
+ {
+  "question_id": "3153",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3172",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3091",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3164",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc324_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc324_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc324_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc324_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc324_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc324_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3031",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3150",
+  "code_list": [
+   "class Solution:\n    def shortestBeautifulSubstring(self, s: str, k: int) -> str:\n        n = len(s)\n        prefix = [0] * (n + 1)\n        for i in range(n):\n            prefix[i + 1] = prefix[i] + (s[i] == '1')\n        \n        min_len = float('inf')\n        result = ''\n        \n        for i in range(n):\n            for j in range(i, n):\n                count = prefix[j + 1] - prefix[i]\n                if count == k:\n                    current_length = j - i + 1\n                    if current_length < min_len:\n                        min_len = current_length\n                        result = s[i:j+1]\n                    elif current_length == min_len:\n                        if s[i:j+1] < result:\n                            result = s[i:j+1]\n        \n        return result if min_len != float('inf') else ''"
+  ]
+ },
+ {
+  "question_id": "1899_A",
+  "code_list": [
+   "import sys\nfrom functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef can_win(x, moves_left, is_vanya_turn):\n    if moves_left == 0:\n        return False\n    if is_vanya_turn:\n        # Check if any move leads to a win\n        for delta in [1, -1]:\n            new_x = x + delta\n            if new_x % 3 == 0:\n                return True\n        # If none, check if any move leads to Vova not winning\n        for delta in [1, -1]:\n            new_x = x + delta\n            if not can_win(new_x, moves_left - 1, False):\n                return True\n        return False\n    else:\n        # Vova's turn. She can choose a move that prevents Vanya from winning.\n        # If any move leads to Vanya not winning, then she can win.\n        for delta in [1, -1]:\n            new_x = x + delta\n            if not can_win(new_x, moves_left - 1, True):\n                return False\n        # All moves lead to Vanya winning.\n        return True\n\nt = int(sys.stdin.readline())\nfor _ in range(t):\n    n = int(sys.stdin.readline())\n    if can_win(n, 10, True):\n        print(\"First\")\n    else:\n        print(\"Second\")"
+  ]
+ },
+ {
+  "question_id": "1899_B",
+  "code_list": [
+   "import math\n\ndef get_divisors(n):\n    divisors = set()\n    for i in range(1, int(math.isqrt(n)) + 1):\n        if n % i == 0:\n            divisors.add(i)\n            divisors.add(n // i)\n    return sorted(divisors)\n\nt = int(input())\nfor _ in range(t):\n    n = int(input())\n    a = list(map(int, input().split()))\n    divisors = get_divisors(n)\n    max_diff = 0\n    for k in divisors:\n        current_sum = 0\n        sums = []\n        for i in range(n):\n            current_sum += a[i]\n            if (i + 1) % k == 0:\n                sums.append(current_sum)\n                current_sum = 0\n        current_max = max(sums)\n        current_min = min(sums)\n        diff = current_max - current_min\n        if diff > max_diff:\n            max_diff = diff\n    print(max_diff)"
+  ]
+ },
+ {
+  "question_id": "1899_C",
+  "code_list": [
+   "import sys\n\ndef main():\n    t = int(sys.stdin.readline())\n    for _ in range(t):\n        n = int(sys.stdin.readline())\n        a = list(map(int, sys.stdin.readline().split()))\n        if n == 0:\n            print(0)\n            continue\n        # Initialize for the first element\n        if a[0] % 2 == 0:\n            prev_even = a[0]\n            prev_odd = -float('inf')\n        else:\n            prev_odd = a[0]\n            prev_even = -float('inf')\n        max_sum = max(prev_even, prev_odd)\n        for i in range(1, n):\n            if a[i] % 2 == 0:\n                current_even = max(a[i], prev_odd + a[i])\n                current_odd = -float('inf')\n            else:\n                current_odd = max(a[i], prev_even + a[i])\n                current_even = -float('inf')\n            current_max = max(current_even, current_odd)\n            if current_max > max_sum:\n                max_sum = current_max\n            prev_even, prev_odd = current_even, current_odd\n        print(max_sum)\n\nif __name__ == \"__main__\":\n    main()"
+  ]
+ },
+ {
+  "question_id": "1899_D",
+  "code_list": [
+   "import sys\nfrom collections import defaultdict\n\ndef main():\n    t = int(sys.stdin.readline())\n    for _ in range(t):\n        n = int(sys.stdin.readline())\n        a = list(map(int, sys.stdin.readline().split()))\n        count = defaultdict(int)\n        for num in a:\n            m = 0\n            temp = num\n            while temp % 2 == 0:\n                m += 1\n                temp //= 2\n            d = 2 ** m\n            k = num // d\n            x = num - m\n            count[(x, k)] += 1\n        ans = 0\n        for c in count.values():\n            ans += c * (c - 1) // 2\n        print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+  ]
+ },
+ {
+  "question_id": "abc325_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc325_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc325_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc325_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc325_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc325_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "2879",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3166",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3176",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3106",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3163",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3174",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc326_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc326_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc326_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc326_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc326_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3171",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3183",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc327_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc327_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc327_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc327_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc327_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3184",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3188",
+  "code_list": [
+   "from typing import List\n\nclass Solution:\n    def findChampion(self, grid: List[List[int]]) -> int:\n        n = len(grid)\n        for a in range(n):\n            is_champion = True\n            for b in range(n):\n                if b == a:\n                    continue\n                if grid[b][a] == 1:\n                    is_champion = False\n                    break\n            if is_champion:\n                return a\n        return -1  # This line is theoretically unreachable given the problem constraints"
+  ]
+ },
+ {
+  "question_id": "3199",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3200",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc328_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc328_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc328_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc328_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc328_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3190",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3193",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3192",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3195",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3207",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc329_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc329_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc329_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc329_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc329_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc329_f",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3194",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3209",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3210",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3211",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3219",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc330_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc330_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc330_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc330_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc330_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3221",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3223",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3224",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3231",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc331_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc331_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc331_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc331_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc331_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3206",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3212",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3213",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3220",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3225",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3230",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3234",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc332_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc332_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc332_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc332_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3196",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3227",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3229",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc333_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc333_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc333_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc333_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc333_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3226",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3235",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3252",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3262",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc334_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc334_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc334_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc334_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc334_e",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3203",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3246",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3267",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3228",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3233",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3236",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3239",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3243",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3249",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3251",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc335_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc335_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc335_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc335_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3240",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3242",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3245",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc336_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc336_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc336_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc336_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3244",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3263",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "3291",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc337_a",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc337_b",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc337_c",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc337_d",
+  "code_list": [
+   ""
+  ]
+ },
+ {
+  "question_id": "abc337_e",
+  "code_list": [
+   ""
+  ]
+ }
+]
